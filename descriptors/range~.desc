@@ -1,0 +1,15 @@
+class              range~
+setup              range_tilde_setup
+library            else ea4610c  Source/Audio/range~.c  sha256 b4c4366b3f8f6ad2e8401a5b9456b62f240aa9cad48dfc19d11f318873128119  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           (none)
+inlets             s s
+outlets            s s
+methods            bang signal dsp(!)
+size               64
+heap_ctor          const 0
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none

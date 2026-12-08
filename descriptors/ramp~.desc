@@ -1,0 +1,16 @@
+class              ramp~
+setup              ramp_tilde_setup
+library            else ea4610c  Source/Audio/ramp~.c  sha256 409727b892916f9469e6c9ec53d5ecb06caff62930fa82e4fa046cf2fbfde792  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s s s s
+outlets            s c:bang
+methods            bang float signal dsp(!) set(f) mode(f) reset() stop() start()
+size               136
+heap_ctor          const 0
+heap_msg           0
+clocks             1
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      1=arg0:1 2=arg1:0 3=arg2:2.14748365e+09

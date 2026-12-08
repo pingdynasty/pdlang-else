@@ -1,0 +1,15 @@
+class              limit~
+setup              limit_tilde_setup
+library            else ea4610c  Source/Audio/limit~.c  sha256 2fb91187a53bcc2a18d1c4d4aa9308fa84b1398d5db2aede3ceb4118f2fe6594  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s c:amp c:dur
+outlets            s
+methods            signal dsp(!) dur(f) amp(f) db(f) clear()
+size               96
+heap_ctor          const 352
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none

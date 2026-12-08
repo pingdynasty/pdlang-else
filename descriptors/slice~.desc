@@ -1,0 +1,15 @@
+class              slice~
+setup              slice_tilde_setup
+library            else ea4610c  Source/Audio/slice~.c  sha256 f7f2180688eb98df2d25672fd1a89b24d00ab84ef9593b75d95652b0464cb727  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_DEFFLOAT
+inlets             s
+outlets            s s
+methods            float signal dsp()
+size               56
+heap_ctor          const 0
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none

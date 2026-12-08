@@ -1,0 +1,15 @@
+class              poltocar~
+setup              poltocar_tilde_setup
+library            else ea4610c  Source/Audio/pol2car~.c  sha256 6ad957e3a5d4e22d6c5a6318a134ab95c8cdff0de42524e108f1a0a010a4c1a3  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           (none)
+inlets             s s
+outlets            s s
+methods            signal dsp(!)
+size               48
+heap_ctor          const 0
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none

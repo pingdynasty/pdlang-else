@@ -1,0 +1,15 @@
+class              status~
+setup              status_tilde_setup
+library            else ea4610c  Source/Audio/status~.c  sha256 4f87fd57931a4e48bd92b173fdeec31affa7e51d607d149d0b80c304fe9f41ae  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_DEFFLOAT
+inlets             s
+outlets            s s
+methods            dsp(!)
+size               72
+heap_ctor          const 32
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none

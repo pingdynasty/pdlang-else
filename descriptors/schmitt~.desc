@@ -1,0 +1,16 @@
+class              schmitt~
+setup              schmitt_tilde_setup
+library            else ea4610c  Source/Audio/schmitt~.c  sha256 9fd380e872225e19a24581a64aba96866019fbe96b3eb7659aa7d9e7095777d8  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s s s
+outlets            s
+methods            signal dsp(!)
+size               88
+heap_ctor          const 32
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      1=arg0:0 2=arg1:0

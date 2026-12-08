@@ -1,0 +1,16 @@
+class              timed.gate~
+setup              setup_timed0x2egate_tilde
+library            else ea4610c  Source/Audio/timed.gate~.c  sha256 ab1e8ddcc48bdb99c5ae53828aa3a3d61ba843b618b8e475db5982504c4fe4fd  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_DEFFLOAT A_DEFFLOAT
+inlets             s s
+outlets            s s
+methods            bang float signal dsp(!) ms(f) retrigger(f)
+size               120
+heap_ctor          const 80
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      1=arg0:0

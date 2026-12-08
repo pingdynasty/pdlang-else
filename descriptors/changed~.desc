@@ -1,0 +1,16 @@
+class              changed~
+setup              changed_tilde_setup
+library            else ea4610c  Source/Audio/changed~.c  sha256 a485974e82eec6bf6a16109780213e9737910f4d4e849e7b9891059abfd41809  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_DEFFLOAT A_DEFFLOAT
+inlets             s s
+outlets            s
+methods            signal dsp(!)
+size               64
+heap_ctor          const 0
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      1=arg0:0

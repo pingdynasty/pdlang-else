@@ -1,0 +1,16 @@
+class              decay~
+setup              decay_tilde_setup
+library            else ea4610c  Source/Audio/decay~.c  sha256 29bda51f14b2d0d67c59e597bed8028b72f9841dfa780ca6a8ef471ea4043fbc  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s s
+outlets            s
+methods            bang float dsp(!) signal clear() norm(f)
+size               128
+heap_ctor          const 48
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      1=arg0:1000

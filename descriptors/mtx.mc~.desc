@@ -1,0 +1,15 @@
+class              mtx.mc~
+setup              setup_mtx0x2emc_tilde
+library            else ea4610c  Source/Audio/mtx.mc~.c  sha256 948ec0cb2cb393252529cac9d8c9071e343c408dda8378c77e93f02be2dcbaed  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s
+outlets            s
+methods            list signal dsp(!) clear() ramp(f) outs(f) print()
+size               120
+heap_ctor          const 320
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none

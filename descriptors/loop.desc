@@ -1,0 +1,16 @@
+class              loop
+setup              loop_setup
+library            else ea4610c  Source/Control/loop.c  sha256 ee6c7490fa9fe111678dc04803fd06ed5fc1c3afd3fec7c2005f5a8579adec17  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             c c:set
+outlets            c:list1
+methods            list pause() continue() offset(F) step(F) set(g) range(g)
+size               112
+heap_ctor          const 0
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+sends              list=0:1 pause=none continue=none offset=none step=none set=none range=none

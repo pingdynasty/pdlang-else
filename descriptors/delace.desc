@@ -1,0 +1,16 @@
+class              delace
+setup              delace_setup
+library            else ea4610c  Source/Control/delace.c  sha256 456bb1631c5090dd7cd3887a06abc2b1f706a232586e1dc56ed5d00f5d31a649  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             c
+outlets            c:list1 c:anything
+methods            list
+size               72
+heap_ctor          const 16
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+sends              list=0:1,1:1
