@@ -1,0 +1,16 @@
+class              noteinfo
+setup              noteinfo_setup
+library            else ea4610c  Source/Control/noteinfo.c  sha256 7877fd3cff3f2e1f2f9598804bc6dc82d1712ee717480227c69deb4d06983dad  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           (none)
+inlets             c c:float
+outlets            c:float c:float
+methods            bang float
+size               3688
+heap_ctor          const 0
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+sends              bang=0:2,1:2 float=none

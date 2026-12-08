@@ -1,0 +1,15 @@
+class              rint~
+setup              rint_tilde_setup
+library            else ea4610c  Source/Audio/rint~.c  sha256 dce392826f2487ec63c0540339e7b1225fa139ead67125ee0fd80decacf65a7a  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           (none)
+inlets             s
+outlets            s
+methods            signal dsp(!)
+size               48
+heap_ctor          const 0
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none

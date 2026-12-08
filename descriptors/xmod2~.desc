@@ -1,0 +1,16 @@
+class              xmod2~
+setup              xmod2_tilde_setup
+library            else ea4610c  Source/Audio/xmod2~.c  sha256 4867fb35d01fdfbbce66ef26ae3af5ca53c9714fb6f7f89ddb3fe9384731a71e  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s s s s
+outlets            s s
+methods            dsp()
+size               144
+heap_ctor          const 80
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      1=arg1:0 2=arg2:0 3=arg3:0

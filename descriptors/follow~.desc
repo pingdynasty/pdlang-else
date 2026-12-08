@@ -1,0 +1,15 @@
+class              follow~
+setup              follow_tilde_setup
+library            else ea4610c  Source/Audio/follow~.c  sha256 d2855a3b1d815432896bd1d9270864d725e363f70bb4d5e588d05c1c9126383b  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s c:float c:float
+outlets            s
+methods            signal dsp(!) reset()
+size               96
+heap_ctor          const 16
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none

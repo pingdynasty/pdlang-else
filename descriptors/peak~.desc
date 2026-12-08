@@ -1,0 +1,15 @@
+class              peak~
+setup              peak_tilde_setup
+library            else ea4610c  Source/Audio/peak~.c  sha256 592420362d00e66c079e608d643c6b3765b8b3f7c09c0752e7a773966092714e  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s
+outlets            c:float
+methods            signal dsp(!) set(FF) lin(F)
+size               104
+heap_ctor          const 0
+heap_msg           0
+clocks             1
+alloc_in_perform   no
+emits_from_perform no
+variadic           none

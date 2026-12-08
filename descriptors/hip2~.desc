@@ -1,0 +1,16 @@
+class              hip2~
+setup              hip2_tilde_setup
+library            else ea4610c  Source/Audio/hip2~.c  sha256 b34aaa09c99a982953c0955947fbd5923646f5a1387b625d363302ae202cff37  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_DEFFLOAT
+inlets             s s
+outlets            s
+methods            dsp(!) signal clear()
+size               136
+heap_ctor          const 96
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      1=arg0:0:min0

@@ -1,0 +1,16 @@
+class              routeall
+setup              routeall_setup
+library            else ea4610c  Source/Control/routeall.c  sha256 d3e7f1504bee79d8d2e107fa7e612403638080aec593e3d550464a4a466d39e3  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             c c:float
+outlets            c:anything c:list1
+methods            list anything
+size               96
+heap_ctor          const 32
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+sends              list=1:1 anything=1:1

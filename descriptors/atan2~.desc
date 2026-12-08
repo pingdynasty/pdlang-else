@@ -1,0 +1,16 @@
+class              atan2~
+setup              atan2_tilde_setup
+library            else ea4610c  Source/Audio/atan2~.c  sha256 f5a97f149e01b0e46459f77ff883465862f9b2ce1f1709c384aa0c42fafee8c2  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_DEFFLOAT
+inlets             s s
+outlets            s
+methods            signal dsp(!)
+size               88
+heap_ctor          const 0
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      1=arg0:0

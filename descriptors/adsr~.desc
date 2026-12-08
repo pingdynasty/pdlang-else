@@ -1,0 +1,16 @@
+class              adsr~
+setup              adsr_tilde_setup
+library            else ea4610c  Source/Audio/adsr~.c  sha256 803cbc5f89d8980c3dd126ec8a2b1be7c00d5a9c3a1254334981d61597975f86  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s s s s s s s
+outlets            s c:float
+methods            bang float signal dsp(!) gate(f) retrigger() lin() lag() rel(f) imp(f) minsus(f) maxsus(f) curve(f) norm(f)
+size               280
+heap_ctor          const 240
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform yes
+variadic           none
+inlet_scalars      2=arg0:10 3=arg1:10 4=arg2:1 5=arg3:10 6=const:1

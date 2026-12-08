@@ -1,0 +1,16 @@
+class              rad2hz
+setup              rad2hz_setup
+library            else ea4610c  Source/Control/rad2hz.c  sha256 c3ed7a9e87f2c238f9d36cbd088ce2234841ee9e12a0b5ac63e3c82cee3c1d70  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           (none)
+inlets             c
+outlets            c:list1
+methods            list
+size               56
+heap_ctor          const 0
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+sends              list=0:1

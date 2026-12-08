@@ -1,0 +1,374 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""The inventory of ELSE's compiled classes (census/inventory.tsv, docs/INVENTORY.md).
+
+It reads a checkout of pd-else (the commit is manifest.txt's `commit`) and the descriptor generator's log of a run over
+every class, and writes one row per compiled class: the class, the source file that makes it, its setup function, what
+the class is (a box class, an alias another class adds with `class_addcreator`, or an internal class with no box: a
+proxy or a name with a space or a leading `_`), and its outcome here:
+
+  described          manifest.txt has its row and descriptors/ its descriptor
+  refused            the generator refused it: its reason, as the generator prints it
+  lowered by pdlang  pdlang lowers the box as ELSE's class itself (pdlang's docs/VANILLA-SCOPE.md)
+  not tried          not run through the generator: the reason (an internal class, a C++ or multi-file source)
+
+  python3 census/inventory.py probe --else DIR --out DIR
+      a tree to run the generator over every box class: DIR/manifest.txt (a row per class, no creation argument) and the
+      sources under DIR/src/ as this repository lays them out, Source/Shared's headers in DIR/src/shared; copy the
+      Makefile beside it and run `make descriptors` there (README.md, "The inventory")
+  python3 census/inventory.py table --else DIR --log FILE
+      census/inventory.tsv on stdout, FILE the generator's log of that run (`$(O)/descriptors.log`)
+  python3 census/inventory.py doc
+      docs/INVENTORY.md on stdout, from census/inventory.tsv and manifest.txt
+  python3 census/inventory.py doc --check
+      docs/INVENTORY.md is what `doc` writes, and every described row of the table has its manifest row and descriptor
+
+Run it from the repository's root; it writes only under `probe`'s --out.
+"""
+import argparse
+import os
+import re
+import shutil
+import sys
+from collections import Counter
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TABLE = os.path.join(ROOT, "census", "inventory.tsv")
+DOC = os.path.join(ROOT, "docs", "INVENTORY.md")
+MANIFEST = os.path.join(ROOT, "manifest.txt")
+DESCRIPTORS = os.path.join(ROOT, "descriptors")
+
+# Where a source of ELSE goes in this tree: Source/Audio and Source/Control keep their names, Source/Extra/Aliases (classes
+# ELSE builds under a second name from another class's source) is src/aliases, Source/Shared's files src/shared.
+LAYOUT = (("Source/Audio", "src/audio"), ("Source/Control", "src/control"), ("Source/Extra/Aliases", "src/aliases"))
+SHARED = ("Source/Shared", "src/shared")
+# The sub-projects of Source/Audio: a class built from a directory of C or C++ files and their own libraries.
+SUBPROJECTS = {
+    "circuit~": "Source/Audio/circuit~/Source/circuit~.c",
+    "plaits~": "Source/Audio/plaits~/plaits~.cpp",
+    "sfont~": "Source/Audio/sfont~/sfont~.c",
+    "sfz~": "Source/Audio/sfz~/sfz~.c",
+}
+# The box classes pdlang lowers itself as ELSE's class (pdlang's docs/VANILLA-SCOPE.md, "Classes outside vanilla Pd that
+# the pd modes lower").
+LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOPE.md)"}
+COLUMNS = ("class", "source", "setup", "role", "outcome", "reason")
+
+CLASS_NEW = re.compile(r"class_new\s*\(\s*gensym\s*\(\s*\"([^\"]+)\"")
+CREATOR = re.compile(r"class_addcreator\s*\(([^;]*?)gensym\s*\(\s*\"([^\"]+)\"", re.S)
+SETUP_FN = re.compile(r"^\s*(?:EXTERN\s+|extern\s+)?void\s+([A-Za-z_]\w*)\s*\(\s*(?:void)?\s*\)\s*\{?", re.M)
+
+
+def sources(else_dir):
+    """[(upstream path, tree path)] of every class source: the top-level files of LAYOUT's directories, then the
+    sub-projects' main files (tree path None: they are not copied)."""
+    out = []
+    for up_dir, tree_dir in LAYOUT + (SHARED,):
+        for f in sorted(os.listdir(os.path.join(else_dir, up_dir))):
+            if f.endswith(".c") and os.path.isfile(os.path.join(else_dir, up_dir, f)):
+                out.append(("%s/%s" % (up_dir, f), "%s/%s" % (tree_dir, f)))
+    for name in sorted(SUBPROJECTS):
+        out.append((SUBPROJECTS[name], None))
+    return out
+
+
+def role(name):
+    return "internal" if " " in name or name.startswith("_") or name.endswith("-inlet") else "class"
+
+
+def classes(else_dir):
+    """The compiled classes, one dict per class name a source makes (`class_new` with a name, `class_addcreator`) in the
+    order of `sources`: class, up (upstream path), src (tree path or None), setup, role (`class`, `alias of <class>`,
+    `internal`)."""
+    rows = []
+    seen = set()
+    for up, src in sources(else_dir):
+        with open(os.path.join(else_dir, up), encoding="utf-8", errors="replace") as f:
+            text = f.read()
+        setups = [(m.start(), m.group(1)) for m in SETUP_FN.finditer(text)]
+
+        def setup_at(pos):
+            before = [s for p, s in setups if p < pos]
+            return before[-1] if before else "-"
+
+        made = [(m.start(), m.group(1), None) for m in CLASS_NEW.finditer(text)]
+        made += [(m.start(), m.group(2), "alias") for m in CREATOR.finditer(text)]
+        first = None
+        for pos, name, kind in sorted(made):
+            if kind is None and first is None and role(name) == "class":
+                first = name
+            if name in seen:
+                continue
+            seen.add(name)
+            r = role(name)
+            # a creator in a file whose classes are all internal makes the box class itself (del~'s `del~ in` and
+            # `del~ out` behind the creator `del~`); a later creator is a second name of it
+            if kind == "alias" and r == "class":
+                if first is None:
+                    first = name
+                else:
+                    r = "alias of %s" % first
+            rows.append(dict(cls=name, up=up, src=src, setup=setup_at(pos), role=r))
+    return rows
+
+
+def manifest_row(c):
+    return "%-20s | %-30s | %-34s | %-38s | WTFPL | described | 0 | -" % (c["cls"], c["setup"], c["src"], c["up"])
+
+
+def probe(else_dir, out):
+    """The probe tree: every box class with a copied source, one manifest row each."""
+    rows = [c for c in classes(else_dir) if c["role"] == "class" and c["src"] and c["cls"] not in LOWERED]
+    if os.path.exists(out):
+        sys.exit("inventory: %s exists; give a new directory" % out)
+    for c in rows:
+        os.makedirs(os.path.join(out, os.path.dirname(c["src"])), exist_ok=True)
+        shutil.copyfile(os.path.join(else_dir, c["up"]), os.path.join(out, c["src"]))
+    shared_up, shared_tree = SHARED
+    os.makedirs(os.path.join(out, shared_tree))
+    for f in sorted(os.listdir(os.path.join(else_dir, shared_up))):
+        if os.path.isfile(os.path.join(else_dir, shared_up, f)):
+            shutil.copyfile(os.path.join(else_dir, shared_up, f), os.path.join(out, shared_tree, f))
+    head = read_header(MANIFEST)
+    with open(os.path.join(out, "manifest.txt"), "w") as f:
+        f.write("# every box class of ELSE with a top-level source, written by census/inventory.py probe\n")
+        for k, v in head:
+            f.write("%-13s %s\n" % (k, v))
+        f.write("\n")
+        for c in rows:
+            f.write(manifest_row(c) + "\n")
+    print("inventory: %d classes in %s/manifest.txt" % (len(rows), out))
+
+
+def read_header(path):
+    head = []
+    with open(path) as f:
+        for ln in f:
+            ln = ln.strip()
+            if ln and not ln.startswith("#") and "|" not in ln:
+                k, _, v = ln.partition(" ")
+                head.append((k, v.strip()))
+    return head
+
+
+def manifest_classes(path):
+    names = []
+    with open(path) as f:
+        for ln in f:
+            ln = ln.strip()
+            if ln and not ln.startswith("#") and "|" in ln:
+                names.append(ln.split("|")[0].strip())
+    return names
+
+
+def read_log(path):
+    """{class: reason} of the generator's `externals: <class>: refused: <reason>` lines, and the set of classes it wrote."""
+    refused, wrote = {}, set()
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for ln in f:
+            m = re.match(r"externals: (.+?): refused: (.*)$", ln.rstrip("\n"))
+            if m:
+                refused[m.group(1)] = clean(m.group(2))
+                continue
+            m = re.match(r"wrote .*/([^/]+)\.desc$", ln.rstrip("\n"))
+            if m:
+                wrote.add(m.group(1))
+    return refused, wrote
+
+
+def clean(reason):
+    """A refusal reason without the run's own paths: a compiler message keeps the file name only."""
+    reason = re.sub(r"(?<![^\s(])(?:/[^\s:/]+)+/([^\s:/]+)", r"\1", reason)
+    return reason.replace("\t", " ").strip()
+
+
+def table(else_dir, log):
+    refused, wrote = read_log(log)
+    described = set(manifest_classes(MANIFEST))
+    lines = ["\t".join(COLUMNS)]
+    for c in classes(else_dir):
+        name = c["cls"]
+        if name in described:
+            outcome, reason = "described", "-"
+        elif name in LOWERED:
+            outcome, reason = "lowered by pdlang", LOWERED[name]
+        elif c["role"] == "internal":
+            outcome, reason = "not tried", "an internal class (no box of its own)"
+        elif c["role"].startswith("alias"):
+            outcome, reason = "not tried", "a second name of %s, made by its setup" % c["role"][len("alias of "):]
+        elif c["src"] is None:
+            outcome, reason = "not tried", "a sub-project (C++ or many files with their own libraries)"
+        elif name in refused:
+            outcome, reason = "refused", refused[name]
+        elif name in wrote:
+            outcome, reason = "not tried", "described by the probe run, its manifest row not checked yet"
+        else:
+            outcome, reason = "not tried", "not in the probe run's log"
+        lines.append("\t".join((name, c["up"], c["setup"], c["role"], outcome, reason)))
+    sys.stdout.write("\n".join(lines) + "\n")
+
+
+def read_table():
+    with open(TABLE) as f:
+        rows = [ln.rstrip("\n").split("\t") for ln in f if ln.strip()]
+    if tuple(rows[0]) != COLUMNS:
+        sys.exit("inventory: %s: its header is not %s" % (TABLE, "\t".join(COLUMNS)))
+    return [dict(zip(COLUMNS, r)) for r in rows[1:]]
+
+
+# Functions of Source/Shared's C files a refused class calls: the class's source alone does not define them.
+SHARED_FUNCTIONS = {
+    "Source/Shared/buffer.c": ("init_sine_table", "init_fade_tables", "init_cosine_table", "init_parabolic_table",
+                               "init_gauss_table", "init_sinsqr_table", "read_sintab", "read_costab", "read_fadetab",
+                               "interp_spline", "interp_lin", "interp_cubic", "interp_hermite", "interp_lagrange"),
+    "Source/Shared/random.c": ("get_seed", "random_init", "random_get_id"),
+}
+
+
+def reason_group(reason):
+    """A refusal reason as the summary groups it: the missing header of a compile error, a constructor failure without
+    its posts, a list outlet without its lengths, a call into Source/Shared with the file that defines it."""
+    m = re.match(r"does not compile: (\S+?):\d+:\d+: fatal error: ([^:]+): No such file", reason)
+    if m:
+        return "does not compile: needs %s" % m.group(2)
+    if reason.startswith("constructor failed"):
+        return "constructor failed"
+    m = re.match(r"(outlet \d+ is a list outlet) whose length", reason)
+    if m:
+        return "a list outlet whose length is not one constant"
+    m = re.match(r"calls (\w+)$", reason)
+    if m:
+        for path, names in SHARED_FUNCTIONS.items():
+            if m.group(1) in names:
+                return "calls %s (%s)" % (m.group(1), path)
+    return reason
+
+
+def doc():
+    rows = read_table()
+    counts = Counter(r["outcome"] for r in rows)
+    roles = Counter("alias" if r["role"].startswith("alias") else r["role"] for r in rows)
+    refusals = Counter(reason_group(r["reason"]) for r in rows if r["outcome"] == "refused")
+    nottried = Counter(r["reason"] for r in rows if r["outcome"] == "not tried")
+    out = []
+    w = out.append
+    w("# The inventory of ELSE's compiled classes")
+    w("")
+    w("Every class ELSE's C makes (`class_new` with a name, or a second name by `class_addcreator`), at pd-else")
+    w("%s, with what this repository does with it. `census/inventory.tsv` has one row per class (its source, setup" % commit())
+    w("function, role and outcome); this page is its summary, written by `python3 census/inventory.py doc` (README.md,")
+    w("\"The inventory\"). No ELSE patch or box text is read: the table comes from ELSE's C and the descriptor generator.")
+    w("")
+    w("## Outcomes")
+    w("")
+    w("| Outcome | Classes |")
+    w("|---|---:|")
+    for k in ("described", "lowered by pdlang", "refused", "not tried"):
+        w("| %s | %d |" % (k, counts.get(k, 0)))
+    w("| all | %d |" % len(rows))
+    w("")
+    w("By role: %d box classes, %d alias%s (a second name of a class), %d internal classes (proxies and helper classes" % (
+        roles.get("class", 0), roles.get("alias", 0), "" if roles.get("alias", 0) == 1 else "es", roles.get("internal", 0)))
+    w("with no box of their own).")
+    w("")
+    w("## Described classes")
+    w("")
+    w("Each has its row in `manifest.txt` and its descriptor in `descriptors/`:")
+    w("")
+    w(", ".join("`%s`" % r["class"] for r in rows if r["outcome"] == "described") or "(none)")
+    w("")
+    w("## Refusals")
+    w("")
+    w("The generator's reasons, grouped (a compile error by the header it lacks), most common first:")
+    w("")
+    w("| Reason | Classes | Examples |")
+    w("|---|---:|---|")
+    for reason, n in sorted(refusals.items(), key=lambda kv: (-kv[1], kv[0])):
+        ex = [r["class"] for r in rows if r["outcome"] == "refused" and reason_group(r["reason"]) == reason][:4]
+        w("| %s | %d | %s |" % (reason.replace("|", "\\|"), n, ", ".join("`%s`" % e for e in ex)))
+    w("")
+    w("Reading them:")
+    w("")
+    w("- `m_imp.h`, `g_canvas.h`, `s_stuff.h` are Pd's internal headers (object and canvas internals, the MIDI and")
+    w("  scheduler internals). pdlang's `externals/include` holds `m_pd.h` only and its shim defines none of their")
+    w("  functions. Most `m_imp.h` refusals come through `Source/Shared/magic.h`, ELSE's test of whether a signal inlet is")
+    w("  connected (`obj_findsignalscalar`); a `g_canvas.h` one comes through `nlist.h` or `dict.h` (the row's reason")
+    w("  names the file) or from the class's own source, for its canvas calls (its `$0`, its owning patch).")
+    w("- A call into `Source/Shared` (the file is named in the row) is a function the class's source does not define. A")
+    w("  manifest row has one source, and a second one would not admit these classes as the shim stands:")
+    w("  `Source/Shared/buffer.c` also calls Pd's array functions (`garray_*`), which the shim does not define, and")
+    w("  `Source/Shared/random.c`'s `get_seed` reads the wall clock (`time`).")
+    w("- `calls free`, `malloc`, `realloc`: memory outside Pd's `getbytes`, which the shim meters.")
+    w("- The rest are the generator's own measurements: a crash or a failed constructor or `dsp` method under the shim with")
+    w("  no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain.")
+    w("")
+    w("## Not tried")
+    w("")
+    w("| Reason | Classes |")
+    w("|---|---:|")
+    for reason, n in sorted(nottried.items(), key=lambda kv: (-kv[1], kv[0])):
+        w("| %s | %d |" % (reason, n))
+    w("")
+    return "\n".join(out)
+
+
+def commit():
+    for k, v in read_header(MANIFEST):
+        if k == "commit":
+            return v
+    return "?"
+
+
+def check():
+    bad = 0
+    with open(DOC) as f:
+        if f.read() != doc():
+            print("inventory: docs/INVENTORY.md is not what `inventory.py doc` writes", file=sys.stderr)
+            bad += 1
+    described = set(manifest_classes(MANIFEST))
+    rows = read_table()
+    in_table = {r["class"] for r in rows if r["outcome"] == "described"}
+    for name in sorted(in_table ^ described):
+        print("inventory: %s: described in %s but not in the other" % (
+            name, "the table" if name in in_table else "manifest.txt"), file=sys.stderr)
+        bad += 1
+    for name in sorted(described):
+        if not os.path.exists(os.path.join(DESCRIPTORS, name + ".desc")):
+            print("inventory: %s: no descriptors/%s.desc" % (name, name), file=sys.stderr)
+            bad += 1
+    for r in rows:
+        if r["outcome"] not in ("described", "refused", "lowered by pdlang", "not tried") or not r["reason"]:
+            print("inventory: %s: outcome `%s` or no reason" % (r["class"], r["outcome"]), file=sys.stderr)
+            bad += 1
+    if bad:
+        return 1
+    print("inventory: PASS (%d classes; docs/INVENTORY.md is the table's; %d described, each in manifest.txt with its "
+          "descriptor)" % (len(rows), len(described)))
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("mode", choices=("probe", "table", "doc"))
+    ap.add_argument("--else", dest="else_dir", help="the pd-else checkout")
+    ap.add_argument("--out", help="probe: the directory to write (new)")
+    ap.add_argument("--log", help="table: the generator's log of the probe run")
+    ap.add_argument("--check", action="store_true", help="doc: check docs/INVENTORY.md and the table against the manifest")
+    a = ap.parse_args()
+    if a.mode == "probe":
+        if not (a.else_dir and a.out):
+            ap.error("probe needs --else and --out")
+        probe(a.else_dir, a.out)
+    elif a.mode == "table":
+        if not (a.else_dir and a.log):
+            ap.error("table needs --else and --log")
+        table(a.else_dir, a.log)
+    elif a.check:
+        return check()
+    else:
+        sys.stdout.write(doc())
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

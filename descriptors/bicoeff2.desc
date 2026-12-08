@@ -1,0 +1,16 @@
+class              bicoeff2
+setup              bicoeff2_setup
+library            else ea4610c  Source/Control/bicoeff2.c  sha256 2b36bb1aecf72b6e1a1e1f510cea50397bd5c267ad7cb6b5fe07d3d1df1cadec  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             c c:qs c:gain
+outlets            c:list5
+methods            list qs(f) gain(f) lowpass(g) highpass(g) bandpass(g) bandstop(g) resonant(g) eq(g) lowshelf(g) highshelf(g) allpass(g)
+size               64
+heap_ctor          const 0
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+sends              list=0:1 qs=0:1 gain=0:1 lowpass=0:1 highpass=0:1 bandpass=0:1 bandstop=0:1 resonant=0:1 eq=0:1 lowshelf=0:1 highshelf=0:1 allpass=0:1
