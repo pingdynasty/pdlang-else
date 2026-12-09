@@ -240,6 +240,14 @@ pel_l_dcblock_phasor-libpd pel_l_dcblock_phasor-pdlang: golden/libpd-c/pel_l_dcb
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_l_sin_white := descriptors
+ORACLE_C.pel_l_sin_white := sin_tilde_setup=src/audio/sin~.c white_tilde_setup=src/audio/white~.c
+ORACLE_SHARED.pel_l_sin_white := src/shared/random.c src/shared/buffer.c
+EXT_LIB.pel_l_sin_white := 1
+pel_l_sin_white-libpd pel_l_sin_white-pdlang: golden/libpd-c/pel_l_sin_white.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_m_follow_reset_loadbang := descriptors
 ORACLE_C.pel_m_follow_reset_loadbang := follow_tilde_setup=src/audio/follow~.c
 pel_m_follow_reset_loadbang-libpd pel_m_follow_reset_loadbang-pdlang: golden/libpd-c/pel_m_follow_reset_loadbang.out

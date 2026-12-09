@@ -324,7 +324,8 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "shim's setup pool, its `time` that reads 0 and its 4 MiB heap and 1 MiB object pool, "
                  "ext_pool_check's per-class known lines, 37 classes described and 3 rows", 2.4),
                 ("the compliance suite's shared sources of a row's classes (`ORACLE_SHARED`) and the 29 rows of the "
-                 "classes that call them, a random one seeded by its `seed` method", 1.0))
+                 "classes that call them, a random one seeded by its `seed` method, and a tests/lib row linking them",
+                 0.75))
 WORKER_BUDGET = 10
 
 
