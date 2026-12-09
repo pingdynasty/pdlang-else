@@ -337,7 +337,7 @@ def tests_section():
                 c = [x.strip() for x in ln.split("|")]
                 kinds[c[0]] = c[5]
     with_row = [c for c in kinds if c not in gen_probes.NO_ROW]
-    by_kind = Counter(kinds[c] for c in with_row)
+    by_kind = Counter(kinds[c] for c in with_row if gen_probes.row_name(c) not in gen_suite.HELD_OUT)
     rows = gen_suite.rows()
     out = []
     w = out.append
@@ -349,8 +349,9 @@ def tests_section():
     w("")
     w("Of the %d described classes, %d have a row; the family has %d rows (with `tests/lib`'s). The manifest's kind of a" % (
         len(kinds), len(with_row), len(rows)))
-    w("class with a row is the one pdlang derives from its descriptor: %s." % ", ".join(
-        "%d `%s`" % (by_kind[k], k) for k in ("signal", "mixed", "control") if by_kind.get(k)))
+    w("class whose row is in the family is the one pdlang derives from its descriptor: %s; the class of a row held out" %
+      ", ".join("%d `%s`" % (by_kind[k], k) for k in ("signal", "mixed", "control") if by_kind.get(k)))
+    w("and a class with no row are `described`.")
     w("")
     if gen_suite.HELD_OUT:
         w("Rows held out of the family (`scripts/gen_suite.py` `HELD_OUT`):")

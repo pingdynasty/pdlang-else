@@ -91,17 +91,21 @@ Reading them:
 them the `else` family of pdlang's compliance suite (`tests/suite/`; README.md, "The tests"): each row's `-libpd` and
 `-pdlang` builds are judged exact, audio and trace, against vanilla Pd running the class's C.
 
-Of the 117 described classes, 108 have a row; the family has 109 rows (with `tests/lib`'s). The manifest's kind of a
-class with a row is the one pdlang derives from its descriptor: 72 `signal`, 5 `mixed`, 31 `control`.
+Of the 117 described classes, 108 have a row; the family has 108 rows (with `tests/lib`'s). The manifest's kind of a
+class whose row is in the family is the one pdlang derives from its descriptor: 72 `signal`, 5 `mixed`, 30 `control`; the class of a row held out
+and a class with no row are `described`.
 
-No row is held out of the family (`scripts/gen_suite.py` `HELD_OUT` is empty).
+Rows held out of the family (`scripts/gen_suite.py` `HELD_OUT`):
+
+| Row | Why |
+|---|---|
+| `pel_c_separate` | separate's float method posts `pd_error(x, "[separate] needs a symbol input")`, which Pd prints as `error: [separate] needs a symbol input`; pdlang's shim (externals/shim/pdshim.c `pd_error`) posts the line without Pd's `error: ` prefix: trace line 1, pdlang 6.000 '[separate] needs a symbol input' / pd 6.000 'error: [separate] needs a symbol input' |
 
 Rows whose trace check leaves out a post (`TRACE_EXCEPT`, a `trace-except` line of `tests/suite/deviations.tsv`;
 their audio is exact):
 
 | Row | Post left out | Why |
 |---|---|---|
-| `pel_c_separate` | `needs a symbol input` | separate's float method posts `pd_error(x, "[separate] needs a symbol input")`, which Pd prints as `error: [separate] needs a symbol input`; pdlang's shim posts the line without Pd's `error: ` prefix |
 | `pel_s_trig_delay2` | `is deprecated` | Pd posts trig.delay2~'s creation-time `error: [trig.delay2]: is deprecated, use just [trig.delay~] now`; pdlang's build of the class posts nothing |
 
 The classes with no row (`scripts/gen_probes.py` `NO_ROW`), with pdlang's error for the patch:

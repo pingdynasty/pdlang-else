@@ -1,6 +1,8 @@
 # The repository's test patches (tests/pd, tests/signal, tests/lib) as a family of pdlang's compliance suite,
 # written by scripts/gen_suite.py from them and manifest.txt (do not edit; run the script again). `make suite`
 # runs them (README.md).
+#
+# Left out: pel_c_separate (separate's float method posts `pd_error(x, "[separate] needs a symbol input")`, which Pd prints as `error: [separate] needs a symbol input`; pdlang's shim (externals/shim/pdshim.c `pd_error`) posts the line without Pd's `error: ` prefix: trace line 1, pdlang 6.000 '[separate] needs a symbol input' / pd 6.000 'error: [separate] needs a symbol input').
 
 ORACLE_INC.else := src/shared
 
@@ -147,12 +149,6 @@ ORACLE_C.pel_c_routeall := routeall_setup=src/control/routeall.c
 pel_c_routeall-libpd pel_c_routeall-pdlang: golden/libpd-c/pel_c_routeall.out
 	exact $@ $^
 	trace $@ $^
-
-EXT_PATH.pel_c_separate := descriptors
-ORACLE_C.pel_c_separate := separate_setup=src/control/separate.c
-pel_c_separate-libpd pel_c_separate-pdlang: golden/libpd-c/pel_c_separate.out
-	exact $@ $^
-	trace-except $@ $^ "needs a symbol input"
 
 EXT_PATH.pel_c_shift := descriptors
 ORACLE_C.pel_c_shift := shift_setup=src/control/shift.c

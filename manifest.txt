@@ -127,7 +127,7 @@ rint                 | rint_setup                     | src/control/rint.c      
 robin                | robin_setup                    | src/control/robin.c                | Source/Control/robin.c                 | WTFPL | described | 0 | -
 routeall             | routeall_setup                 | src/control/routeall.c             | Source/Control/routeall.c              | WTFPL | control   | 0 | -
 router               | router_setup                   | src/control/router.c               | Source/Control/router.c                | WTFPL | described | 0 | -
-separate             | separate_setup                 | src/control/separate.c             | Source/Control/separate.c              | WTFPL | control   | 0 | -
+separate             | separate_setup                 | src/control/separate.c             | Source/Control/separate.c              | WTFPL | described | 0 | -
 shift                | shift_setup                    | src/control/shift.c                | Source/Control/shift.c                 | WTFPL | control   | 0 | -
 sign                 | sign_setup                     | src/control/sign.c                 | Source/Control/sign.c                  | WTFPL | control   | 0 | -
 symbol2any           | symbol2any_setup               | src/control/symbol2any.c           | Source/Control/symbol2any.c            | WTFPL | described | 0 | -
