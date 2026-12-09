@@ -53,6 +53,8 @@ NO_ROW = {
     "factor": ANYTHING_OUT + " (its only outlet sends `anything`)",
     "float2bits": ANYTHING_OUT + " (its only outlet sends `anything`)",
     "symbol2any": ANYTHING_OUT + " (its only outlet sends `anything`)",
+    "initmess": ANYTHING_OUT + " (its only outlet sends `anything`: the message of its creation arguments, whose "
+                "selector may be a symbol)",
     "listspread": ANYTHING_OUT + " (its outlets send `anything`)",
     "envgen~": PERFORM_SENDS,
     "ffdelay~": "has a clock and a signal outlet, which is not lowered",
@@ -67,7 +69,9 @@ SEED = 1
 # A control class a float reaches but whose output only a bang starts: its row's left inlet gets the metro's bangs, not
 # the counter's floats. `chance` with no creation argument is a coin toss on a bang; a float into its `list` method only
 # sets its outlets' weights, which a coin toss has none of, so the floats would print nothing.
-BANG_IN = {"chance", "rand.hist"}
+# `lb` and `loadbanger` bang on any message, but a float reaches only their `anything` method, which pdlang does not
+# call for a C external: their rows send them the bangs.
+BANG_IN = {"chance", "rand.hist", "lb", "loadbanger"}
 # A class whose state a message sets before it draws: its row sends it that loadbang'd message (a message box, Pd's
 # `\,` between its messages) into its left inlet, before the metro's bangs. `rand.hist`'s floats set a histogram, one
 # bin per float; a bang reaches its `list` method as an empty list (it has no bang method), which draws. The list sets

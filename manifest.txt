@@ -261,5 +261,5 @@ imp2~                | imp2_tilde_setup               | src/aliases/imp2~.c     
 imp~                 | imp_tilde_setup                | src/aliases/imp~.c                 | Source/Extra/Aliases/imp~.c            | WTFPL | signal    | 0 | -
 lb                   | lb_setup                       | src/aliases/lb.c                   | Source/Extra/Aliases/lb.c              | WTFPL | control   | 0 | -
 loadbanger           | loadbanger_setup               | src/control/loadbanger.c           | Source/Control/loadbanger.c            | WTFPL | control   | 0 | -
-initmess             | initmess_setup                 | src/control/initmess.c             | Source/Control/initmess.c              | WTFPL | control   | 1040 | -;5;1 2
+initmess             | initmess_setup                 | src/control/initmess.c             | Source/Control/initmess.c              | WTFPL | described | 1040 | -;5;1 2
 

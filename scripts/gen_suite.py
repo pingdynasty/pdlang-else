@@ -21,7 +21,9 @@ What it writes:
   manifest's include folders. A row whose classes call a function of a manifest `shared` source (one its header,
   `<stem>.h` beside it, declares: random.c's `get_seed`, buffer.c's `read_sintab`, ...) has the argument
   `ORACLE_SHARED.<row>` naming those sources, linked beside the classes in the oracle and in pdlang's build. A row that creates no manifest class has neither argument and is judged against
-  libpd's own golden, golden/libpd/<row>.out. A `_refused_` row has `EXT_PATH` only and the check `refused` with the refusal's text, no golden. A tests/lib row has
+  libpd's own golden, golden/libpd/<row>.out. A box written with the manifest's library prefix, `else/<class>`, is the
+  class `<class>`, as pdlang and Pd read it; the row's `ORACLE_C` argument then also names tests/suite/prefix.c (written
+  here, `prefix_source`), whose setup gives the oracle the creators `else/<class>` of those classes. A `_refused_` row has `EXT_PATH` only and the check `refused` with the refusal's text, no golden. A tests/lib row has
   `EXT_LIB.<row> := 1`: its `-pdlang` row also derives `-extlib` (natively, linked with a library of its `ORACLE_C`
   classes and pdlang's shim alone), `-extlib-wasm32` (the same on wasm32, bit for bit the native render) and
   `-extlib-thumbv7em` (linked for the Cortex-M4, its header naming each class as loaded from --ext-path).
@@ -54,6 +56,9 @@ PD_ROWS = os.path.join("tests", "pd")
 SIGNAL_ROWS = os.path.join("tests", "signal")
 LIB_ROWS = os.path.join("tests", "lib")
 DESCRIPTORS = "descriptors"
+# the oracle's creators of the prefixed boxes (prefix_source), linked into the golden of each row that has one
+PREFIX_C = os.path.join(SUITE, "prefix.c")
+PREFIX_SETUP = "pel_prefix_setup"
 HOST = 512
 OBJ = re.compile(r"^#X obj -?[0-9]+ -?[0-9]+ ([^ ;]+)", re.M)
 # the kinds of class pdlang lowers (manifest.txt: `described` classes are described only)
@@ -98,6 +103,48 @@ def manifest():
         elif line.split()[0] == "shared":
             shared.append(line.split()[1])
     return classes, incs, shared
+
+
+def library():
+    """The manifest's `library` word: a box `<library>/<class>` is the class `<class>`."""
+    for line in open(os.path.join(HERE, "manifest.txt")):
+        t = line.split()
+        if len(t) == 2 and t[0] == "library":
+            return t[1]
+    sys.exit("gen_suite: manifest.txt has no `library` line")
+
+
+def boxes(text):
+    """-> (the classes the patch's `#X obj` boxes create, those written `<library>/<class>`), each a set of class names
+    without the prefix."""
+    pre = library() + "/"
+    names = OBJ.findall(text)
+    return ({n[len(pre):] if n.startswith(pre) else n for n in names},
+            {n[len(pre):] for n in names if n.startswith(pre)})
+
+
+def prefix_source(names):
+    """The C of the oracle's prefix creators: Pd registers the longer name of an external it loads from a library's
+    folder (src/m_class.c:467-478 at f009fd8d), so `[else/order]` is `order`; the oracle calls the classes' setups
+    instead, and this setup adds a creator `<library>/<class>` for each class of `names`, which creates `<class>` with
+    the box's arguments."""
+    lib = library()
+    listed = "".join(f'    "{n}",\n' for n in sorted(names))
+    return (f"/* {PREFIX_C}: written by scripts/gen_suite.py (do not edit; run the script again). The linked-C oracle's\n"
+            f" * creators `{lib}/<class>` for the classes the rows' boxes write with the library prefix: Pd gives an external\n"
+            " * it loads from a library's folder that longer name too (src/m_class.c:467-478 at f009fd8d), the oracle calls\n"
+            " * the classes' setups instead. Each creator creates `<class>` with the box's arguments. */\n"
+            "#include <stdio.h>\n#include <string.h>\n#include \"m_pd.h\"\n\n"
+            "static void *prefix_new(t_symbol *s, int argc, t_atom *argv) {\n"
+            "    typedmess(&pd_objectmaker, gensym(strchr(s->s_name, '/') + 1), argc, argv);\n"
+            "    return pd_newest();\n}\n\n"
+            f"static const char *const names[] = {{\n{listed}    0,\n}};\n\n"
+            f"void {PREFIX_SETUP}(void) {{\n"
+            "    char buf[MAXPDSTRING];\n"
+            "    for (const char *const *n = names; *n; n++) {\n"
+            f"        snprintf(buf, sizeof buf, \"{lib}/%s\", *n);\n"
+            "        class_addcreator((t_newmethod)prefix_new, gensym(buf), A_GIMME, 0);\n"
+            "    }\n}\n")
 
 
 # a function a shared source's header declares: `<type> [*]<name>(...);` at the start of a line, no `static`
@@ -156,7 +203,7 @@ def uncovered(found, classes):
     used = set()
     for row, _, path in found:
         if REFUSED not in row:
-            used |= set(OBJ.findall(open(os.path.join(HERE, path)).read()))
+            used |= boxes(open(os.path.join(HERE, path)).read())[0]
     return [c for c, _, _, kind in classes if kind in LOWERED and c not in used]
 
 
@@ -180,10 +227,14 @@ def generate():
     mk += ["", f"ORACLE_INC.{FAMILY} := {' '.join(incs)}"]
     dev = [f"# The deviations of the {FAMILY} family (pdlang's tests/deviations.tsv has the format), written by "
            "scripts/gen_suite.py: the `_refused_` rows and TRACE_EXCEPT's; every other check is exact."]
+    prefixed_all = set()
     for row, kind, path in found:
         text = open(os.path.join(HERE, path)).read()
-        used = set(OBJ.findall(text))
+        used, prefixed = boxes(text)
         items = [f"{setup}={src}" for name, setup, src, _ in classes if name in used]
+        if prefixed and REFUSED not in row:
+            prefixed_all |= prefixed
+            items.append(f"{PREFIX_SETUP}={PREFIX_C}")
         srcs = [open(os.path.join(HERE, src)).read() for name, _, src, _ in classes if name in used]
         needs = [s for s in shared if any(calls[s].search(t) for t in srcs)]
         mk.append("")
@@ -219,6 +270,8 @@ def generate():
                 files[os.path.join(PATCHES, row + ".events")] = text
     files[CASES] = "\n".join(mk) + "\n"
     files[DEVIATIONS] = "\n".join(dev) + "\n"
+    if prefixed_all:
+        files[PREFIX_C] = prefix_source(prefixed_all)
     return files, links
 
 
@@ -232,7 +285,7 @@ def self_test():
     creators = {}
     for row, _, path in found:
         if REFUSED not in row:
-            for c in set(OBJ.findall(open(os.path.join(HERE, path)).read())):
+            for c in boxes(open(os.path.join(HERE, path)).read())[0]:
                 creators.setdefault(c, []).append(row)
     n = 0
     for c, _, _, kind in classes:
