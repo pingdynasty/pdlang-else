@@ -18,7 +18,9 @@ What it writes:
   names the setup and source of each manifest class the row creates (an `#X obj` box whose class is the manifest's
   class name), so vanilla Pd renders the golden with the real external, and its `EXT_PATH.<row>` argument names
   descriptors/, the classes' descriptors pdlang builds it with. The family's `ORACLE_INC.else` argument is the
-  manifest's include folders. A row that creates no manifest class has neither argument and is judged against
+  manifest's include folders. A row whose classes call a function of a manifest `shared` source (one its header,
+  `<stem>.h` beside it, declares: random.c's `get_seed`, buffer.c's `read_sintab`, ...) has the argument
+  `ORACLE_SHARED.<row>` naming those sources, linked beside the classes in the oracle and in pdlang's build. A row that creates no manifest class has neither argument and is judged against
   libpd's own golden, golden/libpd/<row>.out. A `_refused_` row has `EXT_PATH` only and the check `refused` with the refusal's text, no golden. A tests/lib row has
   `EXT_LIB.<row> := 1`: its `-pdlang` row also derives `-extlib` (natively, linked with a library of its `ORACLE_C`
   classes and pdlang's shim alone), `-extlib-wasm32` (the same on wasm32, bit for bit the native render) and
@@ -67,12 +69,19 @@ TRACE_EXCEPT = {
     "pel_s_trig_delay2": ("is deprecated", "Pd posts trig.delay2~'s creation-time `error: [trig.delay2]: is deprecated, "
                           "use just [trig.delay~] now`; pdlang's build of the class posts nothing"),
 }
-HELD_OUT = {}
+HELD_OUT = {
+    "pel_s_rotate_mc": ("rotate.mc~'s perform routine clears its output before it reads its position input, so where "
+                        "the host's output buffer is the position's, the position reads 0: vanilla Pd's output is its "
+                        "input (a position of 0), pdlang's is not (from frame 1, max |diff| 0.414)"),
+    "pel_s_xselect2_mc": ("xselect2.mc~'s perform routine adds into its output without clearing it, so its result is "
+                          "what the host's output buffer held plus the selection: 1.0 in vanilla Pd, 2.0 in pdlang from "
+                          "frame 0"),
+}
 
 
 def manifest():
-    """-> ([(class, setup, source, kind)] in the file's order, [include folder])."""
-    classes, incs = [], []
+    """-> ([(class, setup, source, kind)] in the file's order, [include folder], [shared source])."""
+    classes, incs, shared = [], [], []
     for line in open(os.path.join(HERE, "manifest.txt")):
         if line.lstrip().startswith("#") or not line.strip():
             continue
@@ -81,7 +90,23 @@ def manifest():
             classes.append((f[0], f[1], f[2], f[5]))
         elif line.split()[0] == "include":
             incs.append(line.split()[1])
-    return classes, incs
+        elif line.split()[0] == "shared":
+            shared.append(line.split()[1])
+    return classes, incs, shared
+
+
+# a function a shared source's header declares: `<type> [*]<name>(...);` at the start of a line, no `static`
+PROTO = re.compile(r"^(?!static\b)[A-Za-z_][\w \t*]*?\b([A-Za-z_]\w*)\s*\([^;{]*\)\s*;", re.M)
+
+
+def shared_callers(shared):
+    """-> {shared source: re of a call of a function it defines}: the functions its header (`<stem>.h` beside it)
+    declares."""
+    out = {}
+    for s in shared:
+        names = PROTO.findall(open(os.path.join(HERE, os.path.splitext(s)[0] + ".h")).read())
+        out[s] = re.compile(r"\b(?:%s)\s*\(" % "|".join(sorted(set(names))))
+    return out
 
 
 def events(path):
@@ -132,7 +157,8 @@ def uncovered(found, classes):
 
 def generate():
     """-> {path: content} of the text files, {path: target} of the links."""
-    classes, incs = manifest()
+    classes, incs, shared = manifest()
+    calls = shared_callers(shared)
     found = rows()
     missing = uncovered(found, classes)
     if missing:
@@ -153,6 +179,8 @@ def generate():
         text = open(os.path.join(HERE, path)).read()
         used = set(OBJ.findall(text))
         items = [f"{setup}={src}" for name, setup, src, _ in classes if name in used]
+        srcs = [open(os.path.join(HERE, src)).read() for name, _, src, _ in classes if name in used]
+        needs = [s for s in shared if any(calls[s].search(t) for t in srcs)]
         mk.append("")
         if REFUSED in row:
             mk.append(f"EXT_PATH.{row} := {DESCRIPTORS}")
@@ -165,6 +193,8 @@ def generate():
             if items:
                 mk.append(f"EXT_PATH.{row} := {DESCRIPTORS}")
                 mk.append(f"ORACLE_C.{row} := {' '.join(items)}")
+            if needs:
+                mk.append(f"ORACLE_SHARED.{row} := {' '.join(needs)}")
             if kind == "lib":
                 mk.append(f"EXT_LIB.{row} := 1")
             mk.append(f"{row}-libpd {row}-pdlang: golden/libpd{'-c' if items else ''}/{row}.out")
@@ -190,7 +220,7 @@ def generate():
 def self_test():
     """The coverage rule: with every row it names nothing; without the rows that alone create a class, it names that
     class. Exit 1 on a failure."""
-    classes, _ = manifest()
+    classes, _, _ = manifest()
     found = rows()
     if uncovered(found, classes):
         sys.exit(f"gen_suite self-test: the rows leave {uncovered(found, classes)} uncovered")

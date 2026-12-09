@@ -18,7 +18,7 @@ pdlang writes is linked with this library and pdlang's shim library.
 | `descriptors/` | `<class>.desc` for each class of the manifest: what pdlang knows of a class (its lets, methods, sizes, heap). Written by `make descriptors`, committed. |
 | `PROVENANCE`, `licenses/` | One line per vendored file (path, upstream path, commit, sha256, licence), and ELSE's licence. |
 | `census/inventory.py`, `census/inventory.tsv`, `docs/INVENTORY.md` | The inventory: one row per class ELSE's C makes (its source, setup function, role, and its outcome: described, refused with the generator's reason, lowered by pdlang itself, or not tried and why), and its summary. "The inventory" below. |
-| `tests/signal/`, `tests/pd/<row>/`, `tests/lib/` | The test patches: one per class pdlang builds (`pel_s_<name>.pd` for a class with a signal let, `pel_c_<name>/pel_c_<name>.pd` for one without, written by `scripts/gen_probes.py`, with its method rows `pel_m_<row>/pel_m_<row>.pd`), and the patch the suite also links with the library alone (`tests/lib/pel_l_dcblock_phasor.pd`). "The tests" below. |
+| `tests/signal/`, `tests/pd/<row>/`, `tests/lib/` | The test patches: one per class pdlang builds (`pel_s_<name>.pd` for a class with a signal let, `pel_c_<name>/pel_c_<name>.pd` for one without, written by `scripts/gen_probes.py`, with its method rows `pel_m_<row>/pel_m_<row>.pd`), and the patches the suite also links with the library alone (`tests/lib/pel_l_dcblock_phasor.pd`; `tests/lib/pel_l_sin_white.pd`, whose classes call the shared sources). "The tests" below. |
 | `tests/suite/` | Those patches as the `else` family of pdlang's compliance suite (`cases/else.mk`, `patches/else/` links to them, `deviations.tsv`), written by `scripts/gen_suite.py`; `make suite` runs them. |
 | `tests/arm-pools-known.txt` | The pools of pdlang's arm shim the classes are known to outgrow, with their measured use and why (read by pdlang's `externals/ext_pool_check.sh --known`). |
 | `Makefile`, `scripts/check-provenance.sh` | The targets below, copied unchanged from the pdlang-cyclone repository; `scripts/check-provenance.sh` is `make check-provenance`. |
@@ -118,8 +118,14 @@ pdlang does not build: the inlets of another selector (`limit~`'s `amp` and `dur
 of the empty selector, ...: pdlang refuses a symbol into a C external, "a message into a C external
 other than a bang, a float, a list of floats or a message of one of its methods with float arguments (a symbol,
 `anything` or a run-time symbol: not lowered yet) is not lowered in libpd / pdlang mode") and the outlets that send
-`anything` (`delace`'s, `routeall`'s, `unmerge`'s). So `separate`'s row sends it floats only, which it answers with
-its `needs a symbol input` error and nothing from its outlet.
+`anything` or bangs (`delace`'s, `routeall`'s, `unmerge`'s; `rand.u`'s end-of-set bang). So `separate`'s row sends it
+floats only, which it answers with its `needs a symbol input` error and nothing from its outlet.
+
+A class that calls a helper of the manifest's `shared` sources (`src/shared/random.c`, `src/shared/buffer.c`) has its
+row's `ORACLE_SHARED` argument naming them (`scripts/gen_suite.py`), so pdlang's suite links them beside the class in
+the oracle and in pdlang's build. A class that seeds a generator through `get_seed` gets a loadbang'd `seed 1` into
+its left inlet: unseeded, it reads the wall clock (vanilla Pd's; the shim's reads 0), and pdlang refuses the
+`-seed 1` creation arguments (a symbol creation argument of a C external).
 
 ## The inventory
 
