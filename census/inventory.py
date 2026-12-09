@@ -403,7 +403,7 @@ WORKER_BUDGET = 10
 # The signal-inlet "magic" (Source/Shared/magic.c) hosted by the shim, a scope of its own beside WORKER_BUDGET, its
 # worker hours (wall time) counted apart: the shim's m_imp.h and g_canvas.h, the connection traverser and the
 # classes it describes, with their rows, and the inventory of the classes both headers held back.
-MAGIC_HOURS = 1.25
+MAGIC_HOURS = 1.1
 
 
 def cell(text):
