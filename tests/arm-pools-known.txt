@@ -16,10 +16,10 @@ object pool of function~|131184|its breakpoint arrays are in the object
 object pool of envgen~|24872|its breakpoint arrays are in the object
 object pool of xgate.mc~|4192|the state of its channels is in the object
 object pool of xselect.mc~|4168|the state of its channels is in the object
-# The symbol pools are measured with every one of the 235 classes set up and one instance of each, in one patch: a patch
+# The symbol pools are measured with every one of the 238 classes set up and one instance of each, in one patch: a patch
 # that uses a few of the classes interns far fewer (each setup interns its class name and method selectors).
-symbols|427|the setups of all 235 classes and one instance of each intern 427 symbols; a patch of a few classes interns fewer
-symbol characters|2942|the characters of those 427 symbols
+symbols|432|the setups of all 238 classes and one instance of each intern 432 symbols; a patch of a few classes interns fewer
+symbol characters|2980|the characters of those 432 symbols
 # pm4~ (a four-operator phase-modulation synth) names 38 methods, its operators' frequency, ratio and index messages: a
 # device's method table holds 16 per class, so its setup fails there. pm6~ (66 methods, 9 signal lets) is left out of
 # manifest.txt: its signal lets would be a line above the 8 a device holds, which the leg's signals check needs at 8.
