@@ -99,6 +99,21 @@ vu~                  | vu_tilde_setup                 | src/audio/vu~.c         
 wrap2~               | wrap2_tilde_setup              | src/audio/wrap2~.c                 | Source/Audio/wrap2~.c                  | WTFPL | signal    | 0 | -
 xmod2~               | xmod2_tilde_setup              | src/audio/xmod2~.c                 | Source/Audio/xmod2~.c                  | WTFPL | signal    | 0 | -
 zerocross~           | zerocross_tilde_setup          | src/audio/zerocross~.c             | Source/Audio/zerocross~.c              | WTFPL | signal    | 0 | -
+above~               | above_tilde_setup              | src/audio/above~.c                 | Source/Audio/above~.c                  | WTFPL | signal    | 0 | -
+allpass.rev~         | setup_allpass0x2erev_tilde     | src/audio/allpass.rev~.c           | Source/Audio/allpass.rev~.c            | WTFPL | signal    | 0 | -
+detect~              | detect_tilde_setup             | src/audio/detect~.c                | Source/Audio/detect~.c                 | WTFPL | signal    | 0 | -
+drive~               | drive_tilde_setup              | src/audio/drive~.c                 | Source/Audio/drive~.c                  | WTFPL | signal    | 0 | -
+gate2imp~            | gate2imp_tilde_setup           | src/audio/gate2imp~.c              | Source/Audio/gate2imp~.c               | WTFPL | signal    | 0 | -
+glide~               | glide_tilde_setup              | src/audio/glide~.c                 | Source/Audio/glide~.c                  | WTFPL | signal    | 0 | -
+impseq~              | impseq_tilde_setup             | src/audio/impseq~.c                | Source/Audio/impseq~.c                 | WTFPL | signal    | 0 | -
+match~               | match_tilde_setup              | src/audio/match~.c                 | Source/Audio/match~.c                  | WTFPL | signal    | 0 | -
+median~              | median_tilde_setup             | src/audio/median~.c                | Source/Audio/median~.c                 | WTFPL | signal    | 0 | -
+mov.avg~             | setup_mov0x2eavg_tilde         | src/audio/mov.avg~.c               | Source/Audio/mov.avg~.c                | WTFPL | signal    | 0 | -
+mov.rms~             | setup_mov0x2erms_tilde         | src/audio/mov.rms~.c               | Source/Audio/mov.rms~.c                | WTFPL | signal    | 0 | -
+phaseseq~            | phaseseq_tilde_setup           | src/audio/phaseseq~.c              | Source/Audio/phaseseq~.c               | WTFPL | signal    | 0 | -
+power~               | power_tilde_setup              | src/audio/power~.c                 | Source/Audio/power~.c                  | WTFPL | signal    | 0 | -
+sequencer~           | sequencer_tilde_setup          | src/audio/sequencer~.c             | Source/Audio/sequencer~.c              | WTFPL | signal    | 0 | -
+smooth~              | smooth_tilde_setup             | src/audio/smooth~.c                | Source/Audio/smooth~.c                 | WTFPL | signal    | 0 | -
 bicoeff2             | bicoeff2_setup                 | src/control/bicoeff2.c             | Source/Control/bicoeff2.c              | WTFPL | control   | 0 | -
 break                | break_setup                    | src/control/break.c                | Source/Control/break.c                 | WTFPL | control   | 0 | -
 car2pol              | car2pol_setup                  | src/control/car2pol.c              | Source/Control/car2pol.c               | WTFPL | control   | 0 | -
@@ -135,5 +150,8 @@ tanh                 | tanh_setup                     | src/control/tanh.c      
 trunc                | trunc_setup                    | src/control/trunc.c                | Source/Control/trunc.c                 | WTFPL | control   | 0 | -
 unmerge              | unmerge_setup                  | src/control/unmerge.c              | Source/Control/unmerge.c               | WTFPL | control   | 0 | -
 wrap2                | wrap2_setup                    | src/control/wrap2.c                | Source/Control/wrap2.c                 | WTFPL | control   | 0 | -
+limit                | limit_setup                    | src/control/limit.c                | Source/Control/limit.c                 | WTFPL | control   | 0 | -
+listspread           | listspread_setup               | src/control/listspread.c           | Source/Control/listspread.c            | WTFPL | described | 0 | -
+suspedal             | suspedal_setup                 | src/control/suspedal.c             | Source/Control/suspedal.c              | WTFPL | control   | 0 | -
 trig.delay2~         | setup_trig0x2edelay2_tilde     | src/aliases/trig.delay2~.c         | Source/Extra/Aliases/trig.delay2~.c    | WTFPL | signal    | 0 | -
 

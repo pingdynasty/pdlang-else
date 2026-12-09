@@ -50,6 +50,7 @@ NO_ROW = {
     "factor": ANYTHING_OUT + " (its only outlet sends `anything`)",
     "float2bits": ANYTHING_OUT + " (its only outlet sends `anything`)",
     "symbol2any": ANYTHING_OUT + " (its only outlet sends `anything`)",
+    "listspread": ANYTHING_OUT + " (its outlets send `anything`)",
 }
 
 

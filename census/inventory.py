@@ -314,9 +314,11 @@ def doc():
 
 
 # The worker hours (wall time) the ELSE work has taken, of the WORKER_BUDGET it has: the library's first part, its tests,
-# pdlang's generic fixes that lifted the held-out and row-less classes, and the shim's error prefix with the method rows.
+# pdlang's generic fixes that lifted the held-out and row-less classes, the shim's error prefix with the method rows, and
+# the generator's last-argument inlet scalar with the shim's allocator and further objects.
 WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang's generic fixes and their rows", 1.2),
-                ("the shim's error prefix, separate's row and the method rows", 0.5))
+                ("the shim's error prefix, separate's row and the method rows", 0.5),
+                ("the last-argument inlet scalar, the shim's allocator and further objects, and their 17 rows", 1.0))
 WORKER_BUDGET = 10
 
 

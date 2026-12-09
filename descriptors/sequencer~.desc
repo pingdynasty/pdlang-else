@@ -1,0 +1,15 @@
+class              sequencer~
+setup              sequencer_tilde_setup
+library            else ea4610c  Source/Audio/sequencer~.c  sha256 bbcb86fd6ba6db217d4a027c30cbcf03bc47cab5e2e33da7776430d92aa58d28  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s
+outlets            s s
+methods            bang signal dsp(!) goto(f) set(g)
+size               80
+heap_ctor          const 4112
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none

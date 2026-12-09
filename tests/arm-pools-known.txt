@@ -7,7 +7,7 @@
 # larger, so an arm patch holds at most 1 noteinfo or 2 biquads~ / panic boxes; the shim refuses the instance past the pool
 # ("call abandoned") rather than overrun it. Raising the arm pool to 32 x 3696 B does not fit the shim's state limit.
 object pool|118272|32 x noteinfo (3688 B); biquads~ (2112 B) and panic (2104 B) also outgrow the 192 B a 32-box patch leaves each box
-# The symbol pools are measured with every one of the 117 classes set up and one instance of each, in one patch: a patch
+# The symbol pools are measured with every one of the 135 classes set up and one instance of each, in one patch: a patch
 # that uses a few of the classes interns far fewer (each setup interns its class name and method selectors).
-symbols|184|the setups of all 117 classes and one instance of each intern 184 symbols; a patch of a few classes interns fewer
-symbol characters|1309|the characters of those 184 symbols
+symbols|207|the setups of all 135 classes and one instance of each intern 207 symbols; a patch of a few classes interns fewer
+symbol characters|1496|the characters of those 207 symbols
