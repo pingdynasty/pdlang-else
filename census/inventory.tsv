@@ -62,7 +62,7 @@ fbsine2~	Source/Audio/fbsine2~.c	fbsine2_tilde_setup	class	refused	does not comp
 fbsine~	Source/Audio/fbsine~.c	fbsine_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 fdn.rev~	Source/Audio/fdn.rev~.c	setup_fdn0x2erev_tilde	class	refused	constructor failed
 ffdelay~	Source/Audio/ffdelay~.c	ffdelay_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
-filterdelay~	Source/Audio/filterdelay~.c	filterdelay_tilde_setup	class	refused	constructor failed
+filterdelay~	Source/Audio/filterdelay~.c	filterdelay_tilde_setup	class	described	-
 floor~	Source/Audio/floor~.c	floor_tilde_setup	class	described	-
 fm~	Source/Audio/fm~.c	fm_tilde_setup	class	described	-
 fold~	Source/Audio/fold~.c	fold_tilde_setup	class	described	-
