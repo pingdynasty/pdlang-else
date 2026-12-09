@@ -1,0 +1,16 @@
+class              quad~
+setup              quad_tilde_setup
+library            else ea4610c  Source/Audio/quad~.c  sha256 9e7e8e7aa584e0cbb665e360743fd20aa90a0ed230e2d4a3169ad2617c54211e  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s
+outlets            s
+methods            list signal dsp(!) set(g) coeffs(g)
+size               168
+heap_ctor          const 4144
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      0=ctor

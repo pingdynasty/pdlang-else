@@ -1,0 +1,16 @@
+class              tempo~
+setup              tempo_tilde_setup
+library            else ea4610c  Source/Audio/tempo~.c  sha256 43ed5cb4e2fc3d0a6bd416f448c687927c0c1f8fb53cfde68beabb5751d4991a  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s s s s
+outlets            s s
+methods            bang dsp(!) ms(g) hz(g) bpm(g) mul(f) start() stop() tempo(g) set(g) swing(g) cycle(f) sync(f) seed(g)
+size               360
+heap_ctor          const 13616
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      0=ctor 1=ctor 2=ctor 3=ctor

@@ -222,6 +222,26 @@ SHARED_FUNCTIONS = {
                                "init_gauss_table", "init_sinsqr_table", "read_sintab", "read_costab", "read_fadetab",
                                "interp_spline", "interp_lin", "interp_cubic", "interp_hermite", "interp_lagrange"),
     "Source/Shared/random.c": ("get_seed", "random_init", "random_get_id"),
+    "Source/Shared/magic.c": ("else_magic_inlet_connection", "else_magic_setnan", "else_magic_isnan"),
+}
+
+# The classes that include Pd's internal headers m_imp.h and g_canvas.h (their source or a Source/Shared header it
+# includes), which pdlang's externals/include did not have before it gave the shim's own: the reason the generator gave
+# each at that pdlang ("does not compile: ...: fatal error: <header>: No such file").
+INTERNAL_HEADERS = {
+    "m_imp.h": """allpass.2nd~ allpass.filt~ bandpass~ bandstop~ bl.imp2~ bl.imp~ bl.saw2~ bl.saw~ bl.square~ bl.tri~
+        bl.vsaw~ cosine~ cusp~ dust~ eq~ fbsine2~ fbsine~ ffdelay~ formant~ formlet~ gaussian~ gbman~ gendyn~ henon~
+        highpass~ highshelf~ ikeda~ impulse2~ impulse~ latoocarfian~ lfnoise~ lincong~ logistic~ lorenz~ lowpass~
+        lowshelf~ mix~ moog~ numbox~ op~ paf~ pan.stereo~ pan2~ pan~ parabolic~ pdlink~ pimp~ pluck~ pulse~ quad~
+        rampnoise~ randpulse2~ randpulse~ resonant~ saw2~ saw~ sine~ square~ standard~ stepnoise~ tabplayer~
+        tabwriter~ tempo~ tri~ vosim~ vsaw~ wavetable~ width~ wt2d~ bicoeff colors else imp2~ imp~ wt~""".split(),
+    "g_canvas.h": """blocksize~ brown~ del.in~ del.out~ nyquist~ scope~ sr~ streamout~ args buffer button
+        canvas.active canvas.bounds canvas.edit canvas.gop canvas.mouse canvas.name canvas.pos canvas.setname
+        canvas.vis canvas.zoom click closebang default dict.add dict.define dict dict.delete dict.get dict.has
+        dict.keys dict.set dict.size dollsym fonts fontsize function initmess keyboard loadbanger message messbox
+        messcoll metronome mouse nlist.append nlist.define nlist nlist.delete nlist.depth nlist.flat nlist.get
+        nlist.insert nlist.iter nlist.len nlist.prepend nlist.set nlist.traverse note openfile pad pic popmenu
+        properties receiver sender del~ lb""".split(),
 }
 
 
@@ -289,11 +309,13 @@ def doc():
     w("")
     w("Reading them:")
     w("")
-    w("- `m_imp.h`, `g_canvas.h`, `s_stuff.h` are Pd's internal headers (object and canvas internals, the MIDI and")
-    w("  scheduler internals). pdlang's `externals/include` holds `m_pd.h` only and its shim defines none of their")
-    w("  functions. Most `m_imp.h` refusals come through `Source/Shared/magic.h`, ELSE's test of whether a signal inlet is")
-    w("  connected (`obj_findsignalscalar`); a `g_canvas.h` one comes through `nlist.h` or `dict.h` (the row's reason")
-    w("  names the file) or from the class's own source, for its canvas calls (its `$0`, its owning patch).")
+    w("- `s_stuff.h` is Pd's internal header of the MIDI and scheduler internals, which pdlang's `externals/include`")
+    w("  does not have. Its `m_imp.h` and `g_canvas.h` are the shim's own (pdlang's `externals/include`): the functions")
+    w("  a class's connection test needs (`obj_findsignalscalar`, the connection traverser that ELSE's")
+    w("  `Source/Shared/magic.c` walks, answered from the inlets the compiled patch connects) and a few canvas functions")
+    w("  declared only, with `t_class` and `t_glist` opaque, so a source that reads a class's or a canvas's fields does")
+    w("  not compile (`invalid use of undefined type`) and a call the shim does not define is refused by its name. What")
+    w("  became of each class those two headers held back is under \"Pd's internal headers\" below.")
     w("- A call into `Source/Shared` (the file is named in the row) is a function the class's source does not define. A")
     w("  manifest row has one source, and a second one would not admit these classes as the shim stands:")
     w("  `Source/Shared/buffer.c` also calls Pd's array functions (`garray_*`), which the shim does not define, and")
@@ -313,6 +335,34 @@ def doc():
     w("    channel's fade ends, which the generator's constant inputs never cause, so it cannot measure the list; and")
     w("    pdlang lowers no message sent from a perform routine (`adsr~` and the other NO_ROW classes below), so a")
     w("    descriptor would give no row either.")
+    w("")
+    w("## Pd's internal headers")
+    w("")
+    w("The classes whose source, or a `Source/Shared` header it includes, includes Pd's `m_imp.h` (%d, 71 of them" %
+      len(INTERNAL_HEADERS["m_imp.h"]))
+    w("through `magic.h`) or `g_canvas.h` (%d, through `nlist.h`, `dict.h`, `del.h` or their own source), which pdlang's"
+      % len(INTERNAL_HEADERS["g_canvas.h"]))
+    w("`externals/include` did not have, and their outcome with the shim's own headers, grouped (\"held out\" is a")
+    w("described class whose row is not exact, \"no row\" one pdlang does not build: \"The tests\" has each reason):")
+    w("")
+    w("| Header | Outcome | Classes |")
+    w("|---|---|---|")
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import gen_probes
+    import gen_suite
+    by = {r["class"]: r for r in rows}
+    held = {c for c in by if by[c]["outcome"] == "described" and gen_probes.row_name(c) in gen_suite.HELD_OUT}
+    for header, names in INTERNAL_HEADERS.items():
+        groups = {}
+        for c in names:
+            r = by[c]
+            if r["outcome"] == "described":
+                what = "no row" if c in gen_probes.NO_ROW else "held out" if c in held else "described, its row exact"
+            else:
+                what = "%s: %s" % (r["outcome"], reason_group(r["reason"]))
+            groups.setdefault(what, []).append(c)
+        for what, cs in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+            w("| `%s` | %s | %s |" % (header, cell(what), ", ".join("`%s`" % c for c in cs)))
     w("")
     w("## Not tried")
     w("")
@@ -350,6 +400,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "written for the operator, and pm6~ left out: its 9 signal lets are past the arm shim's 8 and "
                  "else-ext measures every manifest class on arm", 0.35))
 WORKER_BUDGET = 10
+# The signal-inlet "magic" (Source/Shared/magic.c) hosted by the shim, a scope of its own beside WORKER_BUDGET, its
+# worker hours (wall time) counted apart: the shim's m_imp.h and g_canvas.h, the connection traverser and the
+# classes it describes, with their rows, and the inventory of the classes both headers held back.
+MAGIC_HOURS = 1.1
 
 
 def cell(text):
@@ -425,6 +479,12 @@ def tests_section():
     total = sum(h for _, h in WORKER_HOURS)
     w("Worker hours (wall time): %s; %.2f of the %d the ELSE work has." % (
         ", ".join("%.2f for %s" % (h, what) for what, h in WORKER_HOURS), total, WORKER_BUDGET))
+    w("")
+    w("Worker hours (wall time) of the signal-inlet magic, counted apart from those %d: %.2f for the shim's own" % (
+        WORKER_BUDGET, MAGIC_HOURS))
+    w("`m_imp.h` and `g_canvas.h`, its connection traverser answered from the compiled patch, `Source/Shared/magic.c`")
+    w("and the classes it lets the generator describe, with their rows, and the outcome of each class those two")
+    w("headers held back (\"Pd's internal headers\").")
     w("")
     return out
 

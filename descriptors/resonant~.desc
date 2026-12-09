@@ -1,0 +1,16 @@
+class              resonant~
+setup              resonant_tilde_setup
+library            else ea4610c  Source/Audio/resonant~.c  sha256 a3533957d52fdaee6c42a23f3005527e6c7d399146b17ee7db816427dfd8b4d1  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s s s
+outlets            s
+methods            dsp(!) signal clear() bypass(F) q() bw() t60() freq(g) reson(g)
+size               304
+heap_ctor          const 8304
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      0=ctor 1=ctor 2=ctor

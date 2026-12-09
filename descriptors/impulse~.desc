@@ -1,0 +1,16 @@
+class              impulse~
+setup              impulse_tilde_setup
+library            else ea4610c  Source/Audio/impulse~.c  sha256 2a4e865db023d201d23aa4584d0bb9115ed14d4673f0ca6c07e9b57e829e4112  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s s s
+outlets            s
+methods            list signal dsp(!) soft(F) midi(F) set(g)
+size               208
+heap_ctor          const 4176
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      0=ctor 1=ctor 2=ctor

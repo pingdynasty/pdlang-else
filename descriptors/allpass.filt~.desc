@@ -1,0 +1,16 @@
+class              allpass.filt~
+setup              setup_allpass0x2efilt_tilde
+library            else ea4610c  Source/Audio/allpass.filt~.c  sha256 8866df69233f4636425c7510def4c8db60629bfcdf3e5eb8591af1d645bbf102  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s s s s
+outlets            s
+methods            signal dsp(!) clear() bypass(f) n(f) freq(g) reson(g)
+size               320
+heap_ctor          const 8304
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      0=ctor 1=ctor 2=ctor 3=ctor

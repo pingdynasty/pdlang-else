@@ -1,0 +1,16 @@
+class              fbsine~
+setup              fbsine_tilde_setup
+library            else ea4610c  Source/Audio/fbsine~.c  sha256 97c6839cd0fa59509c03f9c5bcc9c229b2f4a08fbdf9e420c73a1554aed588ee  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s s s s
+outlets            s
+methods            dsp(!) filter(f)
+size               152
+heap_ctor          const 64
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      0=ctor 1=ctor 2=ctor 3=ctor
