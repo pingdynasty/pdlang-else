@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""gen_probes.py OUT [--kinds]: one test patch per class of manifest.txt, written under OUT as this repository lays
+them out (OUT/tests/signal/<row>.pd, OUT/tests/pd/<row>/<row>.pd); copy them into tests/ and run
+scripts/gen_suite.py. With --kinds it writes nothing and prints `<class> <kind>` for each class that has a row, its
+kind derived from its descriptor as pdlang derives it (pdlang's docs/DESIGN-externals.md 2.10): `signal` a class with
+a signal let, `mixed` one of those with a clock or with every outlet a message one, `control` a class with no signal
+let.
+
+A class's lets are read from its descriptor (descriptors/<class>.desc, `inlets` / `outlets`); the patch drives each
+of them with an ordinary source:
+
+- a class with a signal let (tests/signal/pel_s_<name>.pd): an `osc~` into each signal inlet (frequencies SIG_FREQS
+  in inlet order), each signal outlet into the dac~ (outlet k into its inlet k mod 2), each message outlet into a
+  `print out<k>`; with no signal outlet the first source also goes to the dac~, so the row is audible. Its message
+  inlets stay unconnected: pdlang refuses a message into the passive float inlet of a class with a signal let
+  (lastvalue~, follow~: "a message edge into a signal-only object is not supported");
+- a class with no signal let (tests/pd/pel_c_<name>/<name>.pd): a counter that a metro steps every 25 ms from a
+  loadbang (-1, -2/3, ..., 1, then again) into inlet 0 (the metro's bangs, for a class no float reaches: one with
+  no `float`, `list` or `anything` method, as elapsed), a loadbang'd float (CTL_VALUE) into each other `c:float`
+  inlet, each outlet into a `print out<k>`, and an `osc~ 440` into the dac~.
+
+An inlet of another selector (`c:reset`, `c:qs`, ...) is left unconnected, and so is an outlet that sends
+`anything` (ANYTHING_OUT). `<name>` is the class name without `~`, a `.` written `_`. The classes of NO_ROW have no patch: pdlang does not build any patch of theirs (the reason is its
+error text), or the one it builds shows nothing of the class; docs/INVENTORY.md lists them.
+"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SIG_FREQS = (220, 3, 0.5, 7, 110, 2, 13)
+CTL_VALUE = "0.5"
+PERFORM_SENDS = "sends a message from its perform routine, which is not lowered"
+EMPTY_LET = "descriptor of <class>: key `inlets`: malformed let `c:` (expected `s`, `c` or `c:<selector>`)"
+ANYTHING_IN = ("a message into a C external other than a bang, a float, a list of floats or a message of one of its "
+               "methods with float arguments (a symbol, `anything` or a run-time symbol: not lowered yet) is not lowered "
+               "in libpd / pdlang mode")
+ANYTHING_OUT = ("a connection from an outlet of a C external that does not send a float is not lowered in libpd / "
+                "pdlang mode")
+NO_ROW = {
+    "adsr~": PERFORM_SENDS,
+    "asr~": PERFORM_SENDS,
+    "susloop~": PERFORM_SENDS,
+    "ramp~": "has a clock and a signal outlet, which is not lowered",
+    "s2f~": EMPTY_LET,
+    "sig2float~": EMPTY_LET,
+    "separate": EMPTY_LET,
+    "robin": ANYTHING_IN + " (its only methods are `anything` and `set`: a float reaches it as `anything`)",
+    "router": ANYTHING_IN + " (its only method is `anything`: a float reaches it as `anything`)",
+    "factor": ANYTHING_OUT + " (its only outlet sends `anything`)",
+    "float2bits": ANYTHING_OUT + " (its only outlet sends `anything`)",
+    "symbol2any": ANYTHING_OUT + " (its only outlet sends `anything`)",
+}
+
+
+def manifest():
+    """-> [class] in the file's order."""
+    out = []
+    for line in open(os.path.join(HERE, "manifest.txt")):
+        if "|" in line and not line.lstrip().startswith("#"):
+            out.append(line.split("|")[0].strip())
+    return out
+
+
+def desc(cls):
+    """-> (inlets, outlets, clocks) of the class's descriptor."""
+    lets = {"inlets": [], "outlets": [], "clocks": ["0"]}
+    for line in open(os.path.join(HERE, "descriptors", cls + ".desc")):
+        t = line.split()
+        if t and t[0] in lets:
+            lets[t[0]] = t[1:]
+    return lets["inlets"], lets["outlets"], int(lets["clocks"][0])
+
+
+def takes_float(cls):
+    """Whether the class has a method a float reaches (`float`, `list` or `anything`; its descriptor's `methods`)."""
+    for line in open(os.path.join(HERE, "descriptors", cls + ".desc")):
+        t = line.split()
+        if t and t[0] == "methods":
+            return any(m in ("float", "list", "anything") for m in t[1:])
+    return False
+
+
+def kind(cls):
+    ins, outs, clocks = desc(cls)
+    if "s" not in ins + outs:
+        return "control"
+    if clocks or all(o != "s" for o in outs):
+        return "mixed"
+    return "signal"
+
+
+def row_name(cls):
+    ins, outs, _ = desc(cls)
+    sig = "s" in ins + outs
+    return ("pel_s_" if sig else "pel_c_") + cls.replace("~", "").replace(".", "_")
+
+
+class Patch:
+    def __init__(self):
+        self.boxes, self.wires = [], []
+
+    def box(self, text, rec="obj"):
+        self.boxes.append(f"#X {rec} 30 {30 + 40 * len(self.boxes)} {text};")
+        return len(self.boxes) - 1
+
+    def wire(self, a, o, b, i):
+        self.wires.append(f"#X connect {a} {o} {b} {i};")
+
+    def text(self):
+        return "\n".join(["#N canvas 0 50 450 300 12;"] + self.boxes + self.wires) + "\n"
+
+
+def floats_into(p, ins, obj, first):
+    """A loadbang'd CTL_VALUE into each `c:float` inlet from `first` on."""
+    lb = None
+    for i, k in enumerate(ins):
+        if i >= first and k == "c:float":
+            if lb is None:
+                lb = p.box("loadbang")
+            m = p.box(CTL_VALUE, "msg")
+            p.wire(lb, 0, m, 0)
+            p.wire(m, 0, obj, i)
+
+
+def outs_to_print(p, outs, obj):
+    """Each message outlet into a `print out<k>`, an `anything` one aside (ANYTHING_OUT)."""
+    for k, o in enumerate(outs):
+        if o not in ("s", "c:anything"):
+            pr = p.box(f"print out{k}")
+            p.wire(obj, k, pr, 0)
+
+
+def signal_patch(cls):
+    ins, outs, _ = desc(cls)
+    p = Patch()
+    srcs = [(i, p.box(f"osc~ {SIG_FREQS[i]}")) for i, k in enumerate(ins) if k == "s"]
+    obj = p.box(cls)
+    dac = p.box("dac~")
+    for i, s in srcs:
+        p.wire(s, 0, obj, i)
+    sig_outs = [k for k, o in enumerate(outs) if o == "s"]
+    for k in sig_outs:
+        p.wire(obj, k, dac, k % 2)
+    if not sig_outs:
+        p.wire(srcs[0][1], 0, dac, 0)
+    outs_to_print(p, outs, obj)
+    return p.text()
+
+
+def control_patch(cls):
+    ins, outs, _ = desc(cls)
+    p = Patch()
+    osc = p.box("osc~ 440")
+    dac = p.box("dac~")
+    p.wire(osc, 0, dac, 0)
+    lb, dl, met, f, inc, mod, sub, div = (p.box(t) for t in
+                                          ("loadbang", "del 6", "metro 25", "f", "+ 1", "mod 7", "- 3", "/ 3"))
+    for a, b in ((lb, dl), (dl, met), (met, f), (f, inc), (f, mod), (mod, sub), (sub, div)):
+        p.wire(a, 0, b, 0)
+    p.wire(inc, 0, f, 1)
+    obj = p.box(cls)
+    p.wire(div if takes_float(cls) else met, 0, obj, 0)
+    floats_into(p, ins, obj, 1)
+    outs_to_print(p, outs, obj)
+    return p.text()
+
+
+def main():
+    args = sys.argv[1:]
+    if len(args) == 2 and args[1] == "--kinds":
+        for cls in manifest():
+            if cls not in NO_ROW:
+                print(cls, kind(cls))
+        return
+    if len(args) != 1:
+        sys.exit("usage: gen_probes.py OUT [--kinds]")
+    out = args[0]
+    n = 0
+    for cls in manifest():
+        if cls in NO_ROW:
+            continue
+        row = row_name(cls)
+        if row.startswith("pel_s_"):
+            path, text = os.path.join(out, "tests", "signal", row + ".pd"), signal_patch(cls)
+        else:
+            path, text = os.path.join(out, "tests", "pd", row, row + ".pd"), control_patch(cls)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as fh:
+            fh.write(text)
+        n += 1
+    print(f"gen_probes: {n} patches under {out}; {len(NO_ROW)} classes of NO_ROW without one")
+
+
+if __name__ == "__main__":
+    main()
