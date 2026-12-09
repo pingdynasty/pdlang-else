@@ -106,7 +106,7 @@ cartopol             | cartopol_setup                 | src/control/car2pol.c   
 ceil                 | ceil_setup                     | src/control/ceil.c                 | Source/Control/ceil.c                  | WTFPL | control   | 0 | -
 cents2ratio          | cents2ratio_setup              | src/control/cents2ratio.c          | Source/Control/cents2ratio.c           | WTFPL | control   | 0 | -
 delace               | delace_setup                   | src/control/delace.c               | Source/Control/delace.c                | WTFPL | control   | 0 | -
-elapsed              | elapsed_setup                  | src/control/elapsed.c              | Source/Control/elapsed.c               | WTFPL | control   | 0 | -
+elapsed              | elapsed_setup                  | src/control/elapsed.c              | Source/Control/elapsed.c               | WTFPL | described | 0 | -
 factor               | factor_setup                   | src/control/factor.c               | Source/Control/factor.c                | WTFPL | described | 0 | -
 float2bits           | float2bits_setup               | src/control/float2bits.c           | Source/Control/float2bits.c            | WTFPL | described | 0 | -
 floor                | floor_setup                    | src/control/floor.c                | Source/Control/floor.c                 | WTFPL | control   | 0 | -

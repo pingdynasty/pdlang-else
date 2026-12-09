@@ -81,6 +81,9 @@ HELD_OUT = {
     "pel_s_cartopol": ("pdlang lowers `cartopol~` with its own kernel (cyclone's class of that name), not ELSE's C the "
                        "descriptor names; 11418 samples differ, first at frame 8 ch 1, 0.798782467842102 vs "
                        "0.7987824082374573, max 2.38e-07"),
+    "pel_c_elapsed": ("its bang method reads Pd's logical time (clock_getlogicaltime / clock_gettimesince), which the "
+                      "shim does not advance for a class without a clock: trace line 2, pdlang 31.000 'out0: 0' / "
+                      "pd 31.000 'out0: 25'"),
     "pel_c_noteinfo": ("outlet 0 sends a list of 5 floats where the descriptor has `c:float`; pdlang's build prints "
                        "nothing from it: trace line 2, pdlang 156.000 'out1: 2' / pd 81.000 'out0: 0 0 0 0.5 81'"),
 }

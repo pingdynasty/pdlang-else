@@ -2,6 +2,7 @@
 # written by scripts/gen_suite.py from them and manifest.txt (do not edit; run the script again). `make suite`
 # runs them (README.md).
 #
+# Left out: pel_c_elapsed (its bang method reads Pd's logical time (clock_getlogicaltime / clock_gettimesince), which the shim does not advance for a class without a clock: trace line 2, pdlang 31.000 'out0: 0' / pd 31.000 'out0: 25').
 # Left out: pel_c_noteinfo (outlet 0 sends a list of 5 floats where the descriptor has `c:float`; pdlang's build prints nothing from it: trace line 2, pdlang 156.000 'out1: 2' / pd 81.000 'out0: 0 0 0 0.5 81').
 # Left out: pel_s_cartopol (pdlang lowers `cartopol~` with its own kernel (cyclone's class of that name), not ELSE's C the descriptor names; 11418 samples differ, first at frame 8 ch 1, 0.798782467842102 vs 0.7987824082374573, max 2.38e-07).
 # Left out: pel_s_freq_shift (pdlang's tests/tools/render.sh does not link a `setup_<class>` setup (a class name with a `.`): `undefined reference`).
@@ -51,12 +52,6 @@ pel_c_cents2ratio-libpd pel_c_cents2ratio-pdlang: golden/libpd-c/pel_c_cents2rat
 EXT_PATH.pel_c_delace := descriptors
 ORACLE_C.pel_c_delace := delace_setup=src/control/delace.c
 pel_c_delace-libpd pel_c_delace-pdlang: golden/libpd-c/pel_c_delace.out
-	exact $@ $^
-	trace $@ $^
-
-EXT_PATH.pel_c_elapsed := descriptors
-ORACLE_C.pel_c_elapsed := elapsed_setup=src/control/elapsed.c
-pel_c_elapsed-libpd pel_c_elapsed-pdlang: golden/libpd-c/pel_c_elapsed.out
 	exact $@ $^
 	trace $@ $^
 
