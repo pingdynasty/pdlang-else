@@ -330,7 +330,7 @@ def doc():
 # the generator's last-argument inlet scalar with the shim's allocator and further objects, and the shared sources with
 # the shim's setup pool, `time` and larger default pools, the suite's shared sources with the rows of their callers, and
 # the constructor's own inlet scalars with the classes they admit, a float into such an inlet with the larger heap, and
-# a C external's bang outlet with the classes it admits.
+# a C external's bang outlet with the classes it admits, and rand.hist's drawing row.
 WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang's generic fixes and their rows", 1.2),
                 ("the shim's error prefix, separate's row and the method rows", 0.5),
                 ("the last-argument inlet scalar, the shim's allocator and further objects, and their 17 rows", 1.0),
@@ -345,7 +345,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("a float into that inlet (the shim's write of its scalar) and its 2 rows, the shim's 8 MiB heap and "
                  "filterdelay~ it describes, and the four classes that stay refused", 0.9),
                 ("pdlang's bang outlet of a C external (`c:bang`, sent as a bang on the queue), the rows of chance and "
-                 "tempo it lets through and rand.u's and rand.hist's bang outlets printed", 0.5))
+                 "tempo it lets through and rand.u's and rand.hist's bang outlets printed", 0.5),
+                ("rand.hist's row (a histogram set at load and drawn by bangs, both outlets printed), the result "
+                 "written for the operator, and pm6~ left out: its 9 signal lets are past the arm shim's 8 and "
+                 "else-ext measures every manifest class on arm", 0.7))
 WORKER_BUDGET = 10
 
 
