@@ -106,34 +106,19 @@ python3 -I scripts/gen_suite.py
 ci/container.sh run sh -c 'make -C "$SCRATCH_DIR/else" suite PDLANG="$PWD" BIN=<pdlang> O="$SCRATCH_DIR/else-o" -j4'
 ```
 
-Of the 117 described classes, 105 have a row and 97 of those rows are exact (audio and trace, both pd modes) against
-vanilla Pd running the class's C: those 97 classes have the kind `signal`, `mixed` or `control`. Eight rows are held
-out of the family (`scripts/gen_suite.py` `HELD_OUT`, named in `tests/suite/cases/else.mk`), their classes `described`:
-
-| Class | Why its row is held out |
-|---|---|
-| `freq.shift~`, `mtx.mc~`, `timed.gate~`, `trig.delay~`, `trig.delay2~` | pdlang's `tests/tools/render.sh` links an external's C for an undefined `<class>_setup` only, not Pd's `setup_<class>` form of a dotted class name (`setup_freq0x2eshift_tilde`): the row does not link. With that form linked each is exact (`trig.delay2~` less Pd's creation-time post `[trig.delay2]: is deprecated`, `TRACE_EXCEPT`). |
-| `cartopol~` | pdlang lowers `cartopol~` with its own kernel (cyclone's class of that name), not ELSE's C: 11418 samples differ by up to 2.4e-7, the first at frame 8. |
-| `noteinfo` | Its outlet 0 sends a list of 5 floats where the descriptor says `c:float`; pdlang's build prints nothing from it. |
-| `elapsed` | Its bang method reads Pd's logical time, which pdlang's shim does not advance for a class without a clock: it prints 0 where Pd prints 25. |
-
-The twelve classes with no row (`scripts/gen_probes.py` `NO_ROW`), with pdlang's error for the patch:
-
-| Class | pdlang's error |
-|---|---|
-| `adsr~`, `asr~`, `susloop~` | the C external `<class>` sends a message from its perform routine, which is not lowered |
-| `ramp~` | the C external `ramp~` has a clock and a signal outlet, which is not lowered |
-| `s2f~`, `sig2float~`, `separate` | descriptor of `<class>`: key `inlets`: malformed let `c:` (expected `s`, `c` or `c:<selector>`): the class makes an inlet with `inlet_new(.., gensym("symbol"), gensym(""))` and the generator writes its empty selector |
-| `robin`, `router` | a message into a C external other than a bang, a float, a list of floats or a message of one of its methods with float arguments (a symbol, `anything` or a run-time symbol: not lowered yet) is not lowered in libpd / pdlang mode: their only method for a float is `anything` |
-| `factor`, `float2bits`, `symbol2any` | a connection from an outlet of a C external that does not send a float is not lowered in libpd / pdlang mode: their only outlet sends `anything` |
+Which classes have a row, the rows held out of the family (`scripts/gen_suite.py` `HELD_OUT`) or judged with a trace
+exception (`TRACE_EXCEPT`), the classes with no row (`scripts/gen_probes.py` `NO_ROW`) with pdlang's error for their
+patch, and the worker hours the ELSE work has taken are in `docs/INVENTORY.md`, "The tests", which
+`python3 census/inventory.py doc` writes from those tables (`doc --check` fails when the page differs).
 
 The rows leave unconnected what pdlang does not build: the float inlets of `lastvalue~` and `follow~` (pdlang refuses
 a message into the passive float inlet of a class with a signal let: "a message edge into a signal-only object is not
-supported"), the inlets of another selector (`limit~`'s `amp` and `dur`, `elapsed`'s `reset`, ...) and the outlets that
-send `anything` (`delace`'s, `routeall`'s, `unmerge`'s).
-
-The tests took 0.4 worker hours (wall time) on top of the 0.45 the library's first part took: 0.85 of the 10 the ELSE
-work has.
+supported"), the inlets of another selector (`limit~`'s `amp` and `dur`, `elapsed`'s `reset`, `separate`'s symbol inlet
+of the empty selector, ...: pdlang refuses a symbol into a C external, "a message into a C external
+other than a bang, a float, a list of floats or a message of one of its methods with float arguments (a symbol,
+`anything` or a run-time symbol: not lowered yet) is not lowered in libpd / pdlang mode") and the outlets that send
+`anything` (`delace`'s, `routeall`'s, `unmerge`'s). So `separate`'s row sends it floats only, which it answers with
+its `needs a symbol input` error and nothing from its outlet.
 
 ## The inventory
 

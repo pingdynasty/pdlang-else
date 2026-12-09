@@ -67,25 +67,11 @@ TRACE_EXCEPT = {
     "pel_s_trig_delay2": ("is deprecated", "Pd posts trig.delay2~'s creation-time `error: [trig.delay2]: is deprecated, "
                           "use just [trig.delay~] now`; pdlang's build of the class posts nothing"),
 }
-# pdlang's tests/tools/render.sh links an external's C for each undefined `<class>_setup` only, not for Pd's
-# `setup_<class>` form of a class name that is not an identifier (the dotted classes: `setup_freq0x2eshift_tilde`),
-# so these rows fail to link (`undefined reference to setup_...`); with that form linked they are exact
-DOTTED = ("pdlang's tests/tools/render.sh does not link a `setup_<class>` setup (a class name with a `.`): "
-          "`undefined reference`")
 HELD_OUT = {
-    "pel_s_freq_shift": DOTTED,
-    "pel_s_mtx_mc": DOTTED,
-    "pel_s_timed_gate": DOTTED,
-    "pel_s_trig_delay": DOTTED,
-    "pel_s_trig_delay2": DOTTED,
-    "pel_s_cartopol": ("pdlang lowers `cartopol~` with its own kernel (cyclone's class of that name), not ELSE's C the "
-                       "descriptor names; 11418 samples differ, first at frame 8 ch 1, 0.798782467842102 vs "
-                       "0.7987824082374573, max 2.38e-07"),
-    "pel_c_elapsed": ("its bang method reads Pd's logical time (clock_getlogicaltime / clock_gettimesince), which the "
-                      "shim does not advance for a class without a clock: trace line 2, pdlang 31.000 'out0: 0' / "
-                      "pd 31.000 'out0: 25'"),
-    "pel_c_noteinfo": ("outlet 0 sends a list of 5 floats where the descriptor has `c:float`; pdlang's build prints "
-                       "nothing from it: trace line 2, pdlang 156.000 'out1: 2' / pd 81.000 'out0: 0 0 0 0.5 81'"),
+    "pel_c_separate": ("separate's float method posts `pd_error(x, \"[separate] needs a symbol input\")`, which Pd prints "
+                       "as `error: [separate] needs a symbol input`; pdlang's shim (externals/shim/pdshim.c `pd_error`) "
+                       "posts the line without Pd's `error: ` prefix: trace line 1, pdlang 6.000 '[separate] needs a "
+                       "symbol input' / pd 6.000 'error: [separate] needs a symbol input'"),
 }
 
 

@@ -309,7 +309,83 @@ def doc():
     for reason, n in sorted(nottried.items(), key=lambda kv: (-kv[1], kv[0])):
         w("| %s | %d |" % (reason, n))
     w("")
+    out += tests_section()
     return "\n".join(out)
+
+
+# The worker hours (wall time) the ELSE work has taken, of the WORKER_BUDGET it has: the library's first part, its tests,
+# and pdlang's generic fixes that lifted the held-out and row-less classes.
+WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang's generic fixes and their rows", 1.2))
+WORKER_BUDGET = 10
+
+
+def cell(text):
+    return text.replace("|", "\\|")
+
+
+def tests_section():
+    """The lines of docs/INVENTORY.md's "The tests": the rows per class (scripts/gen_probes.py, scripts/gen_suite.py),
+    the rows held out (`HELD_OUT`) and the ones judged with a trace exception (`TRACE_EXCEPT`), the classes with no row
+    (`NO_ROW`) with their reasons, and the worker hours."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import gen_probes
+    import gen_suite
+    kinds = {}
+    with open(MANIFEST) as f:
+        for ln in f:
+            if "|" in ln and not ln.lstrip().startswith("#"):
+                c = [x.strip() for x in ln.split("|")]
+                kinds[c[0]] = c[5]
+    with_row = [c for c in kinds if c not in gen_probes.NO_ROW]
+    by_kind = Counter(kinds[c] for c in with_row if gen_probes.row_name(c) not in gen_suite.HELD_OUT)
+    rows = gen_suite.rows()
+    out = []
+    w = out.append
+    w("## The tests")
+    w("")
+    w("`scripts/gen_probes.py` writes one test patch per class from its descriptor's lets, and `scripts/gen_suite.py` makes")
+    w("them the `else` family of pdlang's compliance suite (`tests/suite/`; README.md, \"The tests\"): each row's `-libpd` and")
+    w("`-pdlang` builds are judged exact, audio and trace, against vanilla Pd running the class's C.")
+    w("")
+    w("Of the %d described classes, %d have a row; the family has %d rows (with `tests/lib`'s). The manifest's kind of a" % (
+        len(kinds), len(with_row), len(rows)))
+    w("class whose row is in the family is the one pdlang derives from its descriptor: %s; the class of a row held out" %
+      ", ".join("%d `%s`" % (by_kind[k], k) for k in ("signal", "mixed", "control") if by_kind.get(k)))
+    w("and a class with no row are `described`.")
+    w("")
+    if gen_suite.HELD_OUT:
+        w("Rows held out of the family (`scripts/gen_suite.py` `HELD_OUT`):")
+        w("")
+        w("| Row | Why |")
+        w("|---|---|")
+        for row, why in sorted(gen_suite.HELD_OUT.items()):
+            w("| `%s` | %s |" % (row, cell(why)))
+    else:
+        w("No row is held out of the family (`scripts/gen_suite.py` `HELD_OUT` is empty).")
+    w("")
+    w("Rows whose trace check leaves out a post (`TRACE_EXCEPT`, a `trace-except` line of `tests/suite/deviations.tsv`;")
+    w("their audio is exact):")
+    w("")
+    w("| Row | Post left out | Why |")
+    w("|---|---|---|")
+    for row, (text, why) in sorted(gen_suite.TRACE_EXCEPT.items()):
+        w("| `%s` | `%s` | %s |" % (row, cell(text), cell(why)))
+    w("")
+    w("The classes with no row (`scripts/gen_probes.py` `NO_ROW`), with pdlang's error for the patch:")
+    w("")
+    w("| Classes | pdlang's error |")
+    w("|---|---|")
+    groups = {}
+    for cls, why in gen_probes.NO_ROW.items():
+        groups.setdefault(why, []).append(cls)
+    for why, classes in groups.items():
+        w("| %s | %s |" % (", ".join("`%s`" % c for c in classes), cell(why)))
+    w("")
+    total = sum(h for _, h in WORKER_HOURS)
+    w("Worker hours (wall time): %s; %.2f of the %d the ELSE work has." % (
+        ", ".join("%.2f for %s" % (h, what) for what, h in WORKER_HOURS), total, WORKER_BUDGET))
+    w("")
+    return out
 
 
 def commit():

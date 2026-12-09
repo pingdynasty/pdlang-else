@@ -2,14 +2,7 @@
 # written by scripts/gen_suite.py from them and manifest.txt (do not edit; run the script again). `make suite`
 # runs them (README.md).
 #
-# Left out: pel_c_elapsed (its bang method reads Pd's logical time (clock_getlogicaltime / clock_gettimesince), which the shim does not advance for a class without a clock: trace line 2, pdlang 31.000 'out0: 0' / pd 31.000 'out0: 25').
-# Left out: pel_c_noteinfo (outlet 0 sends a list of 5 floats where the descriptor has `c:float`; pdlang's build prints nothing from it: trace line 2, pdlang 156.000 'out1: 2' / pd 81.000 'out0: 0 0 0 0.5 81').
-# Left out: pel_s_cartopol (pdlang lowers `cartopol~` with its own kernel (cyclone's class of that name), not ELSE's C the descriptor names; 11418 samples differ, first at frame 8 ch 1, 0.798782467842102 vs 0.7987824082374573, max 2.38e-07).
-# Left out: pel_s_freq_shift (pdlang's tests/tools/render.sh does not link a `setup_<class>` setup (a class name with a `.`): `undefined reference`).
-# Left out: pel_s_mtx_mc (pdlang's tests/tools/render.sh does not link a `setup_<class>` setup (a class name with a `.`): `undefined reference`).
-# Left out: pel_s_timed_gate (pdlang's tests/tools/render.sh does not link a `setup_<class>` setup (a class name with a `.`): `undefined reference`).
-# Left out: pel_s_trig_delay (pdlang's tests/tools/render.sh does not link a `setup_<class>` setup (a class name with a `.`): `undefined reference`).
-# Left out: pel_s_trig_delay2 (pdlang's tests/tools/render.sh does not link a `setup_<class>` setup (a class name with a `.`): `undefined reference`).
+# Left out: pel_c_separate (separate's float method posts `pd_error(x, "[separate] needs a symbol input")`, which Pd prints as `error: [separate] needs a symbol input`; pdlang's shim (externals/shim/pdshim.c `pd_error`) posts the line without Pd's `error: ` prefix: trace line 1, pdlang 6.000 '[separate] needs a symbol input' / pd 6.000 'error: [separate] needs a symbol input').
 
 ORACLE_INC.else := src/shared
 
@@ -55,6 +48,12 @@ pel_c_delace-libpd pel_c_delace-pdlang: golden/libpd-c/pel_c_delace.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_c_elapsed := descriptors
+ORACLE_C.pel_c_elapsed := elapsed_setup=src/control/elapsed.c
+pel_c_elapsed-libpd pel_c_elapsed-pdlang: golden/libpd-c/pel_c_elapsed.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_c_floor := descriptors
 ORACLE_C.pel_c_floor := floor_setup=src/control/floor.c
 pel_c_floor-libpd pel_c_floor-pdlang: golden/libpd-c/pel_c_floor.out
@@ -82,6 +81,12 @@ pel_c_hz2rad-libpd pel_c_hz2rad-pdlang: golden/libpd-c/pel_c_hz2rad.out
 EXT_PATH.pel_c_loop := descriptors
 ORACLE_C.pel_c_loop := loop_setup=src/control/loop.c
 pel_c_loop-libpd pel_c_loop-pdlang: golden/libpd-c/pel_c_loop.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_c_noteinfo := descriptors
+ORACLE_C.pel_c_noteinfo := noteinfo_setup=src/control/noteinfo.c
+pel_c_noteinfo-libpd pel_c_noteinfo-pdlang: golden/libpd-c/pel_c_noteinfo.out
 	exact $@ $^
 	trace $@ $^
 
@@ -218,6 +223,12 @@ pel_s_car2pol-libpd pel_s_car2pol-pdlang: golden/libpd-c/pel_s_car2pol.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_s_cartopol := descriptors
+ORACLE_C.pel_s_cartopol := cartopol_tilde_setup=src/audio/car2pol~.c
+pel_s_cartopol-libpd pel_s_cartopol-pdlang: golden/libpd-c/pel_s_cartopol.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_s_ceil := descriptors
 ORACLE_C.pel_s_ceil := ceil_tilde_setup=src/audio/ceil~.c
 pel_s_ceil-libpd pel_s_ceil-pdlang: golden/libpd-c/pel_s_ceil.out
@@ -302,6 +313,12 @@ pel_s_follow-libpd pel_s_follow-pdlang: golden/libpd-c/pel_s_follow.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_s_freq_shift := descriptors
+ORACLE_C.pel_s_freq_shift := setup_freq0x2eshift_tilde=src/audio/freq.shift~.c
+pel_s_freq_shift-libpd pel_s_freq_shift-pdlang: golden/libpd-c/pel_s_freq_shift.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_s_gatedelay := descriptors
 ORACLE_C.pel_s_gatedelay := gatedelay_tilde_setup=src/audio/gatedelay~.c
 pel_s_gatedelay-libpd pel_s_gatedelay-pdlang: golden/libpd-c/pel_s_gatedelay.out
@@ -377,6 +394,12 @@ pel_s_lop3-libpd pel_s_lop3-pdlang: golden/libpd-c/pel_s_lop3.out
 EXT_PATH.pel_s_mtx := descriptors
 ORACLE_C.pel_s_mtx := mtx_tilde_setup=src/audio/mtx~.c
 pel_s_mtx-libpd pel_s_mtx-pdlang: golden/libpd-c/pel_s_mtx.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_mtx_mc := descriptors
+ORACLE_C.pel_s_mtx_mc := setup_mtx0x2emc_tilde=src/audio/mtx.mc~.c
+pel_s_mtx_mc-libpd pel_s_mtx_mc-pdlang: golden/libpd-c/pel_s_mtx_mc.out
 	exact $@ $^
 	trace $@ $^
 
@@ -476,6 +499,12 @@ pel_s_rms-libpd pel_s_rms-pdlang: golden/libpd-c/pel_s_rms.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_s_s2f := descriptors
+ORACLE_C.pel_s_s2f := s2f_tilde_setup=src/audio/sig2float~.c
+pel_s_s2f-libpd pel_s_s2f-pdlang: golden/libpd-c/pel_s_s2f.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_s_schmitt := descriptors
 ORACLE_C.pel_s_schmitt := schmitt_tilde_setup=src/audio/schmitt~.c
 pel_s_schmitt-libpd pel_s_schmitt-pdlang: golden/libpd-c/pel_s_schmitt.out
@@ -491,6 +520,12 @@ pel_s_select-libpd pel_s_select-pdlang: golden/libpd-c/pel_s_select.out
 EXT_PATH.pel_s_sh := descriptors
 ORACLE_C.pel_s_sh := sh_tilde_setup=src/audio/sh~.c
 pel_s_sh-libpd pel_s_sh-pdlang: golden/libpd-c/pel_s_sh.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_sig2float := descriptors
+ORACLE_C.pel_s_sig2float := sig2float_tilde_setup=src/audio/sig2float~.c
+pel_s_sig2float-libpd pel_s_sig2float-pdlang: golden/libpd-c/pel_s_sig2float.out
 	exact $@ $^
 	trace $@ $^
 
@@ -554,11 +589,29 @@ pel_s_tanh-libpd pel_s_tanh-pdlang: golden/libpd-c/pel_s_tanh.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_s_timed_gate := descriptors
+ORACLE_C.pel_s_timed_gate := setup_timed0x2egate_tilde=src/audio/timed.gate~.c
+pel_s_timed_gate-libpd pel_s_timed_gate-pdlang: golden/libpd-c/pel_s_timed_gate.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_s_toggleff := descriptors
 ORACLE_C.pel_s_toggleff := toggleff_tilde_setup=src/audio/toggleff~.c
 pel_s_toggleff-libpd pel_s_toggleff-pdlang: golden/libpd-c/pel_s_toggleff.out
 	exact $@ $^
 	trace $@ $^
+
+EXT_PATH.pel_s_trig_delay := descriptors
+ORACLE_C.pel_s_trig_delay := setup_trig0x2edelay_tilde=src/audio/trig.delay~.c
+pel_s_trig_delay-libpd pel_s_trig_delay-pdlang: golden/libpd-c/pel_s_trig_delay.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_trig_delay2 := descriptors
+ORACLE_C.pel_s_trig_delay2 := setup_trig0x2edelay2_tilde=src/aliases/trig.delay2~.c
+pel_s_trig_delay2-libpd pel_s_trig_delay2-pdlang: golden/libpd-c/pel_s_trig_delay2.out
+	exact $@ $^
+	trace-except $@ $^ "is deprecated"
 
 EXT_PATH.pel_s_trighold := descriptors
 ORACLE_C.pel_s_trighold := trighold_tilde_setup=src/audio/trighold~.c
