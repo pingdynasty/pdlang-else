@@ -329,7 +329,8 @@ def doc():
 # pdlang's generic fixes that lifted the held-out and row-less classes, the shim's error prefix with the method rows, and
 # the generator's last-argument inlet scalar with the shim's allocator and further objects, and the shared sources with
 # the shim's setup pool, `time` and larger default pools, the suite's shared sources with the rows of their callers, and
-# the constructor's own inlet scalars with the classes they admit, and a float into such an inlet with the larger heap.
+# the constructor's own inlet scalars with the classes they admit, a float into such an inlet with the larger heap, and
+# a C external's bang outlet with the classes it admits.
 WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang's generic fixes and their rows", 1.2),
                 ("the shim's error prefix, separate's row and the method rows", 0.5),
                 ("the last-argument inlet scalar, the shim's allocator and further objects, and their 17 rows", 1.0),
@@ -342,7 +343,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("pdlang's inlet scalar the constructor alone knows (`<inlet>=ctor`, filled by the shim) and the 6 "
                  "classes it describes, with their 12 rows", 0.7),
                 ("a float into that inlet (the shim's write of its scalar) and its 2 rows, the shim's 8 MiB heap and "
-                 "filterdelay~ it describes, and the four classes that stay refused", 0.9))
+                 "filterdelay~ it describes, and the four classes that stay refused", 0.9),
+                ("pdlang's bang outlet of a C external (`c:bang`, sent as a bang on the queue), the rows of chance and "
+                 "tempo it lets through and rand.u's and rand.hist's bang outlets printed", 0.5))
 WORKER_BUDGET = 10
 
 

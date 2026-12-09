@@ -16,7 +16,7 @@ of them with an ordinary source:
   inlets stay unconnected (the method rows below drive those of follow~ and lastvalue~);
 - a class with no signal let (tests/pd/pel_c_<name>/<name>.pd): a counter that a metro steps every 25 ms from a
   loadbang (-1, -2/3, ..., 1, then again) into inlet 0 (the metro's bangs, for a class no float reaches: one with
-  no `float`, `list` or `anything` method, as elapsed), a loadbang'd float (CTL_VALUE) into each other `c:float`
+  no `float`, `list` or `anything` method, as elapsed, or one of BANG_IN), a loadbang'd float (CTL_VALUE) into each other `c:float`
   inlet, each outlet into a `print out<k>`, and an `osc~ 440` into the dac~.
 
 - the method rows (tests/pd/pel_m_<row>/pel_m_<row>.pd, METHOD_ROWS): a signal class's message inlets driven, a
@@ -27,7 +27,7 @@ of them with an ordinary source:
   scalar (`<inlet>=ctor`) with creation arguments that set it, that inlet left unconnected.
 
 In a class's own row an inlet of another selector (`c:reset`, `c:qs`, ...) is left unconnected, and so is an outlet that sends
-`anything` or a bang (ANYTHING_OUT). A class that seeds a generator gets a loadbang'd `seed` message (SEED). `<name>` is the class name without `~`, a `.` written `_`. The classes of NO_ROW have no patch: pdlang does not build any patch of theirs (the reason is its
+`anything` (ANYTHING_OUT). A class that seeds a generator gets a loadbang'd `seed` message (SEED). `<name>` is the class name without `~`, a `.` written `_`. The classes of NO_ROW have no patch: pdlang does not build any patch of theirs (the reason is its
 error text), or the one it builds shows nothing of the class; docs/INVENTORY.md lists them.
 """
 import os
@@ -40,8 +40,8 @@ PERFORM_SENDS = "sends a message from its perform routine, which is not lowered"
 ANYTHING_IN = ("a message into a C external other than a bang, a float, a list of floats or a message of one of its "
                "methods with float arguments (a symbol, `anything` or a run-time symbol: not lowered yet) is not lowered "
                "in libpd / pdlang mode")
-ANYTHING_OUT = ("a connection from an outlet of a C external that does not send a float is not lowered in libpd / "
-                "pdlang mode")
+ANYTHING_OUT = ("a connection from an outlet of a C external that sends neither a float, a bang nor a list of floats "
+                "is not lowered in libpd / pdlang mode")
 NO_ROW = {
     "adsr~": PERFORM_SENDS,
     "asr~": PERFORM_SENDS,
@@ -53,8 +53,6 @@ NO_ROW = {
     "float2bits": ANYTHING_OUT + " (its only outlet sends `anything`)",
     "symbol2any": ANYTHING_OUT + " (its only outlet sends `anything`)",
     "listspread": ANYTHING_OUT + " (its outlets send `anything`)",
-    "chance": ANYTHING_OUT + " (its outlets send bangs)",
-    "tempo": ANYTHING_OUT + " (its only outlet sends bangs)",
     "envgen~": PERFORM_SENDS,
 }
 # A class whose source seeds its generator through random.c's `get_seed` reads the wall clock when it is given no seed
@@ -64,6 +62,10 @@ NO_ROW = {
 # creation argument is not lowered in libpd / pdlang mode"), and chance's other creation arguments are its outlets'
 # weights (`-seed N` alone leaves it no outlet).
 SEED = 1
+# A control class a float reaches but whose output only a bang starts: its row's left inlet gets the metro's bangs, not
+# the counter's floats. `chance` with no creation argument is a coin toss on a bang; a float into its `list` method only
+# sets its outlets' weights, which a coin toss has none of, so the floats would print nothing.
+BANG_IN = {"chance"}
 
 
 def source(cls):
@@ -160,9 +162,9 @@ def floats_into(p, ins, obj, first):
 
 
 def outs_to_print(p, outs, obj):
-    """Each message outlet into a `print out<k>`, an `anything` or bang one aside (ANYTHING_OUT)."""
+    """Each message outlet into a `print out<k>`, an `anything` one aside (ANYTHING_OUT)."""
     for k, o in enumerate(outs):
-        if o not in ("s", "c:anything", "c:bang"):
+        if o not in ("s", "c:anything"):
             pr = p.box(f"print out{k}")
             p.wire(obj, k, pr, 0)
 
@@ -210,7 +212,7 @@ def control_patch(cls):
     p.wire(inc, 0, f, 1)
     obj = p.box(cls)
     seed_message(p, cls, obj)
-    p.wire(div if takes_float(cls) else met, 0, obj, 0)
+    p.wire(div if takes_float(cls) and cls not in BANG_IN else met, 0, obj, 0)
     floats_into(p, ins, obj, 1)
     outs_to_print(p, outs, obj)
     return p.text()
