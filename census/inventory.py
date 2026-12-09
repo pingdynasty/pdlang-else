@@ -315,7 +315,7 @@ def doc():
 
 # The worker hours (wall time) the ELSE work has taken, of the WORKER_BUDGET it has: the library's first part, its tests,
 # and pdlang's generic fixes that lifted the held-out and row-less classes.
-WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang's generic fixes and their rows", 0.85))
+WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang's generic fixes and their rows", 1.2))
 WORKER_BUDGET = 10
 
 

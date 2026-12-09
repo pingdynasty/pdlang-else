@@ -118,4 +118,4 @@ The classes with no row (`scripts/gen_probes.py` `NO_ROW`), with pdlang's error 
 | `router` | a message into a C external other than a bang, a float, a list of floats or a message of one of its methods with float arguments (a symbol, `anything` or a run-time symbol: not lowered yet) is not lowered in libpd / pdlang mode (its only method is `anything`: a float reaches it as `anything`) |
 | `factor`, `float2bits`, `symbol2any` | a connection from an outlet of a C external that does not send a float is not lowered in libpd / pdlang mode (its only outlet sends `anything`) |
 
-Worker hours (wall time): 0.45 for the library's first part, 0.40 for the tests, 0.85 for pdlang's generic fixes and their rows; 1.70 of the 10 the ELSE work has.
+Worker hours (wall time): 0.45 for the library's first part, 0.40 for the tests, 1.20 for pdlang's generic fixes and their rows; 2.05 of the 10 the ELSE work has.
