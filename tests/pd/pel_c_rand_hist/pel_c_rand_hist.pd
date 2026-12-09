@@ -12,8 +12,10 @@
 #X obj 30 430 rand.hist;
 #X obj 30 470 loadbang;
 #X msg 30 510 seed 1;
-#X obj 30 550 print out0;
-#X obj 30 590 print out1;
+#X obj 30 550 loadbang;
+#X msg 30 590 1 2 3 \, unrepeat 1;
+#X obj 30 630 print out0;
+#X obj 30 670 print out1;
 #X connect 0 0 1 0;
 #X connect 2 0 3 0;
 #X connect 3 0 4 0;
@@ -25,6 +27,8 @@
 #X connect 6 0 5 1;
 #X connect 11 0 12 0;
 #X connect 12 0 10 0;
-#X connect 9 0 10 0;
-#X connect 10 0 13 0;
-#X connect 10 1 14 0;
+#X connect 13 0 14 0;
+#X connect 14 0 10 0;
+#X connect 4 0 10 0;
+#X connect 10 0 15 0;
+#X connect 10 1 16 0;

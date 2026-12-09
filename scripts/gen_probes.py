@@ -17,7 +17,8 @@ of them with an ordinary source:
 - a class with no signal let (tests/pd/pel_c_<name>/<name>.pd): a counter that a metro steps every 25 ms from a
   loadbang (-1, -2/3, ..., 1, then again) into inlet 0 (the metro's bangs, for a class no float reaches: one with
   no `float`, `list` or `anything` method, as elapsed, or one of BANG_IN), a loadbang'd float (CTL_VALUE) into each other `c:float`
-  inlet, each outlet into a `print out<k>`, and an `osc~ 440` into the dac~.
+  inlet, each outlet into a `print out<k>`, and an `osc~ 440` into the dac~; a class of SET_IN also gets its
+  loadbang'd setting message into inlet 0.
 
 - the method rows (tests/pd/pel_m_<row>/pel_m_<row>.pd, METHOD_ROWS): a signal class's message inlets driven, a
   method message (follow~'s `reset`) from a loadbang'd message box or from the metro, and the metro's counter into the
@@ -65,7 +66,13 @@ SEED = 1
 # A control class a float reaches but whose output only a bang starts: its row's left inlet gets the metro's bangs, not
 # the counter's floats. `chance` with no creation argument is a coin toss on a bang; a float into its `list` method only
 # sets its outlets' weights, which a coin toss has none of, so the floats would print nothing.
-BANG_IN = {"chance"}
+BANG_IN = {"chance", "rand.hist"}
+# A class whose state a message sets before it draws: its row sends it that loadbang'd message (a message box, Pd's
+# `\,` between its messages) into its left inlet, before the metro's bangs. `rand.hist`'s floats set a histogram, one
+# bin per float; a bang reaches its `list` method as an empty list (it has no bang method), which draws. The list sets
+# three bins of weights 1, 2 and 3; `unrepeat 1` draws each weight's count once, and its bang outlet fires when the six
+# draws are done, so both outlets print.
+SET_IN = {"rand.hist": "1 2 3 \\, unrepeat 1"}
 
 
 def source(cls):
@@ -212,6 +219,8 @@ def control_patch(cls):
     p.wire(inc, 0, f, 1)
     obj = p.box(cls)
     seed_message(p, cls, obj)
+    if cls in SET_IN:
+        message(p, p.box("loadbang"), SET_IN[cls], obj, 0)
     p.wire(div if takes_float(cls) and cls not in BANG_IN else met, 0, obj, 0)
     floats_into(p, ins, obj, 1)
     outs_to_print(p, outs, obj)
