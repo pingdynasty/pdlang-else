@@ -305,6 +305,18 @@ pel_s_changed2-libpd pel_s_changed2-pdlang: golden/libpd-c/pel_s_changed2.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_s_comb_filt := descriptors
+ORACLE_C.pel_s_comb_filt := setup_comb0x2efilt_tilde=src/audio/comb.filt~.c
+pel_s_comb_filt-libpd pel_s_comb_filt-pdlang: golden/libpd-c/pel_s_comb_filt.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_comb_rev := descriptors
+ORACLE_C.pel_s_comb_rev := setup_comb0x2erev_tilde=src/audio/comb.rev~.c
+pel_s_comb_rev-libpd pel_s_comb_rev-pdlang: golden/libpd-c/pel_s_comb_rev.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_s_crackle := descriptors
 ORACLE_C.pel_s_crackle := crackle_tilde_setup=src/audio/crackle~.c
 pel_s_crackle-libpd pel_s_crackle-pdlang: golden/libpd-c/pel_s_crackle.out
@@ -398,6 +410,12 @@ pel_s_gatedelay-libpd pel_s_gatedelay-pdlang: golden/libpd-c/pel_s_gatedelay.out
 EXT_PATH.pel_s_get := descriptors
 ORACLE_C.pel_s_get := get_tilde_setup=src/audio/get~.c
 pel_s_get-libpd pel_s_get-pdlang: golden/libpd-c/pel_s_get.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_giga_rev := descriptors
+ORACLE_C.pel_s_giga_rev := setup_giga0x2erev_tilde=src/audio/giga.rev~.c
+pel_s_giga_rev-libpd pel_s_giga_rev-pdlang: golden/libpd-c/pel_s_giga_rev.out
 	exact $@ $^
 	trace $@ $^
 

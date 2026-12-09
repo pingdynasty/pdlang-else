@@ -10,7 +10,8 @@
 #   make check-descriptors PDLANG=<pdlang> O=<dir>        those, byte for byte against descriptors/
 #   make check-lets PDLANG=<pdlang> O=<dir>               each class created in the image's libpd: its lets against its descriptor
 #   make lib TARGET=native|wasm32|arm PDLANG=<pdlang> O=<dir>
-#                                                         $(O)/lib/$(TARGET)/lib<lib>.a, the classes only (no shim)
+#                                                         $(O)/lib/$(TARGET)/lib<lib>.a, the classes and the manifest's
+#                                                         `shared` sources (no shim)
 #   make check-provenance                                 every file of src/ and licenses/ has its PROVENANCE line and sha256
 #   make check-suite                                      tests/suite/ is what scripts/gen_suite.py writes (and its self-test)
 #   make check PDLANG=<pdlang> O=<dir>                    all of them, `lib` for the three targets
@@ -31,6 +32,7 @@ TARGETS := native wasm32 arm
 manifest_key = $(shell awk '$$1 == "$(1)" && !/\|/ { sub(/^[^ ]+ +/, ""); print }' $(MANIFEST))
 LIB := $(call manifest_key,lib)
 INCLUDES := $(call manifest_key,include)
+SHARED := $(call manifest_key,shared)
 CROSS_CFLAGS := $(call manifest_key,cross-cflags)
 
 .PHONY: descriptors check-descriptors check-lets check-census check-classes lib lib-all check-provenance check-suite suite check need-pdlang need-o
@@ -65,7 +67,7 @@ lib: need-pdlang need-o
 	mkdir -p "$(O)/lib/$(TARGET)"
 	awk -F '|' '!/^ *#/ && /\|/ { gsub(/ /, "", $$1); gsub(/ /, "", $$3); print $$1 ":" $$3 }' $(MANIFEST) > "$(O)/lib/$(TARGET).classes.in"
 	sh "$(PDLANG)/externals/build.sh" $(TARGET) "$(O)/lib/$(TARGET)" --classes "$(O)/lib/$(TARGET).classes.in" \
-	  --src "$(CURDIR)" $(foreach i,$(INCLUDES),--inc "$(CURDIR)/$(i)") --cross-flags "$(CROSS_CFLAGS)" --lib $(LIB) \
+	  --src "$(CURDIR)" $(foreach i,$(INCLUDES),--inc "$(CURDIR)/$(i)") $(foreach s,$(SHARED),--shared $(s)) --cross-flags "$(CROSS_CFLAGS)" --lib $(LIB) \
 	  || { grep '^fail' "$(O)/lib/$(TARGET)/classes.txt"; exit 1; }
 
 lib-all:

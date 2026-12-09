@@ -1,0 +1,15 @@
+class              autofade2~
+setup              autofade2_tilde_setup
+library            else ea4610c  Source/Audio/autofade2~.c  sha256 5b628a46d62d573ac4ebfd8f683a2379cc3a707f5c306ffff4d53aaadd554d37  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s s
+outlets            s
+methods            signal dsp(!) fadein(f) fadeout(f) quartic() lin() sqrt() sin() hann() linsin() hannsin()
+size               160
+heap_ctor          const 288
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
