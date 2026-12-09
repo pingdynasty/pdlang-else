@@ -189,6 +189,12 @@ xgate.mc~            | setup_xgate0x2emc_tilde        | src/audio/xgate.mc~.c   
 xgate2~              | xgate2_tilde_setup             | src/audio/xgate2~.c                | Source/Audio/xgate2~.c                 | WTFPL | signal    | 0 | -
 xselect.mc~          | setup_xselect0x2emc_tilde      | src/audio/xselect.mc~.c            | Source/Audio/xselect.mc~.c             | WTFPL | signal    | 0 | -
 xselect2.mc~         | setup_xselect20x2emc_tilde     | src/audio/xselect2.mc~.c           | Source/Audio/xselect2.mc~.c            | WTFPL | described | 0 | -
+rand.f~              | setup_rand0x2ef_tilde          | src/audio/rand.f~.c                | Source/Audio/rand.f~.c                 | WTFPL | signal    | 0 | -
+rand.i~              | setup_rand0x2ei_tilde          | src/audio/rand.i~.c                | Source/Audio/rand.i~.c                 | WTFPL | signal    | 0 | -
+rotate~              | rotate_tilde_setup             | src/audio/rotate~.c                | Source/Audio/rotate~.c                 | WTFPL | signal    | 0 | -
+spread~              | spread_tilde_setup             | src/audio/spread~.c                | Source/Audio/spread~.c                 | WTFPL | signal    | 0 | -
+xfade~               | xfade_tilde_setup              | src/audio/xfade~.c                 | Source/Audio/xfade~.c                  | WTFPL | signal    | 0 | -
+xselect2~            | xselect2_tilde_setup           | src/audio/xselect2~.c              | Source/Audio/xselect2~.c               | WTFPL | signal    | 0 | -
 chance               | chance_setup                   | src/control/chance.c               | Source/Control/chance.c                | WTFPL | described | 0 | -
 rand.f               | setup_rand0x2ef                | src/control/rand.f.c               | Source/Control/rand.f.c                | WTFPL | control   | 0 | -
 rand.hist            | setup_rand0x2ehist             | src/control/rand.hist.c            | Source/Control/rand.hist.c             | WTFPL | control   | 4096 | -

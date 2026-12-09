@@ -752,6 +752,34 @@ pel_s_quantizer-libpd pel_s_quantizer-pdlang: golden/libpd-c/pel_s_quantizer.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_s_rand_f := descriptors
+ORACLE_C.pel_s_rand_f := setup_rand0x2ef_tilde=src/audio/rand.f~.c
+ORACLE_SHARED.pel_s_rand_f := src/shared/random.c
+pel_s_rand_f-libpd pel_s_rand_f-pdlang: golden/libpd-c/pel_s_rand_f.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_rand_f_ctor := descriptors
+ORACLE_C.pel_s_rand_f_ctor := setup_rand0x2ef_tilde=src/audio/rand.f~.c
+ORACLE_SHARED.pel_s_rand_f_ctor := src/shared/random.c
+pel_s_rand_f_ctor-libpd pel_s_rand_f_ctor-pdlang: golden/libpd-c/pel_s_rand_f_ctor.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_rand_i := descriptors
+ORACLE_C.pel_s_rand_i := setup_rand0x2ei_tilde=src/audio/rand.i~.c
+ORACLE_SHARED.pel_s_rand_i := src/shared/random.c
+pel_s_rand_i-libpd pel_s_rand_i-pdlang: golden/libpd-c/pel_s_rand_i.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_rand_i_ctor := descriptors
+ORACLE_C.pel_s_rand_i_ctor := setup_rand0x2ei_tilde=src/audio/rand.i~.c
+ORACLE_SHARED.pel_s_rand_i_ctor := src/shared/random.c
+pel_s_rand_i_ctor-libpd pel_s_rand_i_ctor-pdlang: golden/libpd-c/pel_s_rand_i_ctor.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_s_range := descriptors
 ORACLE_C.pel_s_range := range_tilde_setup=src/audio/range~.c
 pel_s_range-libpd pel_s_range-pdlang: golden/libpd-c/pel_s_range.out
@@ -797,6 +825,20 @@ pel_s_rint-libpd pel_s_rint-pdlang: golden/libpd-c/pel_s_rint.out
 EXT_PATH.pel_s_rms := descriptors
 ORACLE_C.pel_s_rms := rms_tilde_setup=src/audio/rms~.c
 pel_s_rms-libpd pel_s_rms-pdlang: golden/libpd-c/pel_s_rms.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_rotate := descriptors
+ORACLE_C.pel_s_rotate := rotate_tilde_setup=src/audio/rotate~.c
+ORACLE_SHARED.pel_s_rotate := src/shared/buffer.c
+pel_s_rotate-libpd pel_s_rotate-pdlang: golden/libpd-c/pel_s_rotate.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_rotate_ctor := descriptors
+ORACLE_C.pel_s_rotate_ctor := rotate_tilde_setup=src/audio/rotate~.c
+ORACLE_SHARED.pel_s_rotate_ctor := src/shared/buffer.c
+pel_s_rotate_ctor-libpd pel_s_rotate_ctor-pdlang: golden/libpd-c/pel_s_rotate_ctor.out
 	exact $@ $^
 	trace $@ $^
 
@@ -876,6 +918,20 @@ pel_s_smooth-libpd pel_s_smooth-pdlang: golden/libpd-c/pel_s_smooth.out
 EXT_PATH.pel_s_smooth2 := descriptors
 ORACLE_C.pel_s_smooth2 := smooth2_tilde_setup=src/audio/smooth2~.c
 pel_s_smooth2-libpd pel_s_smooth2-pdlang: golden/libpd-c/pel_s_smooth2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_spread := descriptors
+ORACLE_C.pel_s_spread := spread_tilde_setup=src/audio/spread~.c
+ORACLE_SHARED.pel_s_spread := src/shared/buffer.c
+pel_s_spread-libpd pel_s_spread-pdlang: golden/libpd-c/pel_s_spread.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_spread_ctor := descriptors
+ORACLE_C.pel_s_spread_ctor := spread_tilde_setup=src/audio/spread~.c
+ORACLE_SHARED.pel_s_spread_ctor := src/shared/buffer.c
+pel_s_spread_ctor-libpd pel_s_spread_ctor-pdlang: golden/libpd-c/pel_s_spread_ctor.out
 	exact $@ $^
 	trace $@ $^
 
@@ -977,6 +1033,20 @@ pel_s_wrap2-libpd pel_s_wrap2-pdlang: golden/libpd-c/pel_s_wrap2.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_s_xfade := descriptors
+ORACLE_C.pel_s_xfade := xfade_tilde_setup=src/audio/xfade~.c
+ORACLE_SHARED.pel_s_xfade := src/shared/buffer.c
+pel_s_xfade-libpd pel_s_xfade-pdlang: golden/libpd-c/pel_s_xfade.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_xfade_ctor := descriptors
+ORACLE_C.pel_s_xfade_ctor := xfade_tilde_setup=src/audio/xfade~.c
+ORACLE_SHARED.pel_s_xfade_ctor := src/shared/buffer.c
+pel_s_xfade_ctor-libpd pel_s_xfade_ctor-pdlang: golden/libpd-c/pel_s_xfade_ctor.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_s_xfade_mc := descriptors
 ORACLE_C.pel_s_xfade_mc := setup_xfade0x2emc_tilde=src/audio/xfade.mc~.c
 ORACLE_SHARED.pel_s_xfade_mc := src/shared/buffer.c
@@ -1001,6 +1071,20 @@ pel_s_xgate_mc-libpd pel_s_xgate_mc-pdlang: golden/libpd-c/pel_s_xgate_mc.out
 EXT_PATH.pel_s_xmod2 := descriptors
 ORACLE_C.pel_s_xmod2 := xmod2_tilde_setup=src/audio/xmod2~.c
 pel_s_xmod2-libpd pel_s_xmod2-pdlang: golden/libpd-c/pel_s_xmod2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_xselect2 := descriptors
+ORACLE_C.pel_s_xselect2 := xselect2_tilde_setup=src/audio/xselect2~.c
+ORACLE_SHARED.pel_s_xselect2 := src/shared/buffer.c
+pel_s_xselect2-libpd pel_s_xselect2-pdlang: golden/libpd-c/pel_s_xselect2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_xselect2_ctor := descriptors
+ORACLE_C.pel_s_xselect2_ctor := xselect2_tilde_setup=src/audio/xselect2~.c
+ORACLE_SHARED.pel_s_xselect2_ctor := src/shared/buffer.c
+pel_s_xselect2_ctor-libpd pel_s_xselect2_ctor-pdlang: golden/libpd-c/pel_s_xselect2_ctor.out
 	exact $@ $^
 	trace $@ $^
 

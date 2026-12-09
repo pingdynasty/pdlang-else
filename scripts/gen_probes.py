@@ -23,6 +23,8 @@ of them with an ordinary source:
   method message (follow~'s `reset`) from a loadbang'd message box or from the metro, and the metro's counter into the
   `c:float` inlets (follow~'s attack and release times, lastvalue~'s last value), the class's signal outlet into the
   dac~.
+- the ctor rows (tests/signal/<row>.pd, CTOR_ROWS): a class whose descriptor gives an inlet the constructor's own
+  scalar (`<inlet>=ctor`) with creation arguments that set it, that inlet left unconnected.
 
 In a class's own row an inlet of another selector (`c:reset`, `c:qs`, ...) is left unconnected, and so is an outlet that sends
 `anything` or a bang (ANYTHING_OUT). A class that seeds a generator gets a loadbang'd `seed` message (SEED). `<name>` is the class name without `~`, a `.` written `_`. The classes of NO_ROW have no patch: pdlang does not build any patch of theirs (the reason is its
@@ -97,6 +99,15 @@ def desc(cls):
     return lets["inlets"], lets["outlets"], int(lets["clocks"][0])
 
 
+def ctor_inlets(cls):
+    """The inlets whose scalar is the constructor's own (the descriptor's `inlet_scalars` entries `<inlet>=ctor`)."""
+    for line in open(os.path.join(HERE, "descriptors", cls + ".desc")):
+        t = line.split()
+        if t and t[0] == "inlet_scalars":
+            return [int(e.split("=")[0]) for e in t[1:] if e.endswith("=ctor")]
+    return []
+
+
 def takes_float(cls):
     """Whether the class has a method a float reaches (`float`, `list` or `anything`; its descriptor's `methods`)."""
     for line in open(os.path.join(HERE, "descriptors", cls + ".desc")):
@@ -166,11 +177,13 @@ def seed_message(p, cls, obj):
         p.wire(m, 0, obj, 0)
 
 
-def signal_patch(cls):
+def signal_patch(cls, box=None, skip=()):
+    """The class's signal row: `box` (default the class with no argument), an `osc~` into each signal inlet but those
+    of `skip`, which stay unconnected."""
     ins, outs, _ = desc(cls)
     p = Patch()
-    srcs = [(i, p.box(f"osc~ {SIG_FREQS[i]}")) for i, k in enumerate(ins) if k == "s"]
-    obj = p.box(cls)
+    srcs = [(i, p.box(f"osc~ {SIG_FREQS[i]}")) for i, k in enumerate(ins) if k == "s" and i not in skip]
+    obj = p.box(box or cls)
     seed_message(p, cls, obj)
     dac = p.box("dac~")
     for i, s in srcs:
@@ -264,6 +277,21 @@ METHOD_ROWS = {
 }
 
 
+# CTOR_ROWS: row -> box, a row of tests/signal each: a class whose descriptor gives a signal inlet the constructor's own
+# scalar (`<inlet>=ctor`), with creation arguments that set it and keep the descriptor's lets, every signal inlet but those
+# driven by an `osc~` as in the class's row, so the box reads the scalar pdlang's shim supplies, as Pd's unconnected inlet
+# reads it. rand.f~ / rand.i~ truncate their bounds (-3.7 to -3, 5.5 to 5); the other classes' first argument is their
+# channel or input count at its default, which keeps the no-argument lets.
+CTOR_ROWS = {
+    "pel_s_rand_f_ctor": "rand.f~ -3.7 5.5",
+    "pel_s_rand_i_ctor": "rand.i~ -3.7 5.5",
+    "pel_s_rotate_ctor": "rotate~ 2 0.3",
+    "pel_s_spread_ctor": "spread~ 2 2 0.4",
+    "pel_s_xfade_ctor": "xfade~ 1 0.3",
+    "pel_s_xselect2_ctor": "xselect2~ 2 0.6",
+}
+
+
 def main():
     args = sys.argv[1:]
     if len(args) == 2 and args[1] == "--kinds":
@@ -292,7 +320,12 @@ def main():
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w") as fh:
             fh.write(method_row(box, freq, drive))
-    print(f"gen_probes: {n} patches under {out} and {len(METHOD_ROWS)} method rows; "
+    for row, box in CTOR_ROWS.items():
+        cls = box.split()[0]
+        path = os.path.join(out, "tests", "signal", row + ".pd")
+        with open(path, "w") as fh:
+            fh.write(signal_patch(cls, box, ctor_inlets(cls)))
+    print(f"gen_probes: {n} patches under {out}, {len(METHOD_ROWS)} method rows and {len(CTOR_ROWS)} ctor rows; "
           f"{len(NO_ROW)} classes of NO_ROW without one")
 
 
