@@ -96,7 +96,8 @@ read the difference, and copy `$(O)/descriptors/*.desc` over `descriptors/`.
 `scripts/gen_probes.py OUT` writes one patch per class from its descriptor's lets (its docstring has the forms): a
 class with a signal let gets `osc~` sources into its signal inlets, its signal outlets into the `dac~` and its message
 outlets into `print`s (`tests/signal/pel_s_<name>.pd`); a class with none gets a counter stepped by a `metro` into its
-left inlet (the metro's bangs for a class no float reaches and for `chance`, which only a bang draws from), a loadbang'd float into each other float inlet and its
+left inlet (the metro's bangs for a class no float reaches and for `chance` and `rand.hist`, which only a bang draws from;
+`rand.hist` first gets a loadbang'd `1 2 3, unrepeat 1`, a three-bin histogram drawn without repeats), a loadbang'd float into each other float inlet and its
 outlets into `print`s (`tests/pd/pel_c_<name>/pel_c_<name>.pd`). Copy its output over `tests/`, then run
 `scripts/gen_suite.py`, which writes `tests/suite/` from `tests/` (its docstring has the row forms):
 
@@ -118,8 +119,8 @@ pdlang does not build: the inlets of another selector (`limit~`'s `amp` and `dur
 of the empty selector, ...: pdlang refuses a symbol into a C external, "a message into a C external
 other than a bang, a float, a list of floats or a message of one of its methods with float arguments (a symbol,
 `anything` or a run-time symbol: not lowered yet) is not lowered in libpd / pdlang mode") and the outlets that send
-`anything` (`delace`'s, `routeall`'s, `unmerge`'s); a bang outlet is printed (`rand.u`'s end-of-set bang, `chance`'s
-and `tempo`'s). So `separate`'s row sends it
+`anything` (`delace`'s, `routeall`'s, `unmerge`'s); a bang outlet is printed (`rand.u`'s and `rand.hist`'s end-of-set
+bangs, `chance`'s and `tempo`'s). So `separate`'s row sends it
 floats only, which it answers with its `needs a symbol input` error and nothing from its outlet.
 
 A class that calls a helper of the manifest's `shared` sources (`src/shared/random.c`, `src/shared/buffer.c`) has its
