@@ -345,7 +345,7 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("a float into that inlet (the shim's write of its scalar) and its 2 rows, the shim's 8 MiB heap and "
                  "filterdelay~ it describes, and the four classes that stay refused", 0.9),
                 ("pdlang's bang outlet of a C external (`c:bang`, sent as a bang on the queue), the rows of chance and "
-                 "tempo it lets through and rand.u's and rand.hist's bang outlets printed", 0.8))
+                 "tempo it lets through and rand.u's and rand.hist's bang outlets printed", 0.5))
 WORKER_BUDGET = 10
 
 
