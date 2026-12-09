@@ -1,0 +1,16 @@
+class              allpass.rev~
+setup              setup_allpass0x2erev_tilde
+library            else ea4610c  Source/Audio/allpass.rev~.c  sha256 a25142a8b395ffb15ff84ca2394434e5e97b93674dd5e5b26989c3ce8e659f33  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s s s
+outlets            s
+methods            signal dsp(!) clear() size(F) gain(F)
+size               120
+heap_ctor          const 1072
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      1=arg0:0:min0 2=arg1:0
