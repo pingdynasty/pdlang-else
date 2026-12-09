@@ -6,6 +6,8 @@
 #   library       the library word of each descriptor's `library` line
 #   commit        the upstream commit the files of src/ were copied from (PROVENANCE)
 #   include       an include directory of the sources (repeatable): src/shared holds the Source/Shared headers they use
+#   shared        a Source/Shared source of helpers the classes call (repeatable): compiled once and linked with each
+#                 class by the generator, and into the library by `make lib`
 #   lib           the static library `make lib` writes, lib<lib>.a
 #
 # A class row: the class name; its setup function; its source; the source's path upstream; its licence (the word the
@@ -17,6 +19,8 @@
 library       else
 commit        ea4610c
 include       src/shared
+shared        src/shared/random.c
+shared        src/shared/buffer.c
 lib           pdlang_else
 
 add~                 | add_tilde_setup                | src/audio/add~.c                   | Source/Audio/add~.c                    | WTFPL | signal    | 0 | -
@@ -154,4 +158,42 @@ limit                | limit_setup                    | src/control/limit.c     
 listspread           | listspread_setup               | src/control/listspread.c           | Source/Control/listspread.c            | WTFPL | described | 0 | -
 suspedal             | suspedal_setup                 | src/control/suspedal.c             | Source/Control/suspedal.c              | WTFPL | control   | 0 | -
 trig.delay2~         | setup_trig0x2edelay2_tilde     | src/aliases/trig.delay2~.c         | Source/Extra/Aliases/trig.delay2~.c    | WTFPL | signal    | 0 | -
+autofade.mc~         | setup_autofade0x2emc_tilde     | src/audio/autofade.mc~.c           | Source/Audio/autofade.mc~.c            | WTFPL | described | 0 | -
+autofade2.mc~        | setup_autofade20x2emc_tilde    | src/audio/autofade2.mc~.c          | Source/Audio/autofade2.mc~.c           | WTFPL | described | 0 | -
+autofade2~           | autofade2_tilde_setup          | src/audio/autofade2~.c             | Source/Audio/autofade2~.c              | WTFPL | described | 0 | -
+autofade~            | autofade_tilde_setup           | src/audio/autofade~.c              | Source/Audio/autofade~.c               | WTFPL | described | 0 | -
+balance~             | balance_tilde_setup            | src/audio/balance~.c               | Source/Audio/balance~.c                | WTFPL | described | 0 | -
+chance~              | chance_tilde_setup             | src/audio/chance~.c                | Source/Audio/chance~.c                 | WTFPL | described | 0 | -
+comb.filt~           | setup_comb0x2efilt_tilde       | src/audio/comb.filt~.c             | Source/Audio/comb.filt~.c              | WTFPL | described | 0 | -
+comb.rev~            | setup_comb0x2erev_tilde        | src/audio/comb.rev~.c              | Source/Audio/comb.rev~.c               | WTFPL | described | 0 | -
+dust2~               | dust2_tilde_setup              | src/audio/dust2~.c                 | Source/Audio/dust2~.c                  | WTFPL | described | 0 | -
+envgen~              | envgen_tilde_setup             | src/audio/envgen~.c                | Source/Audio/envgen~.c                 | WTFPL | described | 0 | -
+fader~               | fader_tilde_setup              | src/audio/fader~.c                 | Source/Audio/fader~.c                  | WTFPL | described | 0 | -
+fbdelay2~            | fbdelay2_tilde_setup           | src/audio/fbdelay2~.c              | Source/Audio/fbdelay2~.c               | WTFPL | described | 0 | -
+fbdelay~             | fbdelay_tilde_setup            | src/audio/fbdelay~.c               | Source/Audio/fbdelay~.c                | WTFPL | described | 0 | -
+fm~                  | fm_tilde_setup                 | src/audio/fm~.c                    | Source/Audio/fm~.c                     | WTFPL | described | 0 | -
+function~            | function_tilde_setup           | src/audio/function~.c              | Source/Audio/function~.c               | WTFPL | described | 0 | -
+giga.rev~            | setup_giga0x2erev_tilde        | src/audio/giga.rev~.c              | Source/Audio/giga.rev~.c               | WTFPL | described | 0 | -
+gray~                | gray_tilde_setup               | src/audio/gray~.c                  | Source/Audio/gray~.c                   | WTFPL | described | 0 | -
+pan4~                | pan4_tilde_setup               | src/audio/pan4~.c                  | Source/Audio/pan4~.c                   | WTFPL | described | 0 | -
+pink~                | pink_tilde_setup               | src/audio/pink~.c                  | Source/Audio/pink~.c                   | WTFPL | described | 0 | -
+pm2~                 | pm2_tilde_setup                | src/audio/pm2~.c                   | Source/Audio/pm2~.c                    | WTFPL | described | 0 | -
+pm4~                 | pm4_tilde_setup                | src/audio/pm4~.c                   | Source/Audio/pm4~.c                    | WTFPL | described | 0 | -
+pm6~                 | pm6_tilde_setup                | src/audio/pm6~.c                   | Source/Audio/pm6~.c                    | WTFPL | described | 0 | -
+pm~                  | pm_tilde_setup                 | src/audio/pm~.c                    | Source/Audio/pm~.c                     | WTFPL | described | 0 | -
+rotate.mc~           | setup_rotate0x2emc_tilde       | src/audio/rotate.mc~.c             | Source/Audio/rotate.mc~.c              | WTFPL | described | 0 | -
+sin~                 | sin_tilde_setup                | src/audio/sin~.c                   | Source/Audio/sin~.c                    | WTFPL | described | 0 | -
+velvet~              | velvet_tilde_setup             | src/audio/velvet~.c                | Source/Audio/velvet~.c                 | WTFPL | described | 0 | -
+white~               | white_tilde_setup              | src/audio/white~.c                 | Source/Audio/white~.c                  | WTFPL | described | 0 | -
+xfade.mc~            | setup_xfade0x2emc_tilde        | src/audio/xfade.mc~.c              | Source/Audio/xfade.mc~.c               | WTFPL | described | 0 | -
+xgate.mc~            | setup_xgate0x2emc_tilde        | src/audio/xgate.mc~.c              | Source/Audio/xgate.mc~.c               | WTFPL | described | 0 | -
+xgate2~              | xgate2_tilde_setup             | src/audio/xgate2~.c                | Source/Audio/xgate2~.c                 | WTFPL | described | 0 | -
+xselect.mc~          | setup_xselect0x2emc_tilde      | src/audio/xselect.mc~.c            | Source/Audio/xselect.mc~.c             | WTFPL | described | 0 | -
+xselect2.mc~         | setup_xselect20x2emc_tilde     | src/audio/xselect2.mc~.c           | Source/Audio/xselect2.mc~.c            | WTFPL | described | 0 | -
+chance               | chance_setup                   | src/control/chance.c               | Source/Control/chance.c                | WTFPL | described | 0 | -
+rand.f               | setup_rand0x2ef                | src/control/rand.f.c               | Source/Control/rand.f.c                | WTFPL | described | 0 | -
+rand.hist            | setup_rand0x2ehist             | src/control/rand.hist.c            | Source/Control/rand.hist.c             | WTFPL | described | 0 | -
+rand.i               | setup_rand0x2ei                | src/control/rand.i.c               | Source/Control/rand.i.c                | WTFPL | described | 0 | -
+rand.u               | setup_rand0x2eu                | src/control/rand.u.c               | Source/Control/rand.u.c                | WTFPL | described | 0 | -
+tempo                | tempo_setup                    | src/control/tempo.c                | Source/Control/tempo.c                 | WTFPL | described | 0 | -
 

@@ -1,0 +1,15 @@
+class              pm2~
+setup              pm2_tilde_setup
+library            else ea4610c  Source/Audio/pm2~.c  sha256 ed5f9041d48c22d7c99c0c294cf7b672d846cb70c210c6377f328dae10473cea  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s s s
+outlets            s s
+methods            dsp(!) idx(g) 1to1(f) 1to2(f) 2to1(f) 2to2(f) ratio(g) ratio1(f) ratio2(f) detune(g) detune1(f) detune2(f) vol(g) vol1(f) vol2(f) pan(g) pan1(f) pan2(f)
+size               216
+heap_ctor          const 112
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none

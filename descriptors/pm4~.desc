@@ -1,0 +1,15 @@
+class              pm4~
+setup              pm4_tilde_setup
+library            else ea4610c  Source/Audio/pm4~.c  sha256 7eef886fca595a33f2b8217b2f29e0ba1312cee6c055f47a3faf1c5fd4b5f6db  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s s s s s
+outlets            s s
+methods            dsp(!) idx(g) 1to1(f) 1to2(f) 1to3(f) 1to4(f) 2to1(f) 2to2(f) 2to3(f) 2to4(f) 3to1(f) 3to2(f) 3to3(f) 3to4(f) 4to1(f) 4to2(f) 4to3(f) 4to4(f) ratio(g) ratio1(f) ratio2(f) ratio3(f) ratio4(f) detune(g) detune1(f) detune2(f) detune3(f) detune4(f) vol(g) vol1(f) vol2(f) vol3(f) vol4(f) pan(g) pan1(f) pan2(f) pan3(f) pan4(f)
+size               384
+heap_ctor          const 208
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none

@@ -1,0 +1,15 @@
+class              sin~
+setup              sin_tilde_setup
+library            else ea4610c  Source/Audio/sin~.c  sha256 43d3530bf8f4d438993509458cc7d124d7ce4d290c1712f68ec4522740aeb795  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           (none)
+inlets             s
+outlets            s
+methods            signal dsp(!)
+size               48
+heap_ctor          const 0
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none

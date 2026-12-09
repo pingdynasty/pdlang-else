@@ -1,0 +1,15 @@
+class              pm6~
+setup              pm6_tilde_setup
+library            else ea4610c  Source/Audio/pm6~.c  sha256 78ff931149cc6c93ae40bc57c8c1712a9a4abc38392a0bcdade259e21db116bb  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s s s s s s s
+outlets            s s
+methods            dsp(!) idx(g) 1to1(f) 1to2(f) 1to3(f) 1to4(f) 1to5(f) 1to6(f) 2to1(f) 2to2(f) 2to3(f) 2to4(f) 2to5(f) 2to6(f) 3to1(f) 3to2(f) 3to3(f) 3to4(f) 3to5(f) 3to6(f) 4to1(f) 4to2(f) 4to3(f) 4to4(f) 4to5(f) 4to6(f) 5to1(f) 5to2(f) 5to3(f) 5to4(f) 5to5(f) 5to6(f) 6to1(f) 6to2(f) 6to3(f) 6to4(f) 6to5(f) 6to6(f) ratio(g) ratio1(f) ratio2(f) ratio3(f) ratio4(f) ratio5(f) ratio6(f) detune(g) detune1(f) detune2(f) detune3(f) detune4(f) detune5(f) detune6(f) vol(g) vol1(f) vol2(f) vol3(f) vol4(f) vol5(f) vol6(f) pan(g) pan1(f) pan2(f) pan3(f) pan4(f)
+size               584
+heap_ctor          const 304
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none

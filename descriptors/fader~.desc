@@ -1,0 +1,15 @@
+class              fader~
+setup              fader_tilde_setup
+library            else ea4610c  Source/Audio/fader~.c  sha256 49e5629e2467f927b824ec9fe7048422c7d5efa240bccd61576aff7dc586dfe5  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_DEFSYM
+inlets             s
+outlets            s
+methods            signal dsp(!) quartic() lin() sqrt() sin() hann() linsin() hannsin()
+size               56
+heap_ctor          const 0
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none

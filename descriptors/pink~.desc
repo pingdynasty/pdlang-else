@@ -1,0 +1,15 @@
+class              pink~
+setup              pink_tilde_setup
+library            else ea4610c  Source/Audio/pink~.c  sha256 3153798737202adf90c50aeebe8c6d9ff90b9d74211724ba90324468c248e74e  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             c
+outlets            s
+methods            float dsp(!) seed(g) ch(f)
+size               163936
+heap_ctor          const 16
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
