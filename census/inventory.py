@@ -314,8 +314,9 @@ def doc():
 
 
 # The worker hours (wall time) the ELSE work has taken, of the WORKER_BUDGET it has: the library's first part, its tests,
-# and pdlang's generic fixes that lifted the held-out and row-less classes.
-WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang's generic fixes and their rows", 1.2))
+# pdlang's generic fixes that lifted the held-out and row-less classes, and the shim's error prefix with the method rows.
+WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang's generic fixes and their rows", 1.2),
+                ("the shim's error prefix, separate's row and the method rows", 1.0))
 WORKER_BUDGET = 10
 
 
@@ -352,6 +353,9 @@ def tests_section():
     w("class whose row is in the family is the one pdlang derives from its descriptor: %s; the class of a row held out" %
       ", ".join("%d `%s`" % (by_kind[k], k) for k in ("signal", "mixed", "control") if by_kind.get(k)))
     w("and a class with no row are `described`.")
+    w("")
+    w("The family's rows beside the classes' own are the method rows (`scripts/gen_probes.py` `METHOD_ROWS`), which drive")
+    w("a signal class's message inlets: %s." % ", ".join("`%s`" % r for r in gen_probes.METHOD_ROWS))
     w("")
     if gen_suite.HELD_OUT:
         w("Rows held out of the family (`scripts/gen_suite.py` `HELD_OUT`):")

@@ -67,12 +67,7 @@ TRACE_EXCEPT = {
     "pel_s_trig_delay2": ("is deprecated", "Pd posts trig.delay2~'s creation-time `error: [trig.delay2]: is deprecated, "
                           "use just [trig.delay~] now`; pdlang's build of the class posts nothing"),
 }
-HELD_OUT = {
-    "pel_c_separate": ("separate's float method posts `pd_error(x, \"[separate] needs a symbol input\")`, which Pd prints "
-                       "as `error: [separate] needs a symbol input`; pdlang's shim (externals/shim/pdshim.c `pd_error`) "
-                       "posts the line without Pd's `error: ` prefix: trace line 1, pdlang 6.000 '[separate] needs a "
-                       "symbol input' / pd 6.000 'error: [separate] needs a symbol input'"),
-}
+HELD_OUT = {}
 
 
 def manifest():

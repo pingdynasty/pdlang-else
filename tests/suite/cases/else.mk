@@ -1,8 +1,6 @@
 # The repository's test patches (tests/pd, tests/signal, tests/lib) as a family of pdlang's compliance suite,
 # written by scripts/gen_suite.py from them and manifest.txt (do not edit; run the script again). `make suite`
 # runs them (README.md).
-#
-# Left out: pel_c_separate (separate's float method posts `pd_error(x, "[separate] needs a symbol input")`, which Pd prints as `error: [separate] needs a symbol input`; pdlang's shim (externals/shim/pdshim.c `pd_error`) posts the line without Pd's `error: ` prefix: trace line 1, pdlang 6.000 '[separate] needs a symbol input' / pd 6.000 'error: [separate] needs a symbol input').
 
 ORACLE_INC.else := src/shared
 
@@ -150,6 +148,12 @@ pel_c_routeall-libpd pel_c_routeall-pdlang: golden/libpd-c/pel_c_routeall.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_c_separate := descriptors
+ORACLE_C.pel_c_separate := separate_setup=src/control/separate.c
+pel_c_separate-libpd pel_c_separate-pdlang: golden/libpd-c/pel_c_separate.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_c_shift := descriptors
 ORACLE_C.pel_c_shift := shift_setup=src/control/shift.c
 pel_c_shift-libpd pel_c_shift-pdlang: golden/libpd-c/pel_c_shift.out
@@ -190,6 +194,30 @@ EXT_PATH.pel_l_dcblock_phasor := descriptors
 ORACLE_C.pel_l_dcblock_phasor := dcblock_tilde_setup=src/audio/dcblock~.c lop2_tilde_setup=src/audio/lop2~.c
 EXT_LIB.pel_l_dcblock_phasor := 1
 pel_l_dcblock_phasor-libpd pel_l_dcblock_phasor-pdlang: golden/libpd-c/pel_l_dcblock_phasor.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_m_follow_reset_loadbang := descriptors
+ORACLE_C.pel_m_follow_reset_loadbang := follow_tilde_setup=src/audio/follow~.c
+pel_m_follow_reset_loadbang-libpd pel_m_follow_reset_loadbang-pdlang: golden/libpd-c/pel_m_follow_reset_loadbang.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_m_follow_reset_metro := descriptors
+ORACLE_C.pel_m_follow_reset_metro := follow_tilde_setup=src/audio/follow~.c
+pel_m_follow_reset_metro-libpd pel_m_follow_reset_metro-pdlang: golden/libpd-c/pel_m_follow_reset_metro.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_m_follow_times := descriptors
+ORACLE_C.pel_m_follow_times := follow_tilde_setup=src/audio/follow~.c
+pel_m_follow_times-libpd pel_m_follow_times-pdlang: golden/libpd-c/pel_m_follow_times.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_m_lastvalue_float := descriptors
+ORACLE_C.pel_m_lastvalue_float := lastvalue_tilde_setup=src/audio/lastvalue~.c
+pel_m_lastvalue_float-libpd pel_m_lastvalue_float-pdlang: golden/libpd-c/pel_m_lastvalue_float.out
 	exact $@ $^
 	trace $@ $^
 
