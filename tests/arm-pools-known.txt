@@ -20,6 +20,3 @@ object pool of xselect.mc~|4168|the state of its channels is in the object
 # that uses a few of the classes interns far fewer (each setup interns its class name and method selectors).
 symbols|349|the setups of all 173 classes and one instance of each intern 349 symbols; a patch of a few classes interns fewer
 symbol characters|2394|the characters of those 349 symbols
-# pm6~ (a six-operator phase-modulation synth) names 66 methods and has 9 signal lets: a device's tables hold 16 and 8.
-methods of one class|66|pm6~'s named methods (its operators' frequency, ratio and index messages)
-signals of one instance|9|pm6~'s signal lets

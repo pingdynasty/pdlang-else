@@ -9,10 +9,10 @@ function, role and outcome); this page is its summary, written by `python3 censu
 
 | Outcome | Classes |
 |---|---:|
-| described | 173 |
+| described | 172 |
 | lowered by pdlang | 1 |
 | refused | 210 |
-| not tried | 24 |
+| not tried | 25 |
 | all | 408 |
 
 By role: 388 box classes, 1 alias (a second name of a class), 19 internal classes (proxies and helper classes
@@ -22,7 +22,7 @@ with no box of their own).
 
 Each has its row in `manifest.txt` and its descriptor in `descriptors/`:
 
-`above~`, `add~`, `adsr~`, `allpass.rev~`, `asr~`, `atan2~`, `autofade.mc~`, `autofade2.mc~`, `autofade2~`, `autofade~`, `balance~`, `biquads~`, `bitnormal~`, `car2pol~`, `cartopol~`, `ceil~`, `cents2ratio~`, `chance~`, `changed2~`, `changed~`, `comb.filt~`, `comb.rev~`, `crackle~`, `crossover~`, `db2lin~`, `dbgain~`, `dcblock~`, `decay~`, `detect~`, `downsample~`, `drive~`, `dust2~`, `envgen~`, `fader~`, `fbdelay2~`, `fbdelay~`, `floor~`, `fm~`, `fold~`, `follow~`, `freq.shift~`, `function~`, `gate2imp~`, `gatedelay~`, `get~`, `giga.rev~`, `glide2~`, `glide~`, `gray~`, `group~`, `hip2~`, `impseq~`, `lag2~`, `lag~`, `lastvalue~`, `limit~`, `lin2db~`, `lop2~`, `lop3~`, `match~`, `median~`, `mov.avg~`, `mov.rms~`, `mtx.mc~`, `mtx~`, `pan4~`, `peak~`, `phaseseq~`, `pick~`, `pimpmul~`, `pink~`, `pm2~`, `pm4~`, `pm6~`, `pm~`, `pol2car~`, `poltocar~`, `power~`, `pulsecount~`, `pulsediv~`, `quantizer~`, `ramp~`, `range~`, `ratio2cents~`, `repeat~`, `rescale~`, `resonator2~`, `resonator~`, `rint~`, `rms~`, `rotate.mc~`, `schmitt~`, `select~`, `sequencer~`, `sh~`, `sig2float~`, `s2f~`, `sign~`, `sin~`, `slew2~`, `slew~`, `slice~`, `smooth2~`, `smooth~`, `status~`, `sum~`, `susloop~`, `svfilter2~`, `svfilter~`, `tanh~`, `timed.gate~`, `toggleff~`, `trig.delay~`, `trighold~`, `trunc~`, `unmerge~`, `velvet~`, `vu~`, `white~`, `wrap2~`, `xfade.mc~`, `xgate.mc~`, `xgate2~`, `xmod2~`, `xselect.mc~`, `xselect2.mc~`, `zerocross~`, `bicoeff2`, `break`, `car2pol`, `cartopol`, `ceil`, `cents2ratio`, `chance`, `delace`, `elapsed`, `factor`, `float2bits`, `floor`, `fold`, `gcd`, `hz2rad`, `limit`, `listspread`, `loop`, `noteinfo`, `order`, `panic`, `pol2car`, `poltocar`, `quantizer`, `rad2hz`, `rand.f`, `rand.hist`, `rand.i`, `rand.u`, `ratio2cents`, `rescale`, `rint`, `robin`, `routeall`, `router`, `separate`, `shift`, `sign`, `suspedal`, `symbol2any`, `tanh`, `tempo`, `trunc`, `unmerge`, `wrap2`, `trig.delay2~`
+`above~`, `add~`, `adsr~`, `allpass.rev~`, `asr~`, `atan2~`, `autofade.mc~`, `autofade2.mc~`, `autofade2~`, `autofade~`, `balance~`, `biquads~`, `bitnormal~`, `car2pol~`, `cartopol~`, `ceil~`, `cents2ratio~`, `chance~`, `changed2~`, `changed~`, `comb.filt~`, `comb.rev~`, `crackle~`, `crossover~`, `db2lin~`, `dbgain~`, `dcblock~`, `decay~`, `detect~`, `downsample~`, `drive~`, `dust2~`, `envgen~`, `fader~`, `fbdelay2~`, `fbdelay~`, `floor~`, `fm~`, `fold~`, `follow~`, `freq.shift~`, `function~`, `gate2imp~`, `gatedelay~`, `get~`, `giga.rev~`, `glide2~`, `glide~`, `gray~`, `group~`, `hip2~`, `impseq~`, `lag2~`, `lag~`, `lastvalue~`, `limit~`, `lin2db~`, `lop2~`, `lop3~`, `match~`, `median~`, `mov.avg~`, `mov.rms~`, `mtx.mc~`, `mtx~`, `pan4~`, `peak~`, `phaseseq~`, `pick~`, `pimpmul~`, `pink~`, `pm2~`, `pm4~`, `pm~`, `pol2car~`, `poltocar~`, `power~`, `pulsecount~`, `pulsediv~`, `quantizer~`, `ramp~`, `range~`, `ratio2cents~`, `repeat~`, `rescale~`, `resonator2~`, `resonator~`, `rint~`, `rms~`, `rotate.mc~`, `schmitt~`, `select~`, `sequencer~`, `sh~`, `sig2float~`, `s2f~`, `sign~`, `sin~`, `slew2~`, `slew~`, `slice~`, `smooth2~`, `smooth~`, `status~`, `sum~`, `susloop~`, `svfilter2~`, `svfilter~`, `tanh~`, `timed.gate~`, `toggleff~`, `trig.delay~`, `trighold~`, `trunc~`, `unmerge~`, `velvet~`, `vu~`, `white~`, `wrap2~`, `xfade.mc~`, `xgate.mc~`, `xgate2~`, `xmod2~`, `xselect.mc~`, `xselect2.mc~`, `zerocross~`, `bicoeff2`, `break`, `car2pol`, `cartopol`, `ceil`, `cents2ratio`, `chance`, `delace`, `elapsed`, `factor`, `float2bits`, `floor`, `fold`, `gcd`, `hz2rad`, `limit`, `listspread`, `loop`, `noteinfo`, `order`, `panic`, `pol2car`, `poltocar`, `quantizer`, `rad2hz`, `rand.f`, `rand.hist`, `rand.i`, `rand.u`, `ratio2cents`, `rescale`, `rint`, `robin`, `routeall`, `router`, `separate`, `shift`, `sign`, `suspedal`, `symbol2any`, `tanh`, `tempo`, `trunc`, `unmerge`, `wrap2`, `trig.delay2~`
 
 ## Refusals
 
@@ -79,6 +79,7 @@ Reading them:
 | an internal class (no box of its own) | 19 |
 | a sub-project (C++ or many files with their own libraries) | 4 |
 | a second name of del~, made by its setup | 1 |
+| described by the probe run, its manifest row not checked yet | 1 |
 
 ## The tests
 
@@ -86,7 +87,7 @@ Reading them:
 them the `else` family of pdlang's compliance suite (`tests/suite/`; README.md, "The tests"): each row's `-libpd` and
 `-pdlang` builds are judged exact, audio and trace, against vanilla Pd running the class's C.
 
-Of the 173 described classes, 128 have a row; the family has 133 rows (with `tests/lib`'s). The manifest's kind of a
+Of the 172 described classes, 128 have a row; the family has 133 rows (with `tests/lib`'s). The manifest's kind of a
 class whose row is in the family is the one pdlang derives from its descriptor: 90 `signal`, 5 `mixed`, 33 `control`; the class of a row held out
 and a class with no row are `described`.
 
@@ -112,6 +113,6 @@ The classes with no row (`scripts/gen_probes.py` `NO_ROW`), with pdlang's error 
 | `router` | a message into a C external other than a bang, a float, a list of floats or a message of one of its methods with float arguments (a symbol, `anything` or a run-time symbol: not lowered yet) is not lowered in libpd / pdlang mode (its only method is `anything`: a float reaches it as `anything`) |
 | `factor`, `float2bits`, `symbol2any` | a connection from an outlet of a C external that does not send a float is not lowered in libpd / pdlang mode (its only outlet sends `anything`) |
 | `listspread` | a connection from an outlet of a C external that does not send a float is not lowered in libpd / pdlang mode (its outlets send `anything`) |
-| `autofade.mc~`, `autofade2.mc~`, `autofade2~`, `autofade~`, `balance~`, `chance~`, `dust2~`, `envgen~`, `fader~`, `fbdelay2~`, `fbdelay~`, `fm~`, `function~`, `gray~`, `pan4~`, `pink~`, `pm2~`, `pm4~`, `pm6~`, `pm~`, `rotate.mc~`, `sin~`, `velvet~`, `white~`, `xfade.mc~`, `xgate.mc~`, `xgate2~`, `xselect.mc~`, `xselect2.mc~`, `chance`, `rand.f`, `rand.hist`, `rand.i`, `rand.u`, `tempo` | none: the class calls a helper of a shared source (random.c, buffer.c), which pdlang's suite does not link into a row's oracle or build yet |
+| `autofade.mc~`, `autofade2.mc~`, `autofade2~`, `autofade~`, `balance~`, `chance~`, `dust2~`, `envgen~`, `fader~`, `fbdelay2~`, `fbdelay~`, `fm~`, `function~`, `gray~`, `pan4~`, `pink~`, `pm2~`, `pm4~`, `pm~`, `rotate.mc~`, `sin~`, `velvet~`, `white~`, `xfade.mc~`, `xgate.mc~`, `xgate2~`, `xselect.mc~`, `xselect2.mc~`, `chance`, `rand.f`, `rand.hist`, `rand.i`, `rand.u`, `tempo` | none: the class calls a helper of a shared source (random.c, buffer.c), which pdlang's suite does not link into a row's oracle or build yet |
 
 Worker hours (wall time): 0.45 for the library's first part, 0.40 for the tests, 1.20 for pdlang's generic fixes and their rows, 0.50 for the shim's error prefix, separate's row and the method rows, 1.00 for the last-argument inlet scalar, the shim's allocator and further objects, and their 17 rows, 1.25 for pdlang's shared sources (a manifest's `shared` lines, followed per section by the generator), the shim's setup pool, its `time` that reads 0 and its 4 MiB heap and 1 MiB object pool, 38 classes described and 3 rows; 4.80 of the 10 the ELSE work has.

@@ -136,7 +136,7 @@ play.file~	Source/Audio/play.file~.c	setup_play0x2efile_tilde	class	refused	does
 pluck~	Source/Audio/pluck~.c	pluck_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 pm2~	Source/Audio/pm2~.c	pm2_tilde_setup	class	described	-
 pm4~	Source/Audio/pm4~.c	pm4_tilde_setup	class	described	-
-pm6~	Source/Audio/pm6~.c	pm6_tilde_setup	class	described	-
+pm6~	Source/Audio/pm6~.c	pm6_tilde_setup	class	not tried	described by the probe run, its manifest row not checked yet
 pm~	Source/Audio/pm~.c	pm_tilde_setup	class	described	-
 pol2car~	Source/Audio/pol2car~.c	pol2car_tilde_setup	class	described	-
 poltocar~	Source/Audio/pol2car~.c	poltocar_tilde_setup	class	described	-

@@ -151,7 +151,6 @@ src/audio/pan4~.c | Source/Audio/pan4~.c | ea4610c | 0f2ea42718688cec52b5cedfb3a
 src/audio/pink~.c | Source/Audio/pink~.c | ea4610c | 3153798737202adf90c50aeebe8c6d9ff90b9d74211724ba90324468c248e74e | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/pm2~.c | Source/Audio/pm2~.c | ea4610c | ed5f9041d48c22d7c99c0c294cf7b672d846cb70c210c6377f328dae10473cea | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/pm4~.c | Source/Audio/pm4~.c | ea4610c | 7eef886fca595a33f2b8217b2f29e0ba1312cee6c055f47a3faf1c5fd4b5f6db | WTFPL v2 (licenses/ELSE-LICENSE.txt)
-src/audio/pm6~.c | Source/Audio/pm6~.c | ea4610c | 78ff931149cc6c93ae40bc57c8c1712a9a4abc38392a0bcdade259e21db116bb | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/pm~.c | Source/Audio/pm~.c | ea4610c | 4dc57d27b6895df8a619a637106b042808be8e9e1bb6a0ca528658dfd4dc8a9d | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/rotate.mc~.c | Source/Audio/rotate.mc~.c | ea4610c | 2db2d27d39cac2a6762282afd5a36b33820ca06b2629c6d3fbd53752b5fd81fe | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/sin~.c | Source/Audio/sin~.c | ea4610c | 43d3530bf8f4d438993509458cc7d124d7ce4d290c1712f68ec4522740aeb795 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
