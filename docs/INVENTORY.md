@@ -87,14 +87,19 @@ Reading them:
 them the `else` family of pdlang's compliance suite (`tests/suite/`; README.md, "The tests"): each row's `-libpd` and
 `-pdlang` builds are judged exact, audio and trace, against vanilla Pd running the class's C.
 
-Of the 172 described classes, 128 have a row; the family has 133 rows (with `tests/lib`'s). The manifest's kind of a
-class whose row is in the family is the one pdlang derives from its descriptor: 90 `signal`, 5 `mixed`, 33 `control`; the class of a row held out
+Of the 172 described classes, 159 have a row; the family has 162 rows (with `tests/lib`'s). The manifest's kind of a
+class whose row is in the family is the one pdlang derives from its descriptor: 115 `signal`, 5 `mixed`, 37 `control`; the class of a row held out
 and a class with no row are `described`.
 
 The family's rows beside the classes' own are the method rows (`scripts/gen_probes.py` `METHOD_ROWS`), which drive
 a signal class's message inlets: `pel_m_follow_reset_loadbang`, `pel_m_follow_reset_metro`, `pel_m_follow_times`, `pel_m_lastvalue_float`.
 
-No row is held out of the family (`scripts/gen_suite.py` `HELD_OUT` is empty).
+Rows held out of the family (`scripts/gen_suite.py` `HELD_OUT`):
+
+| Row | Why |
+|---|---|
+| `pel_s_rotate_mc` | rotate.mc~'s perform routine clears its output before it reads its position input, so where the host's output buffer is the position's, the position reads 0: vanilla Pd's output is its input (a position of 0), pdlang's is not (from frame 1, max \|diff\| 0.414) |
+| `pel_s_xselect2_mc` | xselect2.mc~'s perform routine adds into its output without clearing it, so its result is what the host's output buffer held plus the selection: 1.0 in vanilla Pd, 2.0 in pdlang from frame 0 |
 
 Rows whose trace check leaves out a post (`TRACE_EXCEPT`, a `trace-except` line of `tests/suite/deviations.tsv`;
 their audio is exact):
@@ -107,12 +112,13 @@ The classes with no row (`scripts/gen_probes.py` `NO_ROW`), with pdlang's error 
 
 | Classes | pdlang's error |
 |---|---|
-| `adsr~`, `asr~`, `susloop~` | sends a message from its perform routine, which is not lowered |
+| `adsr~`, `asr~`, `susloop~`, `envgen~` | sends a message from its perform routine, which is not lowered |
 | `ramp~` | has a clock and a signal outlet, which is not lowered |
 | `robin` | a message into a C external other than a bang, a float, a list of floats or a message of one of its methods with float arguments (a symbol, `anything` or a run-time symbol: not lowered yet) is not lowered in libpd / pdlang mode (its only methods are `anything` and `set`: a float reaches it as `anything`) |
 | `router` | a message into a C external other than a bang, a float, a list of floats or a message of one of its methods with float arguments (a symbol, `anything` or a run-time symbol: not lowered yet) is not lowered in libpd / pdlang mode (its only method is `anything`: a float reaches it as `anything`) |
 | `factor`, `float2bits`, `symbol2any` | a connection from an outlet of a C external that does not send a float is not lowered in libpd / pdlang mode (its only outlet sends `anything`) |
 | `listspread` | a connection from an outlet of a C external that does not send a float is not lowered in libpd / pdlang mode (its outlets send `anything`) |
-| `autofade.mc~`, `autofade2.mc~`, `autofade2~`, `autofade~`, `balance~`, `chance~`, `dust2~`, `envgen~`, `fader~`, `fbdelay2~`, `fbdelay~`, `fm~`, `function~`, `gray~`, `pan4~`, `pink~`, `pm2~`, `pm4~`, `pm~`, `rotate.mc~`, `sin~`, `velvet~`, `white~`, `xfade.mc~`, `xgate.mc~`, `xgate2~`, `xselect.mc~`, `xselect2.mc~`, `chance`, `rand.f`, `rand.hist`, `rand.i`, `rand.u`, `tempo` | none: the class calls a helper of a shared source (random.c, buffer.c), which pdlang's suite does not link into a row's oracle or build yet |
+| `chance` | a connection from an outlet of a C external that does not send a float is not lowered in libpd / pdlang mode (its outlets send bangs) |
+| `tempo` | a connection from an outlet of a C external that does not send a float is not lowered in libpd / pdlang mode (its only outlet sends bangs) |
 
-Worker hours (wall time): 0.45 for the library's first part, 0.40 for the tests, 1.20 for pdlang's generic fixes and their rows, 0.50 for the shim's error prefix, separate's row and the method rows, 1.00 for the last-argument inlet scalar, the shim's allocator and further objects, and their 17 rows, 2.40 for pdlang's shared sources (a manifest's `shared` lines, followed per section by the generator), the shim's setup pool, its `time` that reads 0 and its 4 MiB heap and 1 MiB object pool, ext_pool_check's per-class known lines, 37 classes described and 3 rows; 5.95 of the 10 the ELSE work has.
+Worker hours (wall time): 0.45 for the library's first part, 0.40 for the tests, 1.20 for pdlang's generic fixes and their rows, 0.50 for the shim's error prefix, separate's row and the method rows, 1.00 for the last-argument inlet scalar, the shim's allocator and further objects, and their 17 rows, 2.40 for pdlang's shared sources (a manifest's `shared` lines, followed per section by the generator), the shim's setup pool, its `time` that reads 0 and its 4 MiB heap and 1 MiB object pool, ext_pool_check's per-class known lines, 37 classes described and 3 rows, 1.00 for the compliance suite's shared sources of a row's classes (`ORACLE_SHARED`) and the 29 rows of the classes that call them, a random one seeded by its `seed` method; 6.95 of the 10 the ELSE work has.

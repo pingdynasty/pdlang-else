@@ -316,13 +316,15 @@ def doc():
 # The worker hours (wall time) the ELSE work has taken, of the WORKER_BUDGET it has: the library's first part, its tests,
 # pdlang's generic fixes that lifted the held-out and row-less classes, the shim's error prefix with the method rows, and
 # the generator's last-argument inlet scalar with the shim's allocator and further objects, and the shared sources with
-# the shim's setup pool, `time` and larger default pools.
+# the shim's setup pool, `time` and larger default pools, and the suite's shared sources with the rows of their callers.
 WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang's generic fixes and their rows", 1.2),
                 ("the shim's error prefix, separate's row and the method rows", 0.5),
                 ("the last-argument inlet scalar, the shim's allocator and further objects, and their 17 rows", 1.0),
                 ("pdlang's shared sources (a manifest's `shared` lines, followed per section by the generator), the "
                  "shim's setup pool, its `time` that reads 0 and its 4 MiB heap and 1 MiB object pool, "
-                 "ext_pool_check's per-class known lines, 37 classes described and 3 rows", 2.4))
+                 "ext_pool_check's per-class known lines, 37 classes described and 3 rows", 2.4),
+                ("the compliance suite's shared sources of a row's classes (`ORACLE_SHARED`) and the 29 rows of the "
+                 "classes that call them, a random one seeded by its `seed` method", 1.0))
 WORKER_BUDGET = 10
 
 

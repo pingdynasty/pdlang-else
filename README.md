@@ -118,8 +118,14 @@ pdlang does not build: the inlets of another selector (`limit~`'s `amp` and `dur
 of the empty selector, ...: pdlang refuses a symbol into a C external, "a message into a C external
 other than a bang, a float, a list of floats or a message of one of its methods with float arguments (a symbol,
 `anything` or a run-time symbol: not lowered yet) is not lowered in libpd / pdlang mode") and the outlets that send
-`anything` (`delace`'s, `routeall`'s, `unmerge`'s). So `separate`'s row sends it floats only, which it answers with
-its `needs a symbol input` error and nothing from its outlet.
+`anything` or bangs (`delace`'s, `routeall`'s, `unmerge`'s; `rand.u`'s end-of-set bang). So `separate`'s row sends it
+floats only, which it answers with its `needs a symbol input` error and nothing from its outlet.
+
+A class that calls a helper of the manifest's `shared` sources (`src/shared/random.c`, `src/shared/buffer.c`) has its
+row's `ORACLE_SHARED` argument naming them (`scripts/gen_suite.py`), so pdlang's suite links them beside the class in
+the oracle and in pdlang's build. A class that seeds a generator through `get_seed` gets a loadbang'd `seed 1` into
+its left inlet: unseeded, it reads the wall clock (vanilla Pd's; the shim's reads 0), and pdlang refuses the
+`-seed 1` creation arguments (a symbol creation argument of a C external).
 
 ## The inventory
 

@@ -25,7 +25,7 @@ of them with an ordinary source:
   dac~.
 
 In a class's own row an inlet of another selector (`c:reset`, `c:qs`, ...) is left unconnected, and so is an outlet that sends
-`anything` (ANYTHING_OUT). `<name>` is the class name without `~`, a `.` written `_`. The classes of NO_ROW have no patch: pdlang does not build any patch of theirs (the reason is its
+`anything` or a bang (ANYTHING_OUT). A class that seeds a generator gets a loadbang'd `seed` message (SEED). `<name>` is the class name without `~`, a `.` written `_`. The classes of NO_ROW have no patch: pdlang does not build any patch of theirs (the reason is its
 error text), or the one it builds shows nothing of the class; docs/INVENTORY.md lists them.
 """
 import os
@@ -51,16 +51,31 @@ NO_ROW = {
     "float2bits": ANYTHING_OUT + " (its only outlet sends `anything`)",
     "symbol2any": ANYTHING_OUT + " (its only outlet sends `anything`)",
     "listspread": ANYTHING_OUT + " (its outlets send `anything`)",
+    "chance": ANYTHING_OUT + " (its outlets send bangs)",
+    "tempo": ANYTHING_OUT + " (its only outlet sends bangs)",
+    "envgen~": PERFORM_SENDS,
 }
-# The classes whose source calls a helper of a shared source (manifest.txt `shared`: random.c's seeding, buffer.c's
-# tables and interpolation): described, and built by `make lib`, but pdlang's suite links no shared source into a
-# row's oracle or build yet, so they have no row.
-SHARED_CALLERS = """autofade.mc~ autofade2.mc~ autofade2~ autofade~ balance~ chance~ dust2~ envgen~ fader~ fbdelay2~ fbdelay~
-fm~ function~ gray~ pan4~ pink~ pm2~ pm4~ pm~ rotate.mc~ sin~ velvet~ white~ xfade.mc~ xgate.mc~ xgate2~ xselect.mc~
-xselect2.mc~ chance rand.f rand.hist rand.i rand.u tempo""".split()
-NO_ROW.update((c, "none: the class calls a helper of a shared source (random.c, buffer.c), which pdlang's suite does "
-                  "not link into a row's oracle or build yet")
-              for c in SHARED_CALLERS)
+# A class whose source seeds its generator through random.c's `get_seed` reads the wall clock when it is given no seed
+# (`time(NULL)`: vanilla Pd's clock, pdlang's shim's that reads 0), so its row seeds it with SEED, by a loadbang'd
+# `seed SEED` message into its left inlet (the class's `seed` method). Not by the creation arguments `-seed SEED`
+# most such classes parse: pdlang refuses a C external's symbol creation argument ("a C external with a symbol
+# creation argument is not lowered in libpd / pdlang mode"), and chance's other creation arguments are its outlets'
+# weights (`-seed N` alone leaves it no outlet).
+SEED = 1
+
+
+def source(cls):
+    """The text of the class's source (manifest.txt's third column)."""
+    for line in open(os.path.join(HERE, "manifest.txt")):
+        f = [c.strip() for c in line.split("|")]
+        if len(f) > 2 and f[0] == cls and not line.lstrip().startswith("#"):
+            return open(os.path.join(HERE, f[2])).read()
+    raise KeyError(cls)
+
+
+def seeding(cls):
+    """-> the seed message into the class's left inlet, "" for a class that reads no seed."""
+    return f"seed {SEED}" if "get_seed(" in source(cls) else ""
 
 
 def manifest():
@@ -134,11 +149,21 @@ def floats_into(p, ins, obj, first):
 
 
 def outs_to_print(p, outs, obj):
-    """Each message outlet into a `print out<k>`, an `anything` one aside (ANYTHING_OUT)."""
+    """Each message outlet into a `print out<k>`, an `anything` or bang one aside (ANYTHING_OUT)."""
     for k, o in enumerate(outs):
-        if o not in ("s", "c:anything"):
+        if o not in ("s", "c:anything", "c:bang"):
             pr = p.box(f"print out{k}")
             p.wire(obj, k, pr, 0)
+
+
+def seed_message(p, cls, obj):
+    """A loadbang'd `seed SEED` message into the box's left inlet, for a class that takes its seed only so (seeding)."""
+    msg = seeding(cls)
+    if msg:
+        lb = p.box("loadbang")
+        m = p.box(msg, "msg")
+        p.wire(lb, 0, m, 0)
+        p.wire(m, 0, obj, 0)
 
 
 def signal_patch(cls):
@@ -146,6 +171,7 @@ def signal_patch(cls):
     p = Patch()
     srcs = [(i, p.box(f"osc~ {SIG_FREQS[i]}")) for i, k in enumerate(ins) if k == "s"]
     obj = p.box(cls)
+    seed_message(p, cls, obj)
     dac = p.box("dac~")
     for i, s in srcs:
         p.wire(s, 0, obj, i)
@@ -170,6 +196,7 @@ def control_patch(cls):
         p.wire(a, 0, b, 0)
     p.wire(inc, 0, f, 1)
     obj = p.box(cls)
+    seed_message(p, cls, obj)
     p.wire(div if takes_float(cls) else met, 0, obj, 0)
     floats_into(p, ins, obj, 1)
     outs_to_print(p, outs, obj)
