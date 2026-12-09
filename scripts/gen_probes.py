@@ -31,7 +31,6 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIG_FREQS = (220, 3, 0.5, 7, 110, 2, 13)
 CTL_VALUE = "0.5"
 PERFORM_SENDS = "sends a message from its perform routine, which is not lowered"
-EMPTY_LET = "descriptor of <class>: key `inlets`: malformed let `c:` (expected `s`, `c` or `c:<selector>`)"
 ANYTHING_IN = ("a message into a C external other than a bang, a float, a list of floats or a message of one of its "
                "methods with float arguments (a symbol, `anything` or a run-time symbol: not lowered yet) is not lowered "
                "in libpd / pdlang mode")
@@ -42,9 +41,6 @@ NO_ROW = {
     "asr~": PERFORM_SENDS,
     "susloop~": PERFORM_SENDS,
     "ramp~": "has a clock and a signal outlet, which is not lowered",
-    "s2f~": EMPTY_LET,
-    "sig2float~": EMPTY_LET,
-    "separate": EMPTY_LET,
     "robin": ANYTHING_IN + " (its only methods are `anything` and `set`: a float reaches it as `anything`)",
     "router": ANYTHING_IN + " (its only method is `anything`: a float reaches it as `anything`)",
     "factor": ANYTHING_OUT + " (its only outlet sends `anything`)",

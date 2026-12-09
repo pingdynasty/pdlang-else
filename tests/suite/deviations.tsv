@@ -1,1 +1,3 @@
 # The deviations of the else family (pdlang's tests/deviations.tsv has the format), written by scripts/gen_suite.py: the `_refused_` rows and TRACE_EXCEPT's; every other check is exact.
+pel_s_trig_delay2-libpd	trace-except	Pd posts trig.delay2~'s creation-time `error: [trig.delay2]: is deprecated, use just [trig.delay~] now`; pdlang's build of the class posts nothing (the same audio)	scripts/gen_suite.py TRACE_EXCEPT
+pel_s_trig_delay2-pdlang	trace-except	Pd posts trig.delay2~'s creation-time `error: [trig.delay2]: is deprecated, use just [trig.delay~] now`; pdlang's build of the class posts nothing (the same audio)	scripts/gen_suite.py TRACE_EXCEPT
