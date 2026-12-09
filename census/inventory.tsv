@@ -149,8 +149,8 @@ quad~	Source/Audio/quad~.c	quad_tilde_setup	class	refused	does not compile: magi
 quantizer~	Source/Audio/quantizer~.c	quantizer_tilde_setup	class	described	-
 rampnoise~	Source/Audio/rampnoise~.c	rampnoise_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 ramp~	Source/Audio/ramp~.c	ramp_tilde_setup	class	described	-
-rand.f~	Source/Audio/rand.f~.c	setup_rand0x2ef_tilde	class	refused	signal inlet 1 gets a scalar that is neither a creation argument nor a constant (no arguments 0.0, [3.5, 7.25, 11.75, 13.5, 17.25] 3.0, [5.75, 9.5, 2.25, 4.5, 6.75] 5.0)
-rand.i~	Source/Audio/rand.i~.c	setup_rand0x2ei_tilde	class	refused	signal inlet 1 gets a scalar that is neither a creation argument nor a constant (no arguments 0.0, [3.5, 7.25, 11.75, 13.5, 17.25] 3.0, [5.75, 9.5, 2.25, 4.5, 6.75] 5.0)
+rand.f~	Source/Audio/rand.f~.c	setup_rand0x2ef_tilde	class	described	-
+rand.i~	Source/Audio/rand.i~.c	setup_rand0x2ei_tilde	class	described	-
 randpulse2~	Source/Audio/randpulse2~.c	randpulse2_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 randpulse~	Source/Audio/randpulse~.c	randpulse_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 range~	Source/Audio/range~.c	range_tilde_setup	class	described	-
@@ -163,7 +163,7 @@ resonator~	Source/Audio/resonator~.c	resonator_tilde_setup	class	described	-
 rint~	Source/Audio/rint~.c	rint_tilde_setup	class	described	-
 rms~	Source/Audio/rms~.c	rms_tilde_setup	class	described	-
 rotate.mc~	Source/Audio/rotate.mc~.c	setup_rotate0x2emc_tilde	class	described	-
-rotate~	Source/Audio/rotate~.c	rotate_tilde_setup	class	refused	signal inlet 2 gets a scalar that is neither a creation argument nor a constant (no arguments 0.0, [3.5, 7.25, 11.75, 13.5, 17.25] None, [5.75, 9.5, 2.25, 4.5, 6.75] None)
+rotate~	Source/Audio/rotate~.c	rotate_tilde_setup	class	described	-
 saw2~	Source/Audio/saw2~.c	saw2_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 saw~	Source/Audio/saw~.c	saw_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 schmitt~	Source/Audio/schmitt~.c	schmitt_tilde_setup	class	described	-
@@ -184,7 +184,7 @@ slice~	Source/Audio/slice~.c	slice_tilde_setup	class	described	-
 smooth2~	Source/Audio/smooth2~.c	smooth2_tilde_setup	class	described	-
 smooth~	Source/Audio/smooth~.c	smooth_tilde_setup	class	described	-
 spread.mc~	Source/Audio/spread.mc~.c	setup_spread0x2emc_tilde	class	refused	dsp method failed
-spread~	Source/Audio/spread~.c	spread_tilde_setup	class	refused	signal inlet 2 gets a scalar that is neither a creation argument nor a constant (no arguments 1.0, [3.5, 7.25, 11.75, 13.5, 17.25] None, [5.75, 9.5, 2.25, 4.5, 6.75] None)
+spread~	Source/Audio/spread~.c	spread_tilde_setup	class	described	-
 square~	Source/Audio/square~.c	square_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 sr~	Source/Audio/sr~.c	sr_tilde_setup	class	refused	does not compile: sr~.c:4:10: fatal error: g_canvas.h: No such file or directory
 standard~	Source/Audio/standard~.c	standard_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
@@ -218,7 +218,7 @@ width~	Source/Audio/width~.c	width_tilde_setup	class	refused	does not compile: m
 wrap2~	Source/Audio/wrap2~.c	wrap2_tilde_setup	class	described	-
 wt2d~	Source/Audio/wt2d~.c	wt2d_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 xfade.mc~	Source/Audio/xfade.mc~.c	setup_xfade0x2emc_tilde	class	described	-
-xfade~	Source/Audio/xfade~.c	xfade_tilde_setup	class	refused	signal inlet 2 gets a scalar that is neither a creation argument nor a constant (no arguments 0.0, [3.5, 7.25, 11.75, 13.5, 17.25] None, [5.75, 9.5, 2.25, 4.5, 6.75] None)
+xfade~	Source/Audio/xfade~.c	xfade_tilde_setup	class	described	-
 xgate.mc~	Source/Audio/xgate.mc~.c	setup_xgate0x2emc_tilde	class	described	-
 xgate2.mc~	Source/Audio/xgate2.mc~.c	setup_xgate20x2emc_tilde	class	refused	dsp method failed
 xgate2~	Source/Audio/xgate2~.c	xgate2_tilde_setup	class	described	-
@@ -227,7 +227,7 @@ xmod2~	Source/Audio/xmod2~.c	xmod2_tilde_setup	class	described	-
 xmod~	Source/Audio/xmod~.c	xmod_tilde_setup	class	refused	crashed under the shim (exit -11)
 xselect.mc~	Source/Audio/xselect.mc~.c	setup_xselect0x2emc_tilde	class	described	-
 xselect2.mc~	Source/Audio/xselect2.mc~.c	setup_xselect20x2emc_tilde	class	described	-
-xselect2~	Source/Audio/xselect2~.c	xselect2_tilde_setup	class	refused	signal inlet 3 gets a scalar that is neither a creation argument nor a constant (no arguments 1.0, [3.5, 7.25, 11.75, 13.5, 17.25] None, [5.75, 9.5, 2.25, 4.5, 6.75] None)
+xselect2~	Source/Audio/xselect2~.c	xselect2_tilde_setup	class	described	-
 xselect~	Source/Audio/xselect~.c	xselect_tilde_setup	class	refused	a list outlet on a class whose lets the `sends` measurement does not cover
 zerocross~	Source/Audio/zerocross~.c	zerocross_tilde_setup	class	described	-
 args	Source/Control/args.c	args_setup	class	refused	does not compile: args.c:5:10: fatal error: g_canvas.h: No such file or directory

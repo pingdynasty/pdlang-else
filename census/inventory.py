@@ -316,7 +316,8 @@ def doc():
 # The worker hours (wall time) the ELSE work has taken, of the WORKER_BUDGET it has: the library's first part, its tests,
 # pdlang's generic fixes that lifted the held-out and row-less classes, the shim's error prefix with the method rows, and
 # the generator's last-argument inlet scalar with the shim's allocator and further objects, and the shared sources with
-# the shim's setup pool, `time` and larger default pools, and the suite's shared sources with the rows of their callers.
+# the shim's setup pool, `time` and larger default pools, the suite's shared sources with the rows of their callers, and
+# the constructor's own inlet scalars with the classes they admit.
 WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang's generic fixes and their rows", 1.2),
                 ("the shim's error prefix, separate's row and the method rows", 0.5),
                 ("the last-argument inlet scalar, the shim's allocator and further objects, and their 17 rows", 1.0),
@@ -325,7 +326,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "ext_pool_check's per-class known lines, 37 classes described and 3 rows", 2.4),
                 ("the compliance suite's shared sources of a row's classes (`ORACLE_SHARED`) and the 29 rows of the "
                  "classes that call them, a random one seeded by its `seed` method, and a tests/lib row linking them",
-                 0.75))
+                 0.75),
+                ("pdlang's inlet scalar the constructor alone knows (`<inlet>=ctor`, filled by the shim) and the 6 "
+                 "classes it describes, with their 12 rows", 1.0))
 WORKER_BUDGET = 10
 
 
@@ -365,6 +368,11 @@ def tests_section():
     w("")
     w("The family's rows beside the classes' own are the method rows (`scripts/gen_probes.py` `METHOD_ROWS`), which drive")
     w("a signal class's message inlets: %s." % ", ".join("`%s`" % r for r in gen_probes.METHOD_ROWS))
+    w("")
+    w("The ctor rows (`scripts/gen_probes.py` `CTOR_ROWS`) give a class whose descriptor records an inlet's scalar as the")
+    w("constructor's own (`<inlet>=ctor`: a value the generator cannot compute from the creation arguments, which pdlang's")
+    w("shim supplies to the inlet when nothing reaches it) creation arguments that set it, and leave that inlet unconnected: %s."
+      % ", ".join("`%s` (`%s`)" % (r, b) for r, b in gen_probes.CTOR_ROWS.items()))
     w("")
     if gen_suite.HELD_OUT:
         w("Rows held out of the family (`scripts/gen_suite.py` `HELD_OUT`):")
