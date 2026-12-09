@@ -196,10 +196,10 @@ rotate~              | rotate_tilde_setup             | src/audio/rotate~.c     
 spread~              | spread_tilde_setup             | src/audio/spread~.c                | Source/Audio/spread~.c                 | WTFPL | signal    | 0 | -
 xfade~               | xfade_tilde_setup              | src/audio/xfade~.c                 | Source/Audio/xfade~.c                  | WTFPL | signal    | 0 | -
 xselect2~            | xselect2_tilde_setup           | src/audio/xselect2~.c              | Source/Audio/xselect2~.c               | WTFPL | signal    | 0 | -
-chance               | chance_setup                   | src/control/chance.c               | Source/Control/chance.c                | WTFPL | described | 0 | -
+chance               | chance_setup                   | src/control/chance.c               | Source/Control/chance.c                | WTFPL | control   | 0 | -
 rand.f               | setup_rand0x2ef                | src/control/rand.f.c               | Source/Control/rand.f.c                | WTFPL | control   | 0 | -
 rand.hist            | setup_rand0x2ehist             | src/control/rand.hist.c            | Source/Control/rand.hist.c             | WTFPL | control   | 4096 | -
 rand.i               | setup_rand0x2ei                | src/control/rand.i.c               | Source/Control/rand.i.c                | WTFPL | control   | 0 | -
 rand.u               | setup_rand0x2eu                | src/control/rand.u.c               | Source/Control/rand.u.c                | WTFPL | control   | 4096 | -
-tempo                | tempo_setup                    | src/control/tempo.c                | Source/Control/tempo.c                 | WTFPL | described | 0 | -
+tempo                | tempo_setup                    | src/control/tempo.c                | Source/Control/tempo.c                 | WTFPL | control   | 0 | -
 

@@ -43,6 +43,13 @@ pel_c_cents2ratio-libpd pel_c_cents2ratio-pdlang: golden/libpd-c/pel_c_cents2rat
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_c_chance := descriptors
+ORACLE_C.pel_c_chance := chance_setup=src/control/chance.c
+ORACLE_SHARED.pel_c_chance := src/shared/random.c
+pel_c_chance-libpd pel_c_chance-pdlang: golden/libpd-c/pel_c_chance.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_c_delace := descriptors
 ORACLE_C.pel_c_delace := delace_setup=src/control/delace.c
 pel_c_delace-libpd pel_c_delace-pdlang: golden/libpd-c/pel_c_delace.out
@@ -212,6 +219,13 @@ pel_c_suspedal-libpd pel_c_suspedal-pdlang: golden/libpd-c/pel_c_suspedal.out
 EXT_PATH.pel_c_tanh := descriptors
 ORACLE_C.pel_c_tanh := tanh_setup=src/control/tanh.c
 pel_c_tanh-libpd pel_c_tanh-pdlang: golden/libpd-c/pel_c_tanh.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_c_tempo := descriptors
+ORACLE_C.pel_c_tempo := tempo_setup=src/control/tempo.c
+ORACLE_SHARED.pel_c_tempo := src/shared/random.c
+pel_c_tempo-libpd pel_c_tempo-pdlang: golden/libpd-c/pel_c_tempo.out
 	exact $@ $^
 	trace $@ $^
 
