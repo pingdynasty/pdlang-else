@@ -348,7 +348,7 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "tempo it lets through and rand.u's and rand.hist's bang outlets printed", 0.5),
                 ("rand.hist's row (a histogram set at load and drawn by bangs, both outlets printed), the result "
                  "written for the operator, and pm6~ left out: its 9 signal lets are past the arm shim's 8 and "
-                 "else-ext measures every manifest class on arm", 0.7))
+                 "else-ext measures every manifest class on arm", 0.35))
 WORKER_BUDGET = 10
 
 
