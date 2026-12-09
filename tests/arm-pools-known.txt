@@ -6,9 +6,16 @@
 # to 192 B. noteinfo (3688 B: its 128 voices and their indices are arrays of the object), biquads~ (2112 B) and panic (2104 B) are
 # larger, so an arm patch holds at most 1 noteinfo or 2 biquads~ / panic boxes; the shim refuses the instance past the pool
 # ("call abandoned") rather than overrun it. Raising the arm pool to 32 x 3696 B does not fit the shim's state limit.
-# The reverbs and multichannel classes keep their state in the object: comb.filt~ is 705,752 B, pink~ 163,936 B, xgate2~ and
-# the .mc~ classes tens of KB; none fits a device's object pool, and their heaps (comb.filt~'s 1,473,648 B) not its heap.
-object pool|22584320|32 x comb.filt~ (705,752 B: its delay lines are arrays of the object); noteinfo (3688 B), biquads~ (2112 B) and panic (2104 B) also outgrow the 192 B a 32-box patch leaves each box
+object pool|118272|32 x noteinfo (3688 B); biquads~ (2112 B) and panic (2104 B) also outgrow the 192 B a 32-box patch leaves each box
+# The classes that keep their state for many channels or a long delay line in the object outgrow a device's whole object
+# pool (6144 B) with one box; each is measured apart from the pool's line above.
+object pool of comb.filt~|705752|its delay lines are arrays of the object
+object pool of fbdelay2~|384136|its delay lines are arrays of the object
+object pool of pink~|163936|the state of its 64 channels is in the object
+object pool of function~|131184|its breakpoint arrays are in the object
+object pool of envgen~|24872|its breakpoint arrays are in the object
+object pool of xgate.mc~|4192|the state of its channels is in the object
+object pool of xselect.mc~|4168|the state of its channels is in the object
 # The symbol pools are measured with every one of the 173 classes set up and one instance of each, in one patch: a patch
 # that uses a few of the classes interns far fewer (each setup interns its class name and method selectors).
 symbols|349|the setups of all 173 classes and one instance of each intern 349 symbols; a patch of a few classes interns fewer
