@@ -13,14 +13,18 @@ of them with an ordinary source:
 - a class with a signal let (tests/signal/pel_s_<name>.pd): an `osc~` into each signal inlet (frequencies SIG_FREQS
   in inlet order), each signal outlet into the dac~ (outlet k into its inlet k mod 2), each message outlet into a
   `print out<k>`; with no signal outlet the first source also goes to the dac~, so the row is audible. Its message
-  inlets stay unconnected: pdlang refuses a message into the passive float inlet of a class with a signal let
-  (lastvalue~, follow~: "a message edge into a signal-only object is not supported");
+  inlets stay unconnected (the method rows below drive those of follow~ and lastvalue~);
 - a class with no signal let (tests/pd/pel_c_<name>/<name>.pd): a counter that a metro steps every 25 ms from a
   loadbang (-1, -2/3, ..., 1, then again) into inlet 0 (the metro's bangs, for a class no float reaches: one with
   no `float`, `list` or `anything` method, as elapsed), a loadbang'd float (CTL_VALUE) into each other `c:float`
   inlet, each outlet into a `print out<k>`, and an `osc~ 440` into the dac~.
 
-An inlet of another selector (`c:reset`, `c:qs`, ...) is left unconnected, and so is an outlet that sends
+- the method rows (tests/pd/pel_m_<row>/pel_m_<row>.pd, METHOD_ROWS): a signal class's message inlets driven, a
+  method message (follow~'s `reset`) from a loadbang'd message box or from the metro, and the metro's counter into the
+  `c:float` inlets (follow~'s attack and release times, lastvalue~'s last value), the class's signal outlet into the
+  dac~.
+
+In a class's own row an inlet of another selector (`c:reset`, `c:qs`, ...) is left unconnected, and so is an outlet that sends
 `anything` (ANYTHING_OUT). `<name>` is the class name without `~`, a `.` written `_`. The classes of NO_ROW have no patch: pdlang does not build any patch of theirs (the reason is its
 error text), or the one it builds shows nothing of the class; docs/INVENTORY.md lists them.
 """
@@ -162,6 +166,67 @@ def control_patch(cls):
     return p.text()
 
 
+def method_row(box, freq, drive):
+    """`osc~ <freq>` -> [box] -> dac~, and `drive(p, obj)` wiring the box's message inlets."""
+    p = Patch()
+    osc = p.box(f"osc~ {freq}")
+    obj = p.box(box)
+    dac = p.box("dac~")
+    p.wire(osc, 0, obj, 0)
+    p.wire(obj, 0, dac, 0)
+    drive(p, obj)
+    return p.text()
+
+
+def metro(p):
+    """loadbang -> del 6 -> metro 25, as a class row's: the metro's outlet."""
+    lb, dl, met = (p.box(t) for t in ("loadbang", "del 6", "metro 25"))
+    p.wire(lb, 0, dl, 0)
+    p.wire(dl, 0, met, 0)
+    return met
+
+
+def counter(p):
+    """The metro stepping a counter 0, 1, ..., 6, then again: the counter's outlet."""
+    met = metro(p)
+    f, inc, mod = (p.box(t) for t in ("f", "+ 1", "mod 7"))
+    p.wire(met, 0, f, 0)
+    p.wire(f, 0, inc, 0)
+    p.wire(inc, 0, f, 1)
+    p.wire(f, 0, mod, 0)
+    return mod
+
+
+def message(p, src, text, obj, inlet):
+    """`src` -> the message box [text( -> obj's inlet."""
+    m = p.box(text, "msg")
+    p.wire(src, 0, m, 0)
+    p.wire(m, 0, obj, inlet)
+
+
+def scaled(p, src, op, obj, inlet):
+    """`src` -> [op] -> obj's inlet."""
+    s = p.box(op)
+    p.wire(src, 0, s, 0)
+    p.wire(s, 0, obj, inlet)
+
+
+def follow_times(p, obj):
+    """The counter times 20 into follow~'s attack time (ms), times 50 into its release time."""
+    c = counter(p)
+    scaled(p, c, "* 20", obj, 1)
+    scaled(p, c, "* 50", obj, 2)
+
+
+# METHOD_ROWS: row -> (box, its osc~'s frequency, the driver of its message inlets), a row of tests/pd each
+METHOD_ROWS = {
+    "pel_m_follow_reset_loadbang": ("follow~ 20 200", 3, lambda p, o: message(p, p.box("loadbang"), "reset", o, 0)),
+    "pel_m_follow_reset_metro": ("follow~ 20 200", 3, lambda p, o: message(p, metro(p), "reset", o, 0)),
+    "pel_m_follow_times": ("follow~", 3, lambda p, o: follow_times(p, o)),
+    "pel_m_lastvalue_float": ("lastvalue~", 220, lambda p, o: scaled(p, counter(p), "/ 7", o, 1)),
+}
+
+
 def main():
     args = sys.argv[1:]
     if len(args) == 2 and args[1] == "--kinds":
@@ -185,7 +250,13 @@ def main():
         with open(path, "w") as fh:
             fh.write(text)
         n += 1
-    print(f"gen_probes: {n} patches under {out}; {len(NO_ROW)} classes of NO_ROW without one")
+    for row, (box, freq, drive) in METHOD_ROWS.items():
+        path = os.path.join(out, "tests", "pd", row, row + ".pd")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as fh:
+            fh.write(method_row(box, freq, drive))
+    print(f"gen_probes: {n} patches under {out} and {len(METHOD_ROWS)} method rows; "
+          f"{len(NO_ROW)} classes of NO_ROW without one")
 
 
 if __name__ == "__main__":
