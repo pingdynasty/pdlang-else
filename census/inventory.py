@@ -328,7 +328,7 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "classes that call them, a random one seeded by its `seed` method, and a tests/lib row linking them",
                  0.75),
                 ("pdlang's inlet scalar the constructor alone knows (`<inlet>=ctor`, filled by the shim) and the 6 "
-                 "classes it describes, with their 12 rows", 1.0))
+                 "classes it describes, with their 12 rows", 0.7))
 WORKER_BUDGET = 10
 
 
