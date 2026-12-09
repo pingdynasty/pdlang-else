@@ -272,6 +272,20 @@ pel_m_lastvalue_float-libpd pel_m_lastvalue_float-pdlang: golden/libpd-c/pel_m_l
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_m_xfade_ctor_float := descriptors
+ORACLE_C.pel_m_xfade_ctor_float := xfade_tilde_setup=src/audio/xfade~.c
+ORACLE_SHARED.pel_m_xfade_ctor_float := src/shared/buffer.c
+pel_m_xfade_ctor_float-libpd pel_m_xfade_ctor_float-pdlang: golden/libpd-c/pel_m_xfade_ctor_float.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_m_xfade_ctor_metro := descriptors
+ORACLE_C.pel_m_xfade_ctor_metro := xfade_tilde_setup=src/audio/xfade~.c
+ORACLE_SHARED.pel_m_xfade_ctor_metro := src/shared/buffer.c
+pel_m_xfade_ctor_metro-libpd pel_m_xfade_ctor_metro-pdlang: golden/libpd-c/pel_m_xfade_ctor_metro.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_s_above := descriptors
 ORACLE_C.pel_s_above := above_tilde_setup=src/audio/above~.c
 pel_s_above-libpd pel_s_above-pdlang: golden/libpd-c/pel_s_above.out
@@ -477,6 +491,13 @@ EXT_PATH.pel_s_fbdelay2 := descriptors
 ORACLE_C.pel_s_fbdelay2 := fbdelay2_tilde_setup=src/audio/fbdelay2~.c
 ORACLE_SHARED.pel_s_fbdelay2 := src/shared/buffer.c
 pel_s_fbdelay2-libpd pel_s_fbdelay2-pdlang: golden/libpd-c/pel_s_fbdelay2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_filterdelay := descriptors
+ORACLE_C.pel_s_filterdelay := filterdelay_tilde_setup=src/audio/filterdelay~.c
+ORACLE_SHARED.pel_s_filterdelay := src/shared/buffer.c
+pel_s_filterdelay-libpd pel_s_filterdelay-pdlang: golden/libpd-c/pel_s_filterdelay.out
 	exact $@ $^
 	trace $@ $^
 

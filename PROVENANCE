@@ -19,6 +19,7 @@ src/audio/dbgain~.c | Source/Audio/dbgain~.c | ea4610c | 96d8739e378c32029c3b9e1
 src/audio/dcblock~.c | Source/Audio/dcblock~.c | ea4610c | 5e033ab298fc7daf37e53df5b72f6d6629fcaca8f65e0adfb5ebaeae2adf10e7 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/decay~.c | Source/Audio/decay~.c | ea4610c | 29bda51f14b2d0d67c59e597bed8028b72f9841dfa780ca6a8ef471ea4043fbc | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/downsample~.c | Source/Audio/downsample~.c | ea4610c | dea6eec8fe8faf4810cc8e6a1196e4e1615535f3b9cf6d2648bb030ba29353c3 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
+src/audio/filterdelay~.c | Source/Audio/filterdelay~.c | ea4610c | 4f85b1053c4f9c830be91216fb611cbbb722c822615b5a99c658fdea53eac68b | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/floor~.c | Source/Audio/floor~.c | ea4610c | 852cf35906df7175e23fc15b2b09778bbe83e20ad51569f60f6d7c6a7389d582 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/fold~.c | Source/Audio/fold~.c | ea4610c | 226623b1f0b4b736bb33282d5a0fea935f1f6fdeea3f5a628f749ae2595273cb | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/follow~.c | Source/Audio/follow~.c | ea4610c | d2855a3b1d815432896bd1d9270864d725e363f70bb4d5e588d05c1c9126383b | WTFPL v2 (licenses/ELSE-LICENSE.txt)

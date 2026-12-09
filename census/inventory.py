@@ -300,7 +300,19 @@ def doc():
     w("  `Source/Shared/random.c`'s `get_seed` reads the wall clock (`time`).")
     w("- `calls free`, `malloc`, `realloc`: memory outside Pd's `getbytes`, which the shim meters.")
     w("- The rest are the generator's own measurements: a crash or a failed constructor or `dsp` method under the shim with")
-    w("  no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain.")
+    w("  no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain. Four of them,")
+    w("  read in their sources:")
+    w("  - `fdn.rev~`'s constructor mallocs a buffer of 2^size floats, `-size 23` by default (32 MiB), past the shim's")
+    w("    8 MiB heap, and uses it unchecked; `-size 16` (256 KiB) would fit, but a symbol creation argument (`-size`) is")
+    w("    not lowered in libpd / pdlang mode.")
+    w("  - `xmod~`'s perform routine reads Source/Shared/buffer.c's sine table (`read_sintab`), which its setup never")
+    w("    makes (`init_sine_table`, which `fm~`, `pm~`, `rotate~` and others call in theirs): the table is NULL, and in")
+    w("    Pd too (ELSE's shared library holds one table) the class reads it only when another such class was set up")
+    w("    first, so its output depends on Pd's load order.")
+    w("  - `xgate~` and `xselect~` send their status list (2 floats, `outlet_list`) from their perform routine when a")
+    w("    channel's fade ends, which the generator's constant inputs never cause, so it cannot measure the list; and")
+    w("    pdlang lowers no message sent from a perform routine (`adsr~` and the other NO_ROW classes below), so a")
+    w("    descriptor would give no row either.")
     w("")
     w("## Not tried")
     w("")
@@ -317,7 +329,7 @@ def doc():
 # pdlang's generic fixes that lifted the held-out and row-less classes, the shim's error prefix with the method rows, and
 # the generator's last-argument inlet scalar with the shim's allocator and further objects, and the shared sources with
 # the shim's setup pool, `time` and larger default pools, the suite's shared sources with the rows of their callers, and
-# the constructor's own inlet scalars with the classes they admit.
+# the constructor's own inlet scalars with the classes they admit, and a float into such an inlet with the larger heap.
 WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang's generic fixes and their rows", 1.2),
                 ("the shim's error prefix, separate's row and the method rows", 0.5),
                 ("the last-argument inlet scalar, the shim's allocator and further objects, and their 17 rows", 1.0),
@@ -328,7 +340,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "classes that call them, a random one seeded by its `seed` method, and a tests/lib row linking them",
                  0.75),
                 ("pdlang's inlet scalar the constructor alone knows (`<inlet>=ctor`, filled by the shim) and the 6 "
-                 "classes it describes, with their 12 rows", 0.7))
+                 "classes it describes, with their 12 rows", 0.7),
+                ("a float into that inlet (the shim's write of its scalar) and its 2 rows, the shim's 8 MiB heap and "
+                 "filterdelay~ it describes, and the four classes that stay refused", 0.9))
 WORKER_BUDGET = 10
 
 

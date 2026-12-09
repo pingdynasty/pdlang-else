@@ -268,12 +268,25 @@ def follow_times(p, obj):
     scaled(p, c, "* 50", obj, 2)
 
 
+def ctor_floats(p, obj, inlet):
+    """A loadbang'd [0.8( into the box's inlet `inlet`, and [-0.5( 300 ms later from a `del`."""
+    lb = p.box("loadbang")
+    message(p, lb, "0.8", obj, inlet)
+    dl = p.box("del 300")
+    p.wire(lb, 0, dl, 0)
+    message(p, dl, "-0.5", obj, inlet)
+
+
 # METHOD_ROWS: row -> (box, its osc~'s frequency, the driver of its message inlets), a row of tests/pd each
 METHOD_ROWS = {
     "pel_m_follow_reset_loadbang": ("follow~ 20 200", 3, lambda p, o: message(p, p.box("loadbang"), "reset", o, 0)),
     "pel_m_follow_reset_metro": ("follow~ 20 200", 3, lambda p, o: message(p, metro(p), "reset", o, 0)),
     "pel_m_follow_times": ("follow~", 3, lambda p, o: follow_times(p, o)),
     "pel_m_lastvalue_float": ("lastvalue~", 220, lambda p, o: scaled(p, counter(p), "/ 7", o, 1)),
+    # floats into an inlet whose scalar only the constructor knows (`2=ctor`): xfade~'s mix, from a loadbang and a
+    # `del`, and from the metro's counter
+    "pel_m_xfade_ctor_float": ("xfade~ 1 0.3", 220, lambda p, o: ctor_floats(p, o, 2)),
+    "pel_m_xfade_ctor_metro": ("xfade~ 1 0.3", 220, lambda p, o: scaled(p, counter(p), "/ 7", o, 2)),
 }
 
 
