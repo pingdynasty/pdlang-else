@@ -7,11 +7,11 @@ allpass.filt~	Source/Audio/allpass.filt~.c	setup_allpass0x2efilt_tilde	class	ref
 allpass.rev~	Source/Audio/allpass.rev~.c	setup_allpass0x2erev_tilde	class	described	-
 asr~	Source/Audio/asr~.c	asr_tilde_setup	class	described	-
 atan2~	Source/Audio/atan2~.c	atan2_tilde_setup	class	described	-
-autofade.mc~	Source/Audio/autofade.mc~.c	setup_autofade0x2emc_tilde	class	refused	calls init_fade_tables
-autofade2.mc~	Source/Audio/autofade2.mc~.c	setup_autofade20x2emc_tilde	class	refused	calls init_fade_tables
-autofade2~	Source/Audio/autofade2~.c	autofade2_tilde_setup	class	refused	calls init_fade_tables
-autofade~	Source/Audio/autofade~.c	autofade_tilde_setup	class	refused	calls init_fade_tables
-balance~	Source/Audio/balance~.c	balance_tilde_setup	class	refused	calls init_sine_table
+autofade.mc~	Source/Audio/autofade.mc~.c	setup_autofade0x2emc_tilde	class	described	-
+autofade2.mc~	Source/Audio/autofade2.mc~.c	setup_autofade20x2emc_tilde	class	described	-
+autofade2~	Source/Audio/autofade2~.c	autofade2_tilde_setup	class	described	-
+autofade~	Source/Audio/autofade~.c	autofade_tilde_setup	class	described	-
+balance~	Source/Audio/balance~.c	balance_tilde_setup	class	described	-
 bandpass~	Source/Audio/bandpass~.c	bandpass_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 bandstop~	Source/Audio/bandstop~.c	bandstop_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 beat~	Source/Audio/beat~.c	beat_tilde_setup	class	refused	does not compile: beat~.c:4:10: fatal error: aubio/src/aubio.h: No such file or directory
@@ -30,12 +30,12 @@ car2pol~	Source/Audio/car2pol~.c	car2pol_tilde_setup	class	described	-
 cartopol~	Source/Audio/car2pol~.c	cartopol_tilde_setup	class	described	-
 ceil~	Source/Audio/ceil~.c	ceil_tilde_setup	class	described	-
 cents2ratio~	Source/Audio/cents2ratio~.c	cents2ratio_tilde_setup	class	described	-
-chance~	Source/Audio/chance~.c	chance_tilde_setup	class	refused	calls get_seed
+chance~	Source/Audio/chance~.c	chance_tilde_setup	class	described	-
 changed2~	Source/Audio/changed2~.c	changed2_tilde_setup	class	described	-
 changed~	Source/Audio/changed~.c	changed_tilde_setup	class	described	-
-comb.filt~	Source/Audio/comb.filt~.c	setup_comb0x2efilt_tilde	class	refused	constructor failed
-comb.rev~	Source/Audio/comb.rev~.c	setup_comb0x2erev_tilde	class	refused	constructor failed
-conv.filt~	Source/Audio/conv.filt~.c	setup_conv0x2efilt_tilde	class	refused	calls buffer_checkdsp
+comb.filt~	Source/Audio/comb.filt~.c	setup_comb0x2efilt_tilde	class	described	-
+comb.rev~	Source/Audio/comb.rev~.c	setup_comb0x2erev_tilde	class	described	-
+conv.filt~	Source/Audio/conv.filt~.c	setup_conv0x2efilt_tilde	class	refused	calls garray_class
 conv~	Source/Audio/conv~.c	conv_tilde_setup	class	refused	does not compile: conv~.c:9:10: fatal error: kiss_fft/kiss_fft.h: No such file or directory
 cosine~	Source/Audio/cosine~.c	cosine_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 crackle~	Source/Audio/crackle~.c	crackle_tilde_setup	class	described	-
@@ -51,36 +51,36 @@ delace~	Source/Audio/delace~.c	delace_tilde_setup	class	refused	dsp method faile
 detect~	Source/Audio/detect~.c	detect_tilde_setup	class	described	-
 downsample~	Source/Audio/downsample~.c	downsample_tilde_setup	class	described	-
 drive~	Source/Audio/drive~.c	drive_tilde_setup	class	described	-
-dust2~	Source/Audio/dust2~.c	dust2_tilde_setup	class	refused	calls get_seed
+dust2~	Source/Audio/dust2~.c	dust2_tilde_setup	class	described	-
 dust~	Source/Audio/dust~.c	dust_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
-envgen~	Source/Audio/envgen~.c	envgen_tilde_setup	class	refused	calls init_fade_tables
+envgen~	Source/Audio/envgen~.c	envgen_tilde_setup	class	described	-
 eq~	Source/Audio/eq~.c	eq_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
-fader~	Source/Audio/fader~.c	fader_tilde_setup	class	refused	calls init_fade_tables
-fbdelay2~	Source/Audio/fbdelay2~.c	fbdelay2_tilde_setup	class	refused	calls interp_spline
-fbdelay~	Source/Audio/fbdelay~.c	fbdelay_tilde_setup	class	refused	calls interp_spline
+fader~	Source/Audio/fader~.c	fader_tilde_setup	class	described	-
+fbdelay2~	Source/Audio/fbdelay2~.c	fbdelay2_tilde_setup	class	described	-
+fbdelay~	Source/Audio/fbdelay~.c	fbdelay_tilde_setup	class	described	-
 fbsine2~	Source/Audio/fbsine2~.c	fbsine2_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 fbsine~	Source/Audio/fbsine~.c	fbsine_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 fdn.rev~	Source/Audio/fdn.rev~.c	setup_fdn0x2erev_tilde	class	refused	constructor failed
 ffdelay~	Source/Audio/ffdelay~.c	ffdelay_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
-filterdelay~	Source/Audio/filterdelay~.c	filterdelay_tilde_setup	class	refused	calls interp_spline
+filterdelay~	Source/Audio/filterdelay~.c	filterdelay_tilde_setup	class	refused	constructor failed
 floor~	Source/Audio/floor~.c	floor_tilde_setup	class	described	-
-fm~	Source/Audio/fm~.c	fm_tilde_setup	class	refused	calls init_sine_table
+fm~	Source/Audio/fm~.c	fm_tilde_setup	class	described	-
 fold~	Source/Audio/fold~.c	fold_tilde_setup	class	described	-
 follow~	Source/Audio/follow~.c	follow_tilde_setup	class	described	-
 formant~	Source/Audio/formant~.c	formant_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 formlet~	Source/Audio/formlet~.c	formlet_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 freq.shift~	Source/Audio/freq.shift~.c	setup_freq0x2eshift_tilde	class	described	-
-function~	Source/Audio/function~.c	function_tilde_setup	class	refused	calls init_fade_tables
+function~	Source/Audio/function~.c	function_tilde_setup	class	described	-
 gate2imp~	Source/Audio/gate2imp~.c	gate2imp_tilde_setup	class	described	-
 gatedelay~	Source/Audio/gatedelay~.c	gatedelay_tilde_setup	class	described	-
 gaussian~	Source/Audio/gaussian~.c	gaussian_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 gbman~	Source/Audio/gbman~.c	gbman_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 gendyn~	Source/Audio/gendyn~.c	gendyn_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 get~	Source/Audio/get~.c	get_tilde_setup	class	described	-
-giga.rev~	Source/Audio/giga.rev~.c	setup_giga0x2erev_tilde	class	refused	constructor failed
+giga.rev~	Source/Audio/giga.rev~.c	setup_giga0x2erev_tilde	class	described	-
 glide2~	Source/Audio/glide2~.c	glide2_tilde_setup	class	described	-
 glide~	Source/Audio/glide~.c	glide_tilde_setup	class	described	-
-gray~	Source/Audio/gray~.c	gray_tilde_setup	class	refused	calls get_seed
+gray~	Source/Audio/gray~.c	gray_tilde_setup	class	described	-
 group~	Source/Audio/group~.c	group_tilde_setup	class	described	-
 henon~	Source/Audio/henon~.c	henon_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 highpass~	Source/Audio/highpass~.c	highpass_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
@@ -119,10 +119,10 @@ numbox~	Source/Audio/numbox~.c	numbox_tilde_setup	class	refused	does not compile
 nyquist~	Source/Audio/nyquist~.c	nyquist_tilde_setup	class	refused	does not compile: nyquist~.c:4:10: fatal error: g_canvas.h: No such file or directory
 op~	Source/Audio/op~.c	op_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 paf~	Source/Audio/paf~.c	paf_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
-pan.mc~	Source/Audio/pan.mc~.c	setup_pan0x2emc_tilde	class	refused	calls init_sine_table
+pan.mc~	Source/Audio/pan.mc~.c	setup_pan0x2emc_tilde	class	refused	dsp method failed
 pan.stereo~	Source/Audio/pan.stereo~.c	setup_pan0x2estereo_tilde	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 pan2~	Source/Audio/pan2~.c	pan2_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
-pan4~	Source/Audio/pan4~.c	pan4_tilde_setup	class	refused	calls init_sine_table
+pan4~	Source/Audio/pan4~.c	pan4_tilde_setup	class	described	-
 pan~	Source/Audio/pan~.c	pan_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 parabolic~	Source/Audio/parabolic~.c	parabolic_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 pdlink~	Source/Audio/pdlink~.c	pdlink_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
@@ -131,13 +131,13 @@ phaseseq~	Source/Audio/phaseseq~.c	phaseseq_tilde_setup	class	described	-
 pick~	Source/Audio/pick~.c	pick_tilde_setup	class	described	-
 pimpmul~	Source/Audio/pimpmul~.c	pimpmul_tilde_setup	class	described	-
 pimp~	Source/Audio/pimp~.c	pimp_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
-pink~	Source/Audio/pink~.c	pink_tilde_setup	class	refused	calls get_seed
+pink~	Source/Audio/pink~.c	pink_tilde_setup	class	described	-
 play.file~	Source/Audio/play.file~.c	setup_play0x2efile_tilde	class	refused	does not compile: play.file~.c:3:10: fatal error: libavcodec/avcodec.h: No such file or directory
 pluck~	Source/Audio/pluck~.c	pluck_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
-pm2~	Source/Audio/pm2~.c	pm2_tilde_setup	class	refused	calls init_sine_table
-pm4~	Source/Audio/pm4~.c	pm4_tilde_setup	class	refused	calls init_sine_table
-pm6~	Source/Audio/pm6~.c	pm6_tilde_setup	class	refused	calls init_sine_table
-pm~	Source/Audio/pm~.c	pm_tilde_setup	class	refused	calls init_sine_table
+pm2~	Source/Audio/pm2~.c	pm2_tilde_setup	class	described	-
+pm4~	Source/Audio/pm4~.c	pm4_tilde_setup	class	described	-
+pm6~	Source/Audio/pm6~.c	pm6_tilde_setup	class	described	-
+pm~	Source/Audio/pm~.c	pm_tilde_setup	class	described	-
 pol2car~	Source/Audio/pol2car~.c	pol2car_tilde_setup	class	described	-
 poltocar~	Source/Audio/pol2car~.c	poltocar_tilde_setup	class	described	-
 power~	Source/Audio/power~.c	power_tilde_setup	class	described	-
@@ -149,8 +149,8 @@ quad~	Source/Audio/quad~.c	quad_tilde_setup	class	refused	does not compile: magi
 quantizer~	Source/Audio/quantizer~.c	quantizer_tilde_setup	class	described	-
 rampnoise~	Source/Audio/rampnoise~.c	rampnoise_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 ramp~	Source/Audio/ramp~.c	ramp_tilde_setup	class	described	-
-rand.f~	Source/Audio/rand.f~.c	setup_rand0x2ef_tilde	class	refused	calls get_seed
-rand.i~	Source/Audio/rand.i~.c	setup_rand0x2ei_tilde	class	refused	calls get_seed
+rand.f~	Source/Audio/rand.f~.c	setup_rand0x2ef_tilde	class	refused	signal inlet 1 gets a scalar that is neither a creation argument nor a constant (no arguments 0.0, [3.5, 7.25, 11.75, 13.5, 17.25] 3.0, [5.75, 9.5, 2.25, 4.5, 6.75] 5.0)
+rand.i~	Source/Audio/rand.i~.c	setup_rand0x2ei_tilde	class	refused	signal inlet 1 gets a scalar that is neither a creation argument nor a constant (no arguments 0.0, [3.5, 7.25, 11.75, 13.5, 17.25] 3.0, [5.75, 9.5, 2.25, 4.5, 6.75] 5.0)
 randpulse2~	Source/Audio/randpulse2~.c	randpulse2_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 randpulse~	Source/Audio/randpulse~.c	randpulse_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 range~	Source/Audio/range~.c	range_tilde_setup	class	described	-
@@ -162,8 +162,8 @@ resonator2~	Source/Audio/resonator2~.c	resonator2_tilde_setup	class	described	-
 resonator~	Source/Audio/resonator~.c	resonator_tilde_setup	class	described	-
 rint~	Source/Audio/rint~.c	rint_tilde_setup	class	described	-
 rms~	Source/Audio/rms~.c	rms_tilde_setup	class	described	-
-rotate.mc~	Source/Audio/rotate.mc~.c	setup_rotate0x2emc_tilde	class	refused	calls init_sine_table
-rotate~	Source/Audio/rotate~.c	rotate_tilde_setup	class	refused	calls init_sine_table
+rotate.mc~	Source/Audio/rotate.mc~.c	setup_rotate0x2emc_tilde	class	described	-
+rotate~	Source/Audio/rotate~.c	rotate_tilde_setup	class	refused	signal inlet 2 gets a scalar that is neither a creation argument nor a constant (no arguments 0.0, [3.5, 7.25, 11.75, 13.5, 17.25] None, [5.75, 9.5, 2.25, 4.5, 6.75] None)
 saw2~	Source/Audio/saw2~.c	saw2_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 saw~	Source/Audio/saw~.c	saw_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 schmitt~	Source/Audio/schmitt~.c	schmitt_tilde_setup	class	described	-
@@ -171,20 +171,20 @@ scope~	Source/Audio/scope~.c	scope_tilde_setup	class	refused	does not compile: s
 _handle	Source/Audio/scope~.c	scope_tilde_setup	internal	not tried	an internal class (no box of its own)
 select~	Source/Audio/select~.c	select_tilde_setup	class	described	-
 sequencer~	Source/Audio/sequencer~.c	sequencer_tilde_setup	class	described	-
-shaper~	Source/Audio/shaper~.c	shaper_tilde_setup	class	refused	calls buffer_checkdsp
+shaper~	Source/Audio/shaper~.c	shaper_tilde_setup	class	refused	calls garray_class
 sh~	Source/Audio/sh~.c	sh_tilde_setup	class	described	-
 sig2float~	Source/Audio/sig2float~.c	sig2float_tilde_setup	class	described	-
 s2f~	Source/Audio/sig2float~.c	s2f_tilde_setup	class	described	-
 sign~	Source/Audio/sign~.c	sign_tilde_setup	class	described	-
 sine~	Source/Audio/sine~.c	sine_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
-sin~	Source/Audio/sin~.c	sin_tilde_setup	class	refused	calls init_sine_table
+sin~	Source/Audio/sin~.c	sin_tilde_setup	class	described	-
 slew2~	Source/Audio/slew2~.c	slew2_tilde_setup	class	described	-
 slew~	Source/Audio/slew~.c	slew_tilde_setup	class	described	-
 slice~	Source/Audio/slice~.c	slice_tilde_setup	class	described	-
 smooth2~	Source/Audio/smooth2~.c	smooth2_tilde_setup	class	described	-
 smooth~	Source/Audio/smooth~.c	smooth_tilde_setup	class	described	-
-spread.mc~	Source/Audio/spread.mc~.c	setup_spread0x2emc_tilde	class	refused	calls init_sine_table
-spread~	Source/Audio/spread~.c	spread_tilde_setup	class	refused	calls init_sine_table
+spread.mc~	Source/Audio/spread.mc~.c	setup_spread0x2emc_tilde	class	refused	dsp method failed
+spread~	Source/Audio/spread~.c	spread_tilde_setup	class	refused	signal inlet 2 gets a scalar that is neither a creation argument nor a constant (no arguments 1.0, [3.5, 7.25, 11.75, 13.5, 17.25] None, [5.75, 9.5, 2.25, 4.5, 6.75] None)
 square~	Source/Audio/square~.c	square_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 sr~	Source/Audio/sr~.c	sr_tilde_setup	class	refused	does not compile: sr~.c:4:10: fatal error: g_canvas.h: No such file or directory
 standard~	Source/Audio/standard~.c	standard_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
@@ -197,7 +197,7 @@ susloop~	Source/Audio/susloop~.c	susloop_tilde_setup	class	described	-
 svfilter2~	Source/Audio/svfilter2~.c	svfilter2_tilde_setup	class	described	-
 svfilter~	Source/Audio/svfilter~.c	svfilter_tilde_setup	class	described	-
 tabplayer~	Source/Audio/tabplayer~.c	tabplayer_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
-tabreader~	Source/Audio/tabreader~.c	tabreader_tilde_setup	class	refused	calls buffer_checkdsp
+tabreader~	Source/Audio/tabreader~.c	tabreader_tilde_setup	class	refused	calls garray_class
 tabwriter~	Source/Audio/tabwriter~.c	tabwriter_tilde_setup	class	refused	does not compile: tabwriter~.c:4:10: fatal error: m_imp.h: No such file or directory
 tanh~	Source/Audio/tanh~.c	tanh_tilde_setup	class	described	-
 tempo~	Source/Audio/tempo~.c	tempo_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
@@ -208,27 +208,27 @@ trighold~	Source/Audio/trighold~.c	trighold_tilde_setup	class	described	-
 tri~	Source/Audio/tri~.c	tri_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 trunc~	Source/Audio/trunc~.c	trunc_tilde_setup	class	described	-
 unmerge~	Source/Audio/unmerge~.c	unmerge_tilde_setup	class	described	-
-velvet~	Source/Audio/velvet~.c	velvet_tilde_setup	class	refused	calls get_seed
+velvet~	Source/Audio/velvet~.c	velvet_tilde_setup	class	described	-
 vosim~	Source/Audio/vosim~.c	vosim_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 vsaw~	Source/Audio/vsaw~.c	vsaw_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 vu~	Source/Audio/vu~.c	vu_tilde_setup	class	described	-
 wavetable~	Source/Audio/wavetable~.c	wavetable_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
-white~	Source/Audio/white~.c	white_tilde_setup	class	refused	calls get_seed
+white~	Source/Audio/white~.c	white_tilde_setup	class	described	-
 width~	Source/Audio/width~.c	width_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
 wrap2~	Source/Audio/wrap2~.c	wrap2_tilde_setup	class	described	-
 wt2d~	Source/Audio/wt2d~.c	wt2d_tilde_setup	class	refused	does not compile: magic.h:1:10: fatal error: m_imp.h: No such file or directory
-xfade.mc~	Source/Audio/xfade.mc~.c	setup_xfade0x2emc_tilde	class	refused	calls init_sine_table
-xfade~	Source/Audio/xfade~.c	xfade_tilde_setup	class	refused	calls init_sine_table
-xgate.mc~	Source/Audio/xgate.mc~.c	setup_xgate0x2emc_tilde	class	refused	calls init_sine_table
-xgate2.mc~	Source/Audio/xgate2.mc~.c	setup_xgate20x2emc_tilde	class	refused	calls init_sine_table
-xgate2~	Source/Audio/xgate2~.c	xgate2_tilde_setup	class	refused	calls init_sine_table
-xgate~	Source/Audio/xgate~.c	xgate_tilde_setup	class	refused	calls init_sine_table
+xfade.mc~	Source/Audio/xfade.mc~.c	setup_xfade0x2emc_tilde	class	described	-
+xfade~	Source/Audio/xfade~.c	xfade_tilde_setup	class	refused	signal inlet 2 gets a scalar that is neither a creation argument nor a constant (no arguments 0.0, [3.5, 7.25, 11.75, 13.5, 17.25] None, [5.75, 9.5, 2.25, 4.5, 6.75] None)
+xgate.mc~	Source/Audio/xgate.mc~.c	setup_xgate0x2emc_tilde	class	described	-
+xgate2.mc~	Source/Audio/xgate2.mc~.c	setup_xgate20x2emc_tilde	class	refused	dsp method failed
+xgate2~	Source/Audio/xgate2~.c	xgate2_tilde_setup	class	described	-
+xgate~	Source/Audio/xgate~.c	xgate_tilde_setup	class	refused	a list outlet on a class whose lets the `sends` measurement does not cover
 xmod2~	Source/Audio/xmod2~.c	xmod2_tilde_setup	class	described	-
-xmod~	Source/Audio/xmod~.c	xmod_tilde_setup	class	refused	calls read_sintab
-xselect.mc~	Source/Audio/xselect.mc~.c	setup_xselect0x2emc_tilde	class	refused	calls init_sine_table
-xselect2.mc~	Source/Audio/xselect2.mc~.c	setup_xselect20x2emc_tilde	class	refused	calls init_sine_table
-xselect2~	Source/Audio/xselect2~.c	xselect2_tilde_setup	class	refused	calls init_sine_table
-xselect~	Source/Audio/xselect~.c	xselect_tilde_setup	class	refused	calls init_sine_table
+xmod~	Source/Audio/xmod~.c	xmod_tilde_setup	class	refused	crashed under the shim (exit -11)
+xselect.mc~	Source/Audio/xselect.mc~.c	setup_xselect0x2emc_tilde	class	described	-
+xselect2.mc~	Source/Audio/xselect2.mc~.c	setup_xselect20x2emc_tilde	class	described	-
+xselect2~	Source/Audio/xselect2~.c	xselect2_tilde_setup	class	refused	signal inlet 3 gets a scalar that is neither a creation argument nor a constant (no arguments 1.0, [3.5, 7.25, 11.75, 13.5, 17.25] None, [5.75, 9.5, 2.25, 4.5, 6.75] None)
+xselect~	Source/Audio/xselect~.c	xselect_tilde_setup	class	refused	a list outlet on a class whose lets the `sends` measurement does not cover
 zerocross~	Source/Audio/zerocross~.c	zerocross_tilde_setup	class	described	-
 args	Source/Control/args.c	args_setup	class	refused	does not compile: args.c:5:10: fatal error: g_canvas.h: No such file or directory
 bend.in	Source/Control/bend.in.c	setup_bend0x2ein	class	refused	calls pd_bind
@@ -254,8 +254,8 @@ car2pol	Source/Control/car2pol.c	car2pol_setup	class	described	-
 cartopol	Source/Control/car2pol.c	cartopol_setup	class	described	-
 ceil	Source/Control/ceil.c	ceil_setup	class	described	-
 cents2ratio	Source/Control/cents2ratio.c	cents2ratio_setup	class	described	-
-chance	Source/Control/chance.c	chance_setup	class	refused	calls get_seed
-changed	Source/Control/changed.c	changed_setup	class	refused	constructor failed
+chance	Source/Control/chance.c	chance_setup	class	described	-
+changed	Source/Control/changed.c	changed_setup	class	refused	inlet_new to another object
 changed proxy	Source/Control/changed.c	changed_setup	internal	not tried	an internal class (no box of its own)
 click	Source/Control/click.c	click_setup	class	refused	does not compile: click.c:4:10: fatal error: g_canvas.h: No such file or directory
 closebang	Source/Control/closebang.c	closebang_setup	class	refused	does not compile: closebang.c:2:10: fatal error: g_canvas.h: No such file or directory
@@ -353,10 +353,10 @@ ptouch.in	Source/Control/ptouch.in.c	setup_ptouch0x2ein	class	refused	calls pd_b
 ptouch.out	Source/Control/ptouch.out.c	setup_ptouch0x2eout	class	refused	does not compile: ptouch.out.c:4:10: fatal error: s_stuff.h: No such file or directory
 quantizer	Source/Control/quantizer.c	quantizer_setup	class	described	-
 rad2hz	Source/Control/rad2hz.c	rad2hz_setup	class	described	-
-rand.f	Source/Control/rand.f.c	setup_rand0x2ef	class	refused	calls get_seed
-rand.hist	Source/Control/rand.hist.c	setup_rand0x2ehist	class	refused	calls get_seed
-rand.i	Source/Control/rand.i.c	setup_rand0x2ei	class	refused	calls get_seed
-rand.u	Source/Control/rand.u.c	setup_rand0x2eu	class	refused	calls get_seed
+rand.f	Source/Control/rand.f.c	setup_rand0x2ef	class	described	-
+rand.hist	Source/Control/rand.hist.c	setup_rand0x2ehist	class	described	-
+rand.i	Source/Control/rand.i.c	setup_rand0x2ei	class	described	-
+rand.u	Source/Control/rand.u.c	setup_rand0x2eu	class	described	-
 ratio2cents	Source/Control/ratio2cents.c	ratio2cents_setup	class	described	-
 _rec_track	Source/Control/rec.c	rec_setup	internal	not tried	an internal class (no box of its own)
 rec	Source/Control/rec.c	rec_setup	class	refused	calls __fprintf_chk
@@ -382,9 +382,9 @@ sort	Source/Control/sort.c	sort_setup	class	refused	outlet 0 is a list outlet wh
 spread	Source/Control/spread.c	spread_setup	class	refused	outlet 0 is a list outlet whose length is never sent, not one constant of 1..64 atoms
 suspedal	Source/Control/suspedal.c	suspedal_setup	class	described	-
 symbol2any	Source/Control/symbol2any.c	symbol2any_setup	class	described	-
-tabreader	Source/Control/tabreader.c	tabreader_setup	class	refused	calls buffer_free
+tabreader	Source/Control/tabreader.c	tabreader_setup	class	refused	calls garray_class
 tanh	Source/Control/tanh.c	tanh_setup	class	described	-
-tempo	Source/Control/tempo.c	tempo_setup	class	refused	calls get_seed
+tempo	Source/Control/tempo.c	tempo_setup	class	described	-
 touch.in	Source/Control/touch.in.c	setup_touch0x2ein	class	refused	calls pd_bind
 touch.out	Source/Control/touch.out.c	setup_touch0x2eout	class	refused	does not compile: touch.out.c:4:10: fatal error: s_stuff.h: No such file or directory
 trunc	Source/Control/trunc.c	trunc_setup	class	described	-

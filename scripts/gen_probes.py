@@ -52,6 +52,15 @@ NO_ROW = {
     "symbol2any": ANYTHING_OUT + " (its only outlet sends `anything`)",
     "listspread": ANYTHING_OUT + " (its outlets send `anything`)",
 }
+# The classes whose source calls a helper of a shared source (manifest.txt `shared`: random.c's seeding, buffer.c's
+# tables and interpolation): described, and built by `make lib`, but pdlang's suite links no shared source into a
+# row's oracle or build yet, so they have no row.
+SHARED_CALLERS = """autofade.mc~ autofade2.mc~ autofade2~ autofade~ balance~ chance~ dust2~ envgen~ fader~ fbdelay2~ fbdelay~
+fm~ function~ gray~ pan4~ pink~ pm2~ pm4~ pm6~ pm~ rotate.mc~ sin~ velvet~ white~ xfade.mc~ xgate.mc~ xgate2~ xselect.mc~
+xselect2.mc~ chance rand.f rand.hist rand.i rand.u tempo""".split()
+NO_ROW.update((c, "none: the class calls a helper of a shared source (random.c, buffer.c), which pdlang's suite does "
+                  "not link into a row's oracle or build yet")
+              for c in SHARED_CALLERS)
 
 
 def manifest():
