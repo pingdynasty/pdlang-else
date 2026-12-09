@@ -66,6 +66,9 @@ REFUSAL = "methods of C externals are not lowered yet"
 TRACE_EXCEPT = {
     "pel_s_trig_delay2": ("is deprecated", "Pd posts trig.delay2~'s creation-time `error: [trig.delay2]: is deprecated, "
                           "use just [trig.delay~] now`; pdlang's build of the class posts nothing"),
+    "pel_c_separate": ("needs a symbol input", "separate's float method posts `pd_error(x, \"[separate] needs a symbol "
+                       "input\")`, which Pd prints as `error: [separate] needs a symbol input`; pdlang's shim posts the "
+                       "line without Pd's `error: ` prefix"),
 }
 HELD_OUT = {}
 

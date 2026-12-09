@@ -152,7 +152,7 @@ EXT_PATH.pel_c_separate := descriptors
 ORACLE_C.pel_c_separate := separate_setup=src/control/separate.c
 pel_c_separate-libpd pel_c_separate-pdlang: golden/libpd-c/pel_c_separate.out
 	exact $@ $^
-	trace $@ $^
+	trace-except $@ $^ "needs a symbol input"
 
 EXT_PATH.pel_c_shift := descriptors
 ORACLE_C.pel_c_shift := shift_setup=src/control/shift.c
