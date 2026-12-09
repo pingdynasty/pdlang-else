@@ -1,0 +1,16 @@
+class              paf~
+setup              paf_tilde_setup
+library            else ea4610c  Source/Audio/paf~.c  sha256 0ce969c44d93b1f985aaa3a92402b38245d5d7310ed24138a50acf31603d2829  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s s s
+outlets            s
+methods            list signal dsp(!) phase(fF) cf(g) bw(g)
+size               248
+heap_ctor          const 12384
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      0=ctor 1=ctor 2=ctor

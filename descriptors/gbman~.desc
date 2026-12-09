@@ -1,0 +1,16 @@
+class              gbman~
+setup              gbman_tilde_setup
+library            else ea4610c  Source/Audio/gbman~.c  sha256 155c8717884fd8378a1c29ac98f79040e5228d8c5aba9fbc7b502b03089962b2  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s
+outlets            s
+methods            list signal dsp(!) set(g) coeffs(g)
+size               168
+heap_ctor          const 4192
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      0=ctor

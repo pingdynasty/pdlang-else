@@ -1,0 +1,16 @@
+class              bandstop~
+setup              bandstop_tilde_setup
+library            else ea4610c  Source/Audio/bandstop~.c  sha256 695ac6a43a8915c84708aa0fa52b734ff1fedbdbc95bccb2fb9cef2a1cb03361  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s s s
+outlets            s
+methods            dsp(!) signal clear() bypass(F) q() bw() freq(g) reson(g)
+size               304
+heap_ctor          const 8304
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      0=ctor 1=ctor 2=ctor

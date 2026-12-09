@@ -55,6 +55,7 @@ NO_ROW = {
     "symbol2any": ANYTHING_OUT + " (its only outlet sends `anything`)",
     "listspread": ANYTHING_OUT + " (its outlets send `anything`)",
     "envgen~": PERFORM_SENDS,
+    "ffdelay~": "has a clock and a signal outlet, which is not lowered",
 }
 # A class whose source seeds its generator through random.c's `get_seed` reads the wall clock when it is given no seed
 # (`time(NULL)`: vanilla Pd's clock, pdlang's shim's that reads 0), so its row seeds it with SEED, by a loadbang'd
@@ -298,6 +299,11 @@ METHOD_ROWS = {
     # `del`, and from the metro's counter
     "pel_m_xfade_ctor_float": ("xfade~ 1 0.3", 220, lambda p, o: ctor_floats(p, o, 2)),
     "pel_m_xfade_ctor_metro": ("xfade~ 1 0.3", 220, lambda p, o: scaled(p, counter(p), "/ 7", o, 2)),
+    # floats into the unconnected sync inlet of a class that asks for its connections: sine~ and saw~ (at 1 Hz, the
+    # `osc~ 0`'s constant 1) take each float as a phase and set the inlet's scalar back to NaN
+    "pel_m_sine_sync_float": ("sine~", 0, lambda p, o: ctor_floats(p, o, 1)),
+    "pel_m_sine_sync_metro": ("sine~", 0, lambda p, o: scaled(p, counter(p), "/ 7", o, 1)),
+    "pel_m_saw_sync_metro": ("saw~", 0, lambda p, o: scaled(p, counter(p), "/ 7", o, 1)),
 }
 
 
@@ -313,6 +319,14 @@ CTOR_ROWS = {
     "pel_s_spread_ctor": "spread~ 2 2 0.4",
     "pel_s_xfade_ctor": "xfade~ 1 0.3",
     "pel_s_xselect2_ctor": "xselect2~ 2 0.6",
+    # classes that ask for their connections (every signal inlet `ctor`): nothing connected, the oscillator runs at its
+    # creation frequency (and phase), as in Pd, where an unconnected main inlet reads the argument
+    "pel_s_sine_ctor": "sine~ 440 0.25",
+    "pel_s_saw_ctor": "saw~ 330",
+    "pel_s_tri_ctor": "tri~ 220",
+    "pel_s_square_ctor": "square~ 220",
+    "pel_s_pulse_ctor": "pulse~ 220",
+    "pel_s_impulse_ctor": "impulse~ 110",
 }
 
 

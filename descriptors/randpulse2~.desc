@@ -1,0 +1,16 @@
+class              randpulse2~
+setup              randpulse2_tilde_setup
+library            else ea4610c  Source/Audio/randpulse2~.c  sha256 e9fcab8400048ba2453b7057d4c95363bffb3d00cbebef9276fd0a716d4d6b83  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s
+outlets            s
+methods            list signal dsp(!) seed(g) ch(F) set(g) rand(F)
+size               176
+heap_ctor          const 4208
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      0=ctor

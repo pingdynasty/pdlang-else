@@ -1,0 +1,16 @@
+class              width~
+setup              width_tilde_setup
+library            else ea4610c  Source/Audio/width~.c  sha256 037b81814bb458e5eb12e4498028c87938cd82ed32bdb56dbb2be316060b2948  licence WTFPL
+pd                 0.56-5 f009fd8d  shim 1
+creation           A_GIMME
+inlets             s s s
+outlets            s s
+methods            signal dsp(!) width(g)
+size               120
+heap_ctor          const 4112
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      0=ctor 1=ctor 2=ctor
