@@ -321,8 +321,8 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("the shim's error prefix, separate's row and the method rows", 0.5),
                 ("the last-argument inlet scalar, the shim's allocator and further objects, and their 17 rows", 1.0),
                 ("pdlang's shared sources (a manifest's `shared` lines, followed per section by the generator), the "
-                 "shim's setup pool, its `time` that reads 0 and its 4 MiB heap and 1 MiB object pool, 38 classes "
-                 "described and 3 rows", 1.25))
+                 "shim's setup pool, its `time` that reads 0 and its 4 MiB heap and 1 MiB object pool, "
+                 "ext_pool_check's per-class known lines, 37 classes described and 3 rows", 2.4))
 WORKER_BUDGET = 10
 
 
