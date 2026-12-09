@@ -6,8 +6,13 @@
 # to 192 B. noteinfo (3688 B: its 128 voices and their indices are arrays of the object), biquads~ (2112 B) and panic (2104 B) are
 # larger, so an arm patch holds at most 1 noteinfo or 2 biquads~ / panic boxes; the shim refuses the instance past the pool
 # ("call abandoned") rather than overrun it. Raising the arm pool to 32 x 3696 B does not fit the shim's state limit.
-object pool|118272|32 x noteinfo (3688 B); biquads~ (2112 B) and panic (2104 B) also outgrow the 192 B a 32-box patch leaves each box
-# The symbol pools are measured with every one of the 135 classes set up and one instance of each, in one patch: a patch
+# The reverbs and multichannel classes keep their state in the object: comb.filt~ is 705,752 B, pink~ 163,936 B, xgate2~ and
+# the .mc~ classes tens of KB; none fits a device's object pool, and their heaps (comb.filt~'s 1,473,648 B) not its heap.
+object pool|22584320|32 x comb.filt~ (705,752 B: its delay lines are arrays of the object); noteinfo (3688 B), biquads~ (2112 B) and panic (2104 B) also outgrow the 192 B a 32-box patch leaves each box
+# The symbol pools are measured with every one of the 173 classes set up and one instance of each, in one patch: a patch
 # that uses a few of the classes interns far fewer (each setup interns its class name and method selectors).
-symbols|207|the setups of all 135 classes and one instance of each intern 207 symbols; a patch of a few classes interns fewer
-symbol characters|1496|the characters of those 207 symbols
+symbols|349|the setups of all 173 classes and one instance of each intern 349 symbols; a patch of a few classes interns fewer
+symbol characters|2394|the characters of those 349 symbols
+# pm6~ (a six-operator phase-modulation synth) names 66 methods and has 9 signal lets: a device's tables hold 16 and 8.
+methods of one class|66|pm6~'s named methods (its operators' frequency, ratio and index messages)
+signals of one instance|9|pm6~'s signal lets
