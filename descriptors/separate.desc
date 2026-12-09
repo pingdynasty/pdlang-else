@@ -3,9 +3,9 @@ setup              separate_setup
 library            else ea4610c  Source/Control/separate.c  sha256 270fb8b9087613ae121a91ff1286575aca99a5e1a53f08aaf8b113850174b9b6  licence WTFPL
 pd                 0.56-5 f009fd8d  shim 1
 creation           A_GIMME
-inlets             c c:
+inlets             c c:""
 outlets            c:list1
-methods            float symbol anything (s)
+methods            float symbol anything ""(s)
 size               80
 heap_ctor          const 256
 heap_msg           0
@@ -13,4 +13,4 @@ clocks             0
 alloc_in_perform   no
 emits_from_perform no
 variadic           none
-sends              float=none symbol=0:1 anything=0:1 =none
+sends              float=none symbol=0:1 anything=0:1 ""=none
