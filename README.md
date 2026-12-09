@@ -132,7 +132,8 @@ a message into the passive float inlet of a class with a signal let: "a message 
 supported"), the inlets of another selector (`limit~`'s `amp` and `dur`, `elapsed`'s `reset`, ...) and the outlets that
 send `anything` (`delace`'s, `routeall`'s, `unmerge`'s).
 
-The tests took 1.5 worker hours on top of the 0.45 the library's first part took (1.95 of the 10 the ELSE work has).
+The tests took 0.4 worker hours (wall time) on top of the 0.45 the library's first part took: 0.85 of the 10 the ELSE
+work has.
 
 ## The inventory
 
