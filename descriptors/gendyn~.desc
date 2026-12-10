@@ -1,0 +1,16 @@
+class              gendyn~
+setup              gendyn_tilde_setup
+library            else ea4610c  Source/Audio/gendyn~.c  sha256 a7cb7e7e4a900d3d4956e7548c435a845b6801c8fa1358c2666576ca96a7ebda  licence WTFPL
+pd                 0.56-5 f009fd8d  extrt 1
+creation           A_GIMME
+inlets             s
+outlets            s
+methods            list signal dsp(!) bw(f) cents(f) frange(ff) amp_step(f) freq_step(f) dist(ffff) n(f) set(g) interp(f) seed(g)
+size               272
+heap_ctor          const 4432
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      0=ctor

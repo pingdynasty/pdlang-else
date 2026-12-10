@@ -1,0 +1,16 @@
+class              bl.imp~
+setup              setup_bl0x2eimp_tilde
+library            else ea4610c  Source/Audio/bl.imp~.c  sha256 f1516e0685289bbbe7d2c238fdad7a84d08d51793ad931bf418b3abd2f8fada2  licence WTFPL
+pd                 0.56-5 f009fd8d  extrt 1
+creation           A_GIMME
+inlets             s
+outlets            s
+methods            list signal dsp(!) midi(F) set(g)
+size               144
+heap_ctor          const 21296
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      0=ctor
