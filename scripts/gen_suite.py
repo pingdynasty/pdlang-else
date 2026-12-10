@@ -67,9 +67,11 @@ OBJ = re.compile(r"^#X obj -?[0-9]+ -?[0-9]+ ([^ ;]+)", re.M)
 # the kinds of class pdlang lowers (manifest.txt: `described` classes are described only)
 LOWERED = ("signal", "mixed", "control")
 # The classes pdlang lowers itself, with no descriptor (no manifest row: their C does not build against pdlang's shim),
-# whose C the linked-C oracle runs: class -> (setup, source). pdlang's loader replaces an `args` box by vanilla boxes
-# (its crates/pdlang-front/src/pdtree/elseargs.rs); the golden is vanilla Pd running ELSE's args.c.
-LOWERED_BY_PDLANG = {"args": ("args_setup", "src/control/args.c")}
+# whose C the linked-C oracle runs: class -> (setup, source). pdlang's loader replaces an `args` or `default` box by
+# vanilla boxes (its crates/pdlang-front/src/pdtree/elseargs.rs, elsedefault.rs); the golden is vanilla Pd running
+# ELSE's args.c or default.c.
+LOWERED_BY_PDLANG = {"args": ("args_setup", "src/control/args.c"),
+                     "default": ("default_setup", "src/control/default.c")}
 # a `_refused_` patch's refusal: pdlang's text for a message that is not a float into a C external's inlet
 REFUSED = "_refused_"
 REFUSAL = "methods of C externals are not lowered yet"
