@@ -419,6 +419,34 @@ pel_j_sr_abs-libpd pel_j_sr_abs-pdlang: golden/libpd-c/pel_j_sr_abs.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_k_click := descriptors
+ORACLE_C.pel_k_click := click_setup=src/control/click.c pel_prefix_setup=tests/suite/prefix.c
+pel_k_click-libpd pel_k_click-pdlang: golden/libpd-c/pel_k_click.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_k_msg := descriptors
+ORACLE_C.pel_k_msg := message_setup=src/control/message.c pel_prefix_setup=tests/suite/prefix.c
+pel_k_msg-libpd pel_k_msg-pdlang: golden/libpd-c/pel_k_msg.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_k_msg_abs := descriptors
+ORACLE_C.pel_k_msg_abs := message_setup=src/control/message.c pel_prefix_setup=tests/suite/prefix.c
+pel_k_msg_abs-libpd pel_k_msg_abs-pdlang: golden/libpd-c/pel_k_msg_abs.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_k_msg_parts := descriptors
+ORACLE_C.pel_k_msg_parts := message_setup=src/control/message.c pel_prefix_setup=tests/suite/prefix.c
+pel_k_msg_parts-libpd pel_k_msg_parts-pdlang: golden/libpd-c/pel_k_msg_parts.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_k_refused_msg_in := descriptors
+pel_k_refused_msg_in-libpd pel_k_refused_msg_in-pdlang:
+	refused $@ $^ "which may send something other than a bang"
+
 EXT_PATH.pel_l_dcblock_phasor := descriptors
 ORACLE_C.pel_l_dcblock_phasor := dcblock_tilde_setup=src/audio/dcblock~.c lop2_tilde_setup=src/audio/lop2~.c
 EXT_LIB.pel_l_dcblock_phasor := 1

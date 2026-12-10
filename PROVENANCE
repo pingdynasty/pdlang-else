@@ -254,4 +254,6 @@ src/audio/vosim~.c | Source/Audio/vosim~.c | ea4610c | b3ce9a100d321abbe70983559
 src/shared/blep.h | Source/Shared/blep.h | ea4610c | f459a3fbba7caa75fd6aaef4f8a672a92135c9e180a0b062b26713e8b17467e4 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/sr~.c | Source/Audio/sr~.c | ea4610c | 1f29f50e9646c5f9b46f389f4ca7275bf81d929f81676c1f4afedd1aaa6de6a3 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/nyquist~.c | Source/Audio/nyquist~.c | ea4610c | a2ff5c0ce68e79870e90b0cb1809750d4fcb83b06e776be1d4ebd5c3c2fedf89 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
+src/control/message.c | Source/Control/message.c | ea4610c | 14464c383602e465704669ab00efae0d62338e56113c7d65e02af1d9196570f7 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
+src/control/click.c | Source/Control/click.c | ea4610c | f4b7fd97089c7cd69c9a356f3377f8e8b0220c6823733e7fd9c1ab5665a9d746 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 licenses/ELSE-LICENSE.txt | License.txt | ea4610c | fc336a96edc6f37f0734e26243346f89ec46c878a897e2ef74ec6fe2c8b7276c | WTFPL v2 (licenses/ELSE-LICENSE.txt)

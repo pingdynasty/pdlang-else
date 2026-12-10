@@ -66,7 +66,10 @@ clock time 0 (`-fin`) and does not call their C (docs/INVENTORY.md, "The tests",
 `initmess` (a descriptor kept: a `[loadbang]` into the message of its arguments) and for `sr~` and `nyquist~` (no
 descriptor, their C calls `value_get`: an `LB_INIT` bang into `[samplerate~]` and ELSE's arithmetic; `else/sr~`
 always, the bare names with a descriptor of this library on `--ext-path`), their C linked into the oracle of their
-rows only (`scripts/gen_suite.py` `LOWERED_BY_PDLANG` for the two). Without `--ext-path`
+rows only (`scripts/gen_suite.py` `LOWERED_BY_PDLANG` for the two). So it does, spelt the same way, for `message`
+(no descriptor, its C calls `canvas_realizedollar`: a box fed only bangs, its right inlet free, becomes a vanilla
+message box of its arguments' messages) and drops `click` with a `never-fires` warning (no descriptor: only Pd's
+editor sends the click it bangs on), their C linked into the oracle of their rows only. Without `--ext-path`
 another ELSE box is an unknown class.
 
 ## Make targets

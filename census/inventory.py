@@ -56,7 +56,13 @@ LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOP
                    "arguments (pdlang docs/DESIGN-externals.md); its rows link args.c into the oracle",
            "default": "pdlang's loader replaces a box with a free right inlet with vanilla boxes that send the "
                       "stored message on a bang and pass every other message through (pdlang "
-                      "docs/DESIGN-externals.md); its rows link default.c into the oracle"}
+                      "docs/DESIGN-externals.md); its rows link default.c into the oracle",
+           "message": "pdlang's desugaring replaces a box fed only bangs, its right inlet free, with a vanilla message "
+                      "box of its arguments' messages (pdlang docs/DESIGN-externals.md); its rows link message.c into "
+                      "the oracle",
+           "click": "pdlang's desugaring drops the box with its connections and a never-fires warning: only Pd's "
+                    "editor sends its canvas the click it bangs on (pdlang docs/DESIGN-externals.md); its rows link "
+                    "click.c into the oracle"}
 COLUMNS = ("class", "source", "setup", "role", "outcome", "reason")
 
 CLASS_NEW = re.compile(r"class_new\s*\(\s*gensym\s*\(\s*\"([^\"]+)\"")
@@ -420,7 +426,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "`-fin` after the load walk), a C external's missing outlet dropped with a warning, and 7 rows", 1.5),
                 ("initmess, sr~ and nyquist~ lowered by pdlang's desugaring (initmess at LB_LOAD into the message of "
                  "its arguments, sr~ / nyquist~ at LB_INIT into samplerate~ and ELSE's float arithmetic), their "
-                 "refusals by name, and 9 rows", 1.1))
+                 "refusals by name, and 9 rows", 1.1),
+                ("message lowered by pdlang's desugaring to a vanilla message box and click dropped with a "
+                 "never-fires warning (no descriptors: message.c and click.c linked into the oracle), their refusals "
+                 "by name, and 5 rows", 1.0))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -436,7 +445,8 @@ LB_FORMS = (
     ("a third argument, a symbol after the count, a symbol other than `-init` / `-fin`",
      "refused: ELSE's constructor posts \"[loadbanger]: improper args\" and creates no box"),
 )
-# The forms of initmess, sr~ and nyquist~ (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
+# The forms of initmess, sr~, nyquist~, message and click (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang
+# refuses it).
 INIT_FORMS = (
     ("`initmess` with a float, a list, a selector with atoms, a lone selector, `,` and `;` parts, no arguments, "
      "among `[loadbang]`s", "exact: `pel_j_im_order`, `pel_j_im_parts`, `pel_c_initmess`"),
@@ -448,8 +458,8 @@ INIT_FORMS = (
      "exact: `pel_j_sr`, `pel_j_ny` (inside an abstraction, printing inside it)"),
     ("`sr~` inside two abstraction instances beside a root `lb -init` and `[loadbang]` (Pd's LB_INIT order)",
      "exact: `pel_j_sr_abs`"),
-    ("`sr~` / `nyquist~` in the root file", "lowered by the desugaring; pdlang's driver still names the bare and "
-     "prefixed class unknown there (its class check takes ELSE's `args` and `default` only)"),
+    ("`sr~` / `nyquist~` in the root file", "lowered by the desugaring; pdlang's driver knows the prefixed class "
+     "there, and the bare one with a descriptor of this library on `--ext-path`"),
     ("`sr~` / `nyquist~` inside an abstraction, its output reaching the parent",
      "refused: Pd sends LB_INIT before that connection exists (`pel_j_refused_sr_out`)"),
     ("a message into any of the three that may be more than a bang (`hz`, `khz`, `ms`, `sec`, `click`, a float)",
@@ -460,6 +470,20 @@ INIT_FORMS = (
      "refused: its `dsp` method outputs the canvas's rate again when DSP starts"),
     ("an `initmess` `;` part to a name no `[r]` holds, an argument holding a `$` that is not the instance's",
      "refused: the C sends to a name only when something holds it; a message box reads a `$` at message time"),
+    ("`message` (`else/message`, the bare name) with a float, a list, a selector with atoms, `bang`, no arguments "
+     "(a bang), bangs from `loadbang` and a trigger's two `b` outlets", "exact: `pel_k_msg`"),
+    ("`message` with `,` and `;` parts, banged twice", "exact: `pel_k_msg_parts`"),
+    ("`message` inside an abstraction, `$` arguments the instance's, its output into the parent",
+     "exact: `pel_k_msg_abs`"),
+    ("a message into `message` that may be more than a bang (`anything`, `click`, a float), a connection into its "
+     "right inlet; its `;` parts and arguments as `initmess`'s",
+     "refused: the stored message replaced (`anything`, the right inlet's proxy) is not lowered "
+     "(`pel_k_refused_msg_in`)"),
+    ("`click` (`else/click`, the bare name, `click 1`) beside a `[loadbang]`",
+     "exact: `pel_k_click` (the box and its connections dropped with a `never-fires` warning; what only it feeds "
+     "stays and never fires)"),
+    ("`click` in a patch with a send to a canvas name (`[s pd-...]`, a `; pd-...` part)",
+     "refused: a `click` message to a canvas bangs its `click` boxes"),
 )
 # The signal-inlet "magic" (Source/Shared/magic.c) hosted by the runtime, a scope of its own, its worker hours (wall time) counted apart: the runtime's m_imp.h and g_canvas.h, the connection traverser and the
 # classes it describes, with their rows, and the inventory of the classes both headers held back.
@@ -521,9 +545,9 @@ def tests_section():
     for form, what in LB_FORMS:
         w("| %s | %s |" % (form, cell(what)))
     w("")
-    w("The forms of `initmess`, `sr~` and `nyquist~`, which pdlang's desugaring also lowers to vanilla boxes (their C")
-    w("not called; pdlang docs/DESIGN-externals.md, \"ELSE's `initmess`, `sr~` and `nyquist~`\"), with their rows or")
-    w("the reason pdlang refuses them:")
+    w("The forms of `initmess`, `sr~`, `nyquist~`, `message` and `click`, which pdlang's desugaring also lowers to")
+    w("vanilla boxes or drops (their C not called; pdlang docs/DESIGN-externals.md, \"ELSE's `initmess`, `sr~` and")
+    w("`nyquist~`\" and \"ELSE's `message` and `click`\"), with their rows or the reason pdlang refuses them:")
     w("")
     w("| Form | Outcome |")
     w("|---|---|")
