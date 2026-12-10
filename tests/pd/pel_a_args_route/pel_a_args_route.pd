@@ -1,0 +1,8 @@
+#N canvas 0 0 900 700 10;
+#X obj 20 20 osc~ 440;
+#X obj 20 50 dac~;
+#X obj 20 80 pel_a_args_route_x 1 2 -mode 4 -gain 0.5 -off;
+#X obj 20 110 pel_a_args_route_x -gain 0.25 -mode;
+#X obj 20 140 pel_a_args_route_x foo 3 -other 7;
+#X connect 0 0 1 0;
+#X connect 0 0 1 1;

@@ -27,6 +27,12 @@ pel_a_args_print-libpd pel_a_args_print-pdlang: golden/libpd-c/pel_a_args_print.
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_a_args_route := descriptors
+ORACLE_C.pel_a_args_route := args_setup=src/control/args.c pel_prefix_setup=tests/suite/prefix.c
+pel_a_args_route-libpd pel_a_args_route-pdlang: golden/libpd-c/pel_a_args_route.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_a_args_sig := descriptors
 ORACLE_C.pel_a_args_sig := lb_setup=src/aliases/lb.c args_setup=src/control/args.c pel_prefix_setup=tests/suite/prefix.c
 pel_a_args_sig-libpd pel_a_args_sig-pdlang: golden/libpd-c/pel_a_args_sig.out
