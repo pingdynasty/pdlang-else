@@ -417,7 +417,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "bl.imp2~'s and bl.vsaw~'s driven at a positive frequency, and a tests/lib row of vosim~ and gendyn~",
                  0.75),
                 ("lb and loadbanger lowered by pdlang's desugaring (the outlet count, `-init` in Pd's init walk, "
-                 "`-fin` after the load walk), a C external's missing outlet dropped with a warning, and 7 rows", 1.5))
+                 "`-fin` after the load walk), a C external's missing outlet dropped with a warning, and 7 rows", 1.5),
+                ("initmess, sr~ and nyquist~ lowered by pdlang's desugaring (initmess at LB_LOAD into the message of "
+                 "its arguments, sr~ / nyquist~ at LB_INIT into samplerate~ and ELSE's float arithmetic), their "
+                 "refusals by name, and 9 rows", 1.1))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -432,6 +435,31 @@ LB_FORMS = (
     ("`-fin`, `-fin N`", "exact: `pel_i_fin` (beside `[loadbang]`s and a `[del 0]`)"),
     ("a third argument, a symbol after the count, a symbol other than `-init` / `-fin`",
      "refused: ELSE's constructor posts \"[loadbanger]: improper args\" and creates no box"),
+)
+# The forms of initmess, sr~ and nyquist~ (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
+INIT_FORMS = (
+    ("`initmess` with a float, a list, a selector with atoms, a lone selector, `,` and `;` parts, no arguments, "
+     "among `[loadbang]`s", "exact: `pel_j_im_order`, `pel_j_im_parts`, `pel_c_initmess`"),
+    ("`initmess` inside an abstraction, `$` arguments the instance's, its output into the parent",
+     "exact: `pel_j_im_abs`"),
+    ("a bang into `initmess` (from `loadbang`, `lb`, `bng`, `metro`, `del`, `bang`, a trigger's `b` or `[bang(`)",
+     "exact: `pel_j_im_bang`, `pel_c_initmess`"),
+    ("`sr~` / `nyquist~` bare, `-khz`, `-ms`, `-sec` (`-khz -sec` is `-ms`), `else/` prefixed, a bang into it",
+     "exact: `pel_j_sr`, `pel_j_ny` (inside an abstraction, printing inside it)"),
+    ("`sr~` inside two abstraction instances beside a root `lb -init` and `[loadbang]` (Pd's LB_INIT order)",
+     "exact: `pel_j_sr_abs`"),
+    ("`sr~` / `nyquist~` in the root file", "lowered by the desugaring; pdlang's driver still names the bare and "
+     "prefixed class unknown there (its class check takes ELSE's `args` and `default` only)"),
+    ("`sr~` / `nyquist~` inside an abstraction, its output reaching the parent",
+     "refused: Pd sends LB_INIT before that connection exists (`pel_j_refused_sr_out`)"),
+    ("a message into any of the three that may be more than a bang (`hz`, `khz`, `ms`, `sec`, `click`, a float)",
+     "refused: their other methods and Pd's \"no method\" post are not lowered"),
+    ("a `[value]` name argument of `sr~` / `nyquist~`; a float or a third argument to `sr~`",
+     "refused: `value_setfloat` on each output is not lowered; the constructor posts \"improper args\""),
+    ("`sr~` / `nyquist~` in a canvas resampled by a `block~` / `switch~`",
+     "refused: its `dsp` method outputs the canvas's rate again when DSP starts"),
+    ("an `initmess` `;` part to a name no `[r]` holds, an argument holding a `$` that is not the instance's",
+     "refused: the C sends to a name only when something holds it; a message box reads a `$` at message time"),
 )
 # The signal-inlet "magic" (Source/Shared/magic.c) hosted by the runtime, a scope of its own, its worker hours (wall time) counted apart: the runtime's m_imp.h and g_canvas.h, the connection traverser and the
 # classes it describes, with their rows, and the inventory of the classes both headers held back.
@@ -491,6 +519,15 @@ def tests_section():
     w("| Form | Outcome |")
     w("|---|---|")
     for form, what in LB_FORMS:
+        w("| %s | %s |" % (form, cell(what)))
+    w("")
+    w("The forms of `initmess`, `sr~` and `nyquist~`, which pdlang's desugaring also lowers to vanilla boxes (their C")
+    w("not called; pdlang docs/DESIGN-externals.md, \"ELSE's `initmess`, `sr~` and `nyquist~`\"), with their rows or")
+    w("the reason pdlang refuses them:")
+    w("")
+    w("| Form | Outcome |")
+    w("|---|---|")
+    for form, what in INIT_FORMS:
         w("| %s | %s |" % (form, cell(what)))
     w("")
     if gen_suite.HELD_OUT:

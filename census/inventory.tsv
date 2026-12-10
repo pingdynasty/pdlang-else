@@ -116,7 +116,7 @@ mtx.mc~	Source/Audio/mtx.mc~.c	setup_mtx0x2emc_tilde	class	described	-
 mtx~	Source/Audio/mtx~.c	mtx_tilde_setup	class	described	-
 nchs~	Source/Audio/nchs~.c	nchs_tilde_setup	class	refused	calls pd_bind
 numbox~	Source/Audio/numbox~.c	numbox_tilde_setup	class	refused	does not compile: numbox~.c:187:18: error: invalid use of undefined type ‘struct _glist’
-nyquist~	Source/Audio/nyquist~.c	nyquist_tilde_setup	class	refused	calls value_get
+nyquist~	Source/Audio/nyquist~.c	nyquist_tilde_setup	class	lowered by pdlang	pdlang's desugaring replaces the box with an init bang into samplerate~ and its arithmetic, a [value] name argument refused (its C calls value_get; pdlang docs/DESIGN-externals.md); its rows link nyquist~.c into the oracle
 op~	Source/Audio/op~.c	op_tilde_setup	class	described	-
 paf~	Source/Audio/paf~.c	paf_tilde_setup	class	described	-
 pan.mc~	Source/Audio/pan.mc~.c	setup_pan0x2emc_tilde	class	refused	dsp method failed
@@ -186,7 +186,7 @@ smooth~	Source/Audio/smooth~.c	smooth_tilde_setup	class	described	-
 spread.mc~	Source/Audio/spread.mc~.c	setup_spread0x2emc_tilde	class	refused	dsp method failed
 spread~	Source/Audio/spread~.c	spread_tilde_setup	class	described	-
 square~	Source/Audio/square~.c	square_tilde_setup	class	described	-
-sr~	Source/Audio/sr~.c	sr_tilde_setup	class	refused	calls value_get
+sr~	Source/Audio/sr~.c	sr_tilde_setup	class	lowered by pdlang	pdlang's desugaring replaces the box with an init bang into samplerate~ and its arithmetic, a [value] name argument refused (its C calls value_get; pdlang docs/DESIGN-externals.md); its rows link sr~.c into the oracle
 standard~	Source/Audio/standard~.c	standard_tilde_setup	class	described	-
 status~	Source/Audio/status~.c	status_tilde_setup	class	described	-
 stepnoise~	Source/Audio/stepnoise~.c	stepnoise_tilde_setup	class	described	-

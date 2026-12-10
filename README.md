@@ -62,7 +62,11 @@ with a descriptor of this library on `--ext-path`; pdlang's `docs/DESIGN-externa
 is linked into the oracle of their rows only
 (`scripts/gen_suite.py` `LOWERED_BY_PDLANG`). `lb` and `loadbanger` keep their descriptors (so the bare names are ELSE's
 classes), but pdlang's desugaring replaces each box with vanilla boxes that bang at Pd's `LB_LOAD`, `LB_INIT` (`-init`) or
-clock time 0 (`-fin`) and does not call their C (docs/INVENTORY.md, "The tests", lists the forms). Without `--ext-path`
+clock time 0 (`-fin`) and does not call their C (docs/INVENTORY.md, "The tests", lists the forms). So it does for
+`initmess` (a descriptor kept: a `[loadbang]` into the message of its arguments) and for `sr~` and `nyquist~` (no
+descriptor, their C calls `value_get`: an `LB_INIT` bang into `[samplerate~]` and ELSE's arithmetic; `else/sr~`
+always, the bare names with a descriptor of this library on `--ext-path`), their C linked into the oracle of their
+rows only (`scripts/gen_suite.py` `LOWERED_BY_PDLANG` for the two). Without `--ext-path`
 another ELSE box is an unknown class.
 
 ## Make targets

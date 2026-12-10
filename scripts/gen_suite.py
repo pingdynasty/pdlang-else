@@ -68,10 +68,13 @@ OBJ = re.compile(r"^#X obj -?[0-9]+ -?[0-9]+ ([^ ;]+)", re.M)
 LOWERED = ("signal", "mixed", "control")
 # The classes pdlang lowers itself, with no descriptor (no manifest row: their C does not build against pdlang's externals runtime),
 # whose C the linked-C oracle runs: class -> (setup, source). pdlang's loader replaces an `args` or `default` box by
-# vanilla boxes (its crates/pdlang-front/src/pdtree/elseargs.rs, elsedefault.rs); the golden is vanilla Pd running
-# ELSE's args.c or default.c.
+# vanilla boxes (its crates/pdlang-front/src/pdtree/elseargs.rs, elsedefault.rs), and its desugaring an `sr~` or
+# `nyquist~` box (crates/pdlang-control/src/control/desugar/extload/elseinit.rs); the golden is vanilla Pd running
+# ELSE's C.
 LOWERED_BY_PDLANG = {"args": ("args_setup", "src/control/args.c"),
-                     "default": ("default_setup", "src/control/default.c")}
+                     "default": ("default_setup", "src/control/default.c"),
+                     "nyquist~": ("nyquist_tilde_setup", "src/audio/nyquist~.c"),
+                     "sr~": ("sr_tilde_setup", "src/audio/sr~.c")}
 # a `_refused_` patch's refusal: pdlang's text for a message that is not a float into a C external's inlet
 REFUSED = "_refused_"
 REFUSAL = "methods of C externals are not lowered yet"
@@ -82,6 +85,10 @@ REFUSED_OWN = {
         "an `lb -init` inside an abstraction whose bang reaches its outlet into the parent and a send to receivers "
         "outside it: Pd sends LB_INIT before those connections and the later receivers exist, which pdlang does not "
         "model"),
+    "pel_j_refused_sr_out": (
+        "box inside an abstraction bangs when Pd has read the abstraction's file",
+        "an `sr~` inside an abstraction whose output reaches its outlet into the parent: Pd sends LB_INIT, on which "
+        "it outputs, before that connection exists, which pdlang does not model"),
 }
 # TRACE_EXCEPT: row -> (the text of the Pd posts its trace check leaves out, why), for a row whose audio is exact but
 # whose trace holds posts pdlang does not make; judged `exact` and `trace-except`, with a deviations line.
