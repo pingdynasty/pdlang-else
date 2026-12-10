@@ -1,7 +1,7 @@
 class              robin
 setup              robin_setup
 library            else ea4610c  Source/Control/robin.c  sha256 32b8972e894dbce88598e74f244ff0c19a3d8859f679d42c07415f6f5e87f611  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT
 inlets             c
 outlets            c:list1

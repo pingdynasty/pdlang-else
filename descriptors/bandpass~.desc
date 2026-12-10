@@ -1,7 +1,7 @@
 class              bandpass~
 setup              bandpass_tilde_setup
 library            else ea4610c  Source/Audio/bandpass~.c  sha256 dbd24f929fa8737b5ddd602449f2712229fdb4c9ce0f0ee6bcc81c2afb1a9303  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s

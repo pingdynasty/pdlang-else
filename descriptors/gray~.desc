@@ -1,7 +1,7 @@
 class              gray~
 setup              gray_tilde_setup
 library            else ea4610c  Source/Audio/gray~.c  sha256 0d0b9f79257c8293a1ccc260450b294ebfb50156fc890190ee2354e662957d40  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c
 outlets            s

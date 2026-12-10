@@ -1,7 +1,7 @@
 class              velvet~
 setup              velvet_tilde_setup
 library            else ea4610c  Source/Audio/velvet~.c  sha256 1f4c8d0f75ca91381ead7c779ca7a14efa85f742e5e75985bcbd5e6dda956adf  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s s
 outlets            s

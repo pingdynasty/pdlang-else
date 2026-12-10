@@ -1,7 +1,7 @@
 class              sign~
 setup              sign_tilde_setup
 library            else ea4610c  Source/Audio/sign~.c  sha256 ee765f655f3d60ae105b122003acef14996c4e0c68703bb2cc97457696988b0a  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           (none)
 inlets             s
 outlets            s

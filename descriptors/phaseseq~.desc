@@ -1,7 +1,7 @@
 class              phaseseq~
 setup              phaseseq_tilde_setup
 library            else ea4610c  Source/Audio/phaseseq~.c  sha256 4f64677ff546e6395f1a1c4c82253e008e580bc7eddb771a45753790e514b529  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s
 outlets            s s

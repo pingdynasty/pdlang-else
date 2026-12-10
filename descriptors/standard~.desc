@@ -1,7 +1,7 @@
 class              standard~
 setup              standard_tilde_setup
 library            else ea4610c  Source/Audio/standard~.c  sha256 bba03d4c86b1026822ceaf16ede64d29956da3ba733516fd17d0e08c8f7d7df1  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s
 outlets            s

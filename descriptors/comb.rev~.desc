@@ -1,7 +1,7 @@
 class              comb.rev~
 setup              setup_comb0x2erev_tilde
 library            else ea4610c  Source/Audio/comb.rev~.c  sha256 3382715bc4d3774b24029625f93c0613f579988896d9f721b1ac9fd877dd88c0  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s s s
 outlets            s

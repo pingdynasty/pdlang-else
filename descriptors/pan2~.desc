@@ -1,7 +1,7 @@
 class              pan2~
 setup              pan2_tilde_setup
 library            else ea4610c  Source/Audio/pan2~.c  sha256 c12228c661b849f00213b41d6185608bae2491b131fda2423f2370176f275914  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s
 outlets            s s

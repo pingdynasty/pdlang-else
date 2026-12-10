@@ -1,7 +1,7 @@
 class              rand.u
 setup              setup_rand0x2eu
 library            else ea4610c  Source/Control/rand.u.c  sha256 d9e5b57cc274dce473cc1ec29a767e32f788806581cdcd7dada61f35ed0a3174  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c c:size
 outlets            c:float c:bang

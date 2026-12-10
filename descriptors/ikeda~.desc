@@ -1,7 +1,7 @@
 class              ikeda~
 setup              ikeda_tilde_setup
 library            else ea4610c  Source/Audio/ikeda~.c  sha256 93f56e51108f83b2722b4ea449004732d31a0d377b08a6ff9573a57c56d95599  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s
 outlets            s

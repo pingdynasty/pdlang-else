@@ -1,7 +1,7 @@
 class              crackle~
 setup              crackle_tilde_setup
 library            else ea4610c  Source/Audio/crackle~.c  sha256 c29534aad9057d77a462a3cea50a163b0a5202bcce953c4be23f379ed74ff76d  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s
 outlets            s

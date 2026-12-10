@@ -1,7 +1,7 @@
 class              comb.filt~
 setup              setup_comb0x2efilt_tilde
 library            else ea4610c  Source/Audio/comb.filt~.c  sha256 474cf3b0f937a782f01968ca13de8c27b635fd79d4a429ced2d67e61b81d1734  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s

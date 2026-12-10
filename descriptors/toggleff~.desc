@@ -1,7 +1,7 @@
 class              toggleff~
 setup              toggleff_tilde_setup
 library            else ea4610c  Source/Audio/toggleff~.c  sha256 6667b268813dd8603e1071b5102d8519fef499b6152315cc4f16257e1e8bbdb8  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT
 inlets             s
 outlets            s

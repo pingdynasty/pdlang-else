@@ -1,7 +1,7 @@
 class              floor~
 setup              floor_tilde_setup
 library            else ea4610c  Source/Audio/floor~.c  sha256 852cf35906df7175e23fc15b2b09778bbe83e20ad51569f60f6d7c6a7389d582  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           (none)
 inlets             s
 outlets            s

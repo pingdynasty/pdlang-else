@@ -1,7 +1,7 @@
 class              poltocar
 setup              poltocar_setup
 library            else ea4610c  Source/Control/pol2car.c  sha256 ef4f8a4b773b0367d319c7ecef0d60544a6ef796e938e2ab45e756ea2ba3c6e8  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           (none)
 inlets             c c:float
 outlets            c:float c:float

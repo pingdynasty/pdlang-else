@@ -1,7 +1,7 @@
 class              pulse~
 setup              pulse_tilde_setup
 library            else ea4610c  Source/Audio/pulse~.c  sha256 012e86ca36ec31a1a9297c0cd7bbcd71a70b28a0f323536ba491f7562cbac55c  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s s
 outlets            s

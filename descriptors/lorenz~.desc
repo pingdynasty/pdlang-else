@@ -1,7 +1,7 @@
 class              lorenz~
 setup              lorenz_tilde_setup
 library            else ea4610c  Source/Audio/lorenz~.c  sha256 03ca4514040f1ecde4fe2219bf274d18de268905efb81128fd0f4e8ccd795f39  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s
 outlets            s

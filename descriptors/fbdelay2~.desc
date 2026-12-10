@@ -1,7 +1,7 @@
 class              fbdelay2~
 setup              fbdelay2_tilde_setup
 library            else ea4610c  Source/Audio/fbdelay2~.c  sha256 09bb8b0f7dab8b3f6ed1f01804eec0d35b7d459043e8298bb3ebeccafb4df180  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s

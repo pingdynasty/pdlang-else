@@ -1,7 +1,7 @@
 class              paf~
 setup              paf_tilde_setup
 library            else ea4610c  Source/Audio/paf~.c  sha256 0ce969c44d93b1f985aaa3a92402b38245d5d7310ed24138a50acf31603d2829  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s

@@ -1,7 +1,7 @@
 class              op~
 setup              op_tilde_setup
 library            else ea4610c  Source/Audio/op~.c  sha256 41716ae594ad7d4083c0a9175f00557919fb50b509d4d5008d953d9c25704271  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s
 outlets            s

@@ -1,7 +1,7 @@
 class              autofade2.mc~
 setup              setup_autofade20x2emc_tilde
 library            else ea4610c  Source/Audio/autofade2.mc~.c  sha256 30be70ba2be254b47d173e5a026c0e26a51b7525b531867e4054ac805b87adad  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s
 outlets            s

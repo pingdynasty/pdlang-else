@@ -1,7 +1,7 @@
 class              dust2~
 setup              dust2_tilde_setup
 library            else ea4610c  Source/Audio/dust2~.c  sha256 4c13a53d9a9ee78d9fca0ecb1b78cc91d604ddf71204dc9380daa0aa4d406ace  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s
 outlets            s

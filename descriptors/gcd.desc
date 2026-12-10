@@ -1,7 +1,7 @@
 class              gcd
 setup              gcd_setup
 library            else ea4610c  Source/Control/gcd.c  sha256 f19586f3c9a35b4c9e700898c508e34020a670d465822d57b34de14ba7cb9958  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT
 inlets             c c:float
 outlets            c:float

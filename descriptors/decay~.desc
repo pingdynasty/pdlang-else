@@ -1,7 +1,7 @@
 class              decay~
 setup              decay_tilde_setup
 library            else ea4610c  Source/Audio/decay~.c  sha256 29bda51f14b2d0d67c59e597bed8028b72f9841dfa780ca6a8ef471ea4043fbc  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s
 outlets            s

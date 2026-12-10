@@ -1,7 +1,7 @@
 class              mov.avg~
 setup              setup_mov0x2eavg_tilde
 library            else ea4610c  Source/Audio/mov.avg~.c  sha256 c805e69781ab09336110c014a5f70c80c1afb77afaad2b02b94c2c0393eb8fda  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s
 outlets            s

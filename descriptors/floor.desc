@@ -1,7 +1,7 @@
 class              floor
 setup              floor_setup
 library            else ea4610c  Source/Control/floor.c  sha256 1baee6873e6a4197594661668cf0118c37c45293606d14c1bb30fe35291702b4  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           (none)
 inlets             c
 outlets            c:list1

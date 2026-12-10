@@ -1,7 +1,7 @@
 class              trighold~
 setup              trighold_tilde_setup
 library            else ea4610c  Source/Audio/trighold~.c  sha256 47ad2adfd193fe24cf8479e6c93b5e54f69e37dff0cc0b826d5a38567de7b480  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           (none)
 inlets             s
 outlets            s

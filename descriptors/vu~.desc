@@ -1,7 +1,7 @@
 class              vu~
 setup              vu_tilde_setup
 library            else ea4610c  Source/Audio/vu~.c  sha256 033878baea19b1c418cdc1a2ab9d896780f4c3f540ef9fd46d19d4e632b32b8b  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT A_DEFFLOAT
 inlets             s
 outlets            c:float c:float

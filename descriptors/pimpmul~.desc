@@ -1,7 +1,7 @@
 class              pimpmul~
 setup              pimpmul_tilde_setup
 library            else ea4610c  Source/Audio/pimpmul~.c  sha256 4e3bab6a1ecd51dd5ac4f46d426a54e9bd2a299d7bc047a66ed50530015198a6  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT
 inlets             s s
 outlets            s s

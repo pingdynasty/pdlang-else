@@ -1,7 +1,7 @@
 class              order
 setup              order_setup
 library            else ea4610c  Source/Control/order.c  sha256 4aca7075fe85787ad60c24753e528999bb34e0dd13fb058630c0790efb28b844  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c
 outlets            c:list2

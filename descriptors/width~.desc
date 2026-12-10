@@ -1,7 +1,7 @@
 class              width~
 setup              width_tilde_setup
 library            else ea4610c  Source/Audio/width~.c  sha256 037b81814bb458e5eb12e4498028c87938cd82ed32bdb56dbb2be316060b2948  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s s

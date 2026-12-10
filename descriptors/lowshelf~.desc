@@ -1,7 +1,7 @@
 class              lowshelf~
 setup              lowshelf_tilde_setup
 library            else ea4610c  Source/Audio/lowshelf~.c  sha256 404c11971b3fb0687c181e2fe3033371a9e7a5f4bec5de233477ad6db361e3eb  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s s
 outlets            s

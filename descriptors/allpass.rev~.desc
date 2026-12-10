@@ -1,7 +1,7 @@
 class              allpass.rev~
 setup              setup_allpass0x2erev_tilde
 library            else ea4610c  Source/Audio/allpass.rev~.c  sha256 a25142a8b395ffb15ff84ca2394434e5e97b93674dd5e5b26989c3ce8e659f33  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s

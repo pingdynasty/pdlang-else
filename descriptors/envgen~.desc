@@ -1,7 +1,7 @@
 class              envgen~
 setup              envgen_tilde_setup
 library            else ea4610c  Source/Audio/envgen~.c  sha256 336ba347c7ce18b3e6ac345035c854a009d63abfdfe773e0bbbd6b3caea6fa3e  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s c:float

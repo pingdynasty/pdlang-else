@@ -1,7 +1,7 @@
 class              noteinfo
 setup              noteinfo_setup
 library            else ea4610c  Source/Control/noteinfo.c  sha256 7877fd3cff3f2e1f2f9598804bc6dc82d1712ee717480227c69deb4d06983dad  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           (none)
 inlets             c c:float
 outlets            c:list5 c:float

@@ -1,7 +1,7 @@
 class              crossover~
 setup              crossover_tilde_setup
 library            else ea4610c  Source/Audio/crossover~.c  sha256 9e712da2f3c42b2ad01b90c04c7d5e502e05565cee83728ad6d692042a9bc0ee  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT
 inlets             s s
 outlets            s s

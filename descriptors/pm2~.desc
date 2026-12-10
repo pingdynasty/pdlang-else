@@ -1,7 +1,7 @@
 class              pm2~
 setup              pm2_tilde_setup
 library            else ea4610c  Source/Audio/pm2~.c  sha256 ed5f9041d48c22d7c99c0c294cf7b672d846cb70c210c6377f328dae10473cea  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s s

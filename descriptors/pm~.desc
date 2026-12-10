@@ -1,7 +1,7 @@
 class              pm~
 setup              pm_tilde_setup
 library            else ea4610c  Source/Audio/pm~.c  sha256 4dc57d27b6895df8a619a637106b042808be8e9e1bb6a0ca528658dfd4dc8a9d  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s s
 outlets            s

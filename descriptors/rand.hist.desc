@@ -1,7 +1,7 @@
 class              rand.hist
 setup              setup_rand0x2ehist
 library            else ea4610c  Source/Control/rand.hist.c  sha256 1d739e28c3bea61e45e29e8efff7813db2a2fda80386ad1068674adb0f2b0b97  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c
 outlets            c:float c:bang

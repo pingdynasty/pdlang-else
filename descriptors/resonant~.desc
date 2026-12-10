@@ -1,7 +1,7 @@
 class              resonant~
 setup              resonant_tilde_setup
 library            else ea4610c  Source/Audio/resonant~.c  sha256 a3533957d52fdaee6c42a23f3005527e6c7d399146b17ee7db816427dfd8b4d1  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s

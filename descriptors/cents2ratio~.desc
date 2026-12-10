@@ -1,7 +1,7 @@
 class              cents2ratio~
 setup              cents2ratio_tilde_setup
 library            else ea4610c  Source/Audio/cents2ratio~.c  sha256 59ed970e6a8b1a65bec44560ddcb9eefa51b8b5dd862a1a6ed10e0b76ca4cd24  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           (none)
 inlets             s
 outlets            s

@@ -1,7 +1,7 @@
 class              gaussian~
 setup              gaussian_tilde_setup
 library            else ea4610c  Source/Audio/gaussian~.c  sha256 57389643a10156102da8840dc9eb2a5023abdac022e8404f4102bc21b251ca24  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s s
 outlets            s

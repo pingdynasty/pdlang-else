@@ -1,7 +1,7 @@
 class              svfilter2~
 setup              svfilter2_tilde_setup
 library            else ea4610c  Source/Audio/svfilter2~.c  sha256 09f9a0969a893595070b13fe64001c9423adb0df6f18498c2bccfbed8bf4ea3e  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s s s s

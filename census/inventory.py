@@ -231,7 +231,7 @@ SHARED_FUNCTIONS = {
 }
 
 # The classes that include Pd's internal headers m_imp.h and g_canvas.h (their source or a Source/Shared header it
-# includes), which pdlang's externals/include did not have before it gave the shim's own: the reason the generator gave
+# includes), which pdlang's externals/include did not have before it gave the externals runtime's own: the reason the generator gave
 # each at that pdlang ("does not compile: ...: fatal error: <header>: No such file").
 INTERNAL_HEADERS = {
     "m_imp.h": """allpass.2nd~ allpass.filt~ bandpass~ bandstop~ bl.imp2~ bl.imp~ bl.saw2~ bl.saw~ bl.square~ bl.tri~
@@ -315,21 +315,21 @@ def doc():
     w("Reading them:")
     w("")
     w("- `s_stuff.h` is Pd's internal header of the MIDI and scheduler internals, which pdlang's `externals/include`")
-    w("  does not have. Its `m_imp.h` and `g_canvas.h` are the shim's own (pdlang's `externals/include`): the functions")
+    w("  does not have. Its `m_imp.h` and `g_canvas.h` are the runtime's own (pdlang's `externals/include`): the functions")
     w("  a class's connection test needs (`obj_findsignalscalar`, the connection traverser that ELSE's")
     w("  `Source/Shared/magic.c` walks, answered from the inlets the compiled patch connects) and a few canvas functions")
     w("  declared only, with `t_class` and `t_glist` opaque, so a source that reads a class's or a canvas's fields does")
-    w("  not compile (`invalid use of undefined type`) and a call the shim does not define is refused by its name. What")
+    w("  not compile (`invalid use of undefined type`) and a call the runtime does not define is refused by its name. What")
     w("  became of each class those two headers held back is under \"Pd's internal headers\" below.")
     w("- A call into `Source/Shared` (the file is named in the row) is a function the class's source does not define. A")
-    w("  manifest row has one source, and a second one would not admit these classes as the shim stands:")
-    w("  `Source/Shared/buffer.c` also calls Pd's array functions (`garray_*`), which the shim does not define, and")
+    w("  manifest row has one source, and a second one would not admit these classes as the runtime stands:")
+    w("  `Source/Shared/buffer.c` also calls Pd's array functions (`garray_*`), which the runtime does not define, and")
     w("  `Source/Shared/random.c`'s `get_seed` reads the wall clock (`time`).")
-    w("- `calls free`, `malloc`, `realloc`: memory outside Pd's `getbytes`, which the shim meters.")
-    w("- The rest are the generator's own measurements: a crash or a failed constructor or `dsp` method under the shim with")
+    w("- `calls free`, `malloc`, `realloc`: memory outside Pd's `getbytes`, which the runtime meters.")
+    w("- The rest are the generator's own measurements: a crash or a failed constructor or `dsp` method under the runtime with")
     w("  no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain. Four of them,")
     w("  read in their sources:")
-    w("  - `fdn.rev~`'s constructor mallocs a buffer of 2^size floats, `-size 23` by default (32 MiB), past the shim's")
+    w("  - `fdn.rev~`'s constructor mallocs a buffer of 2^size floats, `-size 23` by default (32 MiB), past the runtime's")
     w("    8 MiB heap, and uses it unchecked; `-size 16` (256 KiB) would fit, but a symbol creation argument (`-size`) is")
     w("    not lowered in libpd / pdlang mode.")
     w("  - `xmod~`'s perform routine reads Source/Shared/buffer.c's sine table (`read_sintab`), which its setup never")
@@ -347,7 +347,7 @@ def doc():
       len(INTERNAL_HEADERS["m_imp.h"]))
     w("through `magic.h`) or `g_canvas.h` (%d, through `nlist.h`, `dict.h`, `del.h` or their own source), which pdlang's"
       % len(INTERNAL_HEADERS["g_canvas.h"]))
-    w("`externals/include` did not have, and their outcome with the shim's own headers, grouped (\"held out\" is a")
+    w("`externals/include` did not have, and their outcome with the runtime's own headers, grouped (\"held out\" is a")
     w("described class whose row is not exact, \"no row\" one pdlang does not build: \"The tests\" has each reason):")
     w("")
     w("| Header | Outcome | Classes |")
@@ -381,38 +381,38 @@ def doc():
 
 
 # The worker hours (wall time) the ELSE work has taken: the library's first part, its tests,
-# pdlang's generic fixes that lifted the held-out and row-less classes, the shim's error prefix with the method rows, and
-# the generator's last-argument inlet scalar with the shim's allocator and further objects, and the shared sources with
-# the shim's setup pool, `time` and larger default pools, the suite's shared sources with the rows of their callers, and
+# pdlang's generic fixes that lifted the held-out and row-less classes, the runtime's error prefix with the method rows, and
+# the generator's last-argument inlet scalar with the runtime's allocator and further objects, and the shared sources with
+# the runtime's setup pool, `time` and larger default pools, the suite's shared sources with the rows of their callers, and
 # the constructor's own inlet scalars with the classes they admit, a float into such an inlet with the larger heap, and
 # a C external's bang outlet with the classes it admits, rand.hist's drawing row, the library prefix, `args`, and
 # `default`.
 WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang's generic fixes and their rows", 1.2),
-                ("the shim's error prefix, separate's row and the method rows", 0.5),
-                ("the last-argument inlet scalar, the shim's allocator and further objects, and their 17 rows", 1.0),
+                ("the runtime's error prefix, separate's row and the method rows", 0.5),
+                ("the last-argument inlet scalar, the runtime's allocator and further objects, and their 17 rows", 1.0),
                 ("pdlang's shared sources (a manifest's `shared` lines, followed per section by the generator), the "
-                 "shim's setup pool, its `time` that reads 0 and its 4 MiB heap and 1 MiB object pool, "
+                 "runtime's setup pool, its `time` that reads 0 and its 4 MiB heap and 1 MiB object pool, "
                  "ext_pool_check's per-class known lines, 37 classes described and 3 rows", 2.4),
                 ("the compliance suite's shared sources of a row's classes (`ORACLE_SHARED`) and the 29 rows of the "
                  "classes that call them, a random one seeded by its `seed` method, and a tests/lib row linking them",
                  0.75),
-                ("pdlang's inlet scalar the constructor alone knows (`<inlet>=ctor`, filled by the shim) and the 6 "
+                ("pdlang's inlet scalar the constructor alone knows (`<inlet>=ctor`, filled by the runtime) and the 6 "
                  "classes it describes, with their 12 rows", 0.7),
-                ("a float into that inlet (the shim's write of its scalar) and its 2 rows, the shim's 8 MiB heap and "
+                ("a float into that inlet (the runtime's write of its scalar) and its 2 rows, the runtime's 8 MiB heap and "
                  "filterdelay~ it describes, and the four classes that stay refused", 0.9),
                 ("pdlang's bang outlet of a C external (`c:bang`, sent as a bang on the queue), the rows of chance and "
                  "tempo it lets through and rand.u's and rand.hist's bang outlets printed", 0.5),
                 ("rand.hist's row (a histogram set at load and drawn by bangs, both outlets printed), the result "
-                 "written for the operator, and pm6~ left out: its 9 signal lets are past the arm shim's 8 and "
+                 "written for the operator, and pm6~ left out: its 9 signal lets are past the arm runtime's 8 and "
                  "else-ext measures every manifest class on arm", 0.35),
                 ("pdlang's library prefix (`else/<class>` is ELSE's class, 2 rows with the oracle's prefix creators) "
-                 "and a C external's load-time `loadbang` call (the shim's LB_* defines): lb and loadbanger described "
+                 "and a C external's load-time `loadbang` call (the runtime's LB_* defines): lb and loadbanger described "
                  "with 4 rows, initmess described, refused for its `anything` outlet", 1.2),
                 ("`args` lowered by pdlang's loader (no descriptor: args.c linked into the oracle) and its 4 rows",
                  1.0),
                 ("`default` lowered by pdlang's loader (no descriptor: default.c linked into the oracle), its 4 rows, "
                  "and `make check` holding docs/INVENTORY.md to the table", 1.0))
-# The signal-inlet "magic" (Source/Shared/magic.c) hosted by the shim, a scope of its own, its worker hours (wall time) counted apart: the shim's m_imp.h and g_canvas.h, the connection traverser and the
+# The signal-inlet "magic" (Source/Shared/magic.c) hosted by the runtime, a scope of its own, its worker hours (wall time) counted apart: the runtime's m_imp.h and g_canvas.h, the connection traverser and the
 # classes it describes, with their rows, and the inventory of the classes both headers held back.
 MAGIC_HOURS = 1.1
 
@@ -456,7 +456,7 @@ def tests_section():
     w("")
     w("The ctor rows (`scripts/gen_probes.py` `CTOR_ROWS`) give a class whose descriptor records an inlet's scalar as the")
     w("constructor's own (`<inlet>=ctor`: a value the generator cannot compute from the creation arguments, which pdlang's")
-    w("shim supplies to the inlet when nothing reaches it) creation arguments that set it, and leave that inlet unconnected: %s."
+    w("runtime supplies to the inlet when nothing reaches it) creation arguments that set it, and leave that inlet unconnected: %s."
       % ", ".join("`%s` (`%s`)" % (r, b) for r, b in gen_probes.CTOR_ROWS.items()))
     w("")
     w("The rows of the classes pdlang lowers itself with no descriptor (`scripts/gen_suite.py` `LOWERED_BY_PDLANG`, their")
@@ -496,7 +496,7 @@ def tests_section():
     w("Worker hours (wall time): %s; %.2f in all." % (
         ", ".join("%.2f for %s" % (h, what) for what, h in WORKER_HOURS), total))
     w("")
-    w("Worker hours (wall time) of the signal-inlet magic, counted apart: %.2f for the shim's own" % MAGIC_HOURS)
+    w("Worker hours (wall time) of the signal-inlet magic, counted apart: %.2f for the runtime's own" % MAGIC_HOURS)
     w("`m_imp.h` and `g_canvas.h`, its connection traverser answered from the compiled patch, `Source/Shared/magic.c`")
     w("and the classes it lets the generator describe, with their rows, and the outcome of each class those two")
     w("headers held back (\"Pd's internal headers\").")

@@ -1,7 +1,7 @@
 class              pick~
 setup              pick_tilde_setup
 library            else ea4610c  Source/Audio/pick~.c  sha256 2d64c1c4f3f13092ea451bf2002ec4fa7ff6e0ebab5465c45350b722a11a5d30  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT
 inlets             s
 outlets            s

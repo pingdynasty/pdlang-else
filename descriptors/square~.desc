@@ -1,7 +1,7 @@
 class              square~
 setup              square_tilde_setup
 library            else ea4610c  Source/Audio/square~.c  sha256 03102b9d6ccb05a72a2d6b1c5a99d6a7015399e031eab74b5d5b8de8cf46736d  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s s
 outlets            s

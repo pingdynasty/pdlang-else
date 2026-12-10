@@ -1,7 +1,7 @@
 class              rint
 setup              rint_setup
 library            else ea4610c  Source/Control/rint.c  sha256 50fcdaddd2e33a1a0c0df5cb84bc253123c4abbe851b0a6c0fd2ee34126631c3  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           (none)
 inlets             c
 outlets            c:list1

@@ -1,7 +1,7 @@
 class              cosine~
 setup              cosine_tilde_setup
 library            else ea4610c  Source/Audio/cosine~.c  sha256 bdf673d9f52df82e3ebf474e96fd1f6d22b80749c1e469481cecbdf16f5148e6  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s

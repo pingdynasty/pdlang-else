@@ -1,7 +1,7 @@
 class              parabolic~
 setup              parabolic_tilde_setup
 library            else ea4610c  Source/Audio/parabolic~.c  sha256 184c344707208bcca291422694cd457330fc3d72bf14120bd9091a9eba7887ed  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s

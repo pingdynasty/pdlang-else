@@ -1,7 +1,7 @@
 class              gatedelay~
 setup              gatedelay_tilde_setup
 library            else ea4610c  Source/Audio/gatedelay~.c  sha256 3f6305c3f9709864ba7610bcebd20bfbd4d95344e171f8b4c35df6c05f61cf96  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT
 inlets             s s
 outlets            s

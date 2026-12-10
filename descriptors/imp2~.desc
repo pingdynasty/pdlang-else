@@ -1,7 +1,7 @@
 class              imp2~
 setup              imp2_tilde_setup
 library            else ea4610c  Source/Extra/Aliases/imp2~.c  sha256 8a3ba91842ce90d8c817732590a04fb8f308b8dc3868ba6b556c7ed5197f01e1  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s s
 outlets            s

@@ -1,7 +1,7 @@
 class              break
 setup              break_setup
 library            else ea4610c  Source/Control/break.c  sha256 633ec5f8ba0a50f84b0dcd42dd10adb8527094f9c15b29a93ea1f70dd12c23d3  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFSYM
 inlets             c
 outlets            c:list1

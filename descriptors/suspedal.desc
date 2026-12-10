@@ -1,7 +1,7 @@
 class              suspedal
 setup              suspedal_setup
 library            else ea4610c  Source/Control/suspedal.c  sha256 fab56fe3932a44ea4bf1baf550466bfe7948057b97b14c3b4a84f502ca1fa681  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c c:float c:sustain
 outlets            c:float c:float

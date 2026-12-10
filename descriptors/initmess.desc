@@ -1,7 +1,7 @@
 class              initmess
 setup              initmess_setup
 library            else ea4610c  Source/Control/initmess.c  sha256 f20334793c4180030eb75e54cb7aa2c4e07df5b31613a319a6ae93aff5401970  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c
 outlets            c:anything

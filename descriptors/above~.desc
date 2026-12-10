@@ -1,7 +1,7 @@
 class              above~
 setup              above_tilde_setup
 library            else ea4610c  Source/Audio/above~.c  sha256 c164eb2d26716d4563c3e28cfa41c52fdbb917fb9601572f9c3cdef8a8538637  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT
 inlets             s s
 outlets            s s

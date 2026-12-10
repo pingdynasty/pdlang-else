@@ -1,7 +1,7 @@
 class              saw~
 setup              saw_tilde_setup
 library            else ea4610c  Source/Audio/saw~.c  sha256 2f91d36224e9f7b9673ae17280cecda65b7570688db7b4bd4aea0461c3546b73  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s

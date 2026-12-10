@@ -1,7 +1,7 @@
 class              giga.rev~
 setup              setup_giga0x2erev_tilde
 library            else ea4610c  Source/Audio/giga.rev~.c  sha256 42f406aee73fe8dec1f92938308061696b1504bbcb8e795e42b8ba5ce4c0601f  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s
 outlets            s s

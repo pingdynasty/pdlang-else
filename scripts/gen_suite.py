@@ -27,7 +27,7 @@ What it writes:
   class `<class>`, as pdlang and Pd read it; the row's `ORACLE_C` argument then also names tests/suite/prefix.c (written
   here, `prefix_source`), whose setup gives the oracle the creators `else/<class>` of those classes. A `_refused_` row has `EXT_PATH` only and the check `refused` with the refusal's text, no golden. A tests/lib row has
   `EXT_LIB.<row> := 1`: its `-pdlang` row also derives `-extlib` (natively, linked with a library of its `ORACLE_C`
-  classes and pdlang's shim alone), `-extlib-wasm32` (the same on wasm32, bit for bit the native render) and
+  classes and pdlang's externals runtime alone), `-extlib-wasm32` (the same on wasm32, bit for bit the native render) and
   `-extlib-thumbv7em` (linked for the Cortex-M4, its header naming each class as loaded from --ext-path).
 - tests/suite/patches/else/<row>.pd: a relative link to the row's patch, which stays where it is (and one to each
   of its abstractions, under its own name, which must be unique in the folder), and, for a
@@ -66,7 +66,7 @@ HOST = 512
 OBJ = re.compile(r"^#X obj -?[0-9]+ -?[0-9]+ ([^ ;]+)", re.M)
 # the kinds of class pdlang lowers (manifest.txt: `described` classes are described only)
 LOWERED = ("signal", "mixed", "control")
-# The classes pdlang lowers itself, with no descriptor (no manifest row: their C does not build against pdlang's shim),
+# The classes pdlang lowers itself, with no descriptor (no manifest row: their C does not build against pdlang's externals runtime),
 # whose C the linked-C oracle runs: class -> (setup, source). pdlang's loader replaces an `args` or `default` box by
 # vanilla boxes (its crates/pdlang-front/src/pdtree/elseargs.rs, elsedefault.rs); the golden is vanilla Pd running
 # ELSE's args.c or default.c.

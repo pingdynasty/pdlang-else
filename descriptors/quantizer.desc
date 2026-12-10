@@ -1,7 +1,7 @@
 class              quantizer
 setup              quantizer_setup
 library            else ea4610c  Source/Control/quantizer.c  sha256 bdcf10d555f7d550bc7930ecf70d60f5358a6ab29db0125e9f7292edc45f98b5  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c c:float
 outlets            c:list1

@@ -1,7 +1,7 @@
 class              listspread
 setup              listspread_setup
 library            else ea4610c  Source/Control/listspread.c  sha256 8a417405136b9b890f50eac02a523e2c62952069831cdc0f2e3b54caa551e9fd  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT
 inlets             c
 outlets            c:anything c:anything

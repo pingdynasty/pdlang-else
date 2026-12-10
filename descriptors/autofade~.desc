@@ -1,7 +1,7 @@
 class              autofade~
 setup              autofade_tilde_setup
 library            else ea4610c  Source/Audio/autofade~.c  sha256 66f73ab8ba15dd4f78d86e19e6d9a169476a00862059c89af632134196cbc6fc  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s
 outlets            s

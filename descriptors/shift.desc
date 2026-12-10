@@ -1,7 +1,7 @@
 class              shift
 setup              shift_setup
 library            else ea4610c  Source/Control/shift.c  sha256 64287f3c5963ce618e63655eb80a90b694e025e2004b14eb6cbaf65bebd4733e  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT A_DEFFLOAT
 inlets             c
 outlets            c:float

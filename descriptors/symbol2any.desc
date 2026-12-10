@@ -1,7 +1,7 @@
 class              symbol2any
 setup              symbol2any_setup
 library            else ea4610c  Source/Control/symbol2any.c  sha256 bc0c6108c34bbb61ef7b20b979c30eb762ba56ac35eb8900fc776ac138edbf81  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           (none)
 inlets             c
 outlets            c:anything
