@@ -56,7 +56,10 @@ outlets: `peak~`, `rms~`, `vu~`), `control` (no signal let: a call target of pdl
 row of `tests/` is exact against vanilla Pd running the class's C, and `described` for the others: pdlang has the
 descriptor, and the class either does not build or its row is held out ("The tests"). pdlang derives the kind from the
 descriptor itself; the generator does not read the column. pdlang embeds no ELSE class except `knob`, which it lowers itself as a
-GUI value box (pdlang's `docs/VANILLA-SCOPE.md`); without `--ext-path` another ELSE box is an unknown class.
+GUI value box (pdlang's `docs/VANILLA-SCOPE.md`), and `args`, which its loader replaces with vanilla boxes sending the
+abstraction's arguments (`else/args` always, a bare `args` with a descriptor of this library on `--ext-path`; pdlang's
+`docs/DESIGN-externals.md`); its C has no descriptor and is linked into the oracle of its rows only
+(`scripts/gen_suite.py` `LOWERED_BY_PDLANG`). Without `--ext-path` another ELSE box is an unknown class.
 
 ## Make targets
 

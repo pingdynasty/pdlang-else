@@ -1,0 +1,16 @@
+#N canvas 0 0 900 700 10;
+#N canvas 0 22 450 300 init 0;
+#X obj 20 20 loadbang;
+#X obj 20 50 else/args;
+#X obj 20 80 else/args 1;
+#X obj 20 110 else/args 5;
+#X obj 20 140 print d0;
+#X obj 20 170 print d1;
+#X obj 20 200 print d5;
+#X connect 0 0 1 0;
+#X connect 0 0 2 0;
+#X connect 0 0 3 0;
+#X connect 1 0 4 0;
+#X connect 2 0 5 0;
+#X connect 3 0 6 0;
+#X restore 20 20 pd init;

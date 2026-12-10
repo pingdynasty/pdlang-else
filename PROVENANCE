@@ -94,6 +94,7 @@ src/audio/phaseseq~.c | Source/Audio/phaseseq~.c | ea4610c | 4f64677ff546e6395f1
 src/audio/power~.c | Source/Audio/power~.c | ea4610c | f94dee0eb05eca352884b724dd9dfa6ba90d85c666470ac9aaa844b54770ef82 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/sequencer~.c | Source/Audio/sequencer~.c | ea4610c | bbcb86fd6ba6db217d4a027c30cbcf03bc47cab5e2e33da7776430d92aa58d28 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/smooth~.c | Source/Audio/smooth~.c | ea4610c | d187a6892a880f909aa56b91b41409d918c7c83721bab51d681bef4f75dce707 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
+src/control/args.c | Source/Control/args.c | ea4610c | 7fd25f650f6b45f9be7647766652ad77d7b0020c3271b0b86f3e3b7bc8d90f23 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/control/bicoeff2.c | Source/Control/bicoeff2.c | ea4610c | 2b36bb1aecf72b6e1a1e1f510cea50397bd5c267ad7cb6b5fe07d3d1df1cadec | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/control/break.c | Source/Control/break.c | ea4610c | 633ec5f8ba0a50f84b0dcd42dd10adb8527094f9c15b29a93ea1f70dd12c23d3 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/control/car2pol.c | Source/Control/car2pol.c | ea4610c | e37928194bd1f7bc84410d3df9f89dcac359999f2a4f23bbb5d3c984912360af | WTFPL v2 (licenses/ELSE-LICENSE.txt)

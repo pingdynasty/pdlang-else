@@ -50,8 +50,10 @@ SUBPROJECTS = {
     "sfz~": "Source/Audio/sfz~/sfz~.c",
 }
 # The box classes pdlang lowers itself as ELSE's class (pdlang's docs/VANILLA-SCOPE.md, "Classes outside vanilla Pd that
-# the pd modes lower").
-LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOPE.md)"}
+# the pd modes lower", and docs/DESIGN-externals.md, "ELSE classes pdlang lowers itself").
+LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOPE.md)",
+           "args": "pdlang's loader replaces the box with vanilla boxes that send the instance's "
+                   "arguments (pdlang docs/DESIGN-externals.md); its rows link args.c into the oracle"}
 COLUMNS = ("class", "source", "setup", "role", "outcome", "reason")
 
 CLASS_NEW = re.compile(r"class_new\s*\(\s*gensym\s*\(\s*\"([^\"]+)\"")
@@ -375,12 +377,12 @@ def doc():
     return "\n".join(out)
 
 
-# The worker hours (wall time) the ELSE work has taken, of the WORKER_BUDGET it has: the library's first part, its tests,
+# The worker hours (wall time) the ELSE work has taken: the library's first part, its tests,
 # pdlang's generic fixes that lifted the held-out and row-less classes, the shim's error prefix with the method rows, and
 # the generator's last-argument inlet scalar with the shim's allocator and further objects, and the shared sources with
 # the shim's setup pool, `time` and larger default pools, the suite's shared sources with the rows of their callers, and
 # the constructor's own inlet scalars with the classes they admit, a float into such an inlet with the larger heap, and
-# a C external's bang outlet with the classes it admits, and rand.hist's drawing row.
+# a C external's bang outlet with the classes it admits, rand.hist's drawing row, the library prefix, and `args`.
 WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang's generic fixes and their rows", 1.2),
                 ("the shim's error prefix, separate's row and the method rows", 0.5),
                 ("the last-argument inlet scalar, the shim's allocator and further objects, and their 17 rows", 1.0),
@@ -401,10 +403,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "else-ext measures every manifest class on arm", 0.35),
                 ("pdlang's library prefix (`else/<class>` is ELSE's class, 2 rows with the oracle's prefix creators) "
                  "and a C external's load-time `loadbang` call (the shim's LB_* defines): lb and loadbanger described "
-                 "with 4 rows, initmess described, refused for its `anything` outlet", 1.2))
-WORKER_BUDGET = 10
-# The signal-inlet "magic" (Source/Shared/magic.c) hosted by the shim, a scope of its own beside WORKER_BUDGET, its
-# worker hours (wall time) counted apart: the shim's m_imp.h and g_canvas.h, the connection traverser and the
+                 "with 4 rows, initmess described, refused for its `anything` outlet", 1.2),
+                ("`args` lowered by pdlang's loader (no descriptor: args.c linked into the oracle) and its 4 rows",
+                 1.0))
+# The signal-inlet "magic" (Source/Shared/magic.c) hosted by the shim, a scope of its own, its worker hours (wall time) counted apart: the shim's m_imp.h and g_canvas.h, the connection traverser and the
 # classes it describes, with their rows, and the inventory of the classes both headers held back.
 MAGIC_HOURS = 1.1
 
@@ -451,6 +453,11 @@ def tests_section():
     w("shim supplies to the inlet when nothing reaches it) creation arguments that set it, and leave that inlet unconnected: %s."
       % ", ".join("`%s` (`%s`)" % (r, b) for r, b in gen_probes.CTOR_ROWS.items()))
     w("")
+    w("The rows of the classes pdlang lowers itself with no descriptor (`scripts/gen_suite.py` `LOWERED_BY_PDLANG`, their")
+    w("C linked into the oracle), each patch with its abstractions beside it: %s." % ", ".join(
+        "`%s`" % r for r, kind, path in rows if gen_suite.abstractions(kind, path)
+        and gen_suite.boxes(gen_suite.row_text(kind, path))[0] & set(gen_suite.LOWERED_BY_PDLANG)))
+    w("")
     if gen_suite.HELD_OUT:
         w("Rows held out of the family (`scripts/gen_suite.py` `HELD_OUT`):")
         w("")
@@ -480,11 +487,10 @@ def tests_section():
         w("| %s | %s |" % (", ".join("`%s`" % c for c in classes), cell(why)))
     w("")
     total = sum(h for _, h in WORKER_HOURS)
-    w("Worker hours (wall time): %s; %.2f of the %d the ELSE work has." % (
-        ", ".join("%.2f for %s" % (h, what) for what, h in WORKER_HOURS), total, WORKER_BUDGET))
+    w("Worker hours (wall time): %s; %.2f in all." % (
+        ", ".join("%.2f for %s" % (h, what) for what, h in WORKER_HOURS), total))
     w("")
-    w("Worker hours (wall time) of the signal-inlet magic, counted apart from those %d: %.2f for the shim's own" % (
-        WORKER_BUDGET, MAGIC_HOURS))
+    w("Worker hours (wall time) of the signal-inlet magic, counted apart: %.2f for the shim's own" % MAGIC_HOURS)
     w("`m_imp.h` and `g_canvas.h`, its connection traverser answered from the compiled patch, `Source/Shared/magic.c`")
     w("and the classes it lets the generator describe, with their rows, and the outcome of each class those two")
     w("headers held back (\"Pd's internal headers\").")
