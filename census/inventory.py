@@ -415,7 +415,24 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("the generator's libm and compiler-runtime symbols (fmin, remainder, cexpf, __divsc3, __mulsc3): the "
                  "seven bl.* classes (blep.h vendored), gendyn~ and vosim~ described with their 18 rows, bl.imp~'s, "
                  "bl.imp2~'s and bl.vsaw~'s driven at a positive frequency, and a tests/lib row of vosim~ and gendyn~",
-                 0.75))
+                 0.75),
+                ("lb and loadbanger lowered by pdlang's desugaring (the outlet count, `-init` in Pd's init walk, "
+                 "`-fin` after the load walk), a C external's missing outlet dropped with a warning, and 7 rows", 1.5))
+# The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
+LB_FORMS = (
+    ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
+     "exact: `pel_c_lb`, `pel_c_loadbanger`, `pel_h_lb_order`, `pel_h_loadbanger`, `pel_i_lb_n`, `pel_i_loadbanger_n`, "
+     "`pel_i_args_lb2` (into `args`); a connection from an outlet past N is dropped with a `dropped-connection` warning"),
+    ("`-init`, `-init N` in the root file and its sub-patches", "exact: `pel_i_init_root`"),
+    ("`-init` inside an abstraction, its bang staying inside the instance", "exact: `pel_i_init_abs`"),
+    ("`-init` inside an abstraction, its bang reaching a box outside the instance (an outlet into the parent) or a "
+     "send to a receiver outside it, or a send named at run time",
+     "refused: Pd sends LB_INIT before the parent's connections and later boxes exist, which pdlang does not model "
+     "(`pel_i_refused_init_out`)"),
+    ("`-fin`, `-fin N`", "exact: `pel_i_fin` (beside `[loadbang]`s and a `[del 0]`)"),
+    ("a third argument, a symbol after the count, a symbol other than `-init` / `-fin`",
+     "refused: ELSE's constructor posts \"[loadbanger]: improper args\" and creates no box"),
+)
 # The signal-inlet "magic" (Source/Shared/magic.c) hosted by the runtime, a scope of its own, its worker hours (wall time) counted apart: the runtime's m_imp.h and g_canvas.h, the connection traverser and the
 # classes it describes, with their rows, and the inventory of the classes both headers held back.
 MAGIC_HOURS = 1.1
@@ -467,6 +484,14 @@ def tests_section():
     w("C linked into the oracle), each patch with its abstractions beside it: %s." % ", ".join(
         "`%s`" % r for r, kind, path in rows if gen_suite.abstractions(kind, path)
         and gen_suite.boxes(gen_suite.row_text(kind, path))[0] & set(gen_suite.LOWERED_BY_PDLANG)))
+    w("")
+    w("The forms of `lb` / `loadbanger`, which pdlang's desugaring lowers to vanilla boxes (its C not called; pdlang")
+    w("docs/DESIGN-externals.md, \"ELSE's `lb` / `loadbanger`\"), with their rows or the reason pdlang refuses them:")
+    w("")
+    w("| Form | Outcome |")
+    w("|---|---|")
+    for form, what in LB_FORMS:
+        w("| %s | %s |" % (form, cell(what)))
     w("")
     if gen_suite.HELD_OUT:
         w("Rows held out of the family (`scripts/gen_suite.py` `HELD_OUT`):")
