@@ -1,7 +1,7 @@
 class              latoocarfian~
 setup              latoocarfian_tilde_setup
 library            else ea4610c  Source/Audio/latoocarfian~.c  sha256 542c75b10832aaa4071637573b3dbcb595b15dd459149a69748cb4574805413c  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s
 outlets            s

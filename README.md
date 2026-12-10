@@ -1,13 +1,13 @@
 # pdlang-else
 
 The [ELSE](https://github.com/porres/pd-else) externals of Pure Data packaged for [pdlang](../pdlang), the
-compiler of Pd patches to native, wasm32 and Cortex-M code: the C sources of the classes pdlang's shim can host
+compiler of Pd patches to native, wasm32 and Cortex-M code: the C sources of the classes pdlang's externals runtime can host
 (vendored verbatim from pd-else at ea4610c), the descriptor of each class that pdlang reads at compile time, a
 Makefile that regenerates the descriptors and builds the library for each target, and the inventory of every class
 ELSE compiles, with what became of it here.
 
 A patch that uses a class of this library is compiled with `--ext-path` pointing at `descriptors/`, and the object
-pdlang writes is linked with this library and pdlang's shim library.
+pdlang writes is linked with this library and pdlang's externals runtime library.
 
 ## Layout
 
@@ -20,7 +20,7 @@ pdlang writes is linked with this library and pdlang's shim library.
 | `census/inventory.py`, `census/inventory.tsv`, `docs/INVENTORY.md` | The inventory: one row per class ELSE's C makes (its source, setup function, role, and its outcome: described, refused with the generator's reason, lowered by pdlang itself, or not tried and why), and its summary. "The inventory" below. |
 | `tests/signal/`, `tests/pd/<row>/`, `tests/lib/` | The test patches: one per class pdlang builds (`pel_s_<name>.pd` for a class with a signal let, `pel_c_<name>/pel_c_<name>.pd` for one without, written by `scripts/gen_probes.py`, with its method rows `pel_m_<row>/pel_m_<row>.pd`), and the patches the suite also links with the library alone (`tests/lib/pel_l_dcblock_phasor.pd`; `tests/lib/pel_l_sin_white.pd`, whose classes call the shared sources). "The tests" below. |
 | `tests/suite/` | Those patches as the `else` family of pdlang's compliance suite (`cases/else.mk`, `patches/else/` links to them, `deviations.tsv`), written by `scripts/gen_suite.py`; `make suite` runs them. |
-| `tests/arm-pools-known.txt` | The pools of pdlang's arm shim the classes are known to outgrow, with their measured use and why (read by pdlang's `externals/ext_pool_check.sh --known`). |
+| `tests/arm-pools-known.txt` | The pools of pdlang's arm runtime the classes are known to outgrow, with their measured use and why (read by pdlang's `externals/ext_pool_check.sh --known`). |
 | `Makefile`, `scripts/check-provenance.sh` | The targets below, from the pdlang-cyclone repository's Makefile; a target that reads a script of one library only runs where that script is (`check-census`, `check-inventory`, `check-classes`); `scripts/check-provenance.sh` is `make check-provenance`. |
 | `LICENSE` | GPL-3.0-or-later, the licence of this repository's own files (the Makefile, the scripts, the manifest, the inventory, this README). |
 
@@ -36,18 +36,18 @@ The repository's own files are GPL-3.0-or-later (`LICENSE`).
 
 ## Using the library
 
-Build the library and pdlang's shim for your target, compile the patch with this repository's descriptors, and link
+Build the library and pdlang's externals runtime for your target, compile the patch with this repository's descriptors, and link
 (here natively; `TARGET=wasm32` and `TARGET=arm` build the other two with the flags pdlang's `externals/build.sh` uses
 for them):
 
 ```sh
 make lib TARGET=native PDLANG=/path/to/pdlang O=/tmp/else         # /tmp/else/lib/native/libpdlang_else.a
-sh /path/to/pdlang/externals/build.sh native /tmp/shim --shim-only   # /tmp/shim/libpdlang_shim.a
+sh /path/to/pdlang/externals/build.sh native /tmp/extrt --extrt-only   # /tmp/extrt/libpdlang_extrt.a
 pdlang -c --ext-path=descriptors my_patch.pd -o my_patch.o
-cc -o host host.c my_patch.o /tmp/else/lib/native/libpdlang_else.a /tmp/shim/libpdlang_shim.a -lm
+cc -o host host.c my_patch.o /tmp/else/lib/native/libpdlang_else.a /tmp/extrt/libpdlang_extrt.a -lm
 ```
 
-The library goes before the shim library: its classes call the shim's functions. pdlang's `docs/USER-GUIDE.md`
+The library goes before the runtime library: its classes call the runtime's functions. pdlang's `docs/USER-GUIDE.md`
 ("C externals") describes the host side, and `-emit-header` names the setup symbols the object needs.
 
 The manifest's kind column says what the tests show of each class (pdlang's `docs/DESIGN-externals.md` 2.10): `signal`
@@ -66,7 +66,7 @@ is linked into the oracle of their rows only
 
 Run them inside pdlang's CI image (`ci/container.sh run ...` from a pdlang checkout, which mounts that checkout and its
 scratch), with `PDLANG` the pdlang checkout whose tools they use (the descriptor generator `harness/ext_descgen.py`, the
-shim and `m_pd.h`, `externals/build.sh`) and `O` a directory they may write. They write nothing else, so this repository
+runtime and `m_pd.h`, `externals/build.sh`) and `O` a directory they may write. They write nothing else, so this repository
 may be mounted read-only:
 
 | Target | What it does |
@@ -74,14 +74,14 @@ may be mounted read-only:
 | `make descriptors` | Regenerates the descriptor of every manifest class into `$(O)/descriptors` (`ext_descgen.py --manifest`, the bring-your-own path of pdlang's generator). |
 | `make check-descriptors` | The same, then `descriptors/` against it byte for byte. |
 | `make check-lets` | Creates each class in the image's libpd and compares its inlets and outlets with its descriptor's (`ext_descgen.py --check --manifest`). |
-| `make lib TARGET=native\|wasm32\|arm` | `$(O)/lib/$(TARGET)/libpdlang_else.a`: every manifest class, no shim (`externals/build.sh --classes`); `$(O)/lib/$(TARGET)/classes.txt` has one `ok` or `fail` line per class. |
+| `make lib TARGET=native\|wasm32\|arm` | `$(O)/lib/$(TARGET)/libpdlang_else.a`: every manifest class, no runtime (`externals/build.sh --classes`); `$(O)/lib/$(TARGET)/classes.txt` has one `ok` or `fail` line per class. |
 | `make check-provenance` | Every file of `src/` and `licenses/` has its `PROVENANCE` line, sha256 and licence. Needs no `PDLANG`. |
 | `make check-suite` | `tests/suite/` is what `scripts/gen_suite.py` writes, every class of kind `signal`, `mixed` or `control` is created by a row, and the script's self-test of that rule. Needs no `PDLANG`. |
 | `make check-inventory` | `docs/INVENTORY.md` is what `census/inventory.py doc` writes from `census/inventory.tsv` and `manifest.txt`, and every described row of the table has its manifest row and descriptor. Needs no `PDLANG`. |
 | `make check` | All of the above, `lib` for the three targets; prints `check: PASS`. |
 | `make suite BIN=<pdlang compiler> [GOLDEN_CACHE=<dir>] [ROWS=<patterns>] [-j N]` | The rows of `tests/suite/` through pdlang's compliance suite (pdlang's `tests/README.md`, "Running another repository's rows"): each row's `-libpd` and `-pdlang` build `exact` and `trace` against the golden vanilla Pd renders with the classes' C linked (`golden/libpd-c/`), and the `tests/lib` row's `-extlib` rows (native, wasm32 bit for bit, thumbv7em link). |
 
-The Makefile's `check-census` and `check-classes` (the census of pdlang-cyclone's classes through pdlang's shim) read
+The Makefile's `check-census` and `check-classes` (the census of pdlang-cyclone's classes through pdlang's externals runtime) read
 scripts this repository does not have (`census/ext_census.py`, `census/test_classes.py`); `make check` runs each only
 where its script is, so here it runs neither.
 
@@ -131,7 +131,7 @@ floats only, which it answers with its `needs a symbol input` error and nothing 
 A class that calls a helper of the manifest's `shared` sources (`src/shared/random.c`, `src/shared/buffer.c`) has its
 row's `ORACLE_SHARED` argument naming them (`scripts/gen_suite.py`), so pdlang's suite links them beside the class in
 the oracle and in pdlang's build. A class that seeds a generator through `get_seed` gets a loadbang'd `seed 1` into
-its left inlet: unseeded, it reads the wall clock (vanilla Pd's; the shim's reads 0), and pdlang refuses the
+its left inlet: unseeded, it reads the wall clock (vanilla Pd's; the externals runtime's reads 0), and pdlang refuses the
 `-seed 1` creation arguments (a symbol creation argument of a C external).
 
 ## The inventory
@@ -142,7 +142,7 @@ second name made by `class_addcreator`, found in the top-level sources of `Sourc
 `sfz~`). Its columns are the class, its upstream source, its setup function, its role (`class`, `alias of <class>`, or
 `internal`: a proxy or helper class with no box of its own) and its outcome with the reason. Every box class with a
 top-level source is run through pdlang's descriptor generator; those it describes are this repository's manifest. To
-take the inventory again (after a new ELSE commit, or a pdlang whose shim hosts more), with `E` a pd-else checkout at
+take the inventory again (after a new ELSE commit, or a pdlang whose runtime hosts more), with `E` a pd-else checkout at
 the manifest's commit:
 
 ```sh

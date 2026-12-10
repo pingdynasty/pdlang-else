@@ -1,7 +1,7 @@
 class              fader~
 setup              fader_tilde_setup
 library            else ea4610c  Source/Audio/fader~.c  sha256 49e5629e2467f927b824ec9fe7048422c7d5efa240bccd61576aff7dc586dfe5  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFSYM
 inlets             s
 outlets            s

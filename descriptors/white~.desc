@@ -1,7 +1,7 @@
 class              white~
 setup              white_tilde_setup
 library            else ea4610c  Source/Audio/white~.c  sha256 91193813a9ddd5d9153fc86bdf7cad680e1f11adbf30ae6d91b4154b4d2660fc  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c
 outlets            s

@@ -1,7 +1,7 @@
 class              asr~
 setup              asr_tilde_setup
 library            else ea4610c  Source/Audio/asr~.c  sha256 7640258daaebb9112e0cb41c8f672cc1eb3d426c685e4c876c2ee6fde06da753  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s s
 outlets            s c:float

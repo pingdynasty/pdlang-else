@@ -1,7 +1,7 @@
 class              glide~
 setup              glide_tilde_setup
 library            else ea4610c  Source/Audio/glide~.c  sha256 7bf3bac6626c198b7aa8f2624b07a65d4a1c34c089f2e0408b3dade239ca232f  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s
 outlets            s

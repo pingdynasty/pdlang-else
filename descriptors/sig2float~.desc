@@ -1,7 +1,7 @@
 class              sig2float~
 setup              sig2float_tilde_setup
 library            else ea4610c  Source/Audio/sig2float~.c  sha256 f99857b94ee6ba7aa0ea69b1a9d724434f7dcf05a30c7ccfaedaf62421015d00  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s c:\x0c
 outlets            c:float

@@ -1,7 +1,7 @@
 class              ffdelay~
 setup              ffdelay_tilde_setup
 library            else ea4610c  Source/Audio/ffdelay~.c  sha256 7372a26b68cb6fbc72d78d1a90bc8f78baa1f3117a61adfd7a311ccaa792b273  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s
 outlets            s

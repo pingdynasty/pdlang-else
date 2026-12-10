@@ -1,7 +1,7 @@
 class              brown~
 setup              brown_tilde_setup
 library            else ea4610c  Source/Audio/brown~.c  sha256 e0cdb3880fdedaf6d0eda2243f99db50c323a0e5f9bad9276e2031546aba8a0d  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s
 outlets            s

@@ -1,7 +1,7 @@
 class              susloop~
 setup              susloop_tilde_setup
 library            else ea4610c  Source/Audio/susloop~.c  sha256 379cd17b57e7eafba0a32565fc0725eeb0c5134c98ca82564e823878456fe60c  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s
 outlets            s c:float

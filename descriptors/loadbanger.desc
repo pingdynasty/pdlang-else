@@ -1,7 +1,7 @@
 class              loadbanger
 setup              loadbanger_setup
 library            else ea4610c  Source/Control/loadbanger.c  sha256 7e1ed54da011d20df4b3b563baa732c2c60c2b74271796d13a715cf4efb1ec60  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c
 outlets            c:bang

@@ -1,7 +1,7 @@
 class              db2lin~
 setup              db2lin_tilde_setup
 library            else ea4610c  Source/Audio/db2lin~.c  sha256 4033a3ae525448c8ee4489e9efe352c7a73ef6e228d4e3a9279b21565a6a6dac  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s
 outlets            s

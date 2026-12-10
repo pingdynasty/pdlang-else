@@ -1,7 +1,7 @@
 class              drive~
 setup              drive_tilde_setup
 library            else ea4610c  Source/Audio/drive~.c  sha256 22104a685341f65f7467ae474756b2988ba55cd79c936449e49e3ca73381f97b  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s
 outlets            s

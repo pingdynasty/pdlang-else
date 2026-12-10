@@ -1,7 +1,7 @@
 class              lag~
 setup              lag_tilde_setup
 library            else ea4610c  Source/Audio/lag~.c  sha256 e0eac406c084b7b00b2c74ac53322f3e463c4ac14169b47a4a36bc2d2e91bdce  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT
 inlets             s s
 outlets            s

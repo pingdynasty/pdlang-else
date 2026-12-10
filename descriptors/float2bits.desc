@@ -1,7 +1,7 @@
 class              float2bits
 setup              float2bits_setup
 library            else ea4610c  Source/Control/float2bits.c  sha256 a1935352c60132199a07218c34b9b01b723d3bc940f8f203d6c2e1ce1195ad01  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT
 inlets             c c:float
 outlets            c:anything

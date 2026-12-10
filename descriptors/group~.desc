@@ -1,7 +1,7 @@
 class              group~
 setup              group_tilde_setup
 library            else ea4610c  Source/Audio/group~.c  sha256 8c31cafb1d6fcfda9b6c6b561ebc310b55403d6ed6fdfac37b8afed32afc37f5  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s
 outlets            s

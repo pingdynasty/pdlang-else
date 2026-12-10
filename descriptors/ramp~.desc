@@ -1,7 +1,7 @@
 class              ramp~
 setup              ramp_tilde_setup
 library            else ea4610c  Source/Audio/ramp~.c  sha256 409727b892916f9469e6c9ec53d5ecb06caff62930fa82e4fa046cf2fbfde792  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s s
 outlets            s c:bang

@@ -1,7 +1,7 @@
 class              smooth2~
 setup              smooth2_tilde_setup
 library            else ea4610c  Source/Audio/smooth2~.c  sha256 2396a970577e8cc0ab4ca0466bc15e4def9246af846abd316bfdf644a04efeeb  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s

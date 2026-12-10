@@ -1,7 +1,7 @@
 class              xfade~
 setup              xfade_tilde_setup
 library            else ea4610c  Source/Audio/xfade~.c  sha256 c02a972f68b20ded38e30716e360e2cbd81f783f427214c6c32cb0a468fa793e  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s

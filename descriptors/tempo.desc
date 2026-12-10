@@ -1,7 +1,7 @@
 class              tempo
 setup              tempo_setup
 library            else ea4610c  Source/Control/tempo.c  sha256 88ce58bedd19f7963d7059c9a7cd94f12aa6a35f963d95533e8e2304d9366a1c  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c c:tempo c:swing
 outlets            c:bang

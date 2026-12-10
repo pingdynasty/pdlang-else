@@ -1,7 +1,7 @@
 class              rescale~
 setup              rescale_tilde_setup
 library            else ea4610c  Source/Audio/rescale~.c  sha256 dd1ac750039360a9e605ba5704992af6c5b6597abf8641d9558e7fb218709823  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s

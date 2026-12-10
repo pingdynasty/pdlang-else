@@ -1,7 +1,7 @@
 class              slew~
 setup              slew_tilde_setup
 library            else ea4610c  Source/Audio/slew~.c  sha256 3bca91ae9e9dc8fa5232878378f076da0790404fdd742e01dd0dd56df1e70f3d  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT
 inlets             s s
 outlets            s

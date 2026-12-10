@@ -1,7 +1,7 @@
 class              car2pol
 setup              car2pol_setup
 library            else ea4610c  Source/Control/car2pol.c  sha256 e37928194bd1f7bc84410d3df9f89dcac359999f2a4f23bbb5d3c984912360af  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           (none)
 inlets             c c:float
 outlets            c:float c:float

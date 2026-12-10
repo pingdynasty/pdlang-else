@@ -1,7 +1,7 @@
 class              impulse~
 setup              impulse_tilde_setup
 library            else ea4610c  Source/Audio/impulse~.c  sha256 2a4e865db023d201d23aa4584d0bb9115ed14d4673f0ca6c07e9b57e829e4112  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s

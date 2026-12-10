@@ -1,7 +1,7 @@
 class              atan2~
 setup              atan2_tilde_setup
 library            else ea4610c  Source/Audio/atan2~.c  sha256 f5a97f149e01b0e46459f77ff883465862f9b2ce1f1709c384aa0c42fafee8c2  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT
 inlets             s s
 outlets            s

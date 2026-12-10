@@ -1,7 +1,7 @@
 class              xgate.mc~
 setup              setup_xgate0x2emc_tilde
 library            else ea4610c  Source/Audio/xgate.mc~.c  sha256 bfb15ae72ff377a7ff7492f64292f18808006128384ab55f11abdccf08c2643e  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT A_DEFFLOAT A_DEFFLOAT
 inlets             s
 outlets            s

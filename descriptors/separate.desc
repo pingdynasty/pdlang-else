@@ -1,7 +1,7 @@
 class              separate
 setup              separate_setup
 library            else ea4610c  Source/Control/separate.c  sha256 270fb8b9087613ae121a91ff1286575aca99a5e1a53f08aaf8b113850174b9b6  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c c:""
 outlets            c:list1

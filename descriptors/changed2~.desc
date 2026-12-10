@@ -1,7 +1,7 @@
 class              changed2~
 setup              changed2_tilde_setup
 library            else ea4610c  Source/Audio/changed2~.c  sha256 797ed767ecd6d22b575bf2a6cff9edb8d60d44bffe093c7e1ccb945b1c5a6776  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           (none)
 inlets             s
 outlets            s s

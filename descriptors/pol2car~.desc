@@ -1,7 +1,7 @@
 class              pol2car~
 setup              pol2car_tilde_setup
 library            else ea4610c  Source/Audio/pol2car~.c  sha256 6ad957e3a5d4e22d6c5a6318a134ab95c8cdff0de42524e108f1a0a010a4c1a3  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           (none)
 inlets             s s
 outlets            s s

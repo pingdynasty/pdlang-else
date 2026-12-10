@@ -1,7 +1,7 @@
 class              randpulse~
 setup              randpulse_tilde_setup
 library            else ea4610c  Source/Audio/randpulse~.c  sha256 bb34c31cf86ca89e34fb51811f7362bffc0d5254ca93fbe3bf2a1a4bc67c5057  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s

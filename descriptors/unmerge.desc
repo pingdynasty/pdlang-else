@@ -1,7 +1,7 @@
 class              unmerge
 setup              unmerge_setup
 library            else ea4610c  Source/Control/unmerge.c  sha256 e2bb4cff678739d1f8a593bac6717304548f3e7061b3c2eacb99a4aac20d15f9  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c c:float
 outlets            c:list1 c:anything c:anything

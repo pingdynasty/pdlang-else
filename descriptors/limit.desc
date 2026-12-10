@@ -1,7 +1,7 @@
 class              limit
 setup              limit_setup
 library            else ea4610c  Source/Control/limit.c  sha256 bf9a34cc54a6a3de59537d8a6ec597be6c0d94b4eda7f166fe6e0e0c1357de59  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT A_DEFFLOAT
 inlets             c c:float
 outlets            c:anything

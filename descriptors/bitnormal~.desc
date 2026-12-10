@@ -1,7 +1,7 @@
 class              bitnormal~
 setup              bitnormal_tilde_setup
 library            else ea4610c  Source/Audio/bitnormal~.c  sha256 2a4e13c387e1d4e019724e16d99659bed7d0dc29656d64139c3efb2e461ae514  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           (none)
 inlets             s
 outlets            s

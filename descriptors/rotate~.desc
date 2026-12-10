@@ -1,7 +1,7 @@
 class              rotate~
 setup              rotate_tilde_setup
 library            else ea4610c  Source/Audio/rotate~.c  sha256 68ec741eba2034105a90cbe7ededd876839c651475aa13d9733f70c3360343fa  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT A_DEFFLOAT
 inlets             s s s
 outlets            s s

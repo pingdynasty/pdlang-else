@@ -1,7 +1,7 @@
 class              sine~
 setup              sine_tilde_setup
 library            else ea4610c  Source/Audio/sine~.c  sha256 ec3eebeecf254ef89d2da35cd173a4a522d0f2303945dc40b7bcc3658b6610f6  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s

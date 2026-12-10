@@ -1,7 +1,7 @@
 class              loop
 setup              loop_setup
 library            else ea4610c  Source/Control/loop.c  sha256 ee6c7490fa9fe111678dc04803fd06ed5fc1c3afd3fec7c2005f5a8579adec17  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c c:set
 outlets            c:list1

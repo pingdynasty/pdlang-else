@@ -1,7 +1,7 @@
 class              pan.stereo~
 setup              setup_pan0x2estereo_tilde
 library            else ea4610c  Source/Audio/pan.stereo~.c  sha256 f881fa1ae31d449048d32733b0b2b2068a52161312169385f67e1f9b51b40118  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s s

@@ -1,7 +1,7 @@
 class              stepnoise~
 setup              stepnoise_tilde_setup
 library            else ea4610c  Source/Audio/stepnoise~.c  sha256 82a9d1bb45261e9f83dc86c806ae920e8480a6bfe4925bf7e1a546b500dd8a56  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s
 outlets            s

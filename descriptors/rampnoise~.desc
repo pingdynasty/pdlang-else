@@ -1,7 +1,7 @@
 class              rampnoise~
 setup              rampnoise_tilde_setup
 library            else ea4610c  Source/Audio/rampnoise~.c  sha256 9d8614e4f7c5390ae28c33d0df94efbc481a7cc8197c2eb89de6dcf86fcd4d42  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s
 outlets            s

@@ -1,7 +1,7 @@
 class              filterdelay~
 setup              filterdelay_tilde_setup
 library            else ea4610c  Source/Audio/filterdelay~.c  sha256 4f85b1053c4f9c830be91216fb611cbbb722c822615b5a99c658fdea53eac68b  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s

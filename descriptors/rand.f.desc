@@ -1,7 +1,7 @@
 class              rand.f
 setup              setup_rand0x2ef
 library            else ea4610c  Source/Control/rand.f.c  sha256 6b0eec60e661c4ff66a6c0bc37afaab97ed2ecf467fd8cca79e9e299031cbfc3  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c c:float c:float
 outlets            c:float

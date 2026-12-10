@@ -1,7 +1,7 @@
 class              vsaw~
 setup              vsaw_tilde_setup
 library            else ea4610c  Source/Audio/vsaw~.c  sha256 4a8f37fb2a78511c196de78b71fff18be1221db3d0c81f2fbfcdfc65e00f335d  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s s
 outlets            s

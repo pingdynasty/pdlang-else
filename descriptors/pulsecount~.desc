@@ -1,7 +1,7 @@
 class              pulsecount~
 setup              pulsecount_tilde_setup
 library            else ea4610c  Source/Audio/pulsecount~.c  sha256 1bd6c2a3728939bac3b6f3211f7da4bb750df2972e3f0b2b2b395bc87bea4776  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT A_DEFFLOAT
 inlets             s s
 outlets            s s

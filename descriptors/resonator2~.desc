@@ -1,7 +1,7 @@
 class              resonator2~
 setup              resonator2_tilde_setup
 library            else ea4610c  Source/Audio/resonator2~.c  sha256 21fe9e95d38c1bc784ba738bb9f3e751668a15a1427d47c96a73edd88db2b056  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s s

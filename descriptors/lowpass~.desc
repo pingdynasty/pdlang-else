@@ -1,7 +1,7 @@
 class              lowpass~
 setup              lowpass_tilde_setup
 library            else ea4610c  Source/Audio/lowpass~.c  sha256 fdc02288ceb6761609b676278b2524826df89c447d2562cdf0c035532066a2b1  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s

@@ -1,7 +1,7 @@
 class              trig.delay~
 setup              setup_trig0x2edelay_tilde
 library            else ea4610c  Source/Audio/trig.delay~.c  sha256 497516217fe352de0a87500829c2d8e4bf0caeeb3e01a5bb116c2328fbe2b3ac  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT A_DEFFLOAT
 inlets             s s
 outlets            s

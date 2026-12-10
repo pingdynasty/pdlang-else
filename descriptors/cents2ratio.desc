@@ -1,7 +1,7 @@
 class              cents2ratio
 setup              cents2ratio_setup
 library            else ea4610c  Source/Control/cents2ratio.c  sha256 f8ba7d4a8436d59c0668ef96e23ec13e2c59b1de60a7c9eab8e739e0c85df148  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT
 inlets             c
 outlets            c:list1

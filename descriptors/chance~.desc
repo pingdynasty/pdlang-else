@@ -1,7 +1,7 @@
 class              chance~
 setup              chance_tilde_setup
 library            else ea4610c  Source/Audio/chance~.c  sha256 924483ec52746ed93b09e7e37066c46913192f81f2f2b0d7788900936f8a5d78  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s c:float
 outlets            s s

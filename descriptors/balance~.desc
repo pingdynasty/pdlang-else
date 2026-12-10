@@ -1,7 +1,7 @@
 class              balance~
 setup              balance_tilde_setup
 library            else ea4610c  Source/Audio/balance~.c  sha256 6da0e4f87555bb99cb7aa1fe8f0e60cda5bfe94ef5e85f9a272687bedade584f  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s s

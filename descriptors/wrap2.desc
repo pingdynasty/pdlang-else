@@ -1,7 +1,7 @@
 class              wrap2
 setup              wrap2_setup
 library            else ea4610c  Source/Control/wrap2.c  sha256 e853226d1aceea2c9a16564aeacc2ced9ba7788589f11527bc617cf682813f83  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c c:float c:float
 outlets            c:list1

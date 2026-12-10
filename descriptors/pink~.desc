@@ -1,7 +1,7 @@
 class              pink~
 setup              pink_tilde_setup
 library            else ea4610c  Source/Audio/pink~.c  sha256 3153798737202adf90c50aeebe8c6d9ff90b9d74211724ba90324468c248e74e  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c
 outlets            s

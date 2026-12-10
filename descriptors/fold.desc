@@ -1,7 +1,7 @@
 class              fold
 setup              fold_setup
 library            else ea4610c  Source/Control/fold.c  sha256 bd427b97fb51e85082cae661ed53afdcc1ecf35c7ef58420be73084e8f787b88  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c c:float c:float
 outlets            c:list1

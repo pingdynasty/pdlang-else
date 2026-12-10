@@ -1,7 +1,7 @@
 class              zerocross~
 setup              zerocross_tilde_setup
 library            else ea4610c  Source/Audio/zerocross~.c  sha256 998bbacdc3328a57239a45cb4d851b8d596dc17fa92fab10879faa18976f333b  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           (none)
 inlets             s
 outlets            s s s

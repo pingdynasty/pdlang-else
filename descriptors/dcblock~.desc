@@ -1,7 +1,7 @@
 class              dcblock~
 setup              dcblock_tilde_setup
 library            else ea4610c  Source/Audio/dcblock~.c  sha256 5e033ab298fc7daf37e53df5b72f6d6629fcaca8f65e0adfb5ebaeae2adf10e7  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           (none)
 inlets             s
 outlets            s

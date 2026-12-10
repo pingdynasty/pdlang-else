@@ -1,7 +1,7 @@
 class              xselect2.mc~
 setup              setup_xselect20x2emc_tilde
 library            else ea4610c  Source/Audio/xselect2.mc~.c  sha256 a1d313f1a3b06d8bcbc6306d026ade827915f8e9da65db3ac69cad282efeb946  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s

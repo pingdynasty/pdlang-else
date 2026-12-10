@@ -1,7 +1,7 @@
 class              mtx~
 setup              mtx_tilde_setup
 library            else ea4610c  Source/Audio/mtx~.c  sha256 8d3826feedca8ff1a993607a422ce49747543a74776622382587c6a846122e37  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s
 outlets            s

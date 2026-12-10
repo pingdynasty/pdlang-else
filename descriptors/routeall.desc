@@ -1,7 +1,7 @@
 class              routeall
 setup              routeall_setup
 library            else ea4610c  Source/Control/routeall.c  sha256 d3e7f1504bee79d8d2e107fa7e612403638080aec593e3d550464a4a466d39e3  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c c:float
 outlets            c:anything c:list1

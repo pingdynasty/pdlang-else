@@ -58,7 +58,7 @@ The generator's reasons, grouped (a compile error by the header it lacks), most 
 | calls obj_list | 1 | `pluck~` |
 | calls remainder | 1 | `gendyn~` |
 | constructor failed | 1 | `fdn.rev~` |
-| crashed under the shim (exit -11) | 1 | `xmod~` |
+| crashed under the externals runtime (exit -11) | 1 | `xmod~` |
 | does not compile: bicoeff.c:128:29: error: ‘THISGUI’ undeclared (first use in this function) | 1 | `bicoeff` |
 | does not compile: buffer.c:94:5: error: unknown type name ‘t_template’; did you mean ‘t_sample’? | 1 | `buffer` |
 | does not compile: button.c:102:38: error: ‘THISGUI’ undeclared (first use in this function) | 1 | `button` |
@@ -101,21 +101,21 @@ The generator's reasons, grouped (a compile error by the header it lacks), most 
 Reading them:
 
 - `s_stuff.h` is Pd's internal header of the MIDI and scheduler internals, which pdlang's `externals/include`
-  does not have. Its `m_imp.h` and `g_canvas.h` are the shim's own (pdlang's `externals/include`): the functions
+  does not have. Its `m_imp.h` and `g_canvas.h` are the runtime's own (pdlang's `externals/include`): the functions
   a class's connection test needs (`obj_findsignalscalar`, the connection traverser that ELSE's
   `Source/Shared/magic.c` walks, answered from the inlets the compiled patch connects) and a few canvas functions
   declared only, with `t_class` and `t_glist` opaque, so a source that reads a class's or a canvas's fields does
-  not compile (`invalid use of undefined type`) and a call the shim does not define is refused by its name. What
+  not compile (`invalid use of undefined type`) and a call the runtime does not define is refused by its name. What
   became of each class those two headers held back is under "Pd's internal headers" below.
 - A call into `Source/Shared` (the file is named in the row) is a function the class's source does not define. A
-  manifest row has one source, and a second one would not admit these classes as the shim stands:
-  `Source/Shared/buffer.c` also calls Pd's array functions (`garray_*`), which the shim does not define, and
+  manifest row has one source, and a second one would not admit these classes as the runtime stands:
+  `Source/Shared/buffer.c` also calls Pd's array functions (`garray_*`), which the runtime does not define, and
   `Source/Shared/random.c`'s `get_seed` reads the wall clock (`time`).
-- `calls free`, `malloc`, `realloc`: memory outside Pd's `getbytes`, which the shim meters.
-- The rest are the generator's own measurements: a crash or a failed constructor or `dsp` method under the shim with
+- `calls free`, `malloc`, `realloc`: memory outside Pd's `getbytes`, which the runtime meters.
+- The rest are the generator's own measurements: a crash or a failed constructor or `dsp` method under the runtime with
   no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain. Four of them,
   read in their sources:
-  - `fdn.rev~`'s constructor mallocs a buffer of 2^size floats, `-size 23` by default (32 MiB), past the shim's
+  - `fdn.rev~`'s constructor mallocs a buffer of 2^size floats, `-size 23` by default (32 MiB), past the runtime's
     8 MiB heap, and uses it unchecked; `-size 16` (256 KiB) would fit, but a symbol creation argument (`-size`) is
     not lowered in libpd / pdlang mode.
   - `xmod~`'s perform routine reads Source/Shared/buffer.c's sine table (`read_sintab`), which its setup never
@@ -131,7 +131,7 @@ Reading them:
 
 The classes whose source, or a `Source/Shared` header it includes, includes Pd's `m_imp.h` (75, 71 of them
 through `magic.h`) or `g_canvas.h` (68, through `nlist.h`, `dict.h`, `del.h` or their own source), which pdlang's
-`externals/include` did not have, and their outcome with the shim's own headers, grouped ("held out" is a
+`externals/include` did not have, and their outcome with the runtime's own headers, grouped ("held out" is a
 described class whose row is not exact, "no row" one pdlang does not build: "The tests" has each reason):
 
 | Header | Outcome | Classes |
@@ -220,7 +220,7 @@ a signal class's message inlets: `pel_m_follow_reset_loadbang`, `pel_m_follow_re
 
 The ctor rows (`scripts/gen_probes.py` `CTOR_ROWS`) give a class whose descriptor records an inlet's scalar as the
 constructor's own (`<inlet>=ctor`: a value the generator cannot compute from the creation arguments, which pdlang's
-shim supplies to the inlet when nothing reaches it) creation arguments that set it, and leave that inlet unconnected: `pel_s_rand_f_ctor` (`rand.f~ -3.7 5.5`), `pel_s_rand_i_ctor` (`rand.i~ -3.7 5.5`), `pel_s_rotate_ctor` (`rotate~ 2 0.3`), `pel_s_spread_ctor` (`spread~ 2 2 0.4`), `pel_s_xfade_ctor` (`xfade~ 1 0.3`), `pel_s_xselect2_ctor` (`xselect2~ 2 0.6`), `pel_s_sine_ctor` (`sine~ 440 0.25`), `pel_s_saw_ctor` (`saw~ 330`), `pel_s_tri_ctor` (`tri~ 220`), `pel_s_square_ctor` (`square~ 220`), `pel_s_pulse_ctor` (`pulse~ 220`), `pel_s_impulse_ctor` (`impulse~ 110`).
+runtime supplies to the inlet when nothing reaches it) creation arguments that set it, and leave that inlet unconnected: `pel_s_rand_f_ctor` (`rand.f~ -3.7 5.5`), `pel_s_rand_i_ctor` (`rand.i~ -3.7 5.5`), `pel_s_rotate_ctor` (`rotate~ 2 0.3`), `pel_s_spread_ctor` (`spread~ 2 2 0.4`), `pel_s_xfade_ctor` (`xfade~ 1 0.3`), `pel_s_xselect2_ctor` (`xselect2~ 2 0.6`), `pel_s_sine_ctor` (`sine~ 440 0.25`), `pel_s_saw_ctor` (`saw~ 330`), `pel_s_tri_ctor` (`tri~ 220`), `pel_s_square_ctor` (`square~ 220`), `pel_s_pulse_ctor` (`pulse~ 220`), `pel_s_impulse_ctor` (`impulse~ 110`).
 
 The rows of the classes pdlang lowers itself with no descriptor (`scripts/gen_suite.py` `LOWERED_BY_PDLANG`, their
 C linked into the oracle), each patch with its abstractions beside it: `pel_a_args_bare`, `pel_a_args_break`, `pel_a_args_print`, `pel_a_args_route`, `pel_a_args_sig`, `pel_d_default_args`, `pel_d_default_pass`, `pel_d_default_print`, `pel_d_default_sig`.
@@ -253,9 +253,9 @@ The classes with no row (`scripts/gen_probes.py` `NO_ROW`), with pdlang's error 
 | `initmess` | a connection from an outlet of a C external that sends neither a float, a bang nor a list of floats is not lowered in libpd / pdlang mode (its only outlet sends `anything`: the message of its creation arguments, whose selector may be a symbol) |
 | `listspread` | a connection from an outlet of a C external that sends neither a float, a bang nor a list of floats is not lowered in libpd / pdlang mode (its outlets send `anything`) |
 
-Worker hours (wall time): 0.45 for the library's first part, 0.40 for the tests, 1.20 for pdlang's generic fixes and their rows, 0.50 for the shim's error prefix, separate's row and the method rows, 1.00 for the last-argument inlet scalar, the shim's allocator and further objects, and their 17 rows, 2.40 for pdlang's shared sources (a manifest's `shared` lines, followed per section by the generator), the shim's setup pool, its `time` that reads 0 and its 4 MiB heap and 1 MiB object pool, ext_pool_check's per-class known lines, 37 classes described and 3 rows, 0.75 for the compliance suite's shared sources of a row's classes (`ORACLE_SHARED`) and the 29 rows of the classes that call them, a random one seeded by its `seed` method, and a tests/lib row linking them, 0.70 for pdlang's inlet scalar the constructor alone knows (`<inlet>=ctor`, filled by the shim) and the 6 classes it describes, with their 12 rows, 0.90 for a float into that inlet (the shim's write of its scalar) and its 2 rows, the shim's 8 MiB heap and filterdelay~ it describes, and the four classes that stay refused, 0.50 for pdlang's bang outlet of a C external (`c:bang`, sent as a bang on the queue), the rows of chance and tempo it lets through and rand.u's and rand.hist's bang outlets printed, 0.35 for rand.hist's row (a histogram set at load and drawn by bangs, both outlets printed), the result written for the operator, and pm6~ left out: its 9 signal lets are past the arm shim's 8 and else-ext measures every manifest class on arm, 1.20 for pdlang's library prefix (`else/<class>` is ELSE's class, 2 rows with the oracle's prefix creators) and a C external's load-time `loadbang` call (the shim's LB_* defines): lb and loadbanger described with 4 rows, initmess described, refused for its `anything` outlet, 1.00 for `args` lowered by pdlang's loader (no descriptor: args.c linked into the oracle) and its 4 rows, 1.00 for `default` lowered by pdlang's loader (no descriptor: default.c linked into the oracle), its 4 rows, and `make check` holding docs/INVENTORY.md to the table; 12.35 in all.
+Worker hours (wall time): 0.45 for the library's first part, 0.40 for the tests, 1.20 for pdlang's generic fixes and their rows, 0.50 for the runtime's error prefix, separate's row and the method rows, 1.00 for the last-argument inlet scalar, the runtime's allocator and further objects, and their 17 rows, 2.40 for pdlang's shared sources (a manifest's `shared` lines, followed per section by the generator), the runtime's setup pool, its `time` that reads 0 and its 4 MiB heap and 1 MiB object pool, ext_pool_check's per-class known lines, 37 classes described and 3 rows, 0.75 for the compliance suite's shared sources of a row's classes (`ORACLE_SHARED`) and the 29 rows of the classes that call them, a random one seeded by its `seed` method, and a tests/lib row linking them, 0.70 for pdlang's inlet scalar the constructor alone knows (`<inlet>=ctor`, filled by the runtime) and the 6 classes it describes, with their 12 rows, 0.90 for a float into that inlet (the runtime's write of its scalar) and its 2 rows, the runtime's 8 MiB heap and filterdelay~ it describes, and the four classes that stay refused, 0.50 for pdlang's bang outlet of a C external (`c:bang`, sent as a bang on the queue), the rows of chance and tempo it lets through and rand.u's and rand.hist's bang outlets printed, 0.35 for rand.hist's row (a histogram set at load and drawn by bangs, both outlets printed), the result written for the operator, and pm6~ left out: its 9 signal lets are past the arm runtime's 8 and else-ext measures every manifest class on arm, 1.20 for pdlang's library prefix (`else/<class>` is ELSE's class, 2 rows with the oracle's prefix creators) and a C external's load-time `loadbang` call (the runtime's LB_* defines): lb and loadbanger described with 4 rows, initmess described, refused for its `anything` outlet, 1.00 for `args` lowered by pdlang's loader (no descriptor: args.c linked into the oracle) and its 4 rows, 1.00 for `default` lowered by pdlang's loader (no descriptor: default.c linked into the oracle), its 4 rows, and `make check` holding docs/INVENTORY.md to the table; 12.35 in all.
 
-Worker hours (wall time) of the signal-inlet magic, counted apart: 1.10 for the shim's own
+Worker hours (wall time) of the signal-inlet magic, counted apart: 1.10 for the runtime's own
 `m_imp.h` and `g_canvas.h`, its connection traverser answered from the compiled patch, `Source/Shared/magic.c`
 and the classes it lets the generator describe, with their rows, and the outcome of each class those two
 headers held back ("Pd's internal headers").

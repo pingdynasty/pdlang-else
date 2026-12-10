@@ -1,7 +1,7 @@
 class              freq.shift~
 setup              setup_freq0x2eshift_tilde
 library            else ea4610c  Source/Audio/freq.shift~.c  sha256 eaa2c6134f5841b00e0efee4b987b578ca57823f0656d94037863e3fbbb354cd  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT
 inlets             s s
 outlets            s s

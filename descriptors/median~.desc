@@ -1,7 +1,7 @@
 class              median~
 setup              median_tilde_setup
 library            else ea4610c  Source/Audio/median~.c  sha256 75393db5f96840323eeeadcae2ecec547605b4400e7e6fbb4f8ff59289e0184e  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT
 inlets             s c:float
 outlets            s

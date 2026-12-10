@@ -1,7 +1,7 @@
 class              get~
 setup              get_tilde_setup
 library            else ea4610c  Source/Audio/get~.c  sha256 a00b42c82cfc5927a886c2119dc43877d5eaf30192b1ae14325d11ea20e2eea5  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s
 outlets            s

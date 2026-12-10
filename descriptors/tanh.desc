@@ -1,7 +1,7 @@
 class              tanh
 setup              tanh_setup
 library            else ea4610c  Source/Control/tanh.c  sha256 2369085f760eeb92d3e2abb53c0541be0649790fe6118756cf0bacfc87695ad4  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT
 inlets             c
 outlets            c:list1

@@ -1,7 +1,7 @@
 class              sh~
 setup              sh_tilde_setup
 library            else ea4610c  Source/Audio/sh~.c  sha256 c89c73233899f0b23af58353f556e1afef281d6d49628868a9d8a5e735bb6f87  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s
 outlets            s

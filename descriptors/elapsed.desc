@@ -1,7 +1,7 @@
 class              elapsed
 setup              elapsed_setup
 library            else ea4610c  Source/Control/elapsed.c  sha256 d6b1756e6b061c8f6546a520daf15fd81b6904f86b76cf5b2db26ad32e65bdd6  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_DEFFLOAT
 inlets             c c:reset
 outlets            c:float

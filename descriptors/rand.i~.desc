@@ -1,7 +1,7 @@
 class              rand.i~
 setup              setup_rand0x2ei_tilde
 library            else ea4610c  Source/Audio/rand.i~.c  sha256 5de484eaa7fc79efd59e15becc9708f760fa67da2e417c3073bb691f4e71fe3f  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s

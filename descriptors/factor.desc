@@ -1,7 +1,7 @@
 class              factor
 setup              factor_setup
 library            else ea4610c  Source/Control/factor.c  sha256 e8751e77a4634706ab18ed9fc1a64f089496001b737fb4e7cf5143ae33aa8d43  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           (none)
 inlets             c
 outlets            c:anything

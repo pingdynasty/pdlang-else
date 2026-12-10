@@ -60,7 +60,7 @@ NO_ROW = {
     "ffdelay~": "has a clock and a signal outlet, which is not lowered",
 }
 # A class whose source seeds its generator through random.c's `get_seed` reads the wall clock when it is given no seed
-# (`time(NULL)`: vanilla Pd's clock, pdlang's shim's that reads 0), so its row seeds it with SEED, by a loadbang'd
+# (`time(NULL)`: vanilla Pd's clock, pdlang's externals runtime's that reads 0), so its row seeds it with SEED, by a loadbang'd
 # `seed SEED` message into its left inlet (the class's `seed` method). Not by the creation arguments `-seed SEED`
 # most such classes parse: pdlang refuses a C external's symbol creation argument ("a C external with a symbol
 # creation argument is not lowered in libpd / pdlang mode"), and chance's other creation arguments are its outlets'
@@ -313,7 +313,7 @@ METHOD_ROWS = {
 
 # CTOR_ROWS: row -> box, a row of tests/signal each: a class whose descriptor gives a signal inlet the constructor's own
 # scalar (`<inlet>=ctor`), with creation arguments that set it and keep the descriptor's lets, every signal inlet but those
-# driven by an `osc~` as in the class's row, so the box reads the scalar pdlang's shim supplies, as Pd's unconnected inlet
+# driven by an `osc~` as in the class's row, so the box reads the scalar pdlang's externals runtime supplies, as Pd's unconnected inlet
 # reads it. rand.f~ / rand.i~ truncate their bounds (-3.7 to -3, 5.5 to 5); the other classes' first argument is their
 # channel or input count at its default, which keeps the no-argument lets.
 CTOR_ROWS = {

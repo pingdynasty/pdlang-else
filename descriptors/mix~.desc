@@ -1,7 +1,7 @@
 class              mix~
 setup              mix_tilde_setup
 library            else ea4610c  Source/Audio/mix~.c  sha256 5d441c4477e61fbf5d5dbf17d1045aab1012dd3dc1f37373336cc2746357f7b3  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s s s
 outlets            s s

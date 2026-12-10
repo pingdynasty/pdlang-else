@@ -1,7 +1,7 @@
 class              bicoeff2
 setup              bicoeff2_setup
 library            else ea4610c  Source/Control/bicoeff2.c  sha256 2b36bb1aecf72b6e1a1e1f510cea50397bd5c267ad7cb6b5fe07d3d1df1cadec  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c c:qs c:gain
 outlets            c:list5

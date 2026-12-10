@@ -1,7 +1,7 @@
 class              rescale
 setup              rescale_setup
 library            else ea4610c  Source/Control/rescale.c  sha256 98c3f5fecde43028d3cc12b83c2be3eacb867613f2f9b23dc330fccd314327fa  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c c:float c:float
 outlets            c:list1

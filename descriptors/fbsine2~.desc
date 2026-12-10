@@ -1,7 +1,7 @@
 class              fbsine2~
 setup              fbsine2_tilde_setup
 library            else ea4610c  Source/Audio/fbsine2~.c  sha256 7df604eb452e458d16ecac8fa45c1e4ed239cb7d9c3f394d60062532c1ddaabe  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s
 outlets            s

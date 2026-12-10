@@ -1,7 +1,7 @@
 class              rms~
 setup              rms_tilde_setup
 library            else ea4610c  Source/Audio/rms~.c  sha256 4852f1adefe5ff49de90ecdbe948ec3b294e2fc66a351c2e8a4f6fc703265c3a  licence WTFPL
-pd                 0.56-5 f009fd8d  shim 1
+pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             s
 outlets            c:float
