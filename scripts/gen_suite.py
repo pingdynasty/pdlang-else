@@ -4,7 +4,8 @@
 (pdlang's tests/README.md, "Running another repository's rows"), written from tests/pd/, tests/signal/, tests/lib/
 and manifest.txt into tests/suite/. A row is named by its patch's file name; three kinds of patch:
 
-- tests/pd/<row>/<row>.pd, with its host events tests/pd/<row>/<row>.events.txt when it has any;
+- tests/pd/<row>/<row>.pd, with its host events tests/pd/<row>/<row>.events.txt when it has any, and the
+  abstractions it loads beside it (every other `.pd` of the folder, whose boxes count as the row's);
 - tests/signal/<row>.pd, each the classes' signal lets wired from ordinary sources into a dac~ (a patch whose name
   holds `_refused_` sends a message that is not a float into a class's inlet: a method call pdlang does not lower);
 - tests/lib/<row>.pd, a patch the suite also builds linked with the classes' library alone (below).
@@ -16,7 +17,8 @@ What it writes:
 - tests/suite/cases/else.mk: for each row `<row>`, the rows `<row>-libpd` and `<row>-pdlang`, checks `exact` and
   `trace` against the golden of the linked-C oracle, golden/libpd-c/<row>.out: the row's `ORACLE_C.<row>` argument
   names the setup and source of each manifest class the row creates (an `#X obj` box whose class is the manifest's
-  class name), so vanilla Pd renders the golden with the real external, and its `EXT_PATH.<row>` argument names
+  class name; and of each class of LOWERED_BY_PDLANG it creates, which pdlang lowers itself with no descriptor),
+  so vanilla Pd renders the golden with the real external, and its `EXT_PATH.<row>` argument names
   descriptors/, the classes' descriptors pdlang builds it with. The family's `ORACLE_INC.else` argument is the
   manifest's include folders. A row whose classes call a function of a manifest `shared` source (one its header,
   `<stem>.h` beside it, declares: random.c's `get_seed`, buffer.c's `read_sintab`, ...) has the argument
@@ -27,7 +29,8 @@ What it writes:
   `EXT_LIB.<row> := 1`: its `-pdlang` row also derives `-extlib` (natively, linked with a library of its `ORACLE_C`
   classes and pdlang's shim alone), `-extlib-wasm32` (the same on wasm32, bit for bit the native render) and
   `-extlib-thumbv7em` (linked for the Cortex-M4, its header naming each class as loaded from --ext-path).
-- tests/suite/patches/else/<row>.pd: a relative link to the row's patch, which stays where it is, and, for a
+- tests/suite/patches/else/<row>.pd: a relative link to the row's patch, which stays where it is (and one to each
+  of its abstractions, under its own name, which must be unique in the folder), and, for a
   tests/pd row with events, <row>.events, its host events (plibpd's `send <name> 0 [<value>]` lines between
   `process 512` blocks) in the suite's form (pdlang's tests/events.h): `<frame> float <name> <value>` or
   `<frame> bang <name>`, the frame 512 times the blocks before it.
@@ -63,6 +66,10 @@ HOST = 512
 OBJ = re.compile(r"^#X obj -?[0-9]+ -?[0-9]+ ([^ ;]+)", re.M)
 # the kinds of class pdlang lowers (manifest.txt: `described` classes are described only)
 LOWERED = ("signal", "mixed", "control")
+# The classes pdlang lowers itself, with no descriptor (no manifest row: their C does not build against pdlang's shim),
+# whose C the linked-C oracle runs: class -> (setup, source). pdlang's loader replaces an `args` box by vanilla boxes
+# (its crates/pdlang-front/src/pdtree/elseargs.rs); the golden is vanilla Pd running ELSE's args.c.
+LOWERED_BY_PDLANG = {"args": ("args_setup", "src/control/args.c")}
 # a `_refused_` patch's refusal: pdlang's text for a message that is not a float into a C external's inlet
 REFUSED = "_refused_"
 REFUSAL = "methods of C externals are not lowered yet"
@@ -198,12 +205,27 @@ def rows():
     return sorted(r for r in found if r[0] not in HELD_OUT)
 
 
+def abstractions(kind, path):
+    """The abstractions of a tests/pd row: every other `.pd` of its folder (Pd and pdlang look for an abstraction in
+    the patch's own folder), sorted; none for the other kinds."""
+    if kind != "pd":
+        return []
+    d = os.path.dirname(path)
+    own = os.path.basename(path)
+    return sorted(os.path.join(d, f) for f in os.listdir(os.path.join(HERE, d)) if f.endswith(".pd") and f != own)
+
+
+def row_text(kind, path):
+    """The text of a row's patch and of its abstractions, whose boxes the row creates too."""
+    return "".join(open(os.path.join(HERE, p)).read() for p in [path] + abstractions(kind, path))
+
+
 def uncovered(found, classes):
     """The lowered manifest classes no row of `found` creates, a `_refused_` row aside."""
     used = set()
-    for row, _, path in found:
+    for row, kind, path in found:
         if REFUSED not in row:
-            used |= boxes(open(os.path.join(HERE, path)).read())[0]
+            used |= boxes(row_text(kind, path))[0]
     return [c for c, _, _, kind in classes if kind in LOWERED and c not in used]
 
 
@@ -229,9 +251,9 @@ def generate():
            "scripts/gen_suite.py: the `_refused_` rows and TRACE_EXCEPT's; every other check is exact."]
     prefixed_all = set()
     for row, kind, path in found:
-        text = open(os.path.join(HERE, path)).read()
-        used, prefixed = boxes(text)
+        used, prefixed = boxes(row_text(kind, path))
         items = [f"{setup}={src}" for name, setup, src, _ in classes if name in used]
+        items += [f"{setup}={src}" for name, (setup, src) in sorted(LOWERED_BY_PDLANG.items()) if name in used]
         if prefixed and REFUSED not in row:
             prefixed_all |= prefixed
             items.append(f"{PREFIX_SETUP}={PREFIX_C}")
@@ -263,6 +285,11 @@ def generate():
             else:
                 mk.append("\ttrace $@ $^")
         links[os.path.join(PATCHES, row + ".pd")] = os.path.relpath(path, PATCHES)
+        for a in abstractions(kind, path):
+            link = os.path.join(PATCHES, os.path.basename(a))
+            if link in links:
+                sys.exit(f"gen_suite: {a}: an abstraction of this name is already linked into {PATCHES}")
+            links[link] = os.path.relpath(a, PATCHES)
         ev = os.path.join(HERE, os.path.dirname(path), row + ".events.txt")
         if kind == "pd" and os.path.isfile(ev):
             text = events(ev)
@@ -283,9 +310,9 @@ def self_test():
     if uncovered(found, classes):
         sys.exit(f"gen_suite self-test: the rows leave {uncovered(found, classes)} uncovered")
     creators = {}
-    for row, _, path in found:
+    for row, kind, path in found:
         if REFUSED not in row:
-            for c in boxes(open(os.path.join(HERE, path)).read())[0]:
+            for c in boxes(row_text(kind, path))[0]:
                 creators.setdefault(c, []).append(row)
     n = 0
     for c, _, _, kind in classes:

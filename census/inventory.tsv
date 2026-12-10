@@ -230,7 +230,7 @@ xselect2.mc~	Source/Audio/xselect2.mc~.c	setup_xselect20x2emc_tilde	class	descri
 xselect2~	Source/Audio/xselect2~.c	xselect2_tilde_setup	class	described	-
 xselect~	Source/Audio/xselect~.c	xselect_tilde_setup	class	refused	a list outlet on a class whose lets the `sends` measurement does not cover
 zerocross~	Source/Audio/zerocross~.c	zerocross_tilde_setup	class	described	-
-args	Source/Control/args.c	args_setup	class	refused	does not compile: args.c:74:30: error: invalid use of undefined type ‘struct _glist’
+args	Source/Control/args.c	args_setup	class	lowered by pdlang	pdlang's loader replaces the box with vanilla boxes that send the instance's arguments (pdlang docs/DESIGN-externals.md); its rows link args.c into the oracle
 bend.in	Source/Control/bend.in.c	setup_bend0x2ein	class	refused	calls pd_bind
 bend.out	Source/Control/bend.out.c	setup_bend0x2eout	class	refused	does not compile: bend.out.c:4:10: fatal error: s_stuff.h: No such file or directory
 bicoeff	Source/Control/bicoeff.c	bicoeff_setup	class	refused	does not compile: bicoeff.c:128:29: error: ‘THISGUI’ undeclared (first use in this function)

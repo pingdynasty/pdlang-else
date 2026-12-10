@@ -12,7 +12,9 @@ static void *prefix_new(t_symbol *s, int argc, t_atom *argv) {
 }
 
 static const char *const names[] = {
+    "args",
     "ceil~",
+    "lb",
     "order",
     0,
 };

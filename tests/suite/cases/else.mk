@@ -9,6 +9,30 @@
 
 ORACLE_INC.else := src/shared
 
+EXT_PATH.pel_a_args_bare := descriptors
+ORACLE_C.pel_a_args_bare := args_setup=src/control/args.c
+pel_a_args_bare-libpd pel_a_args_bare-pdlang: golden/libpd-c/pel_a_args_bare.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_a_args_break := descriptors
+ORACLE_C.pel_a_args_break := args_setup=src/control/args.c pel_prefix_setup=tests/suite/prefix.c
+pel_a_args_break-libpd pel_a_args_break-pdlang: golden/libpd-c/pel_a_args_break.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_a_args_print := descriptors
+ORACLE_C.pel_a_args_print := args_setup=src/control/args.c pel_prefix_setup=tests/suite/prefix.c
+pel_a_args_print-libpd pel_a_args_print-pdlang: golden/libpd-c/pel_a_args_print.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_a_args_sig := descriptors
+ORACLE_C.pel_a_args_sig := lb_setup=src/aliases/lb.c args_setup=src/control/args.c pel_prefix_setup=tests/suite/prefix.c
+pel_a_args_sig-libpd pel_a_args_sig-pdlang: golden/libpd-c/pel_a_args_sig.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_c_bicoeff2 := descriptors
 ORACLE_C.pel_c_bicoeff2 := bicoeff2_setup=src/control/bicoeff2.c
 pel_c_bicoeff2-libpd pel_c_bicoeff2-pdlang: golden/libpd-c/pel_c_bicoeff2.out
