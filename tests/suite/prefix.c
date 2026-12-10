@@ -17,6 +17,7 @@ static const char *const names[] = {
     "default",
     "lb",
     "order",
+    "vsaw~",
     0,
 };
 

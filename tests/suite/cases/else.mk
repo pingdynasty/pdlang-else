@@ -1568,6 +1568,20 @@ pel_s_vsaw-libpd pel_s_vsaw-pdlang: golden/libpd-c/pel_s_vsaw.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_s_vsaw_switch := descriptors
+ORACLE_C.pel_s_vsaw_switch := vsaw_tilde_setup=src/audio/vsaw~.c pel_prefix_setup=tests/suite/prefix.c
+ORACLE_SHARED.pel_s_vsaw_switch := src/shared/magic.c
+pel_s_vsaw_switch-libpd pel_s_vsaw_switch-pdlang: golden/libpd-c/pel_s_vsaw_switch.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_vsaw_switch_white := descriptors
+ORACLE_C.pel_s_vsaw_switch_white := white_tilde_setup=src/audio/white~.c
+ORACLE_SHARED.pel_s_vsaw_switch_white := src/shared/random.c
+pel_s_vsaw_switch_white-libpd pel_s_vsaw_switch_white-pdlang: golden/libpd-c/pel_s_vsaw_switch_white.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_s_vu := descriptors
 ORACLE_C.pel_s_vu := vu_tilde_setup=src/audio/vu~.c
 pel_s_vu-libpd pel_s_vu-pdlang: golden/libpd-c/pel_s_vu.out
