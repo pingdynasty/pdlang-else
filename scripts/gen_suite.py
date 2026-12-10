@@ -365,13 +365,14 @@ def main():
                     os.remove(full)
                 os.symlink(target, full)
     n = sum(1 for p in files if p.endswith(".events"))
+    nrows = len(rows())
     if check:
         for b in bad:
             print(f"check-suite: {b}")
-        print(f"check-suite: {'FAIL' if bad else 'PASS'} ({len(links)} rows, {n} event files, "
-              f"{len(bad)} files differ from scripts/gen_suite.py's; every lowered class in a row)")
+        print(f"check-suite: {'FAIL' if bad else 'PASS'} ({nrows} rows, {len(links) - nrows} abstractions, {n} event "
+              f"files, {len(bad)} files differ from scripts/gen_suite.py's; every lowered class in a row)")
         sys.exit(1 if bad else 0)
-    print(f"gen_suite: {len(links)} rows, {n} event files; {len(bad)} files written")
+    print(f"gen_suite: {nrows} rows, {len(links) - nrows} abstractions, {n} event files; {len(bad)} files written")
 
 
 if __name__ == "__main__":
