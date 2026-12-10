@@ -414,7 +414,8 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "and `make check` holding docs/INVENTORY.md to the table", 1.0),
                 ("the generator's libm and compiler-runtime symbols (fmin, remainder, cexpf, __divsc3, __mulsc3): the "
                  "seven bl.* classes (blep.h vendored), gendyn~ and vosim~ described with their 18 rows, bl.imp~'s, "
-                 "bl.imp2~'s and bl.vsaw~'s driven at a positive frequency", 0.6))
+                 "bl.imp2~'s and bl.vsaw~'s driven at a positive frequency, and a tests/lib row of vosim~ and gendyn~",
+                 0.75))
 # The signal-inlet "magic" (Source/Shared/magic.c) hosted by the runtime, a scope of its own, its worker hours (wall time) counted apart: the runtime's m_imp.h and g_canvas.h, the connection traverser and the
 # classes it describes, with their rows, and the inventory of the classes both headers held back.
 MAGIC_HOURS = 1.1

@@ -342,6 +342,14 @@ pel_l_sin_white-libpd pel_l_sin_white-pdlang: golden/libpd-c/pel_l_sin_white.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_l_vosim_gendyn := descriptors
+ORACLE_C.pel_l_vosim_gendyn := gendyn_tilde_setup=src/audio/gendyn~.c vosim_tilde_setup=src/audio/vosim~.c
+ORACLE_SHARED.pel_l_vosim_gendyn := src/shared/random.c src/shared/buffer.c src/shared/magic.c
+EXT_LIB.pel_l_vosim_gendyn := 1
+pel_l_vosim_gendyn-libpd pel_l_vosim_gendyn-pdlang: golden/libpd-c/pel_l_vosim_gendyn.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_m_follow_reset_loadbang := descriptors
 ORACLE_C.pel_m_follow_reset_loadbang := follow_tilde_setup=src/audio/follow~.c
 pel_m_follow_reset_loadbang-libpd pel_m_follow_reset_loadbang-pdlang: golden/libpd-c/pel_m_follow_reset_loadbang.out
