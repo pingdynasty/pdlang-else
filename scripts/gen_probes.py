@@ -11,7 +11,8 @@ A class's lets are read from its descriptor (descriptors/<class>.desc, `inlets` 
 of them with an ordinary source:
 
 - a class with a signal let (tests/signal/pel_s_<name>.pd): an `osc~` into each signal inlet (frequencies SIG_FREQS
-  in inlet order), each signal outlet into the dac~ (outlet k into its inlet k mod 2), each message outlet into a
+  in inlet order; for a class of POSITIVE_FREQ the left one scaled into 100..300 Hz), each signal outlet into the dac~
+  (outlet k into its inlet k mod 2), each message outlet into a
   `print out<k>`; with no signal outlet the first source also goes to the dac~, so the row is audible. Its message
   inlets stay unconnected (the method rows below drive those of follow~ and lastvalue~);
 - a class with no signal let (tests/pd/pel_c_<name>/<name>.pd): a counter that a metro steps every 25 ms from a
@@ -78,6 +79,11 @@ BANG_IN = {"chance", "rand.hist", "lb", "loadbanger"}
 # three bins of weights 1, 2 and 3; `unrepeat 1` draws each weight's count once, and its bang outlet fires when the six
 # draws are done, so both outlets print.
 SET_IN = {"rand.hist": "1 2 3 \\, unrepeat 1"}
+# A class whose left signal inlet is a frequency that must stay positive: its row scales that inlet's `osc~` into
+# 100..300 Hz (`*~ 100`, `+~ 200`). These classes divide their phase by the step of a negative frequency and index
+# blep.h's table of pole powers with the negative quotient (`elliptic_blep_add_in_past`), which crashes vanilla Pd as it
+# crashes pdlang's build of the class.
+POSITIVE_FREQ = {"bl.imp~", "bl.imp2~", "bl.vsaw~"}
 
 
 def source(cls):
@@ -197,6 +203,11 @@ def signal_patch(cls, box=None, skip=()):
     ins, outs, _ = desc(cls)
     p = Patch()
     srcs = [(i, p.box(f"osc~ {SIG_FREQS[i]}")) for i, k in enumerate(ins) if k == "s" and i not in skip]
+    if cls in POSITIVE_FREQ and srcs and srcs[0][0] == 0:
+        mul, add = p.box("*~ 100"), p.box("+~ 200")
+        p.wire(srcs[0][1], 0, mul, 0)
+        p.wire(mul, 0, add, 0)
+        srcs[0] = (0, add)
     obj = p.box(box or cls)
     seed_message(p, cls, obj)
     dac = p.box("dac~")

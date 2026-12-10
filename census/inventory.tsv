@@ -17,13 +17,13 @@ bandstop~	Source/Audio/bandstop~.c	bandstop_tilde_setup	class	described	-
 beat~	Source/Audio/beat~.c	beat_tilde_setup	class	refused	does not compile: beat~.c:4:10: fatal error: aubio/src/aubio.h: No such file or directory
 biquads~	Source/Audio/biquads~.c	biquads_tilde_setup	class	described	-
 bitnormal~	Source/Audio/bitnormal~.c	bitnormal_tilde_setup	class	described	-
-bl.imp2~	Source/Audio/bl.imp2~.c	setup_bl0x2eimp2_tilde	class	refused	calls __divsc3
-bl.imp~	Source/Audio/bl.imp~.c	setup_bl0x2eimp_tilde	class	refused	calls __divsc3
-bl.saw2~	Source/Audio/bl.saw2~.c	setup_bl0x2esaw2_tilde	class	refused	calls __divsc3
-bl.saw~	Source/Audio/bl.saw~.c	setup_bl0x2esaw_tilde	class	refused	calls __divsc3
-bl.square~	Source/Audio/bl.square~.c	setup_bl0x2esquare_tilde	class	refused	calls __divsc3
-bl.tri~	Source/Audio/bl.tri~.c	setup_bl0x2etri_tilde	class	refused	calls __divsc3
-bl.vsaw~	Source/Audio/bl.vsaw~.c	setup_bl0x2evsaw_tilde	class	refused	calls __divsc3
+bl.imp2~	Source/Audio/bl.imp2~.c	setup_bl0x2eimp2_tilde	class	described	-
+bl.imp~	Source/Audio/bl.imp~.c	setup_bl0x2eimp_tilde	class	described	-
+bl.saw2~	Source/Audio/bl.saw2~.c	setup_bl0x2esaw2_tilde	class	described	-
+bl.saw~	Source/Audio/bl.saw~.c	setup_bl0x2esaw_tilde	class	described	-
+bl.square~	Source/Audio/bl.square~.c	setup_bl0x2esquare_tilde	class	described	-
+bl.tri~	Source/Audio/bl.tri~.c	setup_bl0x2etri_tilde	class	described	-
+bl.vsaw~	Source/Audio/bl.vsaw~.c	setup_bl0x2evsaw_tilde	class	described	-
 blocksize~	Source/Audio/blocksize~.c	blocksize_tilde_setup	class	refused	does not compile: blocksize~.c:5:10: fatal error: s_stuff.h: No such file or directory
 brown~	Source/Audio/brown~.c	brown_tilde_setup	class	described	-
 car2pol~	Source/Audio/car2pol~.c	car2pol_tilde_setup	class	described	-
@@ -75,7 +75,7 @@ gate2imp~	Source/Audio/gate2imp~.c	gate2imp_tilde_setup	class	described	-
 gatedelay~	Source/Audio/gatedelay~.c	gatedelay_tilde_setup	class	described	-
 gaussian~	Source/Audio/gaussian~.c	gaussian_tilde_setup	class	described	-
 gbman~	Source/Audio/gbman~.c	gbman_tilde_setup	class	described	-
-gendyn~	Source/Audio/gendyn~.c	gendyn_tilde_setup	class	refused	calls remainder
+gendyn~	Source/Audio/gendyn~.c	gendyn_tilde_setup	class	described	-
 get~	Source/Audio/get~.c	get_tilde_setup	class	described	-
 giga.rev~	Source/Audio/giga.rev~.c	setup_giga0x2erev_tilde	class	described	-
 glide2~	Source/Audio/glide2~.c	glide2_tilde_setup	class	described	-
@@ -209,7 +209,7 @@ tri~	Source/Audio/tri~.c	tri_tilde_setup	class	described	-
 trunc~	Source/Audio/trunc~.c	trunc_tilde_setup	class	described	-
 unmerge~	Source/Audio/unmerge~.c	unmerge_tilde_setup	class	described	-
 velvet~	Source/Audio/velvet~.c	velvet_tilde_setup	class	described	-
-vosim~	Source/Audio/vosim~.c	vosim_tilde_setup	class	refused	calls fmin
+vosim~	Source/Audio/vosim~.c	vosim_tilde_setup	class	described	-
 vsaw~	Source/Audio/vsaw~.c	vsaw_tilde_setup	class	described	-
 vu~	Source/Audio/vu~.c	vu_tilde_setup	class	described	-
 wavetable~	Source/Audio/wavetable~.c	wavetable_tilde_setup	class	refused	calls garray_class
