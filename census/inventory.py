@@ -420,7 +420,7 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "`-fin` after the load walk), a C external's missing outlet dropped with a warning, and 7 rows", 1.5),
                 ("initmess, sr~ and nyquist~ lowered by pdlang's desugaring (initmess at LB_LOAD into the message of "
                  "its arguments, sr~ / nyquist~ at LB_INIT into samplerate~ and ELSE's float arithmetic), their "
-                 "refusals by name, and 9 rows", 1.4))
+                 "refusals by name, and 9 rows", 1.1))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
