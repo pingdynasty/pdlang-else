@@ -405,7 +405,7 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "and a C external's load-time `loadbang` call (the shim's LB_* defines): lb and loadbanger described "
                  "with 4 rows, initmess described, refused for its `anything` outlet", 1.2),
                 ("`args` lowered by pdlang's loader (no descriptor: args.c linked into the oracle) and its 4 rows",
-                 1.5))
+                 2.0))
 # The signal-inlet "magic" (Source/Shared/magic.c) hosted by the shim, a scope of its own, its worker hours (wall time) counted apart: the shim's m_imp.h and g_canvas.h, the connection traverser and the
 # classes it describes, with their rows, and the inventory of the classes both headers held back.
 MAGIC_HOURS = 1.1
