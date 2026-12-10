@@ -15,9 +15,12 @@ static const char *const names[] = {
     "args",
     "ceil~",
     "default",
+    "initmess",
     "lb",
     "loadbanger",
+    "nyquist~",
     "order",
+    "sr~",
     "vsaw~",
     0,
 };

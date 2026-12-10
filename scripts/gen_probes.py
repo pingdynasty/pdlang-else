@@ -54,8 +54,6 @@ NO_ROW = {
     "factor": ANYTHING_OUT + " (its only outlet sends `anything`)",
     "float2bits": ANYTHING_OUT + " (its only outlet sends `anything`)",
     "symbol2any": ANYTHING_OUT + " (its only outlet sends `anything`)",
-    "initmess": ANYTHING_OUT + " (its only outlet sends `anything`: the message of its creation arguments, whose "
-                "selector may be a symbol)",
     "listspread": ANYTHING_OUT + " (its outlets send `anything`)",
     "envgen~": PERFORM_SENDS,
     "ffdelay~": "has a clock and a signal outlet, which is not lowered",

@@ -118,6 +118,12 @@ pel_c_hz2rad-libpd pel_c_hz2rad-pdlang: golden/libpd-c/pel_c_hz2rad.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_c_initmess := descriptors
+ORACLE_C.pel_c_initmess := initmess_setup=src/control/initmess.c
+pel_c_initmess-libpd pel_c_initmess-pdlang: golden/libpd-c/pel_c_initmess.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_c_lb := descriptors
 ORACLE_C.pel_c_lb := lb_setup=src/aliases/lb.c
 pel_c_lb-libpd pel_c_lb-pdlang: golden/libpd-c/pel_c_lb.out
@@ -366,6 +372,52 @@ pel_i_loadbanger_n-libpd pel_i_loadbanger_n-pdlang: golden/libpd-c/pel_i_loadban
 EXT_PATH.pel_i_refused_init_out := descriptors
 pel_i_refused_init_out-libpd pel_i_refused_init_out-pdlang:
 	refused $@ $^ "box inside an abstraction bangs when Pd has read the abstraction's file"
+
+EXT_PATH.pel_j_im_abs := descriptors
+ORACLE_C.pel_j_im_abs := initmess_setup=src/control/initmess.c
+pel_j_im_abs-libpd pel_j_im_abs-pdlang: golden/libpd-c/pel_j_im_abs.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_j_im_bang := descriptors
+ORACLE_C.pel_j_im_bang := initmess_setup=src/control/initmess.c
+pel_j_im_bang-libpd pel_j_im_bang-pdlang: golden/libpd-c/pel_j_im_bang.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_j_im_order := descriptors
+ORACLE_C.pel_j_im_order := initmess_setup=src/control/initmess.c pel_prefix_setup=tests/suite/prefix.c
+pel_j_im_order-libpd pel_j_im_order-pdlang: golden/libpd-c/pel_j_im_order.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_j_im_parts := descriptors
+ORACLE_C.pel_j_im_parts := initmess_setup=src/control/initmess.c
+pel_j_im_parts-libpd pel_j_im_parts-pdlang: golden/libpd-c/pel_j_im_parts.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_j_ny := descriptors
+ORACLE_C.pel_j_ny := nyquist_tilde_setup=src/audio/nyquist~.c pel_prefix_setup=tests/suite/prefix.c
+pel_j_ny-libpd pel_j_ny-pdlang: golden/libpd-c/pel_j_ny.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_j_refused_sr_out := descriptors
+pel_j_refused_sr_out-libpd pel_j_refused_sr_out-pdlang:
+	refused $@ $^ "box inside an abstraction bangs when Pd has read the abstraction's file"
+
+EXT_PATH.pel_j_sr := descriptors
+ORACLE_C.pel_j_sr := sr_tilde_setup=src/audio/sr~.c pel_prefix_setup=tests/suite/prefix.c
+pel_j_sr-libpd pel_j_sr-pdlang: golden/libpd-c/pel_j_sr.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_j_sr_abs := descriptors
+ORACLE_C.pel_j_sr_abs := lb_setup=src/aliases/lb.c sr_tilde_setup=src/audio/sr~.c
+pel_j_sr_abs-libpd pel_j_sr_abs-pdlang: golden/libpd-c/pel_j_sr_abs.out
+	exact $@ $^
+	trace $@ $^
 
 EXT_PATH.pel_l_dcblock_phasor := descriptors
 ORACLE_C.pel_l_dcblock_phasor := dcblock_tilde_setup=src/audio/dcblock~.c lop2_tilde_setup=src/audio/lop2~.c
