@@ -10,8 +10,8 @@ function, role and outcome); this page is its summary, written by `python3 censu
 | Outcome | Classes |
 |---|---:|
 | described | 247 |
-| lowered by pdlang | 5 |
-| refused | 130 |
+| lowered by pdlang | 7 |
+| refused | 128 |
 | not tried | 26 |
 | all | 408 |
 
@@ -51,7 +51,6 @@ The generator's reasons, grouped (a compile error by the header it lacks), most 
 | calls nlist_count_leaves | 2 | `nlist.flat`, `nlist.get` |
 | calls __fprintf_chk | 1 | `rec` |
 | calls __strcat_chk | 1 | `messcoll` |
-| calls canvas_realizedollar | 1 | `message` |
 | calls obj_list | 1 | `pluck~` |
 | calls value_get | 1 | `var` |
 | constructor failed | 1 | `fdn.rev~` |
@@ -69,7 +68,6 @@ The generator's reasons, grouped (a compile error by the header it lacks), most 
 | does not compile: canvas.setname.c:28:23: error: invalid use of undefined type ‘struct _glist’ | 1 | `canvas.setname` |
 | does not compile: canvas.vis.c:56:33: error: invalid use of undefined type ‘struct _glist’ | 1 | `canvas.vis` |
 | does not compile: canvas.zoom.c:23:62: error: invalid use of undefined type ‘struct _glist’ | 1 | `canvas.zoom` |
-| does not compile: click.c:149:22: error: invalid use of undefined type ‘struct _glist’ | 1 | `click` |
 | does not compile: dollsym.c:43:29: error: invalid use of undefined type ‘struct _glist’ | 1 | `dollsym` |
 | does not compile: else.c:30:44: error: invalid use of undefined type ‘struct _class’ | 1 | `else` |
 | does not compile: fontsize.c:59:29: error: invalid use of undefined type ‘struct _glist’ | 1 | `fontsize` |
@@ -152,13 +150,14 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 | `g_canvas.h` | refused: calls cJSON_GetArraySize | `dict.keys`, `dict.size` |
 | `g_canvas.h` | refused: calls nlist_clear_nodes | `nlist.delete`, `nlist.set` |
 | `g_canvas.h` | refused: calls nlist_count_leaves | `nlist.flat`, `nlist.get` |
+| `g_canvas.h` | lowered by pdlang: pdlang's desugaring drops the box with its connections and a never-fires warning: only Pd's editor sends its canvas the click it bangs on (pdlang docs/DESIGN-externals.md); its rows link click.c into the oracle | `click` |
+| `g_canvas.h` | lowered by pdlang: pdlang's desugaring replaces a box fed only bangs, its right inlet free, with a vanilla message box of its arguments' messages (pdlang docs/DESIGN-externals.md); its rows link message.c into the oracle | `message` |
 | `g_canvas.h` | lowered by pdlang: pdlang's desugaring replaces the box with an init bang into samplerate~ and its arithmetic, a [value] name argument refused (its C calls value_get; pdlang docs/DESIGN-externals.md); its rows link nyquist~.c into the oracle | `nyquist~` |
 | `g_canvas.h` | lowered by pdlang: pdlang's desugaring replaces the box with an init bang into samplerate~ and its arithmetic, a [value] name argument refused (its C calls value_get; pdlang docs/DESIGN-externals.md); its rows link sr~.c into the oracle | `sr~` |
 | `g_canvas.h` | lowered by pdlang: pdlang's loader replaces a box with a free right inlet with vanilla boxes that send the stored message on a bang and pass every other message through (pdlang docs/DESIGN-externals.md); its rows link default.c into the oracle | `default` |
 | `g_canvas.h` | lowered by pdlang: pdlang's loader replaces the box with vanilla boxes that send the instance's arguments (pdlang docs/DESIGN-externals.md); its rows link args.c into the oracle | `args` |
 | `g_canvas.h` | not tried: described by the probe run, its manifest row not checked yet | `closebang` |
 | `g_canvas.h` | refused: calls __strcat_chk | `messcoll` |
-| `g_canvas.h` | refused: calls canvas_realizedollar | `message` |
 | `g_canvas.h` | refused: does not compile: buffer.c:94:5: error: unknown type name ‘t_template’; did you mean ‘t_sample’? | `buffer` |
 | `g_canvas.h` | refused: does not compile: button.c:102:38: error: ‘THISGUI’ undeclared (first use in this function) | `button` |
 | `g_canvas.h` | refused: does not compile: canvas.active.c:187:25: error: invalid use of undefined type ‘struct _glist’ | `canvas.active` |
@@ -171,7 +170,6 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 | `g_canvas.h` | refused: does not compile: canvas.setname.c:28:23: error: invalid use of undefined type ‘struct _glist’ | `canvas.setname` |
 | `g_canvas.h` | refused: does not compile: canvas.vis.c:56:33: error: invalid use of undefined type ‘struct _glist’ | `canvas.vis` |
 | `g_canvas.h` | refused: does not compile: canvas.zoom.c:23:62: error: invalid use of undefined type ‘struct _glist’ | `canvas.zoom` |
-| `g_canvas.h` | refused: does not compile: click.c:149:22: error: invalid use of undefined type ‘struct _glist’ | `click` |
 | `g_canvas.h` | refused: does not compile: dollsym.c:43:29: error: invalid use of undefined type ‘struct _glist’ | `dollsym` |
 | `g_canvas.h` | refused: does not compile: fontsize.c:59:29: error: invalid use of undefined type ‘struct _glist’ | `fontsize` |
 | `g_canvas.h` | refused: does not compile: function.c:96:38: error: ‘THISGUI’ undeclared (first use in this function) | `function` |
@@ -205,7 +203,7 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 them the `else` family of pdlang's compliance suite (`tests/suite/`; README.md, "The tests"): each row's `-libpd` and
 `-pdlang` builds are judged exact, audio and trace, against vanilla Pd running the class's C.
 
-Of the 247 described classes, 235 have a row; the family has 285 rows (with `tests/lib`'s). The manifest's kind of a
+Of the 247 described classes, 235 have a row; the family has 290 rows (with `tests/lib`'s). The manifest's kind of a
 class whose row is in the family is the one pdlang derives from its descriptor: 184 `signal`, 5 `mixed`, 42 `control`; the class of a row held out
 and a class with no row are `described`.
 
@@ -217,7 +215,7 @@ constructor's own (`<inlet>=ctor`: a value the generator cannot compute from the
 runtime supplies to the inlet when nothing reaches it) creation arguments that set it, and leave that inlet unconnected: `pel_s_rand_f_ctor` (`rand.f~ -3.7 5.5`), `pel_s_rand_i_ctor` (`rand.i~ -3.7 5.5`), `pel_s_rotate_ctor` (`rotate~ 2 0.3`), `pel_s_spread_ctor` (`spread~ 2 2 0.4`), `pel_s_xfade_ctor` (`xfade~ 1 0.3`), `pel_s_xselect2_ctor` (`xselect2~ 2 0.6`), `pel_s_sine_ctor` (`sine~ 440 0.25`), `pel_s_saw_ctor` (`saw~ 330`), `pel_s_tri_ctor` (`tri~ 220`), `pel_s_square_ctor` (`square~ 220`), `pel_s_pulse_ctor` (`pulse~ 220`), `pel_s_impulse_ctor` (`impulse~ 110`).
 
 The rows of the classes pdlang lowers itself with no descriptor (`scripts/gen_suite.py` `LOWERED_BY_PDLANG`, their
-C linked into the oracle), each patch with its abstractions beside it: `pel_a_args_bare`, `pel_a_args_break`, `pel_a_args_print`, `pel_a_args_route`, `pel_a_args_sig`, `pel_d_default_args`, `pel_d_default_pass`, `pel_d_default_print`, `pel_d_default_sig`, `pel_i_args_lb2`, `pel_j_ny`, `pel_j_refused_sr_out`, `pel_j_sr`, `pel_j_sr_abs`.
+C linked into the oracle), each patch with its abstractions beside it: `pel_a_args_bare`, `pel_a_args_break`, `pel_a_args_print`, `pel_a_args_route`, `pel_a_args_sig`, `pel_d_default_args`, `pel_d_default_pass`, `pel_d_default_print`, `pel_d_default_sig`, `pel_i_args_lb2`, `pel_j_ny`, `pel_j_refused_sr_out`, `pel_j_sr`, `pel_j_sr_abs`, `pel_k_msg_abs`.
 
 The forms of `lb` / `loadbanger`, which pdlang's desugaring lowers to vanilla boxes (its C not called; pdlang
 docs/DESIGN-externals.md, "ELSE's `lb` / `loadbanger`"), with their rows or the reason pdlang refuses them:
@@ -231,9 +229,9 @@ docs/DESIGN-externals.md, "ELSE's `lb` / `loadbanger`"), with their rows or the 
 | `-fin`, `-fin N` | exact: `pel_i_fin` (beside `[loadbang]`s and a `[del 0]`) |
 | a third argument, a symbol after the count, a symbol other than `-init` / `-fin` | refused: ELSE's constructor posts "[loadbanger]: improper args" and creates no box |
 
-The forms of `initmess`, `sr~` and `nyquist~`, which pdlang's desugaring also lowers to vanilla boxes (their C
-not called; pdlang docs/DESIGN-externals.md, "ELSE's `initmess`, `sr~` and `nyquist~`"), with their rows or
-the reason pdlang refuses them:
+The forms of `initmess`, `sr~`, `nyquist~`, `message` and `click`, which pdlang's desugaring also lowers to
+vanilla boxes or drops (their C not called; pdlang docs/DESIGN-externals.md, "ELSE's `initmess`, `sr~` and
+`nyquist~`" and "ELSE's `message` and `click`"), with their rows or the reason pdlang refuses them:
 
 | Form | Outcome |
 |---|---|
@@ -242,12 +240,18 @@ the reason pdlang refuses them:
 | a bang into `initmess` (from `loadbang`, `lb`, `bng`, `metro`, `del`, `bang`, a trigger's `b` or `[bang(`) | exact: `pel_j_im_bang`, `pel_c_initmess` |
 | `sr~` / `nyquist~` bare, `-khz`, `-ms`, `-sec` (`-khz -sec` is `-ms`), `else/` prefixed, a bang into it | exact: `pel_j_sr`, `pel_j_ny` (inside an abstraction, printing inside it) |
 | `sr~` inside two abstraction instances beside a root `lb -init` and `[loadbang]` (Pd's LB_INIT order) | exact: `pel_j_sr_abs` |
-| `sr~` / `nyquist~` in the root file | lowered by the desugaring; pdlang's driver still names the bare and prefixed class unknown there (its class check takes ELSE's `args` and `default` only) |
+| `sr~` / `nyquist~` in the root file | lowered by the desugaring; pdlang's driver knows the prefixed class there, and the bare one with a descriptor of this library on `--ext-path` |
 | `sr~` / `nyquist~` inside an abstraction, its output reaching the parent | refused: Pd sends LB_INIT before that connection exists (`pel_j_refused_sr_out`) |
 | a message into any of the three that may be more than a bang (`hz`, `khz`, `ms`, `sec`, `click`, a float) | refused: their other methods and Pd's "no method" post are not lowered |
 | a `[value]` name argument of `sr~` / `nyquist~`; a float or a third argument to `sr~` | refused: `value_setfloat` on each output is not lowered; the constructor posts "improper args" |
 | `sr~` / `nyquist~` in a canvas resampled by a `block~` / `switch~` | refused: its `dsp` method outputs the canvas's rate again when DSP starts |
 | an `initmess` `;` part to a name no `[r]` holds, an argument holding a `$` that is not the instance's | refused: the C sends to a name only when something holds it; a message box reads a `$` at message time |
+| `message` (`else/message`, the bare name) with a float, a list, a selector with atoms, `bang`, no arguments (a bang), bangs from `loadbang` and a trigger's two `b` outlets | exact: `pel_k_msg` |
+| `message` with `,` and `;` parts, banged twice | exact: `pel_k_msg_parts` |
+| `message` inside an abstraction, `$` arguments the instance's, its output into the parent | exact: `pel_k_msg_abs` |
+| a message into `message` that may be more than a bang (`anything`, `click`, a float), a connection into its right inlet; its `;` parts and arguments as `initmess`'s | refused: the stored message replaced (`anything`, the right inlet's proxy) is not lowered (`pel_k_refused_msg_in`) |
+| `click` (`else/click`, the bare name, `click 1`) beside a `[loadbang]` | exact: `pel_k_click` (the box and its connections dropped with a `never-fires` warning; what only it feeds stays and never fires) |
+| `click` in a patch with a send to a canvas name (`[s pd-...]`, a `; pd-...` part) | refused: a `click` message to a canvas bangs its `click` boxes |
 
 Rows held out of the family (`scripts/gen_suite.py` `HELD_OUT`):
 
@@ -276,7 +280,7 @@ The classes with no row (`scripts/gen_probes.py` `NO_ROW`), with pdlang's error 
 | `factor`, `float2bits`, `symbol2any` | a connection from an outlet of a C external that sends neither a float, a bang nor a list of floats is not lowered in libpd / pdlang mode (its only outlet sends `anything`) |
 | `listspread` | a connection from an outlet of a C external that sends neither a float, a bang nor a list of floats is not lowered in libpd / pdlang mode (its outlets send `anything`) |
 
-Worker hours (wall time): 0.45 for the library's first part, 0.40 for the tests, 1.20 for pdlang's generic fixes and their rows, 0.50 for the runtime's error prefix, separate's row and the method rows, 1.00 for the last-argument inlet scalar, the runtime's allocator and further objects, and their 17 rows, 2.40 for pdlang's shared sources (a manifest's `shared` lines, followed per section by the generator), the runtime's setup pool, its `time` that reads 0 and its 4 MiB heap and 1 MiB object pool, ext_pool_check's per-class known lines, 37 classes described and 3 rows, 0.75 for the compliance suite's shared sources of a row's classes (`ORACLE_SHARED`) and the 29 rows of the classes that call them, a random one seeded by its `seed` method, and a tests/lib row linking them, 0.70 for pdlang's inlet scalar the constructor alone knows (`<inlet>=ctor`, filled by the runtime) and the 6 classes it describes, with their 12 rows, 0.90 for a float into that inlet (the runtime's write of its scalar) and its 2 rows, the runtime's 8 MiB heap and filterdelay~ it describes, and the four classes that stay refused, 0.50 for pdlang's bang outlet of a C external (`c:bang`, sent as a bang on the queue), the rows of chance and tempo it lets through and rand.u's and rand.hist's bang outlets printed, 0.35 for rand.hist's row (a histogram set at load and drawn by bangs, both outlets printed), the result written for the operator, and pm6~ left out: its 9 signal lets are past the arm runtime's 8 and else-ext measures every manifest class on arm, 1.20 for pdlang's library prefix (`else/<class>` is ELSE's class, 2 rows with the oracle's prefix creators) and a C external's load-time `loadbang` call (the runtime's LB_* defines): lb and loadbanger described with 4 rows, initmess described, refused for its `anything` outlet, 1.00 for `args` lowered by pdlang's loader (no descriptor: args.c linked into the oracle) and its 4 rows, 1.00 for `default` lowered by pdlang's loader (no descriptor: default.c linked into the oracle), its 4 rows, and `make check` holding docs/INVENTORY.md to the table, 0.75 for the generator's libm and compiler-runtime symbols (fmin, remainder, cexpf, __divsc3, __mulsc3): the seven bl.* classes (blep.h vendored), gendyn~ and vosim~ described with their 18 rows, bl.imp~'s, bl.imp2~'s and bl.vsaw~'s driven at a positive frequency, and a tests/lib row of vosim~ and gendyn~, 1.50 for lb and loadbanger lowered by pdlang's desugaring (the outlet count, `-init` in Pd's init walk, `-fin` after the load walk), a C external's missing outlet dropped with a warning, and 7 rows, 1.10 for initmess, sr~ and nyquist~ lowered by pdlang's desugaring (initmess at LB_LOAD into the message of its arguments, sr~ / nyquist~ at LB_INIT into samplerate~ and ELSE's float arithmetic), their refusals by name, and 9 rows; 15.70 in all.
+Worker hours (wall time): 0.45 for the library's first part, 0.40 for the tests, 1.20 for pdlang's generic fixes and their rows, 0.50 for the runtime's error prefix, separate's row and the method rows, 1.00 for the last-argument inlet scalar, the runtime's allocator and further objects, and their 17 rows, 2.40 for pdlang's shared sources (a manifest's `shared` lines, followed per section by the generator), the runtime's setup pool, its `time` that reads 0 and its 4 MiB heap and 1 MiB object pool, ext_pool_check's per-class known lines, 37 classes described and 3 rows, 0.75 for the compliance suite's shared sources of a row's classes (`ORACLE_SHARED`) and the 29 rows of the classes that call them, a random one seeded by its `seed` method, and a tests/lib row linking them, 0.70 for pdlang's inlet scalar the constructor alone knows (`<inlet>=ctor`, filled by the runtime) and the 6 classes it describes, with their 12 rows, 0.90 for a float into that inlet (the runtime's write of its scalar) and its 2 rows, the runtime's 8 MiB heap and filterdelay~ it describes, and the four classes that stay refused, 0.50 for pdlang's bang outlet of a C external (`c:bang`, sent as a bang on the queue), the rows of chance and tempo it lets through and rand.u's and rand.hist's bang outlets printed, 0.35 for rand.hist's row (a histogram set at load and drawn by bangs, both outlets printed), the result written for the operator, and pm6~ left out: its 9 signal lets are past the arm runtime's 8 and else-ext measures every manifest class on arm, 1.20 for pdlang's library prefix (`else/<class>` is ELSE's class, 2 rows with the oracle's prefix creators) and a C external's load-time `loadbang` call (the runtime's LB_* defines): lb and loadbanger described with 4 rows, initmess described, refused for its `anything` outlet, 1.00 for `args` lowered by pdlang's loader (no descriptor: args.c linked into the oracle) and its 4 rows, 1.00 for `default` lowered by pdlang's loader (no descriptor: default.c linked into the oracle), its 4 rows, and `make check` holding docs/INVENTORY.md to the table, 0.75 for the generator's libm and compiler-runtime symbols (fmin, remainder, cexpf, __divsc3, __mulsc3): the seven bl.* classes (blep.h vendored), gendyn~ and vosim~ described with their 18 rows, bl.imp~'s, bl.imp2~'s and bl.vsaw~'s driven at a positive frequency, and a tests/lib row of vosim~ and gendyn~, 1.50 for lb and loadbanger lowered by pdlang's desugaring (the outlet count, `-init` in Pd's init walk, `-fin` after the load walk), a C external's missing outlet dropped with a warning, and 7 rows, 1.10 for initmess, sr~ and nyquist~ lowered by pdlang's desugaring (initmess at LB_LOAD into the message of its arguments, sr~ / nyquist~ at LB_INIT into samplerate~ and ELSE's float arithmetic), their refusals by name, and 9 rows, 1.00 for message lowered by pdlang's desugaring to a vanilla message box and click dropped with a never-fires warning (no descriptors: message.c and click.c linked into the oracle), their refusals by name, and 5 rows; 16.70 in all.
 
 Worker hours (wall time) of the signal-inlet magic, counted apart: 1.10 for the runtime's own
 `m_imp.h` and `g_canvas.h`, its connection traverser answered from the compiled patch, `Source/Shared/magic.c`

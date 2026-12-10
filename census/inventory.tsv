@@ -257,7 +257,7 @@ cents2ratio	Source/Control/cents2ratio.c	cents2ratio_setup	class	described	-
 chance	Source/Control/chance.c	chance_setup	class	described	-
 changed	Source/Control/changed.c	changed_setup	class	refused	inlet_new to another object
 changed proxy	Source/Control/changed.c	changed_setup	internal	not tried	an internal class (no box of its own)
-click	Source/Control/click.c	click_setup	class	refused	does not compile: click.c:149:22: error: invalid use of undefined type ‘struct _glist’
+click	Source/Control/click.c	click_setup	class	lowered by pdlang	pdlang's desugaring drops the box with its connections and a never-fires warning: only Pd's editor sends its canvas the click it bangs on (pdlang docs/DESIGN-externals.md); its rows link click.c into the oracle
 closebang	Source/Control/closebang.c	closebang_setup	class	not tried	described by the probe run, its manifest row not checked yet
 colors	Source/Control/colors.c	colors_setup	class	refused	does not compile: colors.c:312:14: fatal error: ../Extra/else_tcl_utils.h: No such file or directory
 ctl.in	Source/Control/ctl.in.c	setup_ctl0x2ein	class	refused	calls pd_bind
@@ -303,7 +303,7 @@ loadbanger	Source/Control/loadbanger.c	loadbanger_setup	class	described	-
 loop	Source/Control/loop.c	loop_setup	class	described	-
 merge-inlet	Source/Control/merge.c	merge_setup	internal	not tried	an internal class (no box of its own)
 merge	Source/Control/merge.c	merge_setup	class	refused	inlet_new to another object
-message	Source/Control/message.c	message_setup	class	refused	calls canvas_realizedollar
+message	Source/Control/message.c	message_setup	class	lowered by pdlang	pdlang's desugaring replaces a box fed only bangs, its right inlet free, with a vanilla message box of its arguments' messages (pdlang docs/DESIGN-externals.md); its rows link message.c into the oracle
 message proxy	Source/Control/message.c	message_setup	internal	not tried	an internal class (no box of its own)
 messbox	Source/Control/messbox.c	messbox_setup	class	refused	does not compile: messbox.c:74:27: error: ‘IOWIDTH’ undeclared (first use in this function); did you mean ‘MIN_WIDTH’?
 messcoll	Source/Control/messcoll.c	messcoll_setup	class	refused	calls __strcat_chk

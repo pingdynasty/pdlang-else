@@ -1,0 +1,10 @@
+#N canvas 0 0 900 700 10;
+#X obj 20 20 loadbang;
+#X obj 20 50 else/message \$1 \$2;
+#X obj 20 80 outlet;
+#X obj 200 50 else/message in \$2;
+#X obj 200 80 print in;
+#X connect 0 0 1 0;
+#X connect 1 0 2 0;
+#X connect 0 0 3 0;
+#X connect 3 0 4 0;

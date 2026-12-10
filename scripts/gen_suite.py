@@ -68,11 +68,13 @@ OBJ = re.compile(r"^#X obj -?[0-9]+ -?[0-9]+ ([^ ;]+)", re.M)
 LOWERED = ("signal", "mixed", "control")
 # The classes pdlang lowers itself, with no descriptor (no manifest row: their C does not build against pdlang's externals runtime),
 # whose C the linked-C oracle runs: class -> (setup, source). pdlang's loader replaces an `args` or `default` box by
-# vanilla boxes (its crates/pdlang-front/src/pdtree/elseargs.rs, elsedefault.rs), and its desugaring an `sr~` or
-# `nyquist~` box (crates/pdlang-control/src/control/desugar/extload/elseinit.rs); the golden is vanilla Pd running
-# ELSE's C.
+# vanilla boxes (its crates/pdlang-front/src/pdtree/elseargs.rs, elsedefault.rs), and its desugaring an `sr~`,
+# `nyquist~` or `message` box, and drops a `click` box (crates/pdlang-control/src/control/desugar/extload/elseinit.rs);
+# the golden is vanilla Pd running ELSE's C.
 LOWERED_BY_PDLANG = {"args": ("args_setup", "src/control/args.c"),
+                     "click": ("click_setup", "src/control/click.c"),
                      "default": ("default_setup", "src/control/default.c"),
+                     "message": ("message_setup", "src/control/message.c"),
                      "nyquist~": ("nyquist_tilde_setup", "src/audio/nyquist~.c"),
                      "sr~": ("sr_tilde_setup", "src/audio/sr~.c")}
 # a `_refused_` patch's refusal: pdlang's text for a message that is not a float into a C external's inlet
@@ -89,6 +91,10 @@ REFUSED_OWN = {
         "box inside an abstraction bangs when Pd has read the abstraction's file",
         "an `sr~` inside an abstraction whose output reaches its outlet into the parent: Pd sends LB_INIT, on which "
         "it outputs, before that connection exists, which pdlang does not model"),
+    "pel_k_refused_msg_in": (
+        "which may send something other than a bang",
+        "a float into a `message`: its `anything` method replaces the stored message and sends it, which pdlang does "
+        "not lower"),
 }
 # TRACE_EXCEPT: row -> (the text of the Pd posts its trace check leaves out, why), for a row whose audio is exact but
 # whose trace holds posts pdlang does not make; judged `exact` and `trace-except`, with a deviations line.
