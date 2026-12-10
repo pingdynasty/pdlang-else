@@ -327,6 +327,46 @@ pel_h_loadbanger-libpd pel_h_loadbanger-pdlang: golden/libpd-c/pel_h_loadbanger.
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_i_args_lb2 := descriptors
+ORACLE_C.pel_i_args_lb2 := lb_setup=src/aliases/lb.c args_setup=src/control/args.c pel_prefix_setup=tests/suite/prefix.c
+pel_i_args_lb2-libpd pel_i_args_lb2-pdlang: golden/libpd-c/pel_i_args_lb2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_i_fin := descriptors
+ORACLE_C.pel_i_fin := lb_setup=src/aliases/lb.c loadbanger_setup=src/control/loadbanger.c pel_prefix_setup=tests/suite/prefix.c
+pel_i_fin-libpd pel_i_fin-pdlang: golden/libpd-c/pel_i_fin.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_i_init_abs := descriptors
+ORACLE_C.pel_i_init_abs := lb_setup=src/aliases/lb.c loadbanger_setup=src/control/loadbanger.c
+pel_i_init_abs-libpd pel_i_init_abs-pdlang: golden/libpd-c/pel_i_init_abs.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_i_init_root := descriptors
+ORACLE_C.pel_i_init_root := lb_setup=src/aliases/lb.c loadbanger_setup=src/control/loadbanger.c pel_prefix_setup=tests/suite/prefix.c
+pel_i_init_root-libpd pel_i_init_root-pdlang: golden/libpd-c/pel_i_init_root.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_i_lb_n := descriptors
+ORACLE_C.pel_i_lb_n := lb_setup=src/aliases/lb.c pel_prefix_setup=tests/suite/prefix.c
+pel_i_lb_n-libpd pel_i_lb_n-pdlang: golden/libpd-c/pel_i_lb_n.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_i_loadbanger_n := descriptors
+ORACLE_C.pel_i_loadbanger_n := loadbanger_setup=src/control/loadbanger.c pel_prefix_setup=tests/suite/prefix.c
+pel_i_loadbanger_n-libpd pel_i_loadbanger_n-pdlang: golden/libpd-c/pel_i_loadbanger_n.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_i_refused_init_out := descriptors
+pel_i_refused_init_out-libpd pel_i_refused_init_out-pdlang:
+	refused $@ $^ "box inside an abstraction bangs when Pd has read the abstraction's file"
+
 EXT_PATH.pel_l_dcblock_phasor := descriptors
 ORACLE_C.pel_l_dcblock_phasor := dcblock_tilde_setup=src/audio/dcblock~.c lop2_tilde_setup=src/audio/lop2~.c
 EXT_LIB.pel_l_dcblock_phasor := 1

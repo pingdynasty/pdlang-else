@@ -75,6 +75,14 @@ LOWERED_BY_PDLANG = {"args": ("args_setup", "src/control/args.c"),
 # a `_refused_` patch's refusal: pdlang's text for a message that is not a float into a C external's inlet
 REFUSED = "_refused_"
 REFUSAL = "methods of C externals are not lowered yet"
+# REFUSED_OWN: a `_refused_` row refused for another reason: row -> (a part of pdlang's refusal text, why).
+REFUSED_OWN = {
+    "pel_i_refused_init_out": (
+        "box inside an abstraction bangs when Pd has read the abstraction's file",
+        "an `lb -init` inside an abstraction whose bang reaches its outlet into the parent and a send to receivers "
+        "outside it: Pd sends LB_INIT before those connections and the later receivers exist, which pdlang does not "
+        "model"),
+}
 # TRACE_EXCEPT: row -> (the text of the Pd posts its trace check leaves out, why), for a row whose audio is exact but
 # whose trace holds posts pdlang does not make; judged `exact` and `trace-except`, with a deviations line.
 # HELD_OUT: row -> why, for a row that is not exact against its golden, left out of the family (named in its row
@@ -265,10 +273,11 @@ def generate():
         if REFUSED in row:
             mk.append(f"EXT_PATH.{row} := {DESCRIPTORS}")
             mk.append(f"{row}-libpd {row}-pdlang:")
-            mk.append(f"\trefused $@ $^ \"{REFUSAL}\"")
+            text, why = REFUSED_OWN.get(row, (REFUSAL, "a message that is not a float into the class's inlet is a call "
+                                                     "of its method, which pdlang does not lower for a C external"))
+            mk.append(f"\trefused $@ $^ \"{text}\"")
             for mode in ("libpd", "pdlang"):
-                dev.append(f"{row}-{mode}\trefused\ta message that is not a float into the class's inlet is a call of "
-                           f"its method, which pdlang does not lower for a C external\tpdlang docs/DESIGN-externals.md")
+                dev.append(f"{row}-{mode}\trefused\t{why}\tpdlang docs/DESIGN-externals.md")
         else:
             if items:
                 mk.append(f"EXT_PATH.{row} := {DESCRIPTORS}")

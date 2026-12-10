@@ -70,8 +70,8 @@ SEED = 1
 # A control class a float reaches but whose output only a bang starts: its row's left inlet gets the metro's bangs, not
 # the counter's floats. `chance` with no creation argument is a coin toss on a bang; a float into its `list` method only
 # sets its outlets' weights, which a coin toss has none of, so the floats would print nothing.
-# `lb` and `loadbanger` bang on any message, but a float reaches only their `anything` method, which pdlang does not
-# call for a C external: their rows send them the bangs.
+# `lb` and `loadbanger` bang on any message (a float reaches their `anything` method): their rows send them the bangs,
+# and `tests/pd/pel_i_lb_n` a float.
 BANG_IN = {"chance", "rand.hist", "lb", "loadbanger"}
 # A class whose state a message sets before it draws: its row sends it that loadbang'd message (a message box, Pd's
 # `\,` between its messages) into its left inlet, before the metro's bangs. `rand.hist`'s floats set a histogram, one

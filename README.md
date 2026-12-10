@@ -60,7 +60,10 @@ GUI value box (pdlang's `docs/VANILLA-SCOPE.md`), and `args` and `default`, whic
 boxes sending the abstraction's arguments or the stored message (`else/args`, `else/default` always, the bare names
 with a descriptor of this library on `--ext-path`; pdlang's `docs/DESIGN-externals.md`); their C has no descriptor and
 is linked into the oracle of their rows only
-(`scripts/gen_suite.py` `LOWERED_BY_PDLANG`). Without `--ext-path` another ELSE box is an unknown class.
+(`scripts/gen_suite.py` `LOWERED_BY_PDLANG`). `lb` and `loadbanger` keep their descriptors (so the bare names are ELSE's
+classes), but pdlang's desugaring replaces each box with vanilla boxes that bang at Pd's `LB_LOAD`, `LB_INIT` (`-init`) or
+clock time 0 (`-fin`) and does not call their C (docs/INVENTORY.md, "The tests", lists the forms). Without `--ext-path`
+another ELSE box is an unknown class.
 
 ## Make targets
 
