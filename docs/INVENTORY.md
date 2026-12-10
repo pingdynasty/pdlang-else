@@ -9,10 +9,10 @@ function, role and outcome); this page is its summary, written by `python3 censu
 
 | Outcome | Classes |
 |---|---:|
-| described | 235 |
+| described | 238 |
 | lowered by pdlang | 1 |
-| refused | 147 |
-| not tried | 25 |
+| refused | 143 |
+| not tried | 26 |
 | all | 408 |
 
 By role: 388 box classes, 1 alias (a second name of a class), 19 internal classes (proxies and helper classes
@@ -22,7 +22,7 @@ with no box of their own).
 
 Each has its row in `manifest.txt` and its descriptor in `descriptors/`:
 
-`above~`, `add~`, `adsr~`, `allpass.2nd~`, `allpass.filt~`, `allpass.rev~`, `asr~`, `atan2~`, `autofade.mc~`, `autofade2.mc~`, `autofade2~`, `autofade~`, `balance~`, `bandpass~`, `bandstop~`, `biquads~`, `bitnormal~`, `brown~`, `car2pol~`, `cartopol~`, `ceil~`, `cents2ratio~`, `chance~`, `changed2~`, `changed~`, `comb.filt~`, `comb.rev~`, `cosine~`, `crackle~`, `crossover~`, `cusp~`, `db2lin~`, `dbgain~`, `dcblock~`, `decay~`, `detect~`, `downsample~`, `drive~`, `dust2~`, `dust~`, `envgen~`, `eq~`, `fader~`, `fbdelay2~`, `fbdelay~`, `fbsine2~`, `fbsine~`, `ffdelay~`, `filterdelay~`, `floor~`, `fm~`, `fold~`, `follow~`, `formant~`, `formlet~`, `freq.shift~`, `function~`, `gate2imp~`, `gatedelay~`, `gaussian~`, `gbman~`, `get~`, `giga.rev~`, `glide2~`, `glide~`, `gray~`, `group~`, `henon~`, `highpass~`, `highshelf~`, `hip2~`, `ikeda~`, `impseq~`, `impulse2~`, `impulse~`, `lag2~`, `lag~`, `lastvalue~`, `latoocarfian~`, `lfnoise~`, `limit~`, `lin2db~`, `lincong~`, `logistic~`, `lop2~`, `lop3~`, `lorenz~`, `lowpass~`, `lowshelf~`, `match~`, `median~`, `mix~`, `moog~`, `mov.avg~`, `mov.rms~`, `mtx.mc~`, `mtx~`, `op~`, `paf~`, `pan.stereo~`, `pan2~`, `pan4~`, `pan~`, `parabolic~`, `peak~`, `phaseseq~`, `pick~`, `pimpmul~`, `pimp~`, `pink~`, `pm2~`, `pm4~`, `pm~`, `pol2car~`, `poltocar~`, `power~`, `pulsecount~`, `pulsediv~`, `pulse~`, `quad~`, `quantizer~`, `rampnoise~`, `ramp~`, `rand.f~`, `rand.i~`, `randpulse2~`, `randpulse~`, `range~`, `ratio2cents~`, `repeat~`, `rescale~`, `resonant~`, `resonator2~`, `resonator~`, `rint~`, `rms~`, `rotate.mc~`, `rotate~`, `saw2~`, `saw~`, `schmitt~`, `select~`, `sequencer~`, `sh~`, `sig2float~`, `s2f~`, `sign~`, `sine~`, `sin~`, `slew2~`, `slew~`, `slice~`, `smooth2~`, `smooth~`, `spread~`, `square~`, `standard~`, `status~`, `stepnoise~`, `sum~`, `susloop~`, `svfilter2~`, `svfilter~`, `tanh~`, `tempo~`, `timed.gate~`, `toggleff~`, `trig.delay~`, `trighold~`, `tri~`, `trunc~`, `unmerge~`, `velvet~`, `vsaw~`, `vu~`, `white~`, `width~`, `wrap2~`, `xfade.mc~`, `xfade~`, `xgate.mc~`, `xgate2~`, `xmod2~`, `xselect.mc~`, `xselect2.mc~`, `xselect2~`, `zerocross~`, `bicoeff2`, `break`, `car2pol`, `cartopol`, `ceil`, `cents2ratio`, `chance`, `delace`, `elapsed`, `factor`, `float2bits`, `floor`, `fold`, `gcd`, `hz2rad`, `limit`, `listspread`, `loop`, `noteinfo`, `order`, `panic`, `pol2car`, `poltocar`, `quantizer`, `rad2hz`, `rand.f`, `rand.hist`, `rand.i`, `rand.u`, `ratio2cents`, `rescale`, `rint`, `robin`, `routeall`, `router`, `separate`, `shift`, `sign`, `suspedal`, `symbol2any`, `tanh`, `tempo`, `trunc`, `unmerge`, `wrap2`, `imp2~`, `imp~`, `trig.delay2~`
+`above~`, `add~`, `adsr~`, `allpass.2nd~`, `allpass.filt~`, `allpass.rev~`, `asr~`, `atan2~`, `autofade.mc~`, `autofade2.mc~`, `autofade2~`, `autofade~`, `balance~`, `bandpass~`, `bandstop~`, `biquads~`, `bitnormal~`, `brown~`, `car2pol~`, `cartopol~`, `ceil~`, `cents2ratio~`, `chance~`, `changed2~`, `changed~`, `comb.filt~`, `comb.rev~`, `cosine~`, `crackle~`, `crossover~`, `cusp~`, `db2lin~`, `dbgain~`, `dcblock~`, `decay~`, `detect~`, `downsample~`, `drive~`, `dust2~`, `dust~`, `envgen~`, `eq~`, `fader~`, `fbdelay2~`, `fbdelay~`, `fbsine2~`, `fbsine~`, `ffdelay~`, `filterdelay~`, `floor~`, `fm~`, `fold~`, `follow~`, `formant~`, `formlet~`, `freq.shift~`, `function~`, `gate2imp~`, `gatedelay~`, `gaussian~`, `gbman~`, `get~`, `giga.rev~`, `glide2~`, `glide~`, `gray~`, `group~`, `henon~`, `highpass~`, `highshelf~`, `hip2~`, `ikeda~`, `impseq~`, `impulse2~`, `impulse~`, `lag2~`, `lag~`, `lastvalue~`, `latoocarfian~`, `lfnoise~`, `limit~`, `lin2db~`, `lincong~`, `logistic~`, `lop2~`, `lop3~`, `lorenz~`, `lowpass~`, `lowshelf~`, `match~`, `median~`, `mix~`, `moog~`, `mov.avg~`, `mov.rms~`, `mtx.mc~`, `mtx~`, `op~`, `paf~`, `pan.stereo~`, `pan2~`, `pan4~`, `pan~`, `parabolic~`, `peak~`, `phaseseq~`, `pick~`, `pimpmul~`, `pimp~`, `pink~`, `pm2~`, `pm4~`, `pm~`, `pol2car~`, `poltocar~`, `power~`, `pulsecount~`, `pulsediv~`, `pulse~`, `quad~`, `quantizer~`, `rampnoise~`, `ramp~`, `rand.f~`, `rand.i~`, `randpulse2~`, `randpulse~`, `range~`, `ratio2cents~`, `repeat~`, `rescale~`, `resonant~`, `resonator2~`, `resonator~`, `rint~`, `rms~`, `rotate.mc~`, `rotate~`, `saw2~`, `saw~`, `schmitt~`, `select~`, `sequencer~`, `sh~`, `sig2float~`, `s2f~`, `sign~`, `sine~`, `sin~`, `slew2~`, `slew~`, `slice~`, `smooth2~`, `smooth~`, `spread~`, `square~`, `standard~`, `status~`, `stepnoise~`, `sum~`, `susloop~`, `svfilter2~`, `svfilter~`, `tanh~`, `tempo~`, `timed.gate~`, `toggleff~`, `trig.delay~`, `trighold~`, `tri~`, `trunc~`, `unmerge~`, `velvet~`, `vsaw~`, `vu~`, `white~`, `width~`, `wrap2~`, `xfade.mc~`, `xfade~`, `xgate.mc~`, `xgate2~`, `xmod2~`, `xselect.mc~`, `xselect2.mc~`, `xselect2~`, `zerocross~`, `bicoeff2`, `break`, `car2pol`, `cartopol`, `ceil`, `cents2ratio`, `chance`, `delace`, `elapsed`, `factor`, `float2bits`, `floor`, `fold`, `gcd`, `hz2rad`, `initmess`, `limit`, `listspread`, `loadbanger`, `loop`, `noteinfo`, `order`, `panic`, `pol2car`, `poltocar`, `quantizer`, `rad2hz`, `rand.f`, `rand.hist`, `rand.i`, `rand.u`, `ratio2cents`, `rescale`, `rint`, `robin`, `routeall`, `router`, `separate`, `shift`, `sign`, `suspedal`, `symbol2any`, `tanh`, `tempo`, `trunc`, `unmerge`, `wrap2`, `imp2~`, `imp~`, `lb`, `trig.delay2~`
 
 ## Refusals
 
@@ -44,6 +44,7 @@ The generator's reasons, grouped (a compile error by the header it lacks), most 
 | does not compile: needs libavcodec/avcodec.h | 4 | `play.file~`, `streamin~`, `sfinfo`, `sfload` |
 | calls atom_string | 3 | `format`, `osc.format`, `pipe2` |
 | calls nlist_dirty | 3 | `nlist.append`, `nlist.insert`, `nlist.prepend` |
+| calls value_get | 3 | `nyquist~`, `sr~`, `var` |
 | a list outlet on a class whose lets the `sends` measurement does not cover | 2 | `xgate~`, `xselect~` |
 | calls cJSON_GetArraySize | 2 | `dict.keys`, `dict.size` |
 | calls class_addpointer | 2 | `hot`, `routetype` |
@@ -56,7 +57,6 @@ The generator's reasons, grouped (a compile error by the header it lacks), most 
 | calls fmin | 1 | `vosim~` |
 | calls obj_list | 1 | `pluck~` |
 | calls remainder | 1 | `gendyn~` |
-| calls value_get | 1 | `var` |
 | constructor failed | 1 | `fdn.rev~` |
 | crashed under the shim (exit -11) | 1 | `xmod~` |
 | does not compile: args.c:74:30: error: invalid use of undefined type ‘struct _glist’ | 1 | `args` |
@@ -74,15 +74,11 @@ The generator's reasons, grouped (a compile error by the header it lacks), most 
 | does not compile: canvas.vis.c:56:33: error: invalid use of undefined type ‘struct _glist’ | 1 | `canvas.vis` |
 | does not compile: canvas.zoom.c:23:62: error: invalid use of undefined type ‘struct _glist’ | 1 | `canvas.zoom` |
 | does not compile: click.c:149:22: error: invalid use of undefined type ‘struct _glist’ | 1 | `click` |
-| does not compile: closebang.c:11:18: error: ‘LB_CLOSE’ undeclared (first use in this function) | 1 | `closebang` |
 | does not compile: dollsym.c:43:29: error: invalid use of undefined type ‘struct _glist’ | 1 | `dollsym` |
 | does not compile: else.c:30:44: error: invalid use of undefined type ‘struct _class’ | 1 | `else` |
-| does not compile: fontsize.c:46:18: error: ‘LB_LOAD’ undeclared (first use in this function) | 1 | `fontsize` |
+| does not compile: fontsize.c:59:29: error: invalid use of undefined type ‘struct _glist’ | 1 | `fontsize` |
 | does not compile: function.c:96:38: error: ‘THISGUI’ undeclared (first use in this function) | 1 | `function` |
-| does not compile: initmess.c:149:18: error: ‘LB_LOAD’ undeclared (first use in this function) | 1 | `initmess` |
 | does not compile: keyboard.c:222:52: error: invalid use of undefined type ‘struct _glist’ | 1 | `keyboard` |
-| does not compile: lb.c:26:22: error: ‘LB_INIT’ undeclared (first use in this function) | 1 | `lb` |
-| does not compile: loadbanger.c:26:22: error: ‘LB_INIT’ undeclared (first use in this function) | 1 | `loadbanger` |
 | does not compile: messbox.c:74:27: error: ‘IOWIDTH’ undeclared (first use in this function); did you mean ‘MIN_WIDTH’? | 1 | `messbox` |
 | does not compile: mouse.c:28:25: error: invalid use of undefined type ‘struct _glist’ | 1 | `mouse` |
 | does not compile: needs ../Extra/else_tcl_utils.h | 1 | `colors` |
@@ -93,7 +89,6 @@ The generator's reasons, grouped (a compile error by the header it lacks), most 
 | does not compile: needs vorbis/codec.h | 1 | `streamout~` |
 | does not compile: note.c:117:35: error: ‘THISGUI’ undeclared (first use in this function) | 1 | `note` |
 | does not compile: numbox~.c:187:18: error: invalid use of undefined type ‘struct _glist’ | 1 | `numbox~` |
-| does not compile: nyquist~.c:60:18: error: ‘LB_INIT’ undeclared (first use in this function) | 1 | `nyquist~` |
 | does not compile: openfile.c:26:13: error: invalid use of undefined type ‘struct _glist’ | 1 | `openfile` |
 | does not compile: pad.c:90:38: error: ‘THISGUI’ undeclared (first use in this function) | 1 | `pad` |
 | does not compile: pdlink.c:20:5: error: unknown type name ‘t_link_handle’ | 1 | `pdlink` |
@@ -103,7 +98,6 @@ The generator's reasons, grouped (a compile error by the header it lacks), most 
 | does not compile: receiver.c:211:28: error: invalid use of undefined type ‘struct _glist’ | 1 | `receiver` |
 | does not compile: scope~.c:113:45: error: ‘THISGUI’ undeclared (first use in this function) | 1 | `scope~` |
 | does not compile: sender.c:138:28: error: invalid use of undefined type ‘struct _glist’ | 1 | `sender` |
-| does not compile: sr~.c:58:18: error: ‘LB_INIT’ undeclared (first use in this function) | 1 | `sr~` |
 
 Reading them:
 
@@ -160,11 +154,14 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 | `g_canvas.h` | refused: calls canvas_getrootfor | `del.in~`, `del.out~`, `fonts`, `metronome`, `del~` |
 | `g_canvas.h` | refused: calls binbuf_add | `dict.define`, `dict`, `nlist.define`, `nlist` |
 | `g_canvas.h` | refused: calls nlist_get | `nlist.depth`, `nlist.iter`, `nlist.len`, `nlist.traverse` |
+| `g_canvas.h` | described, its row exact | `brown~`, `loadbanger`, `lb` |
 | `g_canvas.h` | refused: calls nlist_dirty | `nlist.append`, `nlist.insert`, `nlist.prepend` |
 | `g_canvas.h` | refused: calls cJSON_GetArraySize | `dict.keys`, `dict.size` |
 | `g_canvas.h` | refused: calls nlist_clear_nodes | `nlist.delete`, `nlist.set` |
 | `g_canvas.h` | refused: calls nlist_count_leaves | `nlist.flat`, `nlist.get` |
-| `g_canvas.h` | described, its row exact | `brown~` |
+| `g_canvas.h` | refused: calls value_get | `nyquist~`, `sr~` |
+| `g_canvas.h` | no row | `initmess` |
+| `g_canvas.h` | not tried: described by the probe run, its manifest row not checked yet | `closebang` |
 | `g_canvas.h` | refused: calls __strcat_chk | `messcoll` |
 | `g_canvas.h` | refused: calls canvas_realizedollar | `message` |
 | `g_canvas.h` | refused: does not compile: args.c:74:30: error: invalid use of undefined type ‘struct _glist’ | `args` |
@@ -181,20 +178,15 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 | `g_canvas.h` | refused: does not compile: canvas.vis.c:56:33: error: invalid use of undefined type ‘struct _glist’ | `canvas.vis` |
 | `g_canvas.h` | refused: does not compile: canvas.zoom.c:23:62: error: invalid use of undefined type ‘struct _glist’ | `canvas.zoom` |
 | `g_canvas.h` | refused: does not compile: click.c:149:22: error: invalid use of undefined type ‘struct _glist’ | `click` |
-| `g_canvas.h` | refused: does not compile: closebang.c:11:18: error: ‘LB_CLOSE’ undeclared (first use in this function) | `closebang` |
 | `g_canvas.h` | refused: does not compile: dollsym.c:43:29: error: invalid use of undefined type ‘struct _glist’ | `dollsym` |
-| `g_canvas.h` | refused: does not compile: fontsize.c:46:18: error: ‘LB_LOAD’ undeclared (first use in this function) | `fontsize` |
+| `g_canvas.h` | refused: does not compile: fontsize.c:59:29: error: invalid use of undefined type ‘struct _glist’ | `fontsize` |
 | `g_canvas.h` | refused: does not compile: function.c:96:38: error: ‘THISGUI’ undeclared (first use in this function) | `function` |
-| `g_canvas.h` | refused: does not compile: initmess.c:149:18: error: ‘LB_LOAD’ undeclared (first use in this function) | `initmess` |
 | `g_canvas.h` | refused: does not compile: keyboard.c:222:52: error: invalid use of undefined type ‘struct _glist’ | `keyboard` |
-| `g_canvas.h` | refused: does not compile: lb.c:26:22: error: ‘LB_INIT’ undeclared (first use in this function) | `lb` |
-| `g_canvas.h` | refused: does not compile: loadbanger.c:26:22: error: ‘LB_INIT’ undeclared (first use in this function) | `loadbanger` |
 | `g_canvas.h` | refused: does not compile: messbox.c:74:27: error: ‘IOWIDTH’ undeclared (first use in this function); did you mean ‘MIN_WIDTH’? | `messbox` |
 | `g_canvas.h` | refused: does not compile: mouse.c:28:25: error: invalid use of undefined type ‘struct _glist’ | `mouse` |
 | `g_canvas.h` | refused: does not compile: needs s_stuff.h | `blocksize~` |
 | `g_canvas.h` | refused: does not compile: needs vorbis/codec.h | `streamout~` |
 | `g_canvas.h` | refused: does not compile: note.c:117:35: error: ‘THISGUI’ undeclared (first use in this function) | `note` |
-| `g_canvas.h` | refused: does not compile: nyquist~.c:60:18: error: ‘LB_INIT’ undeclared (first use in this function) | `nyquist~` |
 | `g_canvas.h` | refused: does not compile: openfile.c:26:13: error: invalid use of undefined type ‘struct _glist’ | `openfile` |
 | `g_canvas.h` | refused: does not compile: pad.c:90:38: error: ‘THISGUI’ undeclared (first use in this function) | `pad` |
 | `g_canvas.h` | refused: does not compile: pic.c:70:28: error: ‘THISGUI’ undeclared (first use in this function) | `pic` |
@@ -203,7 +195,6 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 | `g_canvas.h` | refused: does not compile: receiver.c:211:28: error: invalid use of undefined type ‘struct _glist’ | `receiver` |
 | `g_canvas.h` | refused: does not compile: scope~.c:113:45: error: ‘THISGUI’ undeclared (first use in this function) | `scope~` |
 | `g_canvas.h` | refused: does not compile: sender.c:138:28: error: invalid use of undefined type ‘struct _glist’ | `sender` |
-| `g_canvas.h` | refused: does not compile: sr~.c:58:18: error: ‘LB_INIT’ undeclared (first use in this function) | `sr~` |
 | `g_canvas.h` | refused: inlet_new to another object | `default` |
 
 ## Not tried
@@ -212,8 +203,8 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 |---|---:|
 | an internal class (no box of its own) | 19 |
 | a sub-project (C++ or many files with their own libraries) | 4 |
+| described by the probe run, its manifest row not checked yet | 2 |
 | a second name of del~, made by its setup | 1 |
-| described by the probe run, its manifest row not checked yet | 1 |
 
 ## The tests
 
@@ -221,8 +212,8 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 them the `else` family of pdlang's compliance suite (`tests/suite/`; README.md, "The tests"): each row's `-libpd` and
 `-pdlang` builds are judged exact, audio and trace, against vanilla Pd running the class's C.
 
-Of the 235 described classes, 223 have a row; the family has 242 rows (with `tests/lib`'s). The manifest's kind of a
-class whose row is in the family is the one pdlang derives from its descriptor: 175 `signal`, 5 `mixed`, 39 `control`; the class of a row held out
+Of the 238 described classes, 225 have a row; the family has 248 rows (with `tests/lib`'s). The manifest's kind of a
+class whose row is in the family is the one pdlang derives from its descriptor: 175 `signal`, 5 `mixed`, 41 `control`; the class of a row held out
 and a class with no row are `described`.
 
 The family's rows beside the classes' own are the method rows (`scripts/gen_probes.py` `METHOD_ROWS`), which drive
@@ -257,9 +248,10 @@ The classes with no row (`scripts/gen_probes.py` `NO_ROW`), with pdlang's error 
 | `robin` | a message into a C external other than a bang, a float, a list of floats or a message of one of its methods with float arguments (a symbol, `anything` or a run-time symbol: not lowered yet) is not lowered in libpd / pdlang mode (its only methods are `anything` and `set`: a float reaches it as `anything`) |
 | `router` | a message into a C external other than a bang, a float, a list of floats or a message of one of its methods with float arguments (a symbol, `anything` or a run-time symbol: not lowered yet) is not lowered in libpd / pdlang mode (its only method is `anything`: a float reaches it as `anything`) |
 | `factor`, `float2bits`, `symbol2any` | a connection from an outlet of a C external that sends neither a float, a bang nor a list of floats is not lowered in libpd / pdlang mode (its only outlet sends `anything`) |
+| `initmess` | a connection from an outlet of a C external that sends neither a float, a bang nor a list of floats is not lowered in libpd / pdlang mode (its only outlet sends `anything`: the message of its creation arguments, whose selector may be a symbol) |
 | `listspread` | a connection from an outlet of a C external that sends neither a float, a bang nor a list of floats is not lowered in libpd / pdlang mode (its outlets send `anything`) |
 
-Worker hours (wall time): 0.45 for the library's first part, 0.40 for the tests, 1.20 for pdlang's generic fixes and their rows, 0.50 for the shim's error prefix, separate's row and the method rows, 1.00 for the last-argument inlet scalar, the shim's allocator and further objects, and their 17 rows, 2.40 for pdlang's shared sources (a manifest's `shared` lines, followed per section by the generator), the shim's setup pool, its `time` that reads 0 and its 4 MiB heap and 1 MiB object pool, ext_pool_check's per-class known lines, 37 classes described and 3 rows, 0.75 for the compliance suite's shared sources of a row's classes (`ORACLE_SHARED`) and the 29 rows of the classes that call them, a random one seeded by its `seed` method, and a tests/lib row linking them, 0.70 for pdlang's inlet scalar the constructor alone knows (`<inlet>=ctor`, filled by the shim) and the 6 classes it describes, with their 12 rows, 0.90 for a float into that inlet (the shim's write of its scalar) and its 2 rows, the shim's 8 MiB heap and filterdelay~ it describes, and the four classes that stay refused, 0.50 for pdlang's bang outlet of a C external (`c:bang`, sent as a bang on the queue), the rows of chance and tempo it lets through and rand.u's and rand.hist's bang outlets printed, 0.35 for rand.hist's row (a histogram set at load and drawn by bangs, both outlets printed), the result written for the operator, and pm6~ left out: its 9 signal lets are past the arm shim's 8 and else-ext measures every manifest class on arm; 9.15 of the 10 the ELSE work has.
+Worker hours (wall time): 0.45 for the library's first part, 0.40 for the tests, 1.20 for pdlang's generic fixes and their rows, 0.50 for the shim's error prefix, separate's row and the method rows, 1.00 for the last-argument inlet scalar, the shim's allocator and further objects, and their 17 rows, 2.40 for pdlang's shared sources (a manifest's `shared` lines, followed per section by the generator), the shim's setup pool, its `time` that reads 0 and its 4 MiB heap and 1 MiB object pool, ext_pool_check's per-class known lines, 37 classes described and 3 rows, 0.75 for the compliance suite's shared sources of a row's classes (`ORACLE_SHARED`) and the 29 rows of the classes that call them, a random one seeded by its `seed` method, and a tests/lib row linking them, 0.70 for pdlang's inlet scalar the constructor alone knows (`<inlet>=ctor`, filled by the shim) and the 6 classes it describes, with their 12 rows, 0.90 for a float into that inlet (the shim's write of its scalar) and its 2 rows, the shim's 8 MiB heap and filterdelay~ it describes, and the four classes that stay refused, 0.50 for pdlang's bang outlet of a C external (`c:bang`, sent as a bang on the queue), the rows of chance and tempo it lets through and rand.u's and rand.hist's bang outlets printed, 0.35 for rand.hist's row (a histogram set at load and drawn by bangs, both outlets printed), the result written for the operator, and pm6~ left out: its 9 signal lets are past the arm shim's 8 and else-ext measures every manifest class on arm, 1.20 for pdlang's library prefix (`else/<class>` is ELSE's class, 2 rows with the oracle's prefix creators) and a C external's load-time `loadbang` call (the shim's LB_* defines): lb and loadbanger described with 4 rows, initmess described, refused for its `anything` outlet; 10.35 of the 10 the ELSE work has.
 
 Worker hours (wall time) of the signal-inlet magic, counted apart from those 10: 1.10 for the shim's own
 `m_imp.h` and `g_canvas.h`, its connection traverser answered from the compiled patch, `Source/Shared/magic.c`

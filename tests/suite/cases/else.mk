@@ -88,9 +88,21 @@ pel_c_hz2rad-libpd pel_c_hz2rad-pdlang: golden/libpd-c/pel_c_hz2rad.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_c_lb := descriptors
+ORACLE_C.pel_c_lb := lb_setup=src/aliases/lb.c
+pel_c_lb-libpd pel_c_lb-pdlang: golden/libpd-c/pel_c_lb.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_c_limit := descriptors
 ORACLE_C.pel_c_limit := limit_setup=src/control/limit.c
 pel_c_limit-libpd pel_c_limit-pdlang: golden/libpd-c/pel_c_limit.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_c_loadbanger := descriptors
+ORACLE_C.pel_c_loadbanger := loadbanger_setup=src/control/loadbanger.c
+pel_c_loadbanger-libpd pel_c_loadbanger-pdlang: golden/libpd-c/pel_c_loadbanger.out
 	exact $@ $^
 	trace $@ $^
 
@@ -249,6 +261,18 @@ pel_c_wrap2-libpd pel_c_wrap2-pdlang: golden/libpd-c/pel_c_wrap2.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_h_lb_order := descriptors
+ORACLE_C.pel_h_lb_order := lb_setup=src/aliases/lb.c
+pel_h_lb_order-libpd pel_h_lb_order-pdlang: golden/libpd-c/pel_h_lb_order.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_h_loadbanger := descriptors
+ORACLE_C.pel_h_loadbanger := loadbanger_setup=src/control/loadbanger.c
+pel_h_loadbanger-libpd pel_h_loadbanger-pdlang: golden/libpd-c/pel_h_loadbanger.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_l_dcblock_phasor := descriptors
 ORACLE_C.pel_l_dcblock_phasor := dcblock_tilde_setup=src/audio/dcblock~.c lop2_tilde_setup=src/audio/lop2~.c
 EXT_LIB.pel_l_dcblock_phasor := 1
@@ -320,6 +344,18 @@ EXT_PATH.pel_m_xfade_ctor_metro := descriptors
 ORACLE_C.pel_m_xfade_ctor_metro := xfade_tilde_setup=src/audio/xfade~.c
 ORACLE_SHARED.pel_m_xfade_ctor_metro := src/shared/buffer.c
 pel_m_xfade_ctor_metro-libpd pel_m_xfade_ctor_metro-pdlang: golden/libpd-c/pel_m_xfade_ctor_metro.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_p_ceil := descriptors
+ORACLE_C.pel_p_ceil := ceil_tilde_setup=src/audio/ceil~.c pel_prefix_setup=tests/suite/prefix.c
+pel_p_ceil-libpd pel_p_ceil-pdlang: golden/libpd-c/pel_p_ceil.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_p_order := descriptors
+ORACLE_C.pel_p_order := order_setup=src/control/order.c pel_prefix_setup=tests/suite/prefix.c
+pel_p_order-libpd pel_p_order-pdlang: golden/libpd-c/pel_p_order.out
 	exact $@ $^
 	trace $@ $^
 

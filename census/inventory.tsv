@@ -116,7 +116,7 @@ mtx.mc~	Source/Audio/mtx.mc~.c	setup_mtx0x2emc_tilde	class	described	-
 mtx~	Source/Audio/mtx~.c	mtx_tilde_setup	class	described	-
 nchs~	Source/Audio/nchs~.c	nchs_tilde_setup	class	refused	calls pd_bind
 numbox~	Source/Audio/numbox~.c	numbox_tilde_setup	class	refused	does not compile: numbox~.c:187:18: error: invalid use of undefined type ‘struct _glist’
-nyquist~	Source/Audio/nyquist~.c	nyquist_tilde_setup	class	refused	does not compile: nyquist~.c:60:18: error: ‘LB_INIT’ undeclared (first use in this function)
+nyquist~	Source/Audio/nyquist~.c	nyquist_tilde_setup	class	refused	calls value_get
 op~	Source/Audio/op~.c	op_tilde_setup	class	described	-
 paf~	Source/Audio/paf~.c	paf_tilde_setup	class	described	-
 pan.mc~	Source/Audio/pan.mc~.c	setup_pan0x2emc_tilde	class	refused	dsp method failed
@@ -186,7 +186,7 @@ smooth~	Source/Audio/smooth~.c	smooth_tilde_setup	class	described	-
 spread.mc~	Source/Audio/spread.mc~.c	setup_spread0x2emc_tilde	class	refused	dsp method failed
 spread~	Source/Audio/spread~.c	spread_tilde_setup	class	described	-
 square~	Source/Audio/square~.c	square_tilde_setup	class	described	-
-sr~	Source/Audio/sr~.c	sr_tilde_setup	class	refused	does not compile: sr~.c:58:18: error: ‘LB_INIT’ undeclared (first use in this function)
+sr~	Source/Audio/sr~.c	sr_tilde_setup	class	refused	calls value_get
 standard~	Source/Audio/standard~.c	standard_tilde_setup	class	described	-
 status~	Source/Audio/status~.c	status_tilde_setup	class	described	-
 stepnoise~	Source/Audio/stepnoise~.c	stepnoise_tilde_setup	class	described	-
@@ -258,7 +258,7 @@ chance	Source/Control/chance.c	chance_setup	class	described	-
 changed	Source/Control/changed.c	changed_setup	class	refused	inlet_new to another object
 changed proxy	Source/Control/changed.c	changed_setup	internal	not tried	an internal class (no box of its own)
 click	Source/Control/click.c	click_setup	class	refused	does not compile: click.c:149:22: error: invalid use of undefined type ‘struct _glist’
-closebang	Source/Control/closebang.c	closebang_setup	class	refused	does not compile: closebang.c:11:18: error: ‘LB_CLOSE’ undeclared (first use in this function)
+closebang	Source/Control/closebang.c	closebang_setup	class	not tried	described by the probe run, its manifest row not checked yet
 colors	Source/Control/colors.c	colors_setup	class	refused	does not compile: colors.c:312:14: fatal error: ../Extra/else_tcl_utils.h: No such file or directory
 ctl.in	Source/Control/ctl.in.c	setup_ctl0x2ein	class	refused	calls pd_bind
 ctl.out	Source/Control/ctl.out.c	setup_ctl0x2eout	class	refused	does not compile: ctl.out.c:4:10: fatal error: s_stuff.h: No such file or directory
@@ -283,7 +283,7 @@ float2bits	Source/Control/float2bits.c	float2bits_setup	class	described	-
 floor	Source/Control/floor.c	floor_setup	class	described	-
 fold	Source/Control/fold.c	fold_setup	class	described	-
 fonts	Source/Control/fonts.c	fonts_setup	class	refused	calls canvas_getrootfor
-fontsize	Source/Control/fontsize.c	fontsize_setup	class	refused	does not compile: fontsize.c:46:18: error: ‘LB_LOAD’ undeclared (first use in this function)
+fontsize	Source/Control/fontsize.c	fontsize_setup	class	refused	does not compile: fontsize.c:59:29: error: invalid use of undefined type ‘struct _glist’
 format	Source/Control/format.c	format_setup	class	refused	calls atom_string
 _format_proxy	Source/Control/format.c	format_setup	internal	not tried	an internal class (no box of its own)
 function	Source/Control/function.c	function_setup	class	refused	does not compile: function.c:96:38: error: ‘THISGUI’ undeclared (first use in this function)
@@ -291,7 +291,7 @@ gcd	Source/Control/gcd.c	gcd_setup	class	described	-
 hot	Source/Control/hot.c	hot_setup	class	refused	calls class_addpointer
 _hot_proxy	Source/Control/hot.c	hot_setup	internal	not tried	an internal class (no box of its own)
 hz2rad	Source/Control/hz2rad.c	hz2rad_setup	class	described	-
-initmess	Source/Control/initmess.c	initmess_setup	class	refused	does not compile: initmess.c:149:18: error: ‘LB_LOAD’ undeclared (first use in this function)
+initmess	Source/Control/initmess.c	initmess_setup	class	described	-
 keyboard	Source/Control/keyboard.c	keyboard_setup	class	refused	does not compile: keyboard.c:222:52: error: invalid use of undefined type ‘struct _glist’
 keycode	Source/Control/keycode.c	keycode_setup	class	refused	calls pd_bind
 knob	Source/Control/knob.c	knob_setup	class	lowered by pdlang	lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOPE.md)
@@ -299,7 +299,7 @@ lace-inlet	Source/Control/lace.c	lace_setup	internal	not tried	an internal class
 lace	Source/Control/lace.c	lace_setup	class	refused	inlet_new to another object
 limit	Source/Control/limit.c	limit_setup	class	described	-
 listspread	Source/Control/listspread.c	listspread_setup	class	described	-
-loadbanger	Source/Control/loadbanger.c	loadbanger_setup	class	refused	does not compile: loadbanger.c:26:22: error: ‘LB_INIT’ undeclared (first use in this function)
+loadbanger	Source/Control/loadbanger.c	loadbanger_setup	class	described	-
 loop	Source/Control/loop.c	loop_setup	class	described	-
 merge-inlet	Source/Control/merge.c	merge_setup	internal	not tried	an internal class (no box of its own)
 merge	Source/Control/merge.c	merge_setup	class	refused	inlet_new to another object
@@ -399,7 +399,7 @@ else/del~	Source/Extra/Aliases/del~.c	del_tilde_setup	alias of del~	not tried	a 
 del~ out	Source/Extra/Aliases/del~.c	del_tilde_setup	internal	not tried	an internal class (no box of its own)
 imp2~	Source/Extra/Aliases/imp2~.c	imp2_tilde_setup	class	described	-
 imp~	Source/Extra/Aliases/imp~.c	imp_tilde_setup	class	described	-
-lb	Source/Extra/Aliases/lb.c	lb_setup	class	refused	does not compile: lb.c:26:22: error: ‘LB_INIT’ undeclared (first use in this function)
+lb	Source/Extra/Aliases/lb.c	lb_setup	class	described	-
 trig.delay2~	Source/Extra/Aliases/trig.delay2~.c	setup_trig0x2edelay2_tilde	class	described	-
 wt~	Source/Extra/Aliases/wt~.c	wt_tilde_setup	class	refused	calls garray_class
 _elsefile	Source/Shared/elsefile.c	-	internal	not tried	an internal class (no box of its own)
