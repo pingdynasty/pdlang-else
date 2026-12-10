@@ -100,6 +100,7 @@ src/control/break.c | Source/Control/break.c | ea4610c | 633ec5f8ba0a50f84b0dcd4
 src/control/car2pol.c | Source/Control/car2pol.c | ea4610c | e37928194bd1f7bc84410d3df9f89dcac359999f2a4f23bbb5d3c984912360af | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/control/ceil.c | Source/Control/ceil.c | ea4610c | 7f45032b9d301737d9713a86beb244dab1da4759c03e8e6dd542edf5d151b101 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/control/cents2ratio.c | Source/Control/cents2ratio.c | ea4610c | f8ba7d4a8436d59c0668ef96e23ec13e2c59b1de60a7c9eab8e739e0c85df148 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
+src/control/default.c | Source/Control/default.c | ea4610c | 998a14a1025753c11df45f61db3693801dde7c3f348b6b284e71d14589eb8a1d | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/control/delace.c | Source/Control/delace.c | ea4610c | 456bb1631c5090dd7cd3887a06abc2b1f706a232586e1dc56ed5d00f5d31a649 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/control/elapsed.c | Source/Control/elapsed.c | ea4610c | d6b1756e6b061c8f6546a520daf15fd81b6904f86b76cf5b2db26ad32e65bdd6 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/control/factor.c | Source/Control/factor.c | ea4610c | e8751e77a4634706ab18ed9fc1a64f089496001b737fb4e7cf5143ae33aa8d43 | WTFPL v2 (licenses/ELSE-LICENSE.txt)

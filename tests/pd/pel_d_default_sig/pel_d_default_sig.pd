@@ -1,0 +1,9 @@
+#N canvas 0 0 900 700 10;
+#X obj 20 20 osc~ 220;
+#X obj 20 50 pel_d_default_sig_g;
+#X obj 160 50 pel_d_default_sig_g 0.1 0.2;
+#X obj 20 80 dac~ 1 2;
+#X connect 0 0 1 0;
+#X connect 0 0 2 0;
+#X connect 1 0 3 0;
+#X connect 2 1 3 1;

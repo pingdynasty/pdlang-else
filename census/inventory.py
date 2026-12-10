@@ -53,7 +53,10 @@ SUBPROJECTS = {
 # the pd modes lower", and docs/DESIGN-externals.md, "ELSE classes pdlang lowers itself").
 LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOPE.md)",
            "args": "pdlang's loader replaces the box with vanilla boxes that send the instance's "
-                   "arguments (pdlang docs/DESIGN-externals.md); its rows link args.c into the oracle"}
+                   "arguments (pdlang docs/DESIGN-externals.md); its rows link args.c into the oracle",
+           "default": "pdlang's loader replaces a box with a free right inlet with vanilla boxes that send the "
+                      "stored message on a bang and pass every other message through (pdlang "
+                      "docs/DESIGN-externals.md); its rows link default.c into the oracle"}
 COLUMNS = ("class", "source", "setup", "role", "outcome", "reason")
 
 CLASS_NEW = re.compile(r"class_new\s*\(\s*gensym\s*\(\s*\"([^\"]+)\"")

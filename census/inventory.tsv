@@ -263,7 +263,7 @@ colors	Source/Control/colors.c	colors_setup	class	refused	does not compile: colo
 ctl.in	Source/Control/ctl.in.c	setup_ctl0x2ein	class	refused	calls pd_bind
 ctl.out	Source/Control/ctl.out.c	setup_ctl0x2eout	class	refused	does not compile: ctl.out.c:4:10: fatal error: s_stuff.h: No such file or directory
 datetime	Source/Control/datetime.c	datetime_setup	class	refused	calls gettimeofday
-default	Source/Control/default.c	default_setup	class	refused	inlet_new to another object
+default	Source/Control/default.c	default_setup	class	lowered by pdlang	pdlang's loader replaces a box with a free right inlet with vanilla boxes that send the stored message on a bang and pass every other message through (pdlang docs/DESIGN-externals.md); its rows link default.c into the oracle
 default proxy	Source/Control/default.c	default_setup	internal	not tried	an internal class (no box of its own)
 delace	Source/Control/delace.c	delace_setup	class	described	-
 dict.add	Source/Control/dict.add.c	setup_dict0x2eadd	class	refused	calls cJSONUtils_GetPointerCaseSensitive

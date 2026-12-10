@@ -291,6 +291,30 @@ pel_c_wrap2-libpd pel_c_wrap2-pdlang: golden/libpd-c/pel_c_wrap2.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_d_default_args := descriptors
+ORACLE_C.pel_d_default_args := args_setup=src/control/args.c default_setup=src/control/default.c pel_prefix_setup=tests/suite/prefix.c
+pel_d_default_args-libpd pel_d_default_args-pdlang: golden/libpd-c/pel_d_default_args.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_d_default_pass := descriptors
+ORACLE_C.pel_d_default_pass := default_setup=src/control/default.c pel_prefix_setup=tests/suite/prefix.c
+pel_d_default_pass-libpd pel_d_default_pass-pdlang: golden/libpd-c/pel_d_default_pass.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_d_default_print := descriptors
+ORACLE_C.pel_d_default_print := default_setup=src/control/default.c pel_prefix_setup=tests/suite/prefix.c
+pel_d_default_print-libpd pel_d_default_print-pdlang: golden/libpd-c/pel_d_default_print.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_d_default_sig := descriptors
+ORACLE_C.pel_d_default_sig := args_setup=src/control/args.c default_setup=src/control/default.c pel_prefix_setup=tests/suite/prefix.c
+pel_d_default_sig-libpd pel_d_default_sig-pdlang: golden/libpd-c/pel_d_default_sig.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_h_lb_order := descriptors
 ORACLE_C.pel_h_lb_order := lb_setup=src/aliases/lb.c
 pel_h_lb_order-libpd pel_h_lb_order-pdlang: golden/libpd-c/pel_h_lb_order.out
