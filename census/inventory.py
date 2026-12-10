@@ -385,7 +385,8 @@ def doc():
 # the generator's last-argument inlet scalar with the shim's allocator and further objects, and the shared sources with
 # the shim's setup pool, `time` and larger default pools, the suite's shared sources with the rows of their callers, and
 # the constructor's own inlet scalars with the classes they admit, a float into such an inlet with the larger heap, and
-# a C external's bang outlet with the classes it admits, rand.hist's drawing row, the library prefix, and `args`.
+# a C external's bang outlet with the classes it admits, rand.hist's drawing row, the library prefix, `args`, and
+# `default`.
 WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang's generic fixes and their rows", 1.2),
                 ("the shim's error prefix, separate's row and the method rows", 0.5),
                 ("the last-argument inlet scalar, the shim's allocator and further objects, and their 17 rows", 1.0),
@@ -408,7 +409,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "and a C external's load-time `loadbang` call (the shim's LB_* defines): lb and loadbanger described "
                  "with 4 rows, initmess described, refused for its `anything` outlet", 1.2),
                 ("`args` lowered by pdlang's loader (no descriptor: args.c linked into the oracle) and its 4 rows",
-                 1.0))
+                 1.0),
+                ("`default` lowered by pdlang's loader (no descriptor: default.c linked into the oracle), its 4 rows, "
+                 "and `make check` holding docs/INVENTORY.md to the table", 1.0))
 # The signal-inlet "magic" (Source/Shared/magic.c) hosted by the shim, a scope of its own, its worker hours (wall time) counted apart: the shim's m_imp.h and g_canvas.h, the connection traverser and the
 # classes it describes, with their rows, and the inventory of the classes both headers held back.
 MAGIC_HOURS = 1.1

@@ -21,7 +21,7 @@ pdlang writes is linked with this library and pdlang's shim library.
 | `tests/signal/`, `tests/pd/<row>/`, `tests/lib/` | The test patches: one per class pdlang builds (`pel_s_<name>.pd` for a class with a signal let, `pel_c_<name>/pel_c_<name>.pd` for one without, written by `scripts/gen_probes.py`, with its method rows `pel_m_<row>/pel_m_<row>.pd`), and the patches the suite also links with the library alone (`tests/lib/pel_l_dcblock_phasor.pd`; `tests/lib/pel_l_sin_white.pd`, whose classes call the shared sources). "The tests" below. |
 | `tests/suite/` | Those patches as the `else` family of pdlang's compliance suite (`cases/else.mk`, `patches/else/` links to them, `deviations.tsv`), written by `scripts/gen_suite.py`; `make suite` runs them. |
 | `tests/arm-pools-known.txt` | The pools of pdlang's arm shim the classes are known to outgrow, with their measured use and why (read by pdlang's `externals/ext_pool_check.sh --known`). |
-| `Makefile`, `scripts/check-provenance.sh` | The targets below, copied unchanged from the pdlang-cyclone repository; `scripts/check-provenance.sh` is `make check-provenance`. |
+| `Makefile`, `scripts/check-provenance.sh` | The targets below, from the pdlang-cyclone repository's Makefile; a target that reads a script of one library only runs where that script is (`check-census`, `check-inventory`, `check-classes`); `scripts/check-provenance.sh` is `make check-provenance`. |
 | `LICENSE` | GPL-3.0-or-later, the licence of this repository's own files (the Makefile, the scripts, the manifest, the inventory, this README). |
 
 ## Licences
@@ -56,9 +56,10 @@ outlets: `peak~`, `rms~`, `vu~`), `control` (no signal let: a call target of pdl
 row of `tests/` is exact against vanilla Pd running the class's C, and `described` for the others: pdlang has the
 descriptor, and the class either does not build or its row is held out ("The tests"). pdlang derives the kind from the
 descriptor itself; the generator does not read the column. pdlang embeds no ELSE class except `knob`, which it lowers itself as a
-GUI value box (pdlang's `docs/VANILLA-SCOPE.md`), and `args`, which its loader replaces with vanilla boxes sending the
-abstraction's arguments (`else/args` always, a bare `args` with a descriptor of this library on `--ext-path`; pdlang's
-`docs/DESIGN-externals.md`); its C has no descriptor and is linked into the oracle of its rows only
+GUI value box (pdlang's `docs/VANILLA-SCOPE.md`), and `args` and `default`, which its loader replaces with vanilla
+boxes sending the abstraction's arguments or the stored message (`else/args`, `else/default` always, the bare names
+with a descriptor of this library on `--ext-path`; pdlang's `docs/DESIGN-externals.md`); their C has no descriptor and
+is linked into the oracle of their rows only
 (`scripts/gen_suite.py` `LOWERED_BY_PDLANG`). Without `--ext-path` another ELSE box is an unknown class.
 
 ## Make targets
@@ -76,6 +77,7 @@ may be mounted read-only:
 | `make lib TARGET=native\|wasm32\|arm` | `$(O)/lib/$(TARGET)/libpdlang_else.a`: every manifest class, no shim (`externals/build.sh --classes`); `$(O)/lib/$(TARGET)/classes.txt` has one `ok` or `fail` line per class. |
 | `make check-provenance` | Every file of `src/` and `licenses/` has its `PROVENANCE` line, sha256 and licence. Needs no `PDLANG`. |
 | `make check-suite` | `tests/suite/` is what `scripts/gen_suite.py` writes, every class of kind `signal`, `mixed` or `control` is created by a row, and the script's self-test of that rule. Needs no `PDLANG`. |
+| `make check-inventory` | `docs/INVENTORY.md` is what `census/inventory.py doc` writes from `census/inventory.tsv` and `manifest.txt`, and every described row of the table has its manifest row and descriptor. Needs no `PDLANG`. |
 | `make check` | All of the above, `lib` for the three targets; prints `check: PASS`. |
 | `make suite BIN=<pdlang compiler> [GOLDEN_CACHE=<dir>] [ROWS=<patterns>] [-j N]` | The rows of `tests/suite/` through pdlang's compliance suite (pdlang's `tests/README.md`, "Running another repository's rows"): each row's `-libpd` and `-pdlang` build `exact` and `trace` against the golden vanilla Pd renders with the classes' C linked (`golden/libpd-c/`), and the `tests/lib` row's `-extlib` rows (native, wasm32 bit for bit, thumbv7em link). |
 
@@ -154,7 +156,8 @@ python3 -I census/inventory.py doc --check
 
 A class the probe run describes that the manifest lacks gets the outcome `not tried` with that reason in the table: add
 its row (and its source, `PROVENANCE` line and descriptor) to describe it. `doc --check` fails when `docs/INVENTORY.md`
-is not the table's or a described class lacks its manifest row or descriptor.
+is not the table's or a described class lacks its manifest row or descriptor; `make check` runs it (`check-inventory`),
+so a change to the table, the manifest or the rows is committed with the page `doc` writes.
 
 ## Copying this repository for another library
 
