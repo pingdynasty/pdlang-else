@@ -623,6 +623,38 @@ pel_n_two-libpd pel_n_two-pdlang: golden/libpd-c/pel_n_two.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_o_abs := descriptors
+ORACLE_C.pel_o_abs := dollsym_setup=src/control/dollsym.c pel_prefix_setup=tests/suite/prefix.c
+pel_o_abs-libpd pel_o_abs-pdlang: golden/libpd-c/pel_o_abs.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_o_refused_name := descriptors
+pel_o_refused_name-libpd pel_o_refused_name-pdlang:
+	refused $@ $^ 'which is not one plain symbol'
+
+EXT_PATH.pel_o_refused_open := descriptors
+pel_o_refused_open-libpd pel_o_refused_open-pdlang:
+	refused $@ $^ '(an id from an open set)'
+
+EXT_PATH.pel_o_root := descriptors
+ORACLE_C.pel_o_root := dollsym_setup=src/control/dollsym.c pel_prefix_setup=tests/suite/prefix.c
+pel_o_root-libpd pel_o_root-pdlang: golden/libpd-c/pel_o_root.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_o_sel := descriptors
+ORACLE_C.pel_o_sel := dollsym_setup=src/control/dollsym.c pel_prefix_setup=tests/suite/prefix.c
+pel_o_sel-libpd pel_o_sel-pdlang: golden/libpd-c/pel_o_sel.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_o_static := descriptors
+ORACLE_C.pel_o_static := dollsym_setup=src/control/dollsym.c pel_prefix_setup=tests/suite/prefix.c
+pel_o_static-libpd pel_o_static-pdlang: golden/libpd-c/pel_o_static.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_p_ceil := descriptors
 ORACLE_C.pel_p_ceil := ceil_tilde_setup=src/audio/ceil~.c pel_prefix_setup=tests/suite/prefix.c
 pel_p_ceil-libpd pel_p_ceil-pdlang: golden/libpd-c/pel_p_ceil.out
