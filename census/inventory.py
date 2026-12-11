@@ -79,7 +79,11 @@ LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOP
            "dollsym": "pdlang's loader writes the canvas environment its depth walks to into the box, whose symbols "
                       "its control layer realises against it: a constant at compile time, a run-time symbol from a "
                       "finite set by a lookup (pdlang docs/DESIGN-else-canvas.md); its rows link dollsym.c into the "
-                      "oracle"}
+                      "oracle",
+           "format": "pdlang's control layer formats each slot as its C does: a constant input at compile time, a "
+                     "run-time float into an integer slot or symbol into `%s` from a finite set by a lookup, the "
+                     "output over its slots' strings (pdlang docs/DESIGN-else-canvas.md); its rows link format.c into "
+                     "the oracle"}
 COLUMNS = ("class", "source", "setup", "role", "outcome", "reason")
 
 CLASS_NEW = re.compile(r"class_new\s*\(\s*gensym\s*\(\s*\"([^\"]+)\"")
@@ -452,7 +456,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("receiver and sender with creation names lowered by pdlang's loader (no descriptors: receiver.c and "
                  "sender.c linked into the oracle), their refusals by name, and 8 rows", 0.8),
                 ("dollsym lowered by pdlang's loader and control layer (no descriptor: dollsym.c linked into the "
-                 "oracle), its refusals by name, and 6 rows", 1.5))
+                 "oracle), its refusals by name, and 6 rows", 1.5),
+                ("format lowered by pdlang's control layer (no descriptor: format.c linked into the oracle), its "
+                 "refusals by name, and 8 rows", 2.0))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",

@@ -284,7 +284,7 @@ floor	Source/Control/floor.c	floor_setup	class	described	-
 fold	Source/Control/fold.c	fold_setup	class	described	-
 fonts	Source/Control/fonts.c	fonts_setup	class	refused	calls canvas_getrootfor
 fontsize	Source/Control/fontsize.c	fontsize_setup	class	refused	does not compile: fontsize.c:59:29: error: invalid use of undefined type ‘struct _glist’
-format	Source/Control/format.c	format_setup	class	refused	calls atom_string
+format	Source/Control/format.c	format_setup	class	lowered by pdlang	pdlang's control layer formats each slot as its C does: a constant input at compile time, a run-time float into an integer slot or symbol into `%s` from a finite set by a lookup, the output over its slots' strings (pdlang docs/DESIGN-else-canvas.md); its rows link format.c into the oracle
 _format_proxy	Source/Control/format.c	format_setup	internal	not tried	an internal class (no box of its own)
 function	Source/Control/function.c	function_setup	class	refused	does not compile: function.c:96:38: error: ‘THISGUI’ undeclared (first use in this function)
 gcd	Source/Control/gcd.c	gcd_setup	class	described	-
