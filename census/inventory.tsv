@@ -242,7 +242,7 @@ button	Source/Control/button.c	button_setup	class	refused	does not compile: butt
 _active_gui	Source/Control/canvas.active.c	-	internal	not tried	an internal class (no box of its own)
 canvas.active	Source/Control/canvas.active.c	setup_canvas0x2eactive	class	refused	does not compile: canvas.active.c:187:25: error: invalid use of undefined type ‘struct _glist’
 canvas.bounds	Source/Control/canvas.bounds.c	setup_canvas0x2ebounds	class	refused	does not compile: canvas.bounds.c:56:33: error: invalid use of undefined type ‘struct _glist’
-canvas.edit	Source/Control/canvas.edit.c	setup_canvas0x2eedit	class	refused	does not compile: canvas.edit.c:23:61: error: invalid use of undefined type ‘struct _glist’
+canvas.edit	Source/Control/canvas.edit.c	setup_canvas0x2eedit	class	lowered by pdlang	pdlang's loader replaces a box fed only bangs with an init number box of value 0, which sends 0 at load and on a bang as canvas.edit does with no editor (pdlang docs/DESIGN-else-canvas.md); its rows link canvas.edit.c into the oracle
 canvas.gop	Source/Control/canvas.gop.c	setup_canvas0x2egop	class	refused	does not compile: canvas.gop.c:15:29: error: invalid use of undefined type ‘struct _glist’
 canvas.mouse	Source/Control/canvas.mouse.c	setup_canvas0x2emouse	class	refused	does not compile: canvas.mouse.c:33:35: error: invalid use of undefined type ‘struct _glist’
 canvas.name	Source/Control/canvas.name.c	setup_canvas0x2ename	class	refused	does not compile: canvas.name.c:22:32: error: invalid use of undefined type ‘struct _glist’
@@ -390,7 +390,7 @@ touch.out	Source/Control/touch.out.c	setup_touch0x2eout	class	refused	does not c
 trunc	Source/Control/trunc.c	trunc_setup	class	described	-
 unique	Source/Control/unique.c	unique_setup	class	refused	outlet 0 is a list outlet whose length is 1/3/4/9/10 atoms, not one constant of 1..64 atoms
 unmerge	Source/Control/unmerge.c	unmerge_setup	class	described	-
-var	Source/Control/var.c	var_setup	class	refused	calls value_get
+var	Source/Control/var.c	var_setup	class	lowered by pdlang	pdlang's loader replaces a box with value names, fed bangs, floats and lists of floats, with vanilla boxes that read the named values into a list on a bang and set them from a list (pdlang docs/DESIGN-else-canvas.md); its rows link var.c into the oracle
 voices	Source/Control/voices.c	voices_setup	class	refused	outlet 1 is a list outlet whose length is 0/2/3/9 atoms, not one constant of 1..64 atoms
 wrap2	Source/Control/wrap2.c	wrap2_setup	class	described	-
 del~ in	Source/Extra/Aliases/del~.c	del_tilde_setup	internal	not tried	an internal class (no box of its own)
