@@ -667,6 +667,46 @@ pel_p_order-libpd pel_p_order-pdlang: golden/libpd-c/pel_p_order.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_q_abs := descriptors
+ORACLE_C.pel_q_abs := format_setup=src/control/format.c pel_prefix_setup=tests/suite/prefix.c
+pel_q_abs-libpd pel_q_abs-pdlang: golden/libpd-c/pel_q_abs.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_q_bare := descriptors
+ORACLE_C.pel_q_bare := format_setup=src/control/format.c
+pel_q_bare-libpd pel_q_bare-pdlang: golden/libpd-c/pel_q_bare.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_q_refused_float := descriptors
+pel_q_refused_float-libpd pel_q_refused_float-pdlang:
+	refused $@ $^ 'or float slot (`%f %e %g`)'
+
+EXT_PATH.pel_q_refused_open := descriptors
+pel_q_refused_open-libpd pel_q_refused_open-pdlang:
+	refused $@ $^ 'may be unbounded, NaN or past its slot'\''s range'
+
+EXT_PATH.pel_q_refused_sym := descriptors
+pel_q_refused_sym-libpd pel_q_refused_sym-pdlang:
+	refused $@ $^ 'number slot (it posts'
+
+EXT_PATH.pel_q_refused_type := descriptors
+pel_q_refused_type-libpd pel_q_refused_type-pdlang:
+	refused $@ $^ 'slot of `%c`, `%a` / `%A` or an `L` modifier'
+
+EXT_PATH.pel_q_root := descriptors
+ORACLE_C.pel_q_root := format_setup=src/control/format.c pel_prefix_setup=tests/suite/prefix.c
+pel_q_root-libpd pel_q_root-pdlang: golden/libpd-c/pel_q_root.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_q_sel := descriptors
+ORACLE_C.pel_q_sel := format_setup=src/control/format.c pel_prefix_setup=tests/suite/prefix.c
+pel_q_sel-libpd pel_q_sel-pdlang: golden/libpd-c/pel_q_sel.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_s_above := descriptors
 ORACLE_C.pel_s_above := above_tilde_setup=src/audio/above~.c
 pel_s_above-libpd pel_s_above-pdlang: golden/libpd-c/pel_s_above.out

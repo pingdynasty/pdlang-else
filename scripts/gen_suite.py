@@ -72,7 +72,8 @@ LOWERED = ("signal", "mixed", "control")
 # whose C the linked-C oracle runs: class -> (setup, source). pdlang's loader replaces an `args`, `default`, `var`,
 # `canvas.edit`, `receiver` or `sender` box by vanilla boxes (its crates/pdlang-front/src/pdtree/elseargs.rs,
 # elsedefault.rs, elsevar.rs, elsenames.rs), rewrites a `dollsym` box with its canvas environment, which its control
-# layer lowers (elsedollsym.rs, crates/pdlang-control/src/control/dollsym.rs), and its desugaring an `sr~`, `nyquist~`
+# layer lowers (elsedollsym.rs, crates/pdlang-control/src/control/dollsym.rs), its control layer a `format` box
+# (crates/pdlang-control/src/control/elseformat.rs), and its desugaring an `sr~`, `nyquist~`
 # or `message` box, and drops a `click` box (crates/pdlang-control/src/control/desugar/extload/elseinit.rs); the golden
 # is vanilla Pd running ELSE's C.
 LOWERED_BY_PDLANG = {"args": ("args_setup", "src/control/args.c"),
@@ -80,6 +81,7 @@ LOWERED_BY_PDLANG = {"args": ("args_setup", "src/control/args.c"),
                      "click": ("click_setup", "src/control/click.c"),
                      "default": ("default_setup", "src/control/default.c"),
                      "dollsym": ("dollsym_setup", "src/control/dollsym.c"),
+                     "format": ("format_setup", "src/control/format.c"),
                      "message": ("message_setup", "src/control/message.c"),
                      "nyquist~": ("nyquist_tilde_setup", "src/audio/nyquist~.c"),
                      "receiver": ("receiver_setup", "src/control/receiver.c"),
@@ -138,6 +140,19 @@ REFUSED_OWN = {
         "(an id from an open set)",
         "a run-time symbol into a `dollsym` that each pass makes longer (a `makefilename` loop): its set of ids is "
         "open, and pdlang realises only a finite set at compile time"),
+    "pel_q_refused_open": (
+        "may be unbounded, NaN or past its slot's range",
+        "a counter that only grows into a `format` `%d` slot: its set of floats is open, and pdlang formats only a "
+        "finite set at compile time"),
+    "pel_q_refused_float": (
+        "or float slot (`%f %e %g`)",
+        "a run-time float into a `format` `%.2f` slot: pdlang formats a run-time float only into an integer slot"),
+    "pel_q_refused_sym": (
+        "number slot (it posts",
+        "a symbol into a `format` `%d` slot: ELSE posts \"[format]: can't convert symbol\" and outputs nothing"),
+    "pel_q_refused_type": (
+        "slot of `%c`, `%a` / `%A` or an `L` modifier",
+        "a `format` `%c` slot: pdlang does not format a character slot"),
 }
 # TRACE_EXCEPT: row -> (the text of the Pd posts its trace check leaves out, why), for a row whose audio is exact but
 # whose trace holds posts pdlang does not make; judged `exact` and `trace-except`, with a deviations line.

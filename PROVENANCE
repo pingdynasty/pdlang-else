@@ -109,6 +109,7 @@ src/control/factor.c | Source/Control/factor.c | ea4610c | e8751e77a4634706ab18e
 src/control/float2bits.c | Source/Control/float2bits.c | ea4610c | a1935352c60132199a07218c34b9b01b723d3bc940f8f203d6c2e1ce1195ad01 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/control/floor.c | Source/Control/floor.c | ea4610c | 1baee6873e6a4197594661668cf0118c37c45293606d14c1bb30fe35291702b4 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/control/fold.c | Source/Control/fold.c | ea4610c | bd427b97fb51e85082cae661ed53afdcc1ecf35c7ef58420be73084e8f787b88 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
+src/control/format.c | Source/Control/format.c | ea4610c | 9cb888e52259422789e69c803fcb80caefce2c35b1525b9b8cc3862944417dd1 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/control/gcd.c | Source/Control/gcd.c | ea4610c | f19586f3c9a35b4c9e700898c508e34020a670d465822d57b34de14ba7cb9958 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/control/hz2rad.c | Source/Control/hz2rad.c | ea4610c | a3cdeb6f30bd3e6d5da799161a54ada14e3da20d44250b738836a74f7e3c0cfa | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/control/loop.c | Source/Control/loop.c | ea4610c | ee6c7490fa9fe111678dc04803fd06ed5fc1c3afd3fec7c2005f5a8579adec17 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
