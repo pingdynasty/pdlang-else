@@ -28,7 +28,8 @@ What it writes:
   here, `prefix_source`), whose setup gives the oracle the creators `else/<class>` of those classes. A `_refused_` row has `EXT_PATH` only and the check `refused` with the refusal's text, no golden (that text, and a
   `trace-except` post's, quoted so neither make nor the shell expands it: `recipe_arg`). A tests/lib row has
   `EXT_LIB.<row> := 1`: its `-pdlang` row also derives `-extlib` (natively, linked with a library of its `ORACLE_C`
-  classes and pdlang's externals runtime alone), `-extlib-wasm32` (the same on wasm32, bit for bit the native render) and
+  classes alone; a patch object built with `-fextrt=external` also links pdlang's externals runtime,
+  libpdlang_extrt.a), `-extlib-wasm32` (the same on wasm32, bit for bit the native render) and
   `-extlib-thumbv7em` (linked for the Cortex-M4, its header naming each class as loaded from --ext-path).
 - tests/suite/patches/else/<row>.pd: a relative link to the row's patch, which stays where it is (and one to each
   of its abstractions, under its own name, which must be unique in the folder), and, for a
