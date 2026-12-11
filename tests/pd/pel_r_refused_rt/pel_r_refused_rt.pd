@@ -1,7 +1,7 @@
 #N canvas 0 0 900 700 10;
 #X obj 20 20 osc~ 440;
 #X obj 20 50 dac~;
-#X obj 20 80 loadbang;
+#X obj 20 80 r go;
 #X msg 20 110 symbol foo;
 #X obj 20 140 else/receiver a;
 #X obj 20 170 print r;

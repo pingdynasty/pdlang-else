@@ -1,0 +1,10 @@
+#N canvas 0 0 900 700 10;
+#X obj 20 20 osc~ 440;
+#X obj 20 50 dac~;
+#X obj 20 80 pel_r_local_a 1;
+#X obj 200 80 pel_r_local_a 2;
+#X obj 400 80 else/receiver -local q;
+#X obj 400 110 print root;
+#X connect 0 0 1 0;
+#X connect 0 0 1 1;
+#X connect 4 0 5 0;

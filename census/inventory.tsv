@@ -360,7 +360,7 @@ rand.u	Source/Control/rand.u.c	setup_rand0x2eu	class	described	-
 ratio2cents	Source/Control/ratio2cents.c	ratio2cents_setup	class	described	-
 _rec_track	Source/Control/rec.c	rec_setup	internal	not tried	an internal class (no box of its own)
 rec	Source/Control/rec.c	rec_setup	class	refused	calls __fprintf_chk
-receiver	Source/Control/receiver.c	receiver_setup	class	lowered by pdlang	pdlang's loader replaces a box whose names are creation arguments, with nothing wired into it, with a vanilla [r] per name it binds (realised against the canvas its depth walks to, -local per canvas) into a route giving a list of one atom as its atom (pdlang docs/DESIGN-else-canvas.md); its rows link receiver.c into the oracle
+receiver	Source/Control/receiver.c	receiver_setup	class	lowered by pdlang	pdlang's loader replaces a box whose names are creation arguments, with nothing wired into it, with a vanilla [r] per name it binds (realised against the canvas its depth walks to, -local per canvas) into a route giving a list of one atom as its atom, and a box fed one constant `symbol` once at load with the plain [r] of that name, bound after the patch's boxes (pdlang docs/DESIGN-else-canvas.md); its rows link receiver.c into the oracle
 receiver proxy	Source/Control/receiver.c	receiver_setup	internal	not tried	an internal class (no box of its own)
 rescale	Source/Control/rescale.c	rescale_setup	class	described	-
 rint	Source/Control/rint.c	rint_setup	class	described	-

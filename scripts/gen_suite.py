@@ -120,10 +120,28 @@ REFUSED_OWN = {
         "symbol foo",
         "a symbol into a `var`: Pd gives it to `var_list` as a list of one symbol, which sets the first value to 0; "
         "pdlang's lowering does not model it"),
-    "pel_n_refused_rin": (
+    "pel_r_refused_twice": (
+        "which is not its one input firing once at load",
+        "a `symbol` into a `receiver` twice at load: the second re-binds it, which pdlang's load-time bind does not "
+        "model"),
+    "pel_r_refused_rt": (
+        "which is not its one input firing once at load",
+        "a `symbol` into a `receiver` from a receive: a re-bind while the patch runs, which pdlang's load-time bind "
+        "does not model"),
+    "pel_r_refused_list": (
         "(ELSE's receiver.c `receiver_proxy_*`)",
-        "a symbol into a `receiver`: its proxy inlet re-binds its names, which pdlang's lowering of creation names does "
+        "a list into a `receiver`: its proxy inlet binds the list's names (`receiver_proxy_list`), which pdlang does "
         "not model"),
+    "pel_r_refused_clear": (
+        "(ELSE's receiver.c `receiver_proxy_*`)",
+        "a `clear` into a `receiver`: it unbinds its names (`receiver_proxy_clear`), which pdlang does not model"),
+    "pel_r_refused_bang": (
+        "(ELSE's receiver.c `receiver_proxy_*`)",
+        "a bang into a `receiver`: it sends its names out (`receiver_proxy_bang`), which pdlang does not model"),
+    "pel_r_refused_learn": (
+        "(ELSE's receiver.c `receiver_proxy_*`)",
+        "a `learn` into a `receiver`: it binds its root's link name for the senders' pings (`receiver_proxy_learn`), "
+        "which pdlang does not model"),
     "pel_n_refused_sin1": (
         "only with nothing wired into its name inlets",
         "a symbol into a `sender`'s inlet 1 sets its first name, which pdlang's lowering of creation names does not "
