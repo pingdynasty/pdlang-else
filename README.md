@@ -7,7 +7,7 @@ Makefile that regenerates the descriptors and builds the library for each target
 ELSE compiles, with what became of it here.
 
 A patch that uses a class of this library is compiled with `--ext-path` pointing at `descriptors/`, and the object
-pdlang writes is linked with this library and pdlang's externals runtime library.
+pdlang writes, which carries pdlang's externals runtime, is linked with this library.
 
 ## Layout
 
@@ -36,18 +36,18 @@ The repository's own files are GPL-3.0-or-later (`LICENSE`).
 
 ## Using the library
 
-Build the library and pdlang's externals runtime for your target, compile the patch with this repository's descriptors, and link
-(here natively; `TARGET=wasm32` and `TARGET=arm` build the other two with the flags pdlang's `externals/build.sh` uses
-for them):
+Build the library for your target, compile the patch with this repository's descriptors, and link (here natively;
+`TARGET=wasm32` and `TARGET=arm` build the other two with the flags pdlang's `externals/build.sh` uses for them):
 
 ```sh
 make lib TARGET=native PDLANG=/path/to/pdlang O=/tmp/else         # /tmp/else/lib/native/libpdlang_else.a
-sh /path/to/pdlang/externals/build.sh native /tmp/extrt --extrt-only   # /tmp/extrt/libpdlang_extrt.a
 pdlang -c --ext-path=descriptors my_patch.pd -o my_patch.o
-cc -o host host.c my_patch.o /tmp/else/lib/native/libpdlang_else.a /tmp/extrt/libpdlang_extrt.a -lm
+cc -o host host.c my_patch.o /tmp/else/lib/native/libpdlang_else.a -lm
 ```
 
-The library goes before the runtime library: its classes call the runtime's functions. pdlang's `docs/USER-GUIDE.md`
+The object carries pdlang's externals runtime, which the library's classes call: no runtime library is linked. An
+object compiled with `-fextrt=external` imports the runtime instead and also links it, after the library:
+`sh /path/to/pdlang/externals/build.sh native /tmp/extrt --extrt-only` writes `/tmp/extrt/libpdlang_extrt.a`. pdlang's `docs/USER-GUIDE.md`
 ("C externals") describes the host side, and `-emit-header` names the setup symbols the object needs.
 
 The manifest's kind column says what the tests show of each class (pdlang's `docs/DESIGN-externals.md` 2.10): `signal`
