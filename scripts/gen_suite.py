@@ -70,12 +70,15 @@ LOWERED = ("signal", "mixed", "control")
 # The classes pdlang lowers itself, with no descriptor (no manifest row: their C does not build against pdlang's externals runtime),
 # whose C the linked-C oracle runs: class -> (setup, source). pdlang's loader replaces an `args`, `default`, `var`,
 # `canvas.edit`, `receiver` or `sender` box by vanilla boxes (its crates/pdlang-front/src/pdtree/elseargs.rs,
-# elsedefault.rs, elsevar.rs, elsenames.rs), and its desugaring an `sr~`, `nyquist~` or `message` box, and drops a
-# `click` box (crates/pdlang-control/src/control/desugar/extload/elseinit.rs); the golden is vanilla Pd running ELSE's C.
+# elsedefault.rs, elsevar.rs, elsenames.rs), rewrites a `dollsym` box with its canvas environment, which its control
+# layer lowers (elsedollsym.rs, crates/pdlang-control/src/control/dollsym.rs), and its desugaring an `sr~`, `nyquist~`
+# or `message` box, and drops a `click` box (crates/pdlang-control/src/control/desugar/extload/elseinit.rs); the golden
+# is vanilla Pd running ELSE's C.
 LOWERED_BY_PDLANG = {"args": ("args_setup", "src/control/args.c"),
                      "canvas.edit": ("setup_canvas0x2eedit", "src/control/canvas.edit.c"),
                      "click": ("click_setup", "src/control/click.c"),
                      "default": ("default_setup", "src/control/default.c"),
+                     "dollsym": ("dollsym_setup", "src/control/dollsym.c"),
                      "message": ("message_setup", "src/control/message.c"),
                      "nyquist~": ("nyquist_tilde_setup", "src/audio/nyquist~.c"),
                      "receiver": ("receiver_setup", "src/control/receiver.c"),
@@ -126,6 +129,14 @@ REFUSED_OWN = {
         "gets messages into its inlet 2 from",
         "a symbol into a `sender`'s inlet 2 sets its second name, which pdlang's lowering of creation names does not "
         "model"),
+    "pel_o_refused_name": (
+        "which is not one plain symbol",
+        "a `dollsym` realising `$5` against a canvas with no creation arguments: Pd keeps `$5`, a symbol holding a "
+        "dollar that pdlang's symbols do not carry"),
+    "pel_o_refused_open": (
+        "(an id from an open set)",
+        "a run-time symbol into a `dollsym` that each pass makes longer (a `makefilename` loop): its set of ids is "
+        "open, and pdlang realises only a finite set at compile time"),
 }
 # TRACE_EXCEPT: row -> (the text of the Pd posts its trace check leaves out, why), for a row whose audio is exact but
 # whose trace holds posts pdlang does not make; judged `exact` and `trace-except`, with a deviations line.

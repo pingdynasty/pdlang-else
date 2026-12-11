@@ -17,6 +17,7 @@ static const char *const names[] = {
     "ceil~",
     "click",
     "default",
+    "dollsym",
     "initmess",
     "lb",
     "loadbanger",

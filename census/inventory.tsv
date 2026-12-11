@@ -275,7 +275,7 @@ dict.has	Source/Control/dict.has.c	setup_dict0x2ehas	class	refused	calls cJSONUt
 dict.keys	Source/Control/dict.keys.c	setup_dict0x2ekeys	class	refused	calls cJSON_GetArraySize
 dict.set	Source/Control/dict.set.c	setup_dict0x2eset	class	refused	calls cJSONUtils_GetPointerCaseSensitive
 dict.size	Source/Control/dict.size.c	setup_dict0x2esize	class	refused	calls cJSON_GetArraySize
-dollsym	Source/Control/dollsym.c	dollsym_setup	class	refused	does not compile: dollsym.c:43:29: error: invalid use of undefined type ‘struct _glist’
+dollsym	Source/Control/dollsym.c	dollsym_setup	class	lowered by pdlang	pdlang's loader writes the canvas environment its depth walks to into the box, whose symbols its control layer realises against it: a constant at compile time, a run-time symbol from a finite set by a lookup (pdlang docs/DESIGN-else-canvas.md); its rows link dollsym.c into the oracle
 elapsed	Source/Control/elapsed.c	elapsed_setup	class	described	-
 else	Source/Control/else.c	else_setup	class	refused	does not compile: else.c:30:44: error: invalid use of undefined type ‘struct _class’
 factor	Source/Control/factor.c	factor_setup	class	described	-

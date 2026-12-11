@@ -60,8 +60,10 @@ GUI value box (pdlang's `docs/VANILLA-SCOPE.md`), and `args`, `default`, `var`, 
 which its loader replaces with vanilla boxes sending the abstraction's arguments or the stored message, reading and
 setting the named `[value]`s, sending 0 at load and on a bang, or receiving from and sending to the names given as
 creation arguments (`[r]` / `[s]`; a `receiver` with a box wired into it, a `sender` with one wired into a name inlet
-is refused) (`else/args`, `else/default`, `else/var`, `else/canvas.edit`, `else/receiver`, `else/sender` always, the
-bare names with a descriptor of this library on `--ext-path`; pdlang's `docs/DESIGN-externals.md` and
+is refused), and `dollsym`, which its loader rewrites into a box holding the canvas environment its depth walks to
+and its control layer realises symbols against (a constant at compile time, a finite set of run-time ids through a
+table; an open set, or a symbol that does not realise to one plain symbol, is refused) (`else/args`, `else/default`,
+`else/var`, `else/canvas.edit`, `else/receiver`, `else/sender`, `else/dollsym` always, the bare names with a descriptor of this library on `--ext-path`; pdlang's `docs/DESIGN-externals.md` and
 `docs/DESIGN-else-canvas.md`); their C has no descriptor and is linked into the oracle of their rows only
 (`scripts/gen_suite.py` `LOWERED_BY_PDLANG`). `lb` and `loadbanger` keep their descriptors (so the bare names are ELSE's
 classes), but pdlang's desugaring replaces each box with vanilla boxes that bang at Pd's `LB_LOAD`, `LB_INIT` (`-init`) or
