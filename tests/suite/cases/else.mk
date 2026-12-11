@@ -605,10 +605,6 @@ pel_n_none-libpd pel_n_none-pdlang: golden/libpd-c/pel_n_none.out
 	exact $@ $^
 	trace $@ $^
 
-EXT_PATH.pel_n_refused_rin := descriptors
-pel_n_refused_rin-libpd pel_n_refused_rin-pdlang:
-	refused $@ $^ '(ELSE'\''s receiver.c `receiver_proxy_*`)'
-
 EXT_PATH.pel_n_refused_sin1 := descriptors
 pel_n_refused_sin1-libpd pel_n_refused_sin1-pdlang:
 	refused $@ $^ 'only with nothing wired into its name inlets'
@@ -616,6 +612,12 @@ pel_n_refused_sin1-libpd pel_n_refused_sin1-pdlang:
 EXT_PATH.pel_n_refused_sin2 := descriptors
 pel_n_refused_sin2-libpd pel_n_refused_sin2-pdlang:
 	refused $@ $^ 'gets messages into its inlet 2 from'
+
+EXT_PATH.pel_n_rin := descriptors
+ORACLE_C.pel_n_rin := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_n_rin-libpd pel_n_rin-pdlang: golden/libpd-c/pel_n_rin.out
+	exact $@ $^
+	trace $@ $^
 
 EXT_PATH.pel_n_two := descriptors
 ORACLE_C.pel_n_two := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
@@ -704,6 +706,48 @@ pel_q_root-libpd pel_q_root-pdlang: golden/libpd-c/pel_q_root.out
 EXT_PATH.pel_q_sel := descriptors
 ORACLE_C.pel_q_sel := format_setup=src/control/format.c pel_prefix_setup=tests/suite/prefix.c
 pel_q_sel-libpd pel_q_sel-pdlang: golden/libpd-c/pel_q_sel.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_r_local := descriptors
+ORACLE_C.pel_r_local := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_r_local-libpd pel_r_local-pdlang: golden/libpd-c/pel_r_local.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_r_refused_bang := descriptors
+pel_r_refused_bang-libpd pel_r_refused_bang-pdlang:
+	refused $@ $^ '(ELSE'\''s receiver.c `receiver_proxy_*`)'
+
+EXT_PATH.pel_r_refused_clear := descriptors
+pel_r_refused_clear-libpd pel_r_refused_clear-pdlang:
+	refused $@ $^ '(ELSE'\''s receiver.c `receiver_proxy_*`)'
+
+EXT_PATH.pel_r_refused_learn := descriptors
+pel_r_refused_learn-libpd pel_r_refused_learn-pdlang:
+	refused $@ $^ '(ELSE'\''s receiver.c `receiver_proxy_*`)'
+
+EXT_PATH.pel_r_refused_list := descriptors
+pel_r_refused_list-libpd pel_r_refused_list-pdlang:
+	refused $@ $^ '(ELSE'\''s receiver.c `receiver_proxy_*`)'
+
+EXT_PATH.pel_r_refused_rt := descriptors
+pel_r_refused_rt-libpd pel_r_refused_rt-pdlang:
+	refused $@ $^ 'which is not its one input firing once at load'
+
+EXT_PATH.pel_r_refused_twice := descriptors
+pel_r_refused_twice-libpd pel_r_refused_twice-pdlang:
+	refused $@ $^ 'which is not its one input firing once at load'
+
+EXT_PATH.pel_r_sym := descriptors
+ORACLE_C.pel_r_sym := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_r_sym-libpd pel_r_sym-pdlang: golden/libpd-c/pel_r_sym.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_r_two := descriptors
+ORACLE_C.pel_r_two := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_r_two-libpd pel_r_two-pdlang: golden/libpd-c/pel_r_two.out
 	exact $@ $^
 	trace $@ $^
 
