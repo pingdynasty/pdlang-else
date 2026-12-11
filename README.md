@@ -56,9 +56,11 @@ outlets: `peak~`, `rms~`, `vu~`), `control` (no signal let: a call target of pdl
 row of `tests/` is exact against vanilla Pd running the class's C, and `described` for the others: pdlang has the
 descriptor, and the class either does not build or its row is held out ("The tests"). pdlang derives the kind from the
 descriptor itself; the generator does not read the column. pdlang embeds no ELSE class except `knob`, which it lowers itself as a
-GUI value box (pdlang's `docs/VANILLA-SCOPE.md`), and `args`, `default`, `var` and `canvas.edit`, which its loader
-replaces with vanilla boxes sending the abstraction's arguments or the stored message, reading and setting the named
-`[value]`s, or sending 0 at load and on a bang (`else/args`, `else/default`, `else/var`, `else/canvas.edit` always, the
+GUI value box (pdlang's `docs/VANILLA-SCOPE.md`), and `args`, `default`, `var`, `canvas.edit`, `receiver` and `sender`,
+which its loader replaces with vanilla boxes sending the abstraction's arguments or the stored message, reading and
+setting the named `[value]`s, sending 0 at load and on a bang, or receiving from and sending to the names given as
+creation arguments (`[r]` / `[s]`; a `receiver` with a box wired into it, a `sender` with one wired into a name inlet
+is refused) (`else/args`, `else/default`, `else/var`, `else/canvas.edit`, `else/receiver`, `else/sender` always, the
 bare names with a descriptor of this library on `--ext-path`; pdlang's `docs/DESIGN-externals.md` and
 `docs/DESIGN-else-canvas.md`); their C has no descriptor and is linked into the oracle of their rows only
 (`scripts/gen_suite.py` `LOWERED_BY_PDLANG`). `lb` and `loadbanger` keep their descriptors (so the bare names are ELSE's

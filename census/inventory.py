@@ -68,7 +68,14 @@ LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOP
                   "docs/DESIGN-else-canvas.md); its rows link var.c into the oracle",
            "canvas.edit": "pdlang's loader replaces a box fed only bangs with an init number box of value 0, which "
                           "sends 0 at load and on a bang as canvas.edit does with no editor (pdlang "
-                          "docs/DESIGN-else-canvas.md); its rows link canvas.edit.c into the oracle"}
+                          "docs/DESIGN-else-canvas.md); its rows link canvas.edit.c into the oracle",
+           "receiver": "pdlang's loader replaces a box whose names are creation arguments, with nothing wired into "
+                       "it, with a vanilla [r] per name it binds (realised against the canvas its depth walks to, "
+                       "-local per canvas) into a route giving a list of one atom as its atom (pdlang "
+                       "docs/DESIGN-else-canvas.md); its rows link receiver.c into the oracle",
+           "sender": "pdlang's loader replaces a box whose names are creation arguments, with nothing wired into its "
+                     "name inlets, with a vanilla [s] per name, the first name sent first (pdlang "
+                     "docs/DESIGN-else-canvas.md); its rows link sender.c into the oracle"}
 COLUMNS = ("class", "source", "setup", "role", "outcome", "reason")
 
 CLASS_NEW = re.compile(r"class_new\s*\(\s*gensym\s*\(\s*\"([^\"]+)\"")
@@ -437,7 +444,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "never-fires warning (no descriptors: message.c and click.c linked into the oracle), their refusals "
                  "by name, and 5 rows", 1.0),
                 ("var and canvas.edit lowered by pdlang's loader (no descriptors: var.c and canvas.edit.c linked into "
-                 "the oracle), their refusals by name, and 10 rows", 1.0))
+                 "the oracle), their refusals by name, and 10 rows", 1.0),
+                ("receiver and sender with creation names lowered by pdlang's loader (no descriptors: receiver.c and "
+                 "sender.c linked into the oracle), their refusals by name, and 8 rows", 0.8))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
