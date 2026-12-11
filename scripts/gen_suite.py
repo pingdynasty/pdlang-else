@@ -67,16 +67,18 @@ OBJ = re.compile(r"^#X obj -?[0-9]+ -?[0-9]+ ([^ ;]+)", re.M)
 # the kinds of class pdlang lowers (manifest.txt: `described` classes are described only)
 LOWERED = ("signal", "mixed", "control")
 # The classes pdlang lowers itself, with no descriptor (no manifest row: their C does not build against pdlang's externals runtime),
-# whose C the linked-C oracle runs: class -> (setup, source). pdlang's loader replaces an `args` or `default` box by
-# vanilla boxes (its crates/pdlang-front/src/pdtree/elseargs.rs, elsedefault.rs), and its desugaring an `sr~`,
-# `nyquist~` or `message` box, and drops a `click` box (crates/pdlang-control/src/control/desugar/extload/elseinit.rs);
-# the golden is vanilla Pd running ELSE's C.
+# whose C the linked-C oracle runs: class -> (setup, source). pdlang's loader replaces an `args`, `default`, `var` or
+# `canvas.edit` box by vanilla boxes (its crates/pdlang-front/src/pdtree/elseargs.rs, elsedefault.rs, elsevar.rs), and
+# its desugaring an `sr~`, `nyquist~` or `message` box, and drops a `click` box
+# (crates/pdlang-control/src/control/desugar/extload/elseinit.rs); the golden is vanilla Pd running ELSE's C.
 LOWERED_BY_PDLANG = {"args": ("args_setup", "src/control/args.c"),
+                     "canvas.edit": ("setup_canvas0x2eedit", "src/control/canvas.edit.c"),
                      "click": ("click_setup", "src/control/click.c"),
                      "default": ("default_setup", "src/control/default.c"),
                      "message": ("message_setup", "src/control/message.c"),
                      "nyquist~": ("nyquist_tilde_setup", "src/audio/nyquist~.c"),
-                     "sr~": ("sr_tilde_setup", "src/audio/sr~.c")}
+                     "sr~": ("sr_tilde_setup", "src/audio/sr~.c"),
+                     "var": ("var_setup", "src/control/var.c")}
 # a `_refused_` patch's refusal: pdlang's text for a message that is not a float into a C external's inlet
 REFUSED = "_refused_"
 REFUSAL = "methods of C externals are not lowered yet"
@@ -95,6 +97,20 @@ REFUSED_OWN = {
         "which may send something other than a bang",
         "a float into a `message`: its `anything` method replaces the stored message and sends it, which pdlang does "
         "not lower"),
+    "pel_l_refused_ce_in": (
+        "only for a bang into it (from",
+        "a float into a `canvas.edit`: it has no float method; pdlang's lowering takes bangs only"),
+    "pel_l_refused_var_noname": (
+        "has no name: pdlang lowers ELSE's",
+        "a `var` with no argument refers to the value named by the empty symbol, which pdlang does not model"),
+    "pel_l_refused_var_sel": (
+        "set 3",
+        "a selector other than bang, float and list into a `var`: it has no method for it, which pdlang does not "
+        "model"),
+    "pel_l_refused_var_sym": (
+        "symbol foo",
+        "a symbol into a `var`: Pd gives it to `var_list` as a list of one symbol, which sets the first value to 0; "
+        "pdlang's lowering does not model it"),
 }
 # TRACE_EXCEPT: row -> (the text of the Pd posts its trace check leaves out, why), for a row whose audio is exact but
 # whose trace holds posts pdlang does not make; judged `exact` and `trace-except`, with a deviations line.

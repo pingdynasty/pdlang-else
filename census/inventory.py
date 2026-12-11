@@ -62,7 +62,13 @@ LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOP
                       "the oracle",
            "click": "pdlang's desugaring drops the box with its connections and a never-fires warning: only Pd's "
                     "editor sends its canvas the click it bangs on (pdlang docs/DESIGN-externals.md); its rows link "
-                    "click.c into the oracle"}
+                    "click.c into the oracle",
+           "var": "pdlang's loader replaces a box with value names, fed bangs, floats and lists of floats, with "
+                  "vanilla boxes that read the named values into a list on a bang and set them from a list (pdlang "
+                  "docs/DESIGN-else-canvas.md); its rows link var.c into the oracle",
+           "canvas.edit": "pdlang's loader replaces a box fed only bangs with an init number box of value 0, which "
+                          "sends 0 at load and on a bang as canvas.edit does with no editor (pdlang "
+                          "docs/DESIGN-else-canvas.md); its rows link canvas.edit.c into the oracle"}
 COLUMNS = ("class", "source", "setup", "role", "outcome", "reason")
 
 CLASS_NEW = re.compile(r"class_new\s*\(\s*gensym\s*\(\s*\"([^\"]+)\"")
@@ -429,7 +435,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "refusals by name, and 9 rows", 1.1),
                 ("message lowered by pdlang's desugaring to a vanilla message box and click dropped with a "
                  "never-fires warning (no descriptors: message.c and click.c linked into the oracle), their refusals "
-                 "by name, and 5 rows", 1.0))
+                 "by name, and 5 rows", 1.0),
+                ("var and canvas.edit lowered by pdlang's loader (no descriptors: var.c and canvas.edit.c linked into "
+                 "the oracle), their refusals by name, and 10 rows", 1.0))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",

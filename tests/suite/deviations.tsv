@@ -5,5 +5,13 @@ pel_j_refused_sr_out-libpd	refused	an `sr~` inside an abstraction whose output r
 pel_j_refused_sr_out-pdlang	refused	an `sr~` inside an abstraction whose output reaches its outlet into the parent: Pd sends LB_INIT, on which it outputs, before that connection exists, which pdlang does not model	pdlang docs/DESIGN-externals.md
 pel_k_refused_msg_in-libpd	refused	a float into a `message`: its `anything` method replaces the stored message and sends it, which pdlang does not lower	pdlang docs/DESIGN-externals.md
 pel_k_refused_msg_in-pdlang	refused	a float into a `message`: its `anything` method replaces the stored message and sends it, which pdlang does not lower	pdlang docs/DESIGN-externals.md
+pel_l_refused_ce_in-libpd	refused	a float into a `canvas.edit`: it has no float method; pdlang's lowering takes bangs only	pdlang docs/DESIGN-externals.md
+pel_l_refused_ce_in-pdlang	refused	a float into a `canvas.edit`: it has no float method; pdlang's lowering takes bangs only	pdlang docs/DESIGN-externals.md
+pel_l_refused_var_noname-libpd	refused	a `var` with no argument refers to the value named by the empty symbol, which pdlang does not model	pdlang docs/DESIGN-externals.md
+pel_l_refused_var_noname-pdlang	refused	a `var` with no argument refers to the value named by the empty symbol, which pdlang does not model	pdlang docs/DESIGN-externals.md
+pel_l_refused_var_sel-libpd	refused	a selector other than bang, float and list into a `var`: it has no method for it, which pdlang does not model	pdlang docs/DESIGN-externals.md
+pel_l_refused_var_sel-pdlang	refused	a selector other than bang, float and list into a `var`: it has no method for it, which pdlang does not model	pdlang docs/DESIGN-externals.md
+pel_l_refused_var_sym-libpd	refused	a symbol into a `var`: Pd gives it to `var_list` as a list of one symbol, which sets the first value to 0; pdlang's lowering does not model it	pdlang docs/DESIGN-externals.md
+pel_l_refused_var_sym-pdlang	refused	a symbol into a `var`: Pd gives it to `var_list` as a list of one symbol, which sets the first value to 0; pdlang's lowering does not model it	pdlang docs/DESIGN-externals.md
 pel_s_trig_delay2-libpd	trace-except	Pd posts trig.delay2~'s creation-time `error: [trig.delay2]: is deprecated, use just [trig.delay~] now`; pdlang's build of the class posts nothing (the same audio)	scripts/gen_suite.py TRACE_EXCEPT
 pel_s_trig_delay2-pdlang	trace-except	Pd posts trig.delay2~'s creation-time `error: [trig.delay2]: is deprecated, use just [trig.delay~] now`; pdlang's build of the class posts nothing (the same audio)	scripts/gen_suite.py TRACE_EXCEPT

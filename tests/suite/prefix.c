@@ -13,6 +13,7 @@ static void *prefix_new(t_symbol *s, int argc, t_atom *argv) {
 
 static const char *const names[] = {
     "args",
+    "canvas.edit",
     "ceil~",
     "click",
     "default",
@@ -23,6 +24,7 @@ static const char *const names[] = {
     "nyquist~",
     "order",
     "sr~",
+    "var",
     "vsaw~",
     0,
 };

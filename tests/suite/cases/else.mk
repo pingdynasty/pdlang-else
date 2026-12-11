@@ -447,6 +447,18 @@ EXT_PATH.pel_k_refused_msg_in := descriptors
 pel_k_refused_msg_in-libpd pel_k_refused_msg_in-pdlang:
 	refused $@ $^ "which may send something other than a bang"
 
+EXT_PATH.pel_l_ce_bang := descriptors
+ORACLE_C.pel_l_ce_bang := setup_canvas0x2eedit=src/control/canvas.edit.c pel_prefix_setup=tests/suite/prefix.c
+pel_l_ce_bang-libpd pel_l_ce_bang-pdlang: golden/libpd-c/pel_l_ce_bang.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_l_ce_load := descriptors
+ORACLE_C.pel_l_ce_load := setup_canvas0x2eedit=src/control/canvas.edit.c pel_prefix_setup=tests/suite/prefix.c
+pel_l_ce_load-libpd pel_l_ce_load-pdlang: golden/libpd-c/pel_l_ce_load.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_l_dcblock_phasor := descriptors
 ORACLE_C.pel_l_dcblock_phasor := dcblock_tilde_setup=src/audio/dcblock~.c lop2_tilde_setup=src/audio/lop2~.c
 EXT_LIB.pel_l_dcblock_phasor := 1
@@ -454,11 +466,51 @@ pel_l_dcblock_phasor-libpd pel_l_dcblock_phasor-pdlang: golden/libpd-c/pel_l_dcb
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_l_refused_ce_in := descriptors
+pel_l_refused_ce_in-libpd pel_l_refused_ce_in-pdlang:
+	refused $@ $^ "only for a bang into it (from"
+
+EXT_PATH.pel_l_refused_var_noname := descriptors
+pel_l_refused_var_noname-libpd pel_l_refused_var_noname-pdlang:
+	refused $@ $^ "has no name: pdlang lowers ELSE's"
+
+EXT_PATH.pel_l_refused_var_sel := descriptors
+pel_l_refused_var_sel-libpd pel_l_refused_var_sel-pdlang:
+	refused $@ $^ "set 3"
+
+EXT_PATH.pel_l_refused_var_sym := descriptors
+pel_l_refused_var_sym-libpd pel_l_refused_var_sym-pdlang:
+	refused $@ $^ "symbol foo"
+
 EXT_PATH.pel_l_sin_white := descriptors
 ORACLE_C.pel_l_sin_white := sin_tilde_setup=src/audio/sin~.c white_tilde_setup=src/audio/white~.c
 ORACLE_SHARED.pel_l_sin_white := src/shared/random.c src/shared/buffer.c
 EXT_LIB.pel_l_sin_white := 1
 pel_l_sin_white-libpd pel_l_sin_white-pdlang: golden/libpd-c/pel_l_sin_white.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_l_var_n1 := descriptors
+ORACLE_C.pel_l_var_n1 := var_setup=src/control/var.c pel_prefix_setup=tests/suite/prefix.c
+pel_l_var_n1-libpd pel_l_var_n1-pdlang: golden/libpd-c/pel_l_var_n1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_l_var_n2 := descriptors
+ORACLE_C.pel_l_var_n2 := var_setup=src/control/var.c pel_prefix_setup=tests/suite/prefix.c
+pel_l_var_n2-libpd pel_l_var_n2-pdlang: golden/libpd-c/pel_l_var_n2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_l_var_n3 := descriptors
+ORACLE_C.pel_l_var_n3 := var_setup=src/control/var.c pel_prefix_setup=tests/suite/prefix.c
+pel_l_var_n3-libpd pel_l_var_n3-pdlang: golden/libpd-c/pel_l_var_n3.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_l_var_value := descriptors
+ORACLE_C.pel_l_var_value := var_setup=src/control/var.c pel_prefix_setup=tests/suite/prefix.c
+pel_l_var_value-libpd pel_l_var_value-pdlang: golden/libpd-c/pel_l_var_value.out
 	exact $@ $^
 	trace $@ $^
 
