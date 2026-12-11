@@ -25,7 +25,8 @@ What it writes:
   `ORACLE_SHARED.<row>` naming those sources, linked beside the classes in the oracle and in pdlang's build. A row that creates no manifest class has neither argument and is judged against
   libpd's own golden, golden/libpd/<row>.out. A box written with the manifest's library prefix, `else/<class>`, is the
   class `<class>`, as pdlang and Pd read it; the row's `ORACLE_C` argument then also names tests/suite/prefix.c (written
-  here, `prefix_source`), whose setup gives the oracle the creators `else/<class>` of those classes. A `_refused_` row has `EXT_PATH` only and the check `refused` with the refusal's text, no golden. A tests/lib row has
+  here, `prefix_source`), whose setup gives the oracle the creators `else/<class>` of those classes. A `_refused_` row has `EXT_PATH` only and the check `refused` with the refusal's text, no golden (that text, and a
+  `trace-except` post's, quoted so neither make nor the shell expands it: `recipe_arg`). A tests/lib row has
   `EXT_LIB.<row> := 1`: its `-pdlang` row also derives `-extlib` (natively, linked with a library of its `ORACLE_C`
   classes and pdlang's externals runtime alone), `-extlib-wasm32` (the same on wasm32, bit for bit the native render) and
   `-extlib-thumbv7em` (linked for the Cortex-M4, its header naming each class as loaded from --ext-path).
@@ -67,16 +68,18 @@ OBJ = re.compile(r"^#X obj -?[0-9]+ -?[0-9]+ ([^ ;]+)", re.M)
 # the kinds of class pdlang lowers (manifest.txt: `described` classes are described only)
 LOWERED = ("signal", "mixed", "control")
 # The classes pdlang lowers itself, with no descriptor (no manifest row: their C does not build against pdlang's externals runtime),
-# whose C the linked-C oracle runs: class -> (setup, source). pdlang's loader replaces an `args`, `default`, `var` or
-# `canvas.edit` box by vanilla boxes (its crates/pdlang-front/src/pdtree/elseargs.rs, elsedefault.rs, elsevar.rs), and
-# its desugaring an `sr~`, `nyquist~` or `message` box, and drops a `click` box
-# (crates/pdlang-control/src/control/desugar/extload/elseinit.rs); the golden is vanilla Pd running ELSE's C.
+# whose C the linked-C oracle runs: class -> (setup, source). pdlang's loader replaces an `args`, `default`, `var`,
+# `canvas.edit`, `receiver` or `sender` box by vanilla boxes (its crates/pdlang-front/src/pdtree/elseargs.rs,
+# elsedefault.rs, elsevar.rs, elsenames.rs), and its desugaring an `sr~`, `nyquist~` or `message` box, and drops a
+# `click` box (crates/pdlang-control/src/control/desugar/extload/elseinit.rs); the golden is vanilla Pd running ELSE's C.
 LOWERED_BY_PDLANG = {"args": ("args_setup", "src/control/args.c"),
                      "canvas.edit": ("setup_canvas0x2eedit", "src/control/canvas.edit.c"),
                      "click": ("click_setup", "src/control/click.c"),
                      "default": ("default_setup", "src/control/default.c"),
                      "message": ("message_setup", "src/control/message.c"),
                      "nyquist~": ("nyquist_tilde_setup", "src/audio/nyquist~.c"),
+                     "receiver": ("receiver_setup", "src/control/receiver.c"),
+                     "sender": ("sender_setup", "src/control/sender.c"),
                      "sr~": ("sr_tilde_setup", "src/audio/sr~.c"),
                      "var": ("var_setup", "src/control/var.c")}
 # a `_refused_` patch's refusal: pdlang's text for a message that is not a float into a C external's inlet
@@ -111,6 +114,18 @@ REFUSED_OWN = {
         "symbol foo",
         "a symbol into a `var`: Pd gives it to `var_list` as a list of one symbol, which sets the first value to 0; "
         "pdlang's lowering does not model it"),
+    "pel_n_refused_rin": (
+        "(ELSE's receiver.c `receiver_proxy_*`)",
+        "a symbol into a `receiver`: its proxy inlet re-binds its names, which pdlang's lowering of creation names does "
+        "not model"),
+    "pel_n_refused_sin1": (
+        "only with nothing wired into its name inlets",
+        "a symbol into a `sender`'s inlet 1 sets its first name, which pdlang's lowering of creation names does not "
+        "model"),
+    "pel_n_refused_sin2": (
+        "gets messages into its inlet 2 from",
+        "a symbol into a `sender`'s inlet 2 sets its second name, which pdlang's lowering of creation names does not "
+        "model"),
 }
 # TRACE_EXCEPT: row -> (the text of the Pd posts its trace check leaves out, why), for a row whose audio is exact but
 # whose trace holds posts pdlang does not make; judged `exact` and `trace-except`, with a deviations line.
@@ -133,6 +148,15 @@ HELD_OUT = {
     "pel_s_moog": ("moog~ differs from vanilla Pd by at most 4.5e-10 (outputs near 1e-9) from frame 98, in both pd "
                    "modes: not exact, the cause not found"),
 }
+
+
+def recipe_arg(row, text):
+    """`text` (a REFUSED_OWN or TRACE_EXCEPT text of `row`) as one argument of a recipe line that neither make nor the
+    shell expands: single-quoted for the shell (a `'` written `'\\''`), each `$` doubled for make. A text holding a
+    newline cannot be written on one recipe line: the script stops naming the row."""
+    if "\n" in text:
+        sys.exit(f"gen_suite: {row}: a check's text holds a newline, which a recipe line cannot carry")
+    return "'" + text.replace("'", "'\\''").replace("$", "$$") + "'"
 
 
 def manifest():
@@ -304,7 +328,7 @@ def generate():
             mk.append(f"{row}-libpd {row}-pdlang:")
             text, why = REFUSED_OWN.get(row, (REFUSAL, "a message that is not a float into the class's inlet is a call "
                                                      "of its method, which pdlang does not lower for a C external"))
-            mk.append(f"\trefused $@ $^ \"{text}\"")
+            mk.append(f"\trefused $@ $^ {recipe_arg(row, text)}")
             for mode in ("libpd", "pdlang"):
                 dev.append(f"{row}-{mode}\trefused\t{why}\tpdlang docs/DESIGN-externals.md")
         else:
@@ -319,7 +343,7 @@ def generate():
             mk.append("\texact $@ $^")
             if row in TRACE_EXCEPT:
                 post, why = TRACE_EXCEPT[row]
-                mk.append(f"\ttrace-except $@ $^ \"{post}\"")
+                mk.append(f"\ttrace-except $@ $^ {recipe_arg(row, post)}")
                 for mode in ("libpd", "pdlang"):
                     dev.append(f"{row}-{mode}\ttrace-except\t{why} (the same audio)\tscripts/gen_suite.py TRACE_EXCEPT")
             else:

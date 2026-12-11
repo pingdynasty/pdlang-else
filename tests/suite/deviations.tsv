@@ -13,5 +13,11 @@ pel_l_refused_var_sel-libpd	refused	a selector other than bang, float and list i
 pel_l_refused_var_sel-pdlang	refused	a selector other than bang, float and list into a `var`: it has no method for it, which pdlang does not model	pdlang docs/DESIGN-externals.md
 pel_l_refused_var_sym-libpd	refused	a symbol into a `var`: Pd gives it to `var_list` as a list of one symbol, which sets the first value to 0; pdlang's lowering does not model it	pdlang docs/DESIGN-externals.md
 pel_l_refused_var_sym-pdlang	refused	a symbol into a `var`: Pd gives it to `var_list` as a list of one symbol, which sets the first value to 0; pdlang's lowering does not model it	pdlang docs/DESIGN-externals.md
+pel_n_refused_rin-libpd	refused	a symbol into a `receiver`: its proxy inlet re-binds its names, which pdlang's lowering of creation names does not model	pdlang docs/DESIGN-externals.md
+pel_n_refused_rin-pdlang	refused	a symbol into a `receiver`: its proxy inlet re-binds its names, which pdlang's lowering of creation names does not model	pdlang docs/DESIGN-externals.md
+pel_n_refused_sin1-libpd	refused	a symbol into a `sender`'s inlet 1 sets its first name, which pdlang's lowering of creation names does not model	pdlang docs/DESIGN-externals.md
+pel_n_refused_sin1-pdlang	refused	a symbol into a `sender`'s inlet 1 sets its first name, which pdlang's lowering of creation names does not model	pdlang docs/DESIGN-externals.md
+pel_n_refused_sin2-libpd	refused	a symbol into a `sender`'s inlet 2 sets its second name, which pdlang's lowering of creation names does not model	pdlang docs/DESIGN-externals.md
+pel_n_refused_sin2-pdlang	refused	a symbol into a `sender`'s inlet 2 sets its second name, which pdlang's lowering of creation names does not model	pdlang docs/DESIGN-externals.md
 pel_s_trig_delay2-libpd	trace-except	Pd posts trig.delay2~'s creation-time `error: [trig.delay2]: is deprecated, use just [trig.delay~] now`; pdlang's build of the class posts nothing (the same audio)	scripts/gen_suite.py TRACE_EXCEPT
 pel_s_trig_delay2-pdlang	trace-except	Pd posts trig.delay2~'s creation-time `error: [trig.delay2]: is deprecated, use just [trig.delay~] now`; pdlang's build of the class posts nothing (the same audio)	scripts/gen_suite.py TRACE_EXCEPT

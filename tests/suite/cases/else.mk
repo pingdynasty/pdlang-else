@@ -371,7 +371,7 @@ pel_i_loadbanger_n-libpd pel_i_loadbanger_n-pdlang: golden/libpd-c/pel_i_loadban
 
 EXT_PATH.pel_i_refused_init_out := descriptors
 pel_i_refused_init_out-libpd pel_i_refused_init_out-pdlang:
-	refused $@ $^ "box inside an abstraction bangs when Pd has read the abstraction's file"
+	refused $@ $^ 'box inside an abstraction bangs when Pd has read the abstraction'\''s file'
 
 EXT_PATH.pel_j_im_abs := descriptors
 ORACLE_C.pel_j_im_abs := initmess_setup=src/control/initmess.c
@@ -405,7 +405,7 @@ pel_j_ny-libpd pel_j_ny-pdlang: golden/libpd-c/pel_j_ny.out
 
 EXT_PATH.pel_j_refused_sr_out := descriptors
 pel_j_refused_sr_out-libpd pel_j_refused_sr_out-pdlang:
-	refused $@ $^ "box inside an abstraction bangs when Pd has read the abstraction's file"
+	refused $@ $^ 'box inside an abstraction bangs when Pd has read the abstraction'\''s file'
 
 EXT_PATH.pel_j_sr := descriptors
 ORACLE_C.pel_j_sr := sr_tilde_setup=src/audio/sr~.c pel_prefix_setup=tests/suite/prefix.c
@@ -445,7 +445,7 @@ pel_k_msg_parts-libpd pel_k_msg_parts-pdlang: golden/libpd-c/pel_k_msg_parts.out
 
 EXT_PATH.pel_k_refused_msg_in := descriptors
 pel_k_refused_msg_in-libpd pel_k_refused_msg_in-pdlang:
-	refused $@ $^ "which may send something other than a bang"
+	refused $@ $^ 'which may send something other than a bang'
 
 EXT_PATH.pel_l_ce_bang := descriptors
 ORACLE_C.pel_l_ce_bang := setup_canvas0x2eedit=src/control/canvas.edit.c pel_prefix_setup=tests/suite/prefix.c
@@ -468,19 +468,19 @@ pel_l_dcblock_phasor-libpd pel_l_dcblock_phasor-pdlang: golden/libpd-c/pel_l_dcb
 
 EXT_PATH.pel_l_refused_ce_in := descriptors
 pel_l_refused_ce_in-libpd pel_l_refused_ce_in-pdlang:
-	refused $@ $^ "only for a bang into it (from"
+	refused $@ $^ 'only for a bang into it (from'
 
 EXT_PATH.pel_l_refused_var_noname := descriptors
 pel_l_refused_var_noname-libpd pel_l_refused_var_noname-pdlang:
-	refused $@ $^ "has no name: pdlang lowers ELSE's"
+	refused $@ $^ 'has no name: pdlang lowers ELSE'\''s'
 
 EXT_PATH.pel_l_refused_var_sel := descriptors
 pel_l_refused_var_sel-libpd pel_l_refused_var_sel-pdlang:
-	refused $@ $^ "set 3"
+	refused $@ $^ 'set 3'
 
 EXT_PATH.pel_l_refused_var_sym := descriptors
 pel_l_refused_var_sym-libpd pel_l_refused_var_sym-pdlang:
-	refused $@ $^ "symbol foo"
+	refused $@ $^ 'symbol foo'
 
 EXT_PATH.pel_l_sin_white := descriptors
 ORACLE_C.pel_l_sin_white := sin_tilde_setup=src/audio/sin~.c white_tilde_setup=src/audio/white~.c
@@ -578,6 +578,48 @@ EXT_PATH.pel_m_xfade_ctor_metro := descriptors
 ORACLE_C.pel_m_xfade_ctor_metro := xfade_tilde_setup=src/audio/xfade~.c
 ORACLE_SHARED.pel_m_xfade_ctor_metro := src/shared/buffer.c
 pel_m_xfade_ctor_metro-libpd pel_m_xfade_ctor_metro-pdlang: golden/libpd-c/pel_m_xfade_ctor_metro.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_n_d0 := descriptors
+ORACLE_C.pel_n_d0 := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_n_d0-libpd pel_n_d0-pdlang: golden/libpd-c/pel_n_d0.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_n_depth := descriptors
+ORACLE_C.pel_n_depth := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_n_depth-libpd pel_n_depth-pdlang: golden/libpd-c/pel_n_depth.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_n_local := descriptors
+ORACLE_C.pel_n_local := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_n_local-libpd pel_n_local-pdlang: golden/libpd-c/pel_n_local.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_n_none := descriptors
+ORACLE_C.pel_n_none := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_n_none-libpd pel_n_none-pdlang: golden/libpd-c/pel_n_none.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_n_refused_rin := descriptors
+pel_n_refused_rin-libpd pel_n_refused_rin-pdlang:
+	refused $@ $^ '(ELSE'\''s receiver.c `receiver_proxy_*`)'
+
+EXT_PATH.pel_n_refused_sin1 := descriptors
+pel_n_refused_sin1-libpd pel_n_refused_sin1-pdlang:
+	refused $@ $^ 'only with nothing wired into its name inlets'
+
+EXT_PATH.pel_n_refused_sin2 := descriptors
+pel_n_refused_sin2-libpd pel_n_refused_sin2-pdlang:
+	refused $@ $^ 'gets messages into its inlet 2 from'
+
+EXT_PATH.pel_n_two := descriptors
+ORACLE_C.pel_n_two := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_n_two-libpd pel_n_two-pdlang: golden/libpd-c/pel_n_two.out
 	exact $@ $^
 	trace $@ $^
 
@@ -1770,7 +1812,7 @@ EXT_PATH.pel_s_trig_delay2 := descriptors
 ORACLE_C.pel_s_trig_delay2 := setup_trig0x2edelay2_tilde=src/aliases/trig.delay2~.c
 pel_s_trig_delay2-libpd pel_s_trig_delay2-pdlang: golden/libpd-c/pel_s_trig_delay2.out
 	exact $@ $^
-	trace-except $@ $^ "is deprecated"
+	trace-except $@ $^ 'is deprecated'
 
 EXT_PATH.pel_s_trighold := descriptors
 ORACLE_C.pel_s_trighold := trighold_tilde_setup=src/audio/trighold~.c

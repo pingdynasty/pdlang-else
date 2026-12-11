@@ -23,6 +23,8 @@ static const char *const names[] = {
     "message",
     "nyquist~",
     "order",
+    "receiver",
+    "sender",
     "sr~",
     "var",
     "vsaw~",
