@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2017-2025
 
 #include <m_pd.h>
@@ -19,11 +20,11 @@ typedef struct _lorenz{
     double     *x_ynm1;
     double     *x_xnm1;
     double     *x_znm1;
-    double      x_init_yn;
+    float      x_init_yn;
     double      x_init_xn;
-    double      x_init_zn;
-    double      x_s;
-    double      x_r;
+    float      x_init_zn;
+    float      x_s;
+    float      x_r;
     double      x_b;
     double      x_h;
     int         x_nchans;
@@ -34,7 +35,7 @@ typedef struct _lorenz{
     t_int       x_list_size;
     t_symbol   *x_ignore;
     t_outlet   *x_outlet;
-    double      x_sr_rec;
+    float      x_sr_rec;
     t_glist    *x_glist;
 }t_lorenz;
 
@@ -92,9 +93,9 @@ static t_int *lorenz_perform(t_int *w){
     t_float *freq = (t_float *)(w[3]);
     t_float *out = (t_float *)(w[4]);
 
-    double s = x->x_s;
+    float s = x->x_s;
     double b = x->x_b;
-    double r = x->x_r;
+    float r = x->x_r;
     double h = x->x_h;
     
     double *phase = x->x_phase;
@@ -117,18 +118,18 @@ static t_int *lorenz_perform(t_int *w){
                 else
                     hz = x->x_freq_list[j];
             }
-            double step = hz * x->x_sr_rec; // phase step
+            float step = hz * x->x_sr_rec; // phase step
             step = step > 1 ? 1 : step < -1 ? -1 : step; // clipped phase_step
             int trig;
             if(hz >= 0){
-                trig = phase[j] >= 1.;
+                trig = phase[j] >= 1.f;
                 if(trig)
                     phase[j] -= 1;
             }
             else{
-                trig = (phase[j] <= 0.);
+                trig = (phase[j] <= 0.f);
                 if(trig)
-                    phase[j] += 1.;
+                    phase[j] += 1.f;
             }
             if(trig){ // update
                 xnm1[j] = xn[j];
@@ -143,16 +144,16 @@ static t_int *lorenz_perform(t_int *w){
                 k1x = hTimesS * (ynm1[j] - xnm1[j]);
                 k1y = h * (xnm1[j] * (r - znm1[j]) - ynm1[j]);
                 k1z = h * (xnm1[j] * ynm1[j] - b * znm1[j]);
-                kxHalf = k1x * 0.5;
-                kyHalf = k1y * 0.5;
-                kzHalf = k1z * 0.5;
+                kxHalf = k1x * 0.5f;
+                kyHalf = k1y * 0.5f;
+                kzHalf = k1z * 0.5f;
                     
                 k2x = hTimesS * (ynm1[j] + kyHalf - xnm1[j] - kxHalf);
                 k2y = h * ((xnm1[j] + kxHalf) * (r - znm1[j] - kzHalf) - (ynm1[j] + kyHalf));
                 k2z = h * ((xnm1[j] + kxHalf) * (ynm1[j] + kyHalf) - b * (znm1[j] + kzHalf));
-                kxHalf = k2x * 0.5;
-                kyHalf = k2y * 0.5;
-                kzHalf = k2z * 0.5;
+                kxHalf = k2x * 0.5f;
+                kyHalf = k2y * 0.5f;
+                kzHalf = k2z * 0.5f;
                     
                 k3x = hTimesS * (ynm1[j] + kyHalf - xnm1[j] - kxHalf);
                 k3y = h * ((xnm1[j] + kxHalf) * (r - znm1[j] - kzHalf) - (ynm1[j] + kyHalf));
@@ -162,13 +163,13 @@ static t_int *lorenz_perform(t_int *w){
                 k4y = h * ((xnm1[j] + k3x) * (r - znm1[j] - k3z) - (ynm1[j] + k3y));
                 k4z = h * ((xnm1[j] + k3x) * (ynm1[j] + k3y) - b * (znm1[j] + k3z));
                     
-                xn[j] = xn[j] + (k1x + 2.0*(k2x + k3x) + k4x) * ONESIXTH;
-                yn[j] = yn[j] + (k1y + 2.0*(k2y + k3y) + k4y) * ONESIXTH;
-                zn[j] = zn[j] + (k1z + 2.0*(k2z + k3z) + k4z) * ONESIXTH;
+                xn[j] = xn[j] + (k1x + 2.0f*(k2x + k3x) + k4x) * ONESIXTH;
+                yn[j] = yn[j] + (k1y + 2.0f*(k2y + k3y) + k4y) * ONESIXTH;
+                zn[j] = zn[j] + (k1z + 2.0f*(k2z + k3z) + k4z) * ONESIXTH;
                     
                 dx[j] = xn[j] - xnm1[j];
             }
-            out[j*x->x_n + i] = (xnm1[j] + (dx[j] * phase[j])) * 0.04;
+            out[j*x->x_n + i] = (xnm1[j] + (dx[j] * phase[j])) * 0.04f;
             phase[j] += step;
         }
     }

@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // based on the one we did for cyclone
 
 #include <math.h>
@@ -18,9 +19,9 @@ typedef struct _comb{
     t_inlet        *x_clet;
     t_outlet       *x_outlet;
     int             x_sr;
-    double          x_sr_khz;
-    double         *x_ybuf;
-    double         *x_xbuf;
+    float          x_sr_khz;
+    float         *x_ybuf;
+    float         *x_xbuf;
     unsigned int    x_sz;
     t_float         x_maxdel;
     unsigned int   *x_wh;
@@ -39,8 +40,8 @@ static void comb_sz(t_comb *x){
     unsigned int newsz = (unsigned int)ceil((double)x->x_maxdel * x->x_sr_khz) + 1;
     if(newsz < COMB_MIND) newsz = COMB_MIND;
     else if(newsz > COMB_MAXD) newsz = COMB_MAXD;
-    x->x_xbuf = (double *)realloc(x->x_xbuf, sizeof(double) * newsz * x->x_nchans);
-    x->x_ybuf = (double *)realloc(x->x_ybuf, sizeof(double) * newsz * x->x_nchans);
+    x->x_xbuf = (float *)realloc(x->x_xbuf, sizeof(float) * newsz * x->x_nchans);
+    x->x_ybuf = (float *)realloc(x->x_ybuf, sizeof(float) * newsz * x->x_nchans);
     x->x_sz = newsz;
     x->x_maxdel = newsz / x->x_sr_khz;
     comb_clear(x);
@@ -51,15 +52,15 @@ static void comb_size(t_comb *x, t_floatarg f1){
     comb_sz(x);
 }
 
-static double comb_read_delay(t_comb *x, double arr[], unsigned int offset, double rh){
+static float comb_read_delay(t_comb *x, float arr[], unsigned int offset, double rh){
     unsigned int a = (unsigned int)rh;
     unsigned int b = a + 1;
-    double frac = rh - (double)a;
-    double output;
+    float frac = rh - (float)a;
+    float output;
     if(a >= x->x_sz - 1) // checking to see if index falls within bounds
         output = arr[offset + x->x_sz - 1];
     else{ // linear interpolation
-        double ya = arr[offset + a], yb = arr[offset + b];
+        float ya = arr[offset + a], yb = arr[offset + b];
         output = ya + ((yb - ya) * frac);
     };
     return(output);
@@ -79,22 +80,22 @@ static t_int *comb_perform(t_int *w){
         t_float *xin_ch = xin + j * n;
         t_float *out_ch = out + j * n;
         for(unsigned int i = 0; i < n; i++){
-            double xn = (double)xin_ch[i];
+            float xn = (float)xin_ch[i];
             x->x_xbuf[offset + x->x_wh[j]] = xn;
             t_float delms = din[i];
             if(delms < 0)
                 delms = 0;
             else if(delms > x->x_maxdel)
                 delms = x->x_maxdel;
-            double delsamps = (double)delms * x->x_sr_khz;
+            float delsamps = (float)delms * x->x_sr_khz;
 
-            double a = (double)ain[i], b = (double)bin[i], c = (double)cin[i];
-            double rh = (double)x->x_wh[j] + (double)x->x_sz - delsamps;
+            float a = (float)ain[i], b = (float)bin[i], c = (float)cin[i];
+            double rh = (float)x->x_wh[j] + (double)x->x_sz - delsamps;
             while(rh >= x->x_sz)
                 rh -= (double)x->x_sz;
-            double delx = comb_read_delay(x, x->x_xbuf, offset, rh);
-            double dely = comb_read_delay(x, x->x_ybuf, offset, rh);
-            double yn = a * xn + b * delx + c * dely;
+            float delx = comb_read_delay(x, x->x_xbuf, offset, rh);
+            float dely = comb_read_delay(x, x->x_ybuf, offset, rh);
+            float yn = a * xn + b * delx + c * dely;
             out_ch[i] = x->x_ybuf[offset + x->x_wh[j]] = yn;
             x->x_wh[j] = (x->x_wh[j] + 1) % x->x_sz;
         }

@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres
 
 #include <m_pd.h>
@@ -14,17 +15,17 @@ typedef struct _lop3{
     t_outlet   *x_out;
     t_float     x_nyq;
     float       x_srcoef;
-    double     *x_f;
-    double     *x_xnm1;
-    double     *x_ynm1;
-    double     *x_a0;
-    double     *x_a1;
-    double     *x_b1;
+    float     *x_f;
+    float     *x_xnm1;
+    float     *x_ynm1;
+    float     *x_a0;
+    float     *x_a1;
+    float     *x_b1;
 }t_lop3;
 
 static t_class *lop3_class;
 
-static void update_coeffs(t_lop3 *x, int j, double f){
+static void update_coeffs(t_lop3 *x, int j, float f){
     x->x_f[j] = f;
     if(f <= 0){
         x->x_a0[j] = x->x_a1[j] = x->x_b1[j] = 0;
@@ -35,15 +36,15 @@ static void update_coeffs(t_lop3 *x, int j, double f){
         x->x_a1[j] = x->x_b1[j] = 0;
         return;
     }
-    double omega = f * x->x_srcoef;
+    float omega = f * x->x_srcoef;
     double cosw = cos(omega);
-    double k;
-    if(fabs(cosw) < 1e-12)
-        k = 1.0;
+    float k;
+    if(fabs(cosw) < 1e-12f)
+        k = 1.0f;
     else
-        k = (cosw - 1.0 + sqrt(1.0 - cosw*cosw)) / cosw;
-    x->x_a0[j] = x->x_a1[j] = 0.5 * k;
-    x->x_b1[j] = 1.0 - k;
+        k = (cosw - 1.0f + sqrt(1.0f - cosw*cosw)) / cosw;
+    x->x_a0[j] = x->x_a1[j] = 0.5f * k;
+    x->x_b1[j] = 1.0f - k;
 }
 
 static t_int *lop3_perform(t_int *w){
@@ -52,11 +53,11 @@ static t_int *lop3_perform(t_int *w){
     t_float *in2 = (t_float *)(w[3]);
     t_float *out = (t_float *)(w[4]);
     for(int j = 0, n = x->x_n; j < x->x_nchans; j++){
-        double xnm1 = x->x_xnm1[j];
-        double ynm1 = x->x_ynm1[j];
+        float xnm1 = x->x_xnm1[j];
+        float ynm1 = x->x_ynm1[j];
         for(int i = 0; i < n; i++){
-            double xn = in1[j*n+i];
-            double f;
+            float xn = in1[j*n+i];
+            float f;
             if(x->x_ch2 == 1)
                 f = in2[i];
             else
@@ -65,7 +66,7 @@ static t_int *lop3_perform(t_int *w){
                 f = 0;
             if(f != x->x_f[j])
                 update_coeffs(x, j, f);
-            double yn = x->x_a0[j] * xn +
+            float yn = x->x_a0[j] * xn +
                 x->x_a1[j] * xnm1 +
                 x->x_b1[j] * ynm1;
             out[j*n+i] = yn;
@@ -90,18 +91,18 @@ static void lop3_dsp(t_lop3 *x, t_signal **sp){
     int chs = sp[0]->s_nchans;
     x->x_ch2 = sp[1]->s_nchans;
     if(x->x_nchans != chs){
-        x->x_xnm1 = (double *)resizebytes(x->x_xnm1,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_ynm1 = (double *)resizebytes(x->x_ynm1,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_f = (double *)resizebytes(x->x_f,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_a0 = (double *)resizebytes(x->x_a0,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_a1 = (double *)resizebytes(x->x_a1,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_b1 = (double *)resizebytes(x->x_b1,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
+        x->x_xnm1 = (float *)resizebytes(x->x_xnm1,
+            x->x_nchans * sizeof(float), chs * sizeof(float));
+        x->x_ynm1 = (float *)resizebytes(x->x_ynm1,
+            x->x_nchans * sizeof(float), chs * sizeof(float));
+        x->x_f = (float *)resizebytes(x->x_f,
+            x->x_nchans * sizeof(float), chs * sizeof(float));
+        x->x_a0 = (float *)resizebytes(x->x_a0,
+            x->x_nchans * sizeof(float), chs * sizeof(float));
+        x->x_a1 = (float *)resizebytes(x->x_a1,
+            x->x_nchans * sizeof(float), chs * sizeof(float));
+        x->x_b1 = (float *)resizebytes(x->x_b1,
+            x->x_nchans * sizeof(float), chs * sizeof(float));
         for(int j = x->x_nchans; j < chs; j++){
             x->x_xnm1[j] = 0;
             x->x_ynm1[j] = 0;
@@ -141,15 +142,15 @@ static void *lop3_new(t_floatarg f){
     t_lop3 *x = (t_lop3 *)pd_new(lop3_class);
     double freq = f < 0 ? 0 : (double)f;
     x->x_nchans = 1;
-    x->x_xnm1 = (double *)getbytes(sizeof(*x->x_xnm1));
-    x->x_ynm1 = (double *)getbytes(sizeof(*x->x_ynm1));
-    x->x_a0 = (double *)getbytes(sizeof(*x->x_a0));
-    x->x_a1 = (double *)getbytes(sizeof(*x->x_a1));
-    x->x_b1 = (double *)getbytes(sizeof(*x->x_b1));
+    x->x_xnm1 = (float *)getbytes(sizeof(*x->x_xnm1));
+    x->x_ynm1 = (float *)getbytes(sizeof(*x->x_ynm1));
+    x->x_a0 = (float *)getbytes(sizeof(*x->x_a0));
+    x->x_a1 = (float *)getbytes(sizeof(*x->x_a1));
+    x->x_b1 = (float *)getbytes(sizeof(*x->x_b1));
     x->x_a0[0] = 0;
     x->x_a1[0] = 0;
     x->x_b1[0] = 0;
-    x->x_f = (double *)getbytes(sizeof(*x->x_f));
+    x->x_f = (float *)getbytes(sizeof(*x->x_f));
     x->x_f[0] = -1;
     x->x_xnm1[0] = 0;
     x->x_ynm1[0] = 0;

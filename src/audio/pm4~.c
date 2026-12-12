@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2023
 
 #include <m_pd.h>
@@ -68,8 +69,8 @@ typedef struct _pm4{
     int         x_ch3;
     int         x_ch4;
     int         x_ch5;
-    double      x_sr_rec;
-    double      x_ramp;
+    float      x_sr_rec;
+    float      x_ramp;
 }t_pm4;
 
 static t_class *pm4_class;
@@ -109,22 +110,22 @@ static void pm4_vol(t_pm4 *x, t_symbol *s, int ac, t_atom *av){
 
 static void pm4_pan1(t_pm4 *x, t_floatarg f){
     f = f < -1 ? -1 : f > 1 ? 1 : f;
-    x->x_pan1 = (f * 0.5 + 0.5) * .25;
+    x->x_pan1 = (f * 0.5f + 0.5f) * .25f;
 }
 
 static void pm4_pan2(t_pm4 *x, t_floatarg f){
     f = f < -1 ? -1 : f > 1 ? 1 : f;
-    x->x_pan2 = (f * 0.5 + 0.5) * .25;
+    x->x_pan2 = (f * 0.5f + 0.5f) * .25f;
 }
 
 static void pm4_pan3(t_pm4 *x, t_floatarg f){
     f = f < -1 ? -1 : f > 1 ? 1 : f;
-    x->x_pan3 = (f * 0.5 + 0.5) * .25;
+    x->x_pan3 = (f * 0.5f + 0.5f) * .25f;
 }
 
 static void pm4_pan4(t_pm4 *x, t_floatarg f){
     f = f < -1 ? -1 : f > 1 ? 1 : f;
-    x->x_pan4 = (f * 0.5 + 0.5) * .25;
+    x->x_pan4 = (f * 0.5f + 0.5f) * .25f;
 }
 
 static void pm4_pan(t_pm4 *x, t_symbol *s, int ac, t_atom *av){
@@ -302,9 +303,9 @@ static void pm4_idx(t_pm4 *x, t_symbol *s, int ac, t_atom *av){
 
 double pm4_wrap_phase(double phase){
     while(phase >= 1)
-        phase -= 1.;
+        phase -= 1.f;
     while(phase < 0)
-        phase += 1.;
+        phase += 1.f;
     return(phase);
 }
 
@@ -330,37 +331,37 @@ static t_int *pm4_perform(t_int *w){
     double *ph2 = x->x_phase_2;
     double *ph3 = x->x_phase_3;
     double *ph4 = x->x_phase_4;
-    double pan1 = x->x_fpan1, pan2 = x->x_fpan2;
-    double pan3 = x->x_fpan3, pan4 = x->x_fpan4;
-    double vol1 = x->x_fvol1, vol2 = x->x_fvol2;
-    double vol3 = x->x_fvol3, vol4 = x->x_fvol4;
-    double p1Inc = (x->x_pan1 - pan1) * x->x_ramp;
-    double p2Inc = (x->x_pan2 - pan2) * x->x_ramp;
-    double p3Inc = (x->x_pan3 - pan3) * x->x_ramp;
-    double p4Inc = (x->x_pan4 - pan4) * x->x_ramp;
-    double v1Inc = (x->x_vol1 - vol1) * x->x_ramp;
-    double v2Inc = (x->x_vol2 - vol2) * x->x_ramp;
-    double v3Inc = (x->x_vol3 - vol3) * x->x_ramp;
-    double v4Inc = (x->x_vol4 - vol4) * x->x_ramp;
+    float pan1 = x->x_fpan1, pan2 = x->x_fpan2;
+    float pan3 = x->x_fpan3, pan4 = x->x_fpan4;
+    float vol1 = x->x_fvol1, vol2 = x->x_fvol2;
+    float vol3 = x->x_fvol3, vol4 = x->x_fvol4;
+    float p1Inc = (x->x_pan1 - pan1) * x->x_ramp;
+    float p2Inc = (x->x_pan2 - pan2) * x->x_ramp;
+    float p3Inc = (x->x_pan3 - pan3) * x->x_ramp;
+    float p4Inc = (x->x_pan4 - pan4) * x->x_ramp;
+    float v1Inc = (x->x_vol1 - vol1) * x->x_ramp;
+    float v2Inc = (x->x_vol2 - vol2) * x->x_ramp;
+    float v3Inc = (x->x_vol3 - vol3) * x->x_ramp;
+    float v4Inc = (x->x_vol4 - vol4) * x->x_ramp;
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0; i < n; i++){
-            double hz = freq[j*n + i];
+            float hz = freq[j*n + i];
             float level1 = ch2 == 1 ? l1[i] : l1[j*n + i];
             float level2 = ch3 == 1 ? l2[i] : l2[j*n + i];
             float level3 = ch4 == 1 ? l3[i] : l3[j*n + i];
             float level4 = ch5 == 1 ? l4[i] : l4[j*n + i];
             
-            float mod1 = ((y1n1[j] + y1n2[j]) * 0.5); // fb bus1
+            float mod1 = ((y1n1[j] + y1n2[j]) * 0.5f); // fb bus1
             float op1 = read_sintab(pm4_wrap_phase(ph1[j] + mod1)) * level1;
             float bus1 = op1 * x->x_1to1;
             
-            float mod2 = ((y2n1[j] + y2n2[j]) * 0.5); // fb bus2
+            float mod2 = ((y2n1[j] + y2n2[j]) * 0.5f); // fb bus2
             mod2 += (op1 * x->x_1to2); // ff
             float op2 = read_sintab(pm4_wrap_phase(ph2[j] + mod2)) * level2;
             bus1 += (op2 * x->x_2to1);
             float bus2 = (op2 * x->x_2to2);
             
-            float mod3 = ((y3n1[j] + y3n2[j]) * 0.5); // fb bus3
+            float mod3 = ((y3n1[j] + y3n2[j]) * 0.5f); // fb bus3
             mod3 += (op1 * x->x_1to3);
             mod3 += (op2 * x->x_2to3);
             float op3 = read_sintab(pm4_wrap_phase(ph3[j] + mod3)) * level3;
@@ -368,7 +369,7 @@ static t_int *pm4_perform(t_int *w){
             bus2 += (op3 * x->x_3to2);
             float bus3 = op3 * x->x_3to3;
             
-            float mod4 = ((y4n1[j] + y4n2[j]) * 0.5); // fb bus4
+            float mod4 = ((y4n1[j] + y4n2[j]) * 0.5f); // fb bus4
             mod4 += (op1 * x->x_1to4);
             mod4 += (op2 * x->x_2to4);
             mod4 += (op3 * x->x_3to4);
@@ -378,10 +379,10 @@ static t_int *pm4_perform(t_int *w){
             bus3 += (op4 * x->x_4to3);
             float bus4 = (op4 * x->x_4to4);
             
-            double inc1 = (x->x_detune1 + hz * x->x_ratio1) * x->x_sr_rec;
-            double inc2 = (x->x_detune2 + hz * x->x_ratio2) * x->x_sr_rec;
-            double inc3 = (x->x_detune3 + hz * x->x_ratio3) * x->x_sr_rec;
-            double inc4 = (x->x_detune4 + hz * x->x_ratio4) * x->x_sr_rec;
+            float inc1 = (x->x_detune1 + hz * x->x_ratio1) * x->x_sr_rec;
+            float inc2 = (x->x_detune2 + hz * x->x_ratio2) * x->x_sr_rec;
+            float inc3 = (x->x_detune3 + hz * x->x_ratio3) * x->x_sr_rec;
+            float inc4 = (x->x_detune4 + hz * x->x_ratio4) * x->x_sr_rec;
             ph1[j] = pm4_wrap_phase(ph1[j] + inc1); // phase inc
             ph2[j] = pm4_wrap_phase(ph2[j] + inc2); // phase inc
             ph3[j] = pm4_wrap_phase(ph3[j] + inc3); // phase inc
@@ -392,10 +393,10 @@ static t_int *pm4_perform(t_int *w){
             float g3 = op3 * vol3;
             float g4 = op4 * vol4;
             float panL = 0;
-            panL += (g1 * read_sintab(pan1 + 0.25));
-            panL += (g2 * read_sintab(pan2 + 0.25));
-            panL += (g3 * read_sintab(pan3 + 0.25));
-            panL += (g4 * read_sintab(pan4 + 0.25));
+            panL += (g1 * read_sintab(pan1 + 0.25f));
+            panL += (g2 * read_sintab(pan2 + 0.25f));
+            panL += (g3 * read_sintab(pan3 + 0.25f));
+            panL += (g4 * read_sintab(pan4 + 0.25f));
             float panR = 0;
             panR += (g1 * read_sintab(pan1));
             panR += (g2 * read_sintab(pan2));

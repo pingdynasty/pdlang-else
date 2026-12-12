@@ -188,8 +188,9 @@ with the table `table` and the page `doc` write.
 
 ## Single precision
 
-104 of ELSE's signal classes are compiled in single precision, for devices without a double-precision FPU; the
-classes whose suite patches do not hold within tolerance stay double. [docs/SINGLE-PRECISION.md](docs/SINGLE-PRECISION.md)
+104 of ELSE's signal classes are compiled in single precision, for devices without a double-precision FPU, and 34 in
+mixed precision: double only in the part their suite patches need (a phase accumulator, a delay's read position, a
+filter's recursion); the rest stay double. [docs/SINGLE-PRECISION.md](docs/SINGLE-PRECISION.md)
 has how they are judged and which they are; upstream ELSE is the double reference.
 
 ## Copying this repository for another library

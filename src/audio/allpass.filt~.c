@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // porres
 
 #include <m_pd.h>
@@ -44,9 +45,9 @@ typedef struct _allpass_filt{
     double      x_a2;
     double      x_b1;
     double      x_b2;
-    double      x_f;
-    double      x_reson;
-    double      x_radcoeff;
+    float      x_f;
+    float      x_reson;
+    float      x_radcoeff;
     t_glist    *x_glist;
     t_float    *x_sigscalar1;
     t_float    *x_sigscalar2;
@@ -59,11 +60,11 @@ void allpass_filt_clear(t_allpass_filt *x){
         x->x_fb[i] = 0;
 }
 
-static void update_coeffs(t_allpass_filt *x, double f, double reson){
+static void update_coeffs(t_allpass_filt *x, float f, float reson){
     x->x_f = f;
-    double q = x->x_reson = reson;
-    double omega = f * x->x_radcoeff;
-    if(q < 0.000001){ // force bypass: y[n] = x[n] exactly
+    float q = x->x_reson = reson;
+    float omega = f * x->x_radcoeff;
+    if(q < 0.000001f){ // force bypass: y[n] = x[n] exactly
         x->x_a0 = 1, x->x_a1 = x->x_a2 = x->x_b1 = x->x_b2 = 0;
     }
     else{
@@ -166,7 +167,7 @@ static t_int *allpass_filt_perform(t_int *w){
         unsigned int offset = j * n_sections;
         for(int i = 0; i < n; i++){
             double xn, yn;
-            double f, reson, fb;
+            float f, reson, fb;
             if(!x->x_sig1)
                 xn = 0;
             else if(x->x_ch1 == 1)
@@ -177,10 +178,10 @@ static t_int *allpass_filt_perform(t_int *w){
                 f = x->x_sig2 ? in2[i] : x->x_freq_list[0];
             else
                 f = x->x_sig2 ? in2[j*n + i] : x->x_freq_list[j];
-            if(f < 0.000001)
-                f = 0.000001;
-            if(f > nyq - 0.000001)
-                f = nyq - 0.000001;
+            if(f < 0.000001f)
+                f = 0.000001f;
+            if(f > nyq - 0.000001f)
+                f = nyq - 0.000001f;
             if(x->x_ch3 == 1)
                 reson = x->x_sig3 ? in3[i] : x->x_reson_list[0];
             else

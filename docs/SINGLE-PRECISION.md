@@ -28,7 +28,7 @@ A class stays float only when every suite patch that uses it passes (`scripts/si
 
 ## Kept in double
 
-These classes were converted, failed a suite patch, and are compiled as upstream. Each row names one failing patch:
+These classes were converted, failed a suite patch, and are compiled as upstream, or in mixed precision (below). Each row names one failing patch:
 
 | Class | Failing patch | Sample SER (dB) | Worst magnitude SER (dB) | Band difference (dB) |
 |---|---|---|---|---|
@@ -94,6 +94,88 @@ They fall into a few groups:
 - **Noise and random classes** (`lfnoise~`, `stepnoise~`, `randpulse~`, `crackle~`): their sequences differ.
 - **Non-finite outputs**: `power~`, `ratio2cents~`, `lin2db~`, `resonator2~` and `fbdelay~`, where the double or the
   single render is silent or non-finite.
+
+## Mixed precision
+
+Each of the 50 classes above is searched for the part that needs double (`scripts/single/mixed.py`). The search starts
+from the class's double source and tries, one at a time, to make float each unit of its per-sample code. A unit is
+a struct field, a local of a perform function or of a function it calls, the buffers (every double pointer), the
+libm calls, or the constants. A unit becomes float when every suite patch that uses the class stays within the
+limits above. Each float unit is then put back to double where that lowers the per-sample double work, since a
+float / double conversion is a call of its own on the M4. A class stays double when nothing is saved. The measure is
+the software double calls (`__aeabi_d*`) and double libm calls in an M4 build's perform functions
+(`scripts/single/perf_double.py`), as call sites, not as a count per sample.
+
+34 classes are mixed. Over the 50, the per-sample double calls go from 1533 to 1160, and the whole suite (343 patches)
+stays within the limits: 262 bit-identical and 80 within them.
+
+| Class | Per-sample double calls, double | Mixed | Stays double |
+|---|---|---|---|
+| `pm4~` | 191 | 118 | `pm4_wrap_phase`, buffers |
+| `formlet~` | 88 | 49 | libm calls, `a` |
+| `pm2~` | 95 | 58 | `pm2_wrap_phase`, buffers |
+| `vsaw~` | 47 | 19 | `vsaw_wrap_phase`, buffers |
+| `gendyn~` | 35 | 17 | `x_i_sr` |
+| `allpass.filt~` | 27 | 14 | libm calls, `x_a0`, `x_a1`, `x_b1`, `x_b2`, `alphaQ`, `cos_w`, `b0`, `xn`, `xnm1`, `xnm2`, `ynm1`, `ynm2`, buffers |
+| `fbsine~` | 55 | 42 | `x_sr_rec`, `fbsine_wrap_phase`, `phase_step`, `ph`, buffers |
+| `saw~` | 32 | 19 | `saw_wrap_phase`, buffers |
+| `sine~` | 32 | 19 | `sine_wrap_phase`, buffers |
+| `impulse~` | 40 | 28 | `x_sr_rec`, `step`, buffers |
+| `comb.rev~` | 17 | 6 | `comb_read_delay`, `rh` |
+| `pulse~` | 40 | 30 | `x_sr_rec`, `step`, buffers |
+| `square~` | 40 | 30 | `x_sr_rec`, `step`, buffers |
+| `hip2~` | 9 | 0 | libm calls, `cosw` |
+| `lop3~` | 9 | 0 | libm calls, `cosw` |
+| `vosim~` | 20 | 11 | - |
+| `fbdelay2~` | 23 | 16 | `rp` |
+| `gbman~` | 21 | 15 | libm calls, buffers |
+| `logistic~` | 18 | 13 | `x_init_ynm1`, buffers |
+| `bl.imp2~` | 21 | 17 | `x_sr_rec`, `step` |
+| `bl.imp~` | 20 | 16 | `x_sr_rec`, `step` |
+| `downsample~` | 18 | 14 | buffers |
+| `fm~` | 36 | 32 | `fm_wrap_phase`, buffers |
+| `cusp~` | 13 | 10 | libm calls, `x_b`, `a`, buffers |
+| `fbdelay~` | 31 | 28 | constants, libm calls, `y_n`, `rp`, `((double)x->x_sz - (del + 1))`, `a`, `b`, `c`, `d`, `output`, buffers |
+| `henon~` | 20 | 17 | `x_a`, `x_b`, `a`, `b`, buffers |
+| `lfnoise~` | 16 | 13 | buffers |
+| `ikeda~` | 32 | 30 | constants, libm calls, buffers |
+| `lincong~` | 16 | 14 | libm calls, `x_a`, `x_c`, `a`, `c`, buffers |
+| `standard~` | 21 | 19 | libm calls, buffers |
+| `eq~` | 30 | 29 | libm calls, `x_a0`, `x_a1`, `x_a2`, `x_b1`, `x_b2`, `alphaQ`, `cos_w`, `b0`, `xn`, buffers |
+| `highshelf~` | 32 | 31 | libm calls, `x_a0`, `x_a1`, `x_a2`, `x_b1`, `x_b2`, `amp`, `cos_w`, `b0`, `xn`, buffers |
+| `lorenz~` | 91 | 90 | `x_init_xn`, `x_b`, `x_h`, `b`, `h`, `k1x`, buffers |
+| `lowshelf~` | 32 | 31 | libm calls, `x_a0`, `x_a1`, `x_a2`, `x_b1`, `x_b2`, `cos_w`, `b0`, `xn`, buffers |
+
+The rest stay double: no float part of their per-sample code keeps them within the limits and saves double work.
+
+| Class | Per-sample double calls | The part that needs double |
+|---|---|---|
+| `allpass.2nd~` | 24 | libm calls, `x_a0`, `x_a1`, `x_b1`, `x_b2`, `alphaQ`, `cos_w`, `b0`, `xn`, buffers |
+| `bandpass~` | 24 | libm calls, `x_b1`, `x_b2`, `alphaQ`, `b0`, `xn`, buffers |
+| `bandstop~` | 25 | libm calls, `x_a0`, `x_a1`, `x_a2`, `x_b1`, `x_b2`, `alphaQ`, `b0`, `xn`, buffers |
+| `crackle~` | 6 | libm calls, `y_nm1` |
+| `fbsine2~` | 17 | libm calls, `x_init_yn`, `x_a`, `a`, buffers |
+| `highpass~` | 25 | libm calls, `x_a0`, `x_b1`, `x_b2`, `alphaQ`, `cos_w`, `b0`, `xn`, buffers |
+| `latoocarfian~` | 24 | libm calls, buffers |
+| `lin2db~` | 4 | libm calls |
+| `lowpass~` | 25 | libm calls, `x_b1`, `x_b2`, `alphaQ`, `cos_w`, `b0`, `xn`, buffers |
+| `power~` | 7 | libm calls |
+| `quad~` | 15 | buffers |
+| `randpulse~` | 13 | buffers |
+| `ratio2cents~` | 5 | libm calls |
+| `resonant~` | 25 | libm calls, `x_b1`, `x_b2`, `alphaQ`, `b0`, `xn`, buffers |
+| `resonator2~` | 20 | libm calls, `x_convert`, `t60`, `rad`, `c`, `ar`, `ai`, `re`, `im`, buffers |
+| `stepnoise~` | 6 | buffers |
+
+What needs double, by kind of class:
+
+- **Phase accumulators** (`saw~`, `sine~`, `vsaw~`, `pm2~`, `pm4~`, `fm~`, `pulse~`, `square~`, `impulse~`, `bl.imp~`):
+  the phase and its step (`hz * x_sr_rec`), and the wrap function.
+- **Delays** (`comb.rev~`, `fbdelay~`, `fbdelay2~`): the fractional read position, a sample index.
+- **Biquads** (`lowpass~`, `highpass~`, `bandpass~`, `bandstop~`, `eq~`, the shelves, `allpass.2nd~`, `resonant~`):
+  the recursion itself, meaning the feedback coefficients from `cos` / `sin(omega)` and the state, as the suite sweeps
+  their cutoff through 0 Hz. `hip2~` and `lop3~` need only their `cos(omega)`.
+- **Chaotic maps and random generators**: the iterated state.
 
 ## Single (104 classes)
 

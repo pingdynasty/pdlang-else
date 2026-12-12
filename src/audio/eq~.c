@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2017
 
 #include <m_pd.h>
@@ -37,7 +38,7 @@ typedef struct _eq{
     t_float     x_nyq;
     int         x_bypass;
     int         x_bw;
-    double      x_radcoeff;
+    float      x_radcoeff;
     double      x_f;
     double      x_reson;
     double      x_db;
@@ -98,16 +99,16 @@ static void update_coeffs(t_eq *x, double f, double reson, double db){
     x->x_f = f;
     x->x_reson = reson;
     x->x_db = db;
-    double q;
-    double omega = f * PI/x->x_nyq;
+    float q;
+    float omega = f * PI/x->x_nyq;
     if(x->x_bw){ // reson is bw in octaves
-         if(reson < 0.000001)
-             reson = 0.000001;
+         if(reson < 0.000001f)
+             reson = 0.000001f;
          q = 1 / (2 * sinh(HALF_LOG2 * reson * omega/sin(omega)));
     }
     else
         q = reson;
-    double amp = pow(10, x->x_db / 40);
+    float amp = pow(10, x->x_db / 40);
     double alphaQ = sin(omega) / (2*q);
     double cos_w = cos(omega);
     double b0 = alphaQ/amp + 1;
@@ -166,10 +167,10 @@ static t_int *eq_perform(t_int *w){
                 f = x->x_sig2 ? in2[i] : x->x_freq_list[0];
             else
                 f = x->x_sig2 ? in2[j*n + i] : x->x_freq_list[j];
-            if(f < 0.000001)
-                f = 0.000001;
-            if(f > nyq - 0.000001)
-                f = nyq - 0.000001;
+            if(f < 0.000001f)
+                f = 0.000001f;
+            if(f > nyq - 0.000001f)
+                f = nyq - 0.000001f;
             if(x->x_ch3 == 1)
                 reson = x->x_sig3 ? in3[i] : x->x_reson_list[0];
             else

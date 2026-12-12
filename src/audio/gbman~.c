@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2017-2023
 
 #include <m_pd.h>
@@ -24,7 +25,7 @@ typedef struct _gbman{
     t_int       x_list_size;
     t_symbol   *x_ignore;
     t_outlet   *x_outlet;
-    double      x_sr_rec;
+    float      x_sr_rec;
     t_glist    *x_glist;
 }t_gbman;
 
@@ -82,19 +83,19 @@ static t_int *gbman_perform(t_int *w){
                 else
                     hz = x->x_freq_list[j];
             }
-            double step = hz * x->x_sr_rec; // phase step
+            float step = hz * x->x_sr_rec; // phase step
             step = step > 1 ? 1 : step < -1 ? -1 : step; // clipped phase_step
             int trig;
             t_float output;
             if(hz >= 0){
-                trig = phase[j] >= 1.;
-                if(phase[j] >= 1.)
+                trig = phase[j] >= 1.f;
+                if(phase[j] >= 1.f)
                     phase[j] -= 1;
             }
             else{
-                trig = (phase[j] <= 0.);
-                if(phase[j] <= 0.)
-                    phase[j] += 1.;
+                trig = (phase[j] <= 0.f);
+                if(phase[j] <= 0.f)
+                    phase[j] += 1.f;
             }
             if(trig){ // update
                 output = 1 + fabs(y_nm1[j]) - y_nm2[j];
@@ -103,11 +104,11 @@ static t_int *gbman_perform(t_int *w){
             }
             else
                 output = y_nm1[j]; // last output
-            double in = output;
-            double dcblock = (in - x1[j]) + 0.9996*y1[j];
+            float in = output;
+            double dcblock = (in - x1[j]) + 0.9996f*y1[j];
             x1[j] = in;
             y1[j] = dcblock;
-            out[j*x->x_n + i] = output * 0.182 - 0.455;
+            out[j*x->x_n + i] = output * 0.182f - 0.455f;
             phase[j] += step;
         }
     }
