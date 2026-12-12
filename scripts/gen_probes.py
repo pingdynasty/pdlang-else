@@ -58,6 +58,10 @@ NO_ROW = {
     "listspread": ANYTHING_OUT + " (its outlets send `anything`)",
     "envgen~": PERFORM_SENDS,
     "ffdelay~": "has a clock and a signal outlet, which is not lowered",
+    "changed": ANYTHING_IN + " (its methods are `bang` and `anything`, its proxy inlet's only `anything`: a float "
+               "reaches either as `anything`; `tests/pd/pel_v_refused_changed`)",
+    "selector": ANYTHING_IN + " (its main inlet's only method is `anything`; `tests/pd/pel_v_selector` drives its "
+                "proxy inlets)",
 }
 # A class whose source seeds its generator through random.c's `get_seed` reads the wall clock when it is given no seed
 # (`time(NULL)`: vanilla Pd's clock, pdlang's externals runtime's that reads 0), so its row seeds it with SEED, by a loadbang'd

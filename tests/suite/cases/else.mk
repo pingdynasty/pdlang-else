@@ -151,9 +151,21 @@ pel_c_noteinfo-libpd pel_c_noteinfo-pdlang: golden/libpd-c/pel_c_noteinfo.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_c_op := descriptors
+ORACLE_C.pel_c_op := op_setup=src/control/op.c
+pel_c_op-libpd pel_c_op-pdlang: golden/libpd-c/pel_c_op.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_c_order := descriptors
 ORACLE_C.pel_c_order := order_setup=src/control/order.c
 pel_c_order-libpd pel_c_order-pdlang: golden/libpd-c/pel_c_order.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_c_pack2 := descriptors
+ORACLE_C.pel_c_pack2 := pack2_setup=src/control/pack2.c
+pel_c_pack2-libpd pel_c_pack2-pdlang: golden/libpd-c/pel_c_pack2.out
 	exact $@ $^
 	trace $@ $^
 
@@ -2224,5 +2236,43 @@ EXT_PATH.pel_u_pluck_midi := descriptors
 ORACLE_C.pel_u_pluck_midi := pluck_tilde_setup=src/audio/pluck~.c
 ORACLE_SHARED.pel_u_pluck_midi := src/shared/random.c src/shared/magic.c
 pel_u_pluck_midi-libpd pel_u_pluck_midi-pdlang: golden/libpd-c/pel_u_pluck_midi.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_v_op := descriptors
+ORACLE_C.pel_v_op := op_setup=src/control/op.c
+pel_v_op-libpd pel_v_op-pdlang: golden/libpd-c/pel_v_op.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_v_op_nomethod := descriptors
+ORACLE_C.pel_v_op_nomethod := op_setup=src/control/op.c
+pel_v_op_nomethod-libpd pel_v_op_nomethod-pdlang: golden/libpd-c/pel_v_op_nomethod.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_v_pack2 := descriptors
+ORACLE_C.pel_v_pack2 := pack2_setup=src/control/pack2.c
+pel_v_pack2-libpd pel_v_pack2-pdlang: golden/libpd-c/pel_v_pack2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_v_pack2_bang := descriptors
+ORACLE_C.pel_v_pack2_bang := pack2_setup=src/control/pack2.c
+pel_v_pack2_bang-libpd pel_v_pack2_bang-pdlang: golden/libpd-c/pel_v_pack2_bang.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_v_refused_changed := descriptors
+pel_v_refused_changed-libpd pel_v_refused_changed-pdlang:
+	refused $@ $^ 'a message into a C external other than a bang, a float, a list of floats'
+
+EXT_PATH.pel_v_refused_selector_main := descriptors
+pel_v_refused_selector_main-libpd pel_v_refused_selector_main-pdlang:
+	refused $@ $^ 'a message into a C external other than a bang, a float, a list of floats'
+
+EXT_PATH.pel_v_selector := descriptors
+ORACLE_C.pel_v_selector := selector_setup=src/control/selector.c
+pel_v_selector-libpd pel_v_selector-pdlang: golden/libpd-c/pel_v_selector.out
 	exact $@ $^
 	trace $@ $^

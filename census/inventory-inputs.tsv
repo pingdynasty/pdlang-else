@@ -422,7 +422,6 @@ refused	canvas.name	does not compile: canvas.name.c:22:32: error: invalid use of
 refused	canvas.pos	does not compile: canvas.pos.c:14:29: error: invalid use of undefined type ‘struct _glist’
 refused	canvas.vis	does not compile: canvas.vis.c:56:33: error: invalid use of undefined type ‘struct _glist’
 refused	canvas.zoom	does not compile: canvas.zoom.c:23:62: error: invalid use of undefined type ‘struct _glist’
-refused	changed	inlet_new to another object
 refused	colors	does not compile: colors.c:312:14: fatal error: ../Extra/else_tcl_utils.h: No such file or directory
 refused	conv.filt~	calls garray_class
 refused	conv~	does not compile: conv~.c:9:10: fatal error: kiss_fft/kiss_fft.h: No such file or directory
@@ -450,9 +449,9 @@ refused	function	does not compile: function.c:96:38: error: ‘THISGUI’ undecl
 refused	hot	calls class_addpointer
 refused	keyboard	does not compile: keyboard.c:222:52: error: invalid use of undefined type ‘struct _glist’
 refused	keycode	calls pd_bind
-refused	lace	inlet_new to another object
+refused	lace	outlet 0 is a list outlet whose length is 0/1/2/3/4/9/10 atoms, not one constant of 1..64 atoms
 refused	lace~	dsp method failed
-refused	merge	inlet_new to another object
+refused	merge	outlet 0 is a list outlet whose length is 0/1/2/3/4/5/9/10/11 atoms, not one constant of 1..64 atoms
 refused	merge~	dsp method failed
 refused	messbox	does not compile: messbox.c:74:27: error: ‘IOWIDTH’ undeclared (first use in this function); did you mean ‘MIN_WIDTH’?
 refused	messcoll	calls __strcat_chk
@@ -478,13 +477,10 @@ refused	note	does not compile: note.c:117:35: error: ‘THISGUI’ undeclared (f
 refused	note.in	calls pd_bind
 refused	note.out	does not compile: note.out.c:4:10: fatal error: s_stuff.h: No such file or directory
 refused	numbox~	does not compile: numbox~.c:187:18: error: invalid use of undefined type ‘struct _glist’
-refused	nyquist~	calls value_get
-refused	op	inlet_new to another object
 refused	openfile	does not compile: openfile.c:26:13: error: invalid use of undefined type ‘struct _glist’
 refused	osc.format	calls atom_string
 refused	osc.parse	calls gettimeofday
 refused	osc.route	outlet 0 is a list outlet whose length is 0/1/3/9 atoms, not one constant of 1..64 atoms
-refused	pack2	inlet_new to another object
 refused	pad	does not compile: pad.c:90:38: error: ‘THISGUI’ undeclared (first use in this function)
 refused	pan.mc~	dsp method failed
 refused	pdlink	does not compile: pdlink.c:20:5: error: unknown type name ‘t_link_handle’
@@ -494,7 +490,6 @@ refused	pgm.out	does not compile: pgm.out.c:4:10: fatal error: s_stuff.h: No suc
 refused	pic	does not compile: pic.c:70:28: error: ‘THISGUI’ undeclared (first use in this function)
 refused	pipe2	calls atom_string
 refused	play.file~	does not compile: play.file~.c:3:10: fatal error: libavcodec/avcodec.h: No such file or directory
-refused	pluck~	calls obj_list
 refused	popmenu	does not compile: popmenu.c:331:20: error: ‘IOWIDTH’ undeclared (first use in this function)
 refused	properties	does not compile: properties.c:153:22: error: invalid use of undefined type ‘struct _glist’
 refused	ptouch.in	calls pd_bind
@@ -504,15 +499,12 @@ refused	rec	calls __fprintf_chk
 refused	route2	outlet 0 is a list outlet whose length is 0/3/9 atoms, not one constant of 1..64 atoms
 refused	routetype	calls class_addpointer
 refused	scope~	does not compile: scope~.c:113:45: error: ‘THISGUI’ undeclared (first use in this function)
-refused	selector	inlet_new to another object
 refused	sfinfo	does not compile: sfinfo.c:4:10: fatal error: libavcodec/avcodec.h: No such file or directory
 refused	sfload	does not compile: sfload.c:3:10: fatal error: libavcodec/avcodec.h: No such file or directory
 refused	shaper~	calls garray_class
-refused	slice	outlet 0 is a list outlet whose length is 1/3/9 atoms, not one constant of 1..64 atoms
-refused	sort	outlet 0 is a list outlet whose length is 1/3/4/9/10 atoms, not one constant of 1..64 atoms
+refused	slice	outlet 1 is a list outlet whose length is 2/8 atoms, not one constant of 1..64 atoms
 refused	spread	outlet 0 is a list outlet whose length is never sent, not one constant of 1..64 atoms
 refused	spread.mc~	dsp method failed
-refused	sr~	calls value_get
 refused	streamin~	does not compile: streamin~.c:3:10: fatal error: libavcodec/avcodec.h: No such file or directory
 refused	streamout~	does not compile: streamout~.c:25:10: fatal error: vorbis/codec.h: No such file or directory
 refused	tabplayer~	calls garray_class
@@ -521,7 +513,7 @@ refused	tabreader~	calls garray_class
 refused	tabwriter~	calls garray_class
 refused	touch.in	calls pd_bind
 refused	touch.out	does not compile: touch.out.c:4:10: fatal error: s_stuff.h: No such file or directory
-refused	unique	outlet 0 is a list outlet whose length is 1/3/4/9/10 atoms, not one constant of 1..64 atoms
+refused	unique	outlet 1 is a list outlet whose length is never sent, not one constant of 1..64 atoms
 refused	voices	outlet 1 is a list outlet whose length is 0/2/3/9 atoms, not one constant of 1..64 atoms
 refused	wavetable~	calls garray_class
 refused	wt2d~	calls garray_class
@@ -567,6 +559,7 @@ wrote	cents2ratio
 wrote	cents2ratio~
 wrote	chance
 wrote	chance~
+wrote	changed
 wrote	changed2~
 wrote	changed~
 wrote	closebang
@@ -660,8 +653,10 @@ wrote	mov.rms~
 wrote	mtx.mc~
 wrote	mtx~
 wrote	noteinfo
+wrote	op
 wrote	op~
 wrote	order
+wrote	pack2
 wrote	paf~
 wrote	pan.stereo~
 wrote	pan2~
@@ -675,6 +670,7 @@ wrote	pick~
 wrote	pimpmul~
 wrote	pimp~
 wrote	pink~
+wrote	pluck~
 wrote	pm2~
 wrote	pm4~
 wrote	pm6~
@@ -722,6 +718,7 @@ wrote	s2f~
 wrote	saw2~
 wrote	saw~
 wrote	schmitt~
+wrote	selector
 wrote	select~
 wrote	separate
 wrote	sequencer~
@@ -737,6 +734,7 @@ wrote	slew~
 wrote	slice~
 wrote	smooth2~
 wrote	smooth~
+wrote	sort
 wrote	spread~
 wrote	square~
 wrote	standard~
