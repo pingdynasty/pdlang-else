@@ -233,6 +233,7 @@ src/audio/pan~.c | Source/Audio/pan~.c | ea4610c | c1137496df0f34090c9ea24bfb3e6
 src/audio/pan.stereo~.c | Source/Audio/pan.stereo~.c | ea4610c | f881fa1ae31d449048d32733b0b2b2068a52161312169385f67e1f9b51b40118 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/parabolic~.c | Source/Audio/parabolic~.c | ea4610c | 184c344707208bcca291422694cd457330fc3d72bf14120bd9091a9eba7887ed | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/pimp~.c | Source/Audio/pimp~.c | ea4610c | 681cdbaf8bf4f9ad4149abf415bca4b8f92154d59e84d83e409bbc33660d916f | WTFPL v2 (licenses/ELSE-LICENSE.txt)
+src/audio/pluck~.c | Source/Audio/pluck~.c | ea4610c | 886b714d920bba3111b2440e1dbf4715c15ecb2ec8b2509115bd52b09b82fc98 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/pulse~.c | Source/Audio/pulse~.c | ea4610c | 012e86ca36ec31a1a9297c0cd7bbcd71a70b28a0f323536ba491f7562cbac55c | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/quad~.c | Source/Audio/quad~.c | ea4610c | 9e7e8e7aa584e0cbb665e360743fd20aa90a0ed230e2d4a3169ad2617c54211e | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/rampnoise~.c | Source/Audio/rampnoise~.c | ea4610c | 9d8614e4f7c5390ae28c33d0df94efbc481a7cc8197c2eb89de6dcf86fcd4d42 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
