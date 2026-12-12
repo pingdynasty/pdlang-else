@@ -95,6 +95,14 @@ REFUSED = "_refused_"
 REFUSAL = "methods of C externals are not lowered yet"
 # REFUSED_OWN: a `_refused_` row refused for another reason: row -> (a part of pdlang's refusal text, why).
 REFUSED_OWN = {
+    "pel_v_refused_changed": (
+        "a message into a C external other than a bang, a float, a list of floats",
+        "a float into `changed`'s proxy inlet and its main one: each reaches an `anything` method (the proxy class's "
+        "only one, and `changed`'s), which pdlang does not lower"),
+    "pel_v_refused_selector_main": (
+        "a message into a C external other than a bang, a float, a list of floats",
+        "a float into `selector`'s main inlet: its only method is `anything`, which pdlang does not lower (its proxy "
+        "inlets' floats are lowered: `pel_v_selector`)"),
     "pel_s_pluck_refused_in": (
         "the symbol argument `-in` is not lowered for a C external yet",
         "pluck~'s `-in` flag (a fifth signal inlet, the noise it excites the string with): pdlang refuses a symbol "
