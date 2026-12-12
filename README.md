@@ -189,3 +189,7 @@ with the table `table` and the page `doc` write.
 ## Copying this repository for another library
 
 pdlang-cyclone's README ("Copying this repository for another library") has the steps this repository followed.
+
+---
+
+Written by [ten thousand monkeys](https://tenkm.org).
