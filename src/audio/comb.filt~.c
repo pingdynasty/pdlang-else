@@ -1,5 +1,8 @@
 // porres
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <math.h>
 #include <stdlib.h>
 #include <m_pd.h>
@@ -9,10 +12,10 @@
 #define COMB_MIND   1
 #define COMB_MAXD   4294967294
 
-#define COMB_MINMS  0.
+#define COMB_MINMS  0.f
 
-#define COMB_DEFFF  0.
-#define COMB_DEFFB  0.
+#define COMB_DEFFF  0.f
+#define COMB_DEFFB  0.f
 
 static t_class *comb_class;
 
@@ -25,10 +28,10 @@ typedef struct _comb{
     t_outlet       *x_outlet;
     int             x_sr;
     int             x_gain;
-    double         *x_ybuf;
-    double          x_ffstack[COMB_STACK];
-    double         *x_xbuf;
-    double          x_fbstack[COMB_STACK];
+    PL_REAL         *x_ybuf;
+    PL_REAL          x_ffstack[COMB_STACK];
+    PL_REAL         *x_xbuf;
+    PL_REAL          x_fbstack[COMB_STACK];
     int             x_alloc;
     unsigned int    x_sz;
     t_float         x_maxdel;
@@ -40,10 +43,10 @@ typedef struct _comb{
 
 static void comb_clear(t_comb *x){
     for(int j = 0; j < x->x_nchans; j++){
-        double *xbuf = x->x_xbuf + j*x->x_sz;
-        double *ybuf = x->x_ybuf + j*x->x_sz;
+        PL_REAL *xbuf = x->x_xbuf + j*x->x_sz;
+        PL_REAL *ybuf = x->x_ybuf + j*x->x_sz;
         for(unsigned int i = 0; i < x->x_sz; i++)
-            xbuf[i] = ybuf[i] = 0.;
+            xbuf[i] = ybuf[i] = 0.f;
         x->x_wh[j] = 0;
     }
 }
@@ -53,17 +56,17 @@ static void comb_gain(t_comb *x, t_floatarg f1){
 }
 
 static void comb_sz(t_comb *x){
-    unsigned int newsz = (unsigned int)ceil((double)x->x_maxdel*0.001*(double)x->x_sr);
+    unsigned int newsz = (unsigned int)ceilf((PL_REAL)x->x_maxdel*0.001f*(PL_REAL)x->x_sr);
     newsz++;
     if(newsz < 1)
         newsz = 1;
     else if(newsz > COMB_MAXD)
         newsz = COMB_MAXD;
 
-    x->x_xbuf = (double *)resizebytes(x->x_xbuf,
+    x->x_xbuf = (PL_REAL *)resizebytes(x->x_xbuf,
         x->x_nchans*x->x_sz*sizeof(*x->x_xbuf),
         x->x_nchans*newsz*sizeof(*x->x_xbuf));
-    x->x_ybuf = (double *)resizebytes(x->x_ybuf,
+    x->x_ybuf = (PL_REAL *)resizebytes(x->x_ybuf,
         x->x_nchans*x->x_sz*sizeof(*x->x_ybuf),
         x->x_nchans*newsz*sizeof(*x->x_ybuf));
 
@@ -71,11 +74,11 @@ static void comb_sz(t_comb *x){
     comb_clear(x);
 }
 
-static double comb_getlin(double tab[], unsigned int sz, double idx){
-    double output;
+static PL_REAL comb_getlin(PL_REAL tab[], unsigned int sz, PL_REAL idx){
+    PL_REAL output;
     unsigned int tabphase1 = (unsigned int)idx;
     unsigned int tabphase2 = tabphase1 + 1;
-    double frac = idx - (double)tabphase1;
+    PL_REAL frac = idx - (PL_REAL)tabphase1;
     if(tabphase1 >= sz - 1){
         tabphase1 = sz - 1;
         output = tab[tabphase1];
@@ -85,21 +88,21 @@ static double comb_getlin(double tab[], unsigned int sz, double idx){
         output = tab[tabphase1];
     }
     else{
-        double yb = tab[tabphase2];
-        double ya = tab[tabphase1];
+        PL_REAL yb = tab[tabphase2];
+        PL_REAL ya = tab[tabphase1];
         output = ya+((yb-ya)*frac);
     };
     return(output);
 }
 
-static double comb_readmsdelay(t_comb *x, double arr[], t_float ms, unsigned int wh){
-    double rh = (double)ms*((double)x->x_sr*0.001);
+static PL_REAL comb_readmsdelay(t_comb *x, PL_REAL arr[], t_float ms, unsigned int wh){
+    PL_REAL rh = (PL_REAL)ms*((PL_REAL)x->x_sr*0.001f);
     if(rh < COMB_MIND)
         rh = COMB_MIND;
-    rh = (double)wh+((double)x->x_sz-rh);
+    rh = (PL_REAL)wh+((PL_REAL)x->x_sz-rh);
     while(rh >= x->x_sz)
-        rh -= (double)x->x_sz;
-    double output = comb_getlin(arr, x->x_sz, rh);
+        rh -= (PL_REAL)x->x_sz;
+    PL_REAL output = comb_getlin(arr, x->x_sz, rh);
     return(output);
 }
 
@@ -116,12 +119,12 @@ static t_int *comb_perform(t_int *w){
         t_float *delin = x->x_delchans == 1 ? din : din + j*n;
         t_float *coeff = x->x_coeffchans == 1 ? coeffin : coeffin + j*n;
         t_float *outch = out + j*n;
-        double *xbuf = x->x_xbuf + j*x->x_sz;
-        double *ybuf = x->x_ybuf + j*x->x_sz;
+        PL_REAL *xbuf = x->x_xbuf + j*x->x_sz;
+        PL_REAL *ybuf = x->x_ybuf + j*x->x_sz;
         unsigned int wh = x->x_wh[j];
 
         for(int i = 0; i < n; i++){
-            double input_sample = (double)in[i];
+            PL_REAL input_sample = (PL_REAL)in[i];
             xbuf[wh] = input_sample;
 
             t_float freq = delin[i];
@@ -139,11 +142,11 @@ static t_int *comb_perform(t_int *w){
                 t_float coef = coeff[i];
 
                 if(!x->x_gain && coef != 0)
-                    coef = copysign(exp(log(0.001) * delms/fabs(coef)), coef);
+                    coef = copysignf(expf(logf(0.001f) * delms/fabsf(coef)), coef);
 
-                double delx = comb_readmsdelay(x, xbuf, delms, wh);
-                double dely = comb_readmsdelay(x, ybuf, delms, wh);
-                double output = input_sample + (double)coef*delx + (double)coef*dely;
+                PL_REAL delx = comb_readmsdelay(x, xbuf, delms, wh);
+                PL_REAL dely = comb_readmsdelay(x, ybuf, delms, wh);
+                PL_REAL output = input_sample + (PL_REAL)coef*delx + (PL_REAL)coef*dely;
 
                 ybuf[wh] = output;
                 outch[i] = (t_float)output;
@@ -172,10 +175,10 @@ static void comb_dsp(t_comb *x, t_signal **sp){
         int oldn = x->x_nchans;
         int newn = sp[0]->s_nchans;
 
-        x->x_xbuf = (double *)resizebytes(x->x_xbuf,
+        x->x_xbuf = (PL_REAL *)resizebytes(x->x_xbuf,
             oldn*x->x_sz*sizeof(*x->x_xbuf),
             newn*x->x_sz*sizeof(*x->x_xbuf));
-        x->x_ybuf = (double *)resizebytes(x->x_ybuf,
+        x->x_ybuf = (PL_REAL *)resizebytes(x->x_ybuf,
             oldn*x->x_sz*sizeof(*x->x_ybuf),
             newn*x->x_sz*sizeof(*x->x_ybuf));
         x->x_wh = (unsigned int *)resizebytes(x->x_wh,
@@ -184,10 +187,10 @@ static void comb_dsp(t_comb *x, t_signal **sp){
 
         for(int j = oldn; j < newn; j++){
             x->x_wh[j] = 0;
-            double *xbuf = x->x_xbuf + j*x->x_sz;
-            double *ybuf = x->x_ybuf + j*x->x_sz;
+            PL_REAL *xbuf = x->x_xbuf + j*x->x_sz;
+            PL_REAL *ybuf = x->x_ybuf + j*x->x_sz;
             for(unsigned int i = 0; i < x->x_sz; i++)
-                xbuf[i] = ybuf[i] = 0.;
+                xbuf[i] = ybuf[i] = 0.f;
         }
 
         x->x_nchans = newn;
@@ -220,8 +223,8 @@ static void *comb_new(t_symbol *s, int argc, t_atom *argv){
     x->x_delchans = 1;
     x->x_coeffchans = 1;
 
-    x->x_xbuf = (double *)getbytes(x->x_sz*sizeof(*x->x_xbuf));
-    x->x_ybuf = (double *)getbytes(x->x_sz*sizeof(*x->x_ybuf));
+    x->x_xbuf = (PL_REAL *)getbytes(x->x_sz*sizeof(*x->x_xbuf));
+    x->x_ybuf = (PL_REAL *)getbytes(x->x_sz*sizeof(*x->x_ybuf));
     x->x_wh = (unsigned int *)getbytes(sizeof(*x->x_wh));
     x->x_wh[0] = 0;
     comb_clear(x);

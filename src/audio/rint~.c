@@ -1,5 +1,8 @@
 // Porres 2017-2023
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <math.h>
 

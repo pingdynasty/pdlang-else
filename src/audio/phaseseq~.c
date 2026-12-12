@@ -1,5 +1,8 @@
 // Porres
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include "math.h"
 #include <stdlib.h>
@@ -35,10 +38,10 @@ static t_int *phaseseq_perform(t_int *w){
     t_float *out2 = (t_float *)(w[5]);
     float lastphase = x->x_lastphase;
     while(nblock--){
-        double phase = *in++;
-        double delta = (phase - lastphase);
+        PL_REAL phase = *in++;
+        PL_REAL delta = (phase - lastphase);
         int dir = (phase - lastphase) > 0;
-        int transition = fabs(delta) > 0.5;
+        int transition = fabsf(delta) > 0.5f;
         if(x->x_length){
             int trig = 0;
             if(transition){
@@ -54,18 +57,18 @@ static t_int *phaseseq_perform(t_int *w){
                     trig = 1;
             }
             if(trig){
-                *out1++ = 1.;
+                *out1++ = 1.f;
                 x->x_index++;
                 if(x->x_index == x->x_length)
                     x->x_index = 0;
             }
             else
-                *out1++ = 0.;
+                *out1++ = 0.f;
             *out2++ = x->x_index;
         }
         else{
-            *out1++ = 0.;
-            *out2++ = 0.;
+            *out1++ = 0.f;
+            *out2++ = 0.f;
         }
         lastphase = phase;
     }

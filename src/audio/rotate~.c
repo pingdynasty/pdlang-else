@@ -1,3 +1,6 @@
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <buffer.h>
 #include <else_alloca.h>
@@ -21,9 +24,9 @@ static t_int *rotate_perform(t_int *w){
     t_float *inarr = x->x_inbuf;
     t_float **x_ins = x->x_ins;
     t_float **x_outs = x->x_outs;
-    double amp1, amp2;
-    double pos;
-    double idx;
+    PL_REAL amp1, amp2;
+    PL_REAL pos;
+    PL_REAL idx;
 	int ch, i, j;
     int offset;
     int n = (int) w[(x_ch * 2) + 3];
@@ -39,14 +42,14 @@ static t_int *rotate_perform(t_int *w){
             inarr[ch] = x_ins[ch][j];
             x_outs[ch][j] = 0;
         }
-        idx = x_ins[x_ch][j] * (double)x_ch; // pos inlet
+        idx = x_ins[x_ch][j] * (PL_REAL)x_ch; // pos inlet
         if(idx <= -x_ch || idx >= x_ch)
             idx = 0;
         while(idx < 0)
             idx += x_ch;
-        offset = (int)floor(idx) % x_ch;
-        pos = (idx - offset) * 0.25;
-        amp1 = read_sintab(pos + 0.25);
+        offset = (int)floorf(idx) % x_ch;
+        pos = (idx - offset) * 0.25f;
+        amp1 = read_sintab(pos + 0.25f);
         amp2 = read_sintab(pos);
         for(ch = 0; ch < x_ch; ch++){
             x_outs[(ch+offset) % x_ch][j] += amp1 * inarr[ch];

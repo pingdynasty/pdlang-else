@@ -1,5 +1,8 @@
 // Porres 2016
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include "buffer.h"
 #include "magic.h"
@@ -68,8 +71,8 @@ static t_int *pan2_perform(t_int *w){
                 else
                     pan = x->x_pan_list[j];
             }
-            pan = (pan < -1 ? -1 : (pan > 1 ? 1 : ((pan + 1) * 0.125)));
-            out1[j*x->x_nblock + i] = in * read_sintab(pan + 0.25);
+            pan = (pan < -1 ? -1 : (pan > 1 ? 1 : ((pan + 1) * 0.125f)));
+            out1[j*x->x_nblock + i] = in * read_sintab(pan + 0.25f);
             out2[j*x->x_nblock + i] = in * read_sintab(pan);
         }
     }

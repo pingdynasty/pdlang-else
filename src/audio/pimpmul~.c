@@ -1,5 +1,8 @@
 // Porres 2021-2025
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include "math.h"
 
@@ -10,9 +13,9 @@ typedef struct _pimpmul{
     t_int       x_ch1;
     t_int       x_ch2;
     int         x_nchs;
-    double     *x_last_in;
-    double     *x_last_out;
-    double     *x_last_rate;
+    PL_REAL     *x_last_in;
+    PL_REAL     *x_last_out;
+    PL_REAL     *x_last_rate;
 }t_pimpmul;
 
 static t_class *pimpmul_class;
@@ -23,31 +26,31 @@ static t_int *pimpmul_perform(t_int *w){
     t_float *in2 = (t_float *)(w[3]);
     t_float *out1 = (t_float *)(w[4]);
     t_float *out2 = (t_float *)(w[5]);
-    double *last_in = x->x_last_in;
-    double *last_rate = x->x_last_rate;
-    double *last_out = x->x_last_out;
-    double output;
+    PL_REAL *last_in = x->x_last_in;
+    PL_REAL *last_rate = x->x_last_rate;
+    PL_REAL *last_out = x->x_last_out;
+    PL_REAL output;
     for(int j = 0; j < x->x_nchs; j++){
         for(int i = 0, n = x->x_n; i < n; i++){
-            double input = x->x_ch1 == 1 ? in1[i] : in1[j*n + i];
-            double rate = x->x_ch2 == 1 ? in2[i] : in2[j*n + i];
-            double delta = (input - last_in[j]);
-            if(fabs(delta) >= 0.5){
+            PL_REAL input = x->x_ch1 == 1 ? in1[i] : in1[j*n + i];
+            PL_REAL rate = x->x_ch2 == 1 ? in2[i] : in2[j*n + i];
+            PL_REAL delta = (input - last_in[j]);
+            if(fabsf(delta) >= 0.5f){
                 if(delta < 0)
                     delta += 1;
                 else
                     delta -= 1;
             }
             if(rate != last_rate[j]){
-                out1[j*n + i] = output = fmod(input * rate, 1);
+                out1[j*n + i] = output = fmodf(input * rate, 1);
                 out2[j*n + i] = 0;
             }
             else{
-                output = fmod(delta * rate + last_out[j], 1);
+                output = fmodf(delta * rate + last_out[j], 1);
                 if(output < 0)
                     output += 1;
                 out1[j*n + i] = output;
-                out2[j*n + i] = fabs(output - last_out[j]) > 0.5;
+                out2[j*n + i] = fabsf(output - last_out[j]) > 0.5f;
             }
             last_in[j] = input;
             last_out[j] = output;
@@ -67,12 +70,12 @@ static void pimpmul_dsp(t_pimpmul *x, t_signal **sp){
     if(x->x_ch2 > chs)
         chs = x->x_ch2;
     if(x->x_nchs != chs){
-        x->x_last_in = (double *)resizebytes(x->x_last_in,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
-        x->x_last_out = (double *)resizebytes(x->x_last_out,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
-        x->x_last_rate = (double *)resizebytes(x->x_last_rate,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
+        x->x_last_in = (PL_REAL *)resizebytes(x->x_last_in,
+            x->x_nchs * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_last_out = (PL_REAL *)resizebytes(x->x_last_out,
+            x->x_nchs * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_last_rate = (PL_REAL *)resizebytes(x->x_last_rate,
+            x->x_nchs * sizeof(PL_REAL), chs * sizeof(PL_REAL));
         x->x_nchs = chs;
     }
     signal_setmultiout(&sp[2], x->x_nchs);
@@ -99,9 +102,9 @@ static void *pimpmul_free(t_pimpmul *x){
 static void *pimpmul_new(t_floatarg f){
     t_pimpmul *x = (t_pimpmul *)pd_new(pimpmul_class);
     x->x_nchs = 1;
-    x->x_last_in = (double *)getbytes(sizeof(*x->x_last_in));
-    x->x_last_out = (double *)getbytes(sizeof(*x->x_last_out));
-    x->x_last_rate = (double *)getbytes(sizeof(*x->x_last_rate));
+    x->x_last_in = (PL_REAL *)getbytes(sizeof(*x->x_last_in));
+    x->x_last_out = (PL_REAL *)getbytes(sizeof(*x->x_last_out));
+    x->x_last_rate = (PL_REAL *)getbytes(sizeof(*x->x_last_rate));
     x->x_last_in[0] = x->x_last_out[0] = x->x_last_rate[0] = 0;
     x->x_inlet_rate = inlet_new((t_object *)x, (t_pd *)x, &s_signal, &s_signal);
         pd_float((t_pd *)x->x_inlet_rate, f);

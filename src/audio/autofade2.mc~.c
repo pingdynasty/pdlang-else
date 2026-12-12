@@ -1,5 +1,8 @@
 // porres 2017-2024
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <buffer.h>
 
@@ -23,12 +26,12 @@ static t_class *autofade2mc_class;
 
 static void autofade2mc_fadein(t_autofade2mc *x, t_floatarg f){
     x->x_fadein_ms = f < 0 ? 0 : f;
-    x->x_fadein = (int)((x->x_fadein_ms * x->x_ksr) + 0.5);
+    x->x_fadein = (int)((x->x_fadein_ms * x->x_ksr) + 0.5f);
 }
 
 static void autofade2mc_fadeout(t_autofade2mc *x, t_floatarg f){
     x->x_fadeout_ms = f < 0 ? 0 : f;
-    x->x_fadeout = (int)((x->x_fadeout_ms * x->x_ksr) + 0.5);
+    x->x_fadeout = (int)((x->x_fadeout_ms * x->x_ksr) + 0.5f);
 }
 
 static void autofade2mc_quartic(t_autofade2mc *x){
@@ -80,14 +83,14 @@ static t_int *autofade2mc_perform(t_int *w){
             x->x_gate_on = gate[n] > 0;
             if(x->x_gate_on){ // gate on
                 x->x_nleft = x->x_fadein;
-                float inc = x->x_nleft > 0 ? 1./x->x_fadein : 0;
-                phase = 0.;
+                float inc = x->x_nleft > 0 ? 1.f/x->x_fadein : 0;
+                phase = 0.f;
                 x->x_inc = inc;
             }
             else{ // gate off
                 x->x_nleft = x->x_fadeout;
-                float inc = x->x_nleft > 0 ? 1./x->x_fadeout : 0;
-                phase = 1.;
+                float inc = x->x_nleft > 0 ? 1.f/x->x_fadeout : 0;
+                phase = 1.f;
                 x->x_inc = -inc;
             }
         }
@@ -116,7 +119,7 @@ static t_int *autofade2mc_perform(t_int *w){
 
 static void autofade2mc_dsp(t_autofade2mc *x, t_signal **sp){
     int n = sp[0]->s_n, ch1 = sp[0]->s_nchans;
-    float ksr = sp[0]->s_sr * .001;
+    float ksr = sp[0]->s_sr * .001f;
     if(ksr != x->x_ksr){
         x->x_ksr = ksr;
         autofade2mc_fadein(x, x->x_fadein_ms);
@@ -143,9 +146,9 @@ static void *autofade2mc_free(t_autofade2mc *x){
 static void *autofade2mc_new(t_symbol *s, int ac, t_atom *av){
     s = NULL;
     t_autofade2mc *x = (t_autofade2mc *)pd_new(autofade2mc_class);
-    t_float fademsin = 10., fademsout = 10.;
+    t_float fademsin = 10.f, fademsout = 10.f;
     x->x_n_chans = 1;
-    x->x_ksr = sys_getsr() * .001;
+    x->x_ksr = sys_getsr() * .001f;
     x->x_n = sys_getblksize();
     x->x_table = 0; // quartic
     if(ac && av->a_type == A_SYMBOL){ // optional 1st symbol arg
@@ -175,7 +178,7 @@ static void *autofade2mc_new(t_symbol *s, int ac, t_atom *av){
         ac--, av++;
     }
     x->x_input = (t_float *)getbytes(x->x_n*x->x_n_chans*sizeof(*x->x_input));
-    x->x_end = x->x_nleft = x->x_inc = x->x_lastgate = 0.;
+    x->x_end = x->x_nleft = x->x_inc = x->x_lastgate = 0.f;
     autofade2mc_fadein(x, fademsin);
     autofade2mc_fadeout(x, fademsout);
     inlet_new(&x->x_obj, &x->x_obj.ob_pd, &s_signal, &s_signal);

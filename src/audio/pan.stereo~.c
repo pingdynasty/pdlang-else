@@ -1,5 +1,8 @@
 // Porres 2025
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <math.h>
 #include "buffer.h"
@@ -63,7 +66,7 @@ static t_int *panstereo_perform(t_int *w){
             pan = (pan < -1 ? -1 : (pan > 1 ? 1 : pan));
             float gainL = 1, gainR = 1, LpanL = 1, LpanR = 1, RpanL = 1, RpanR = 1;
             if(pan < 0){
-                gainL = 1./((pan * -1) + 1);
+                gainL = 1.f/((pan * -1) + 1);
                 LpanR = 0;
                 RpanR = pan+1;
                 RpanL = 1 - RpanR;
@@ -71,7 +74,7 @@ static t_int *panstereo_perform(t_int *w){
                 RpanR = read_pantab(RpanR);
             }
             else{
-                gainR = 1./(pan + 1);
+                gainR = 1.f/(pan + 1);
                 RpanL = 0;
                 LpanL = 1 - pan;
                 LpanR = 1 - LpanL;

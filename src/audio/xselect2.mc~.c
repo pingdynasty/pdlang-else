@@ -1,5 +1,8 @@
 // porres 2023
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <buffer.h>
 
@@ -35,8 +38,8 @@ t_int *xsel2mc_perform(t_int *w){
     for(int i = 0; i < n; i++){
         t_float pos = ch_select[i];
         t_float spread = spreadin[i];
-        if(spread < 0.1)
-            spread = 0.1;
+        if(spread < 0.1f)
+            spread = 0.1f;
         if(!x->x_index)
             pos *= (inchs - !x->x_circular);
         if(x->x_circular){
@@ -52,8 +55,8 @@ t_int *xsel2mc_perform(t_int *w){
             float range = inchs / spread;
             for(j = 0; j < inchs; j++){
                 float chanpos = (pos - j) / spread;
-                chanpos = chanpos - range * floor(chanpos/range);
-                float g = chanpos >= 1 ? 0 : read_sintab(chanpos*0.5);
+                chanpos = chanpos - range * floorf(chanpos/range);
+                float g = chanpos >= 1 ? 0 : read_sintab(chanpos*0.5f);
                 out[i] += in[j*n + i] * g;
             }
         }
@@ -61,7 +64,7 @@ t_int *xsel2mc_perform(t_int *w){
             float chanpos = (pos - j) / spread;
             if(chanpos >= 1 || chanpos < 0)
                 chanpos = 0;
-            out[i] += in[j*n + i] * read_sintab(chanpos*0.5);
+            out[i] += in[j*n + i] * read_sintab(chanpos*0.5f);
         }
 	}
     return(w+6);

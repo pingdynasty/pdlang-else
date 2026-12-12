@@ -1,5 +1,8 @@
 // Porres 2017 - 2026
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <math.h>
 #include <stdlib.h>
 #include <m_pd.h>
@@ -15,8 +18,8 @@ typedef struct _allpass_rev{
     t_outlet        *x_outlet;
     int             x_sr;
     int             x_gain;
-    double         *x_xbuf;
-    double         *x_ybuf;
+    PL_REAL         *x_xbuf;
+    PL_REAL         *x_ybuf;
     unsigned int    x_sz;
     t_float         x_maxdel;
     unsigned int    *x_wh;   // changed
@@ -26,41 +29,41 @@ typedef struct _allpass_rev{
 
 static void allpass_rev_clear(t_allpass_rev *x){
     for(unsigned int i = 0; i < x->x_sz * x->x_nchans; i++){
-        x->x_xbuf[i] = 0.;
-        x->x_ybuf[i] = 0.;
+        x->x_xbuf[i] = 0.f;
+        x->x_ybuf[i] = 0.f;
     }
     for(int ch = 0; ch < x->x_nchans; ch++)
         x->x_wh[ch] = 0;
 }
 
 static void allpass_rev_sz(t_allpass_rev *x){
-    unsigned int newsz = (unsigned int)ceil((double)x->x_maxdel * x->x_sr * 0.001) + 1;
+    unsigned int newsz = (unsigned int)ceilf((PL_REAL)x->x_maxdel * x->x_sr * 0.001f) + 1;
     if(newsz < 64)
         newsz = 64;
     else if(newsz > ALLPASS_REV_MAXD)
         newsz = ALLPASS_REV_MAXD;
-    x->x_xbuf = (double *)realloc(x->x_xbuf,
-        sizeof(double) * newsz * x->x_nchans);
-    x->x_ybuf = (double *)realloc(x->x_ybuf,
-        sizeof(double) * newsz * x->x_nchans);
+    x->x_xbuf = (PL_REAL *)realloc(x->x_xbuf,
+        sizeof(PL_REAL) * newsz * x->x_nchans);
+    x->x_ybuf = (PL_REAL *)realloc(x->x_ybuf,
+        sizeof(PL_REAL) * newsz * x->x_nchans);
     x->x_sz = newsz;
-    x->x_maxdel = (double)newsz / ((double)x->x_sr * 0.001);
+    x->x_maxdel = (PL_REAL)newsz / ((PL_REAL)x->x_sr * 0.001f);
     allpass_rev_clear(x);
 }
 
-static double allpass_rev_getlin(double tab[], unsigned int sz, double idx){
+static PL_REAL allpass_rev_getlin(PL_REAL tab[], unsigned int sz, PL_REAL idx){
     // linear interpolated reader, copied from Derek Kwan's library
-    double output;
+    PL_REAL output;
     unsigned int tabphase1 = (unsigned int)idx;
     unsigned int tabphase2 = tabphase1 + 1;
-    double frac = idx - (double)tabphase1;
+    PL_REAL frac = idx - (PL_REAL)tabphase1;
     if(tabphase1 >= sz - 1){
         tabphase1 = sz - 1; // checking to see if index falls within bounds
         output = tab[tabphase1];
     }
     else{
-        double yb = tab[tabphase2]; // linear interp
-        double ya = tab[tabphase1];
+        PL_REAL yb = tab[tabphase2]; // linear interp
+        PL_REAL ya = tab[tabphase1];
         output = ya+((yb-ya)*frac);
     };
     return output;
@@ -79,28 +82,28 @@ static t_int *allpass_rev_perform(t_int *w){
         t_float *out_ch = out + ch * n;
         for(int i = 0; i < n; i++){
             unsigned int wh = x->x_wh[ch];
-            double input = in_ch[i];
+            PL_REAL input = in_ch[i];
             x->x_xbuf[offset + wh] = input;
             t_float delms = din[i];
             if(delms < 0)
                 delms = 0;
             else if(delms > x->x_maxdel)
                 delms = x->x_maxdel;
-            double rh = wh + x->x_sz -
-                delms * x->x_sr * 0.001;
+            PL_REAL rh = wh + x->x_sz -
+                delms * x->x_sr * 0.001f;
             while(rh >= x->x_sz)
                 rh -= x->x_sz;
-            double delx = allpass_rev_getlin(
+            PL_REAL delx = allpass_rev_getlin(
                 x->x_xbuf + offset, x->x_sz, rh);
-            double dely = allpass_rev_getlin(
+            PL_REAL dely = allpass_rev_getlin(
                 x->x_ybuf + offset, x->x_sz, rh);
-            double a = ain[i];
+            PL_REAL a = ain[i];
             if(!x->x_gain){
                 if(a != 0)
-                    a = copysign(exp(log(0.001) *
-                    delms / fabs(a)), a);
+                    a = copysignf(expf(logf(0.001f) *
+                    delms / fabsf(a)), a);
             }
-            double output;
+            PL_REAL output;
             if(delms == 0)
                 output = input;
             else
@@ -193,7 +196,7 @@ static void *allpass_rev_new(t_symbol *s, int argc, t_atom *argv){
 // ship off to the helper method to deal with allocation if necessary
     allpass_rev_sz(x);
 // boundschecking
-// this is 1/44.1 (1/(sr*0.001) rounded up, good enough?
+// this is 1/44.1f (1/(sr*0.001f) rounded up, good enough?
     
 // inlets / outlet
     x->x_dellet = inlet_new((t_object *)x, (t_pd *)x, &s_signal, &s_signal);

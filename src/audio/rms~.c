@@ -1,12 +1,15 @@
 // based on msp's [env~] object: outputs both linear and dBFS rms
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <else_alloca.h>
 #include "math.h"
 
 #define MAXOVERLAP  32
 #define INITVSTAKEN 64
-#define LOGTEN      2.302585092994
+#define LOGTEN      2.302585092994f
 
 typedef struct sigrms{
     t_object    x_obj;
@@ -34,7 +37,7 @@ static float pow2db(t_float f){
     else if(f == 1)
         return(0);
     else{
-        float val = log(f) * 10./LOGTEN ;
+        float val = logf(f) * 10.f/LOGTEN ;
         return(val < -999 ? -999 : val);
     }
 }
@@ -89,7 +92,7 @@ static void rms_set(t_sigrms *x, t_floatarg f1, t_floatarg f2){
     for(i = 0; i < x->x_nchs * MAXOVERLAP; i++)
         x->x_sumbuf[i] = 0;
     for(i = 0; i < size; i++)
-        buf[i] = (1. - cos((2 * 3.14159 * i) / size))/size;
+        buf[i] = (1.f - cosf((2 * 3.14159f * i) / size))/size;
     for(; i < size+INITVSTAKEN; i++)
         buf[i] = 0;
 }
@@ -155,7 +158,7 @@ static void rms_tilde_dsp(t_sigrms *x, t_signal **sp){
         x->x_nchs = chs;
         for(int j = 0; j < x->x_nchs; j++){
             x->x_phase[j] = 0;
-            x->x_result[j] = 0.;
+            x->x_result[j] = 0.f;
         }
         for(int i = x->x_nchs * MAXOVERLAP; i < chs * MAXOVERLAP; i++)
             x->x_sumbuf[i] = 0;
@@ -193,7 +196,7 @@ static void *rms_tilde_new(t_symbol *s, int ac, t_atom *av){
     x->x_phase = (int *)getbytes(sizeof(*x->x_phase));
     x->x_phase[0] = 0;
     x->x_result = (t_float *)getbytes(sizeof(*x->x_result));
-    x->x_result[0] = 0.;
+    x->x_result[0] = 0.f;
     x->x_sumbuf = (t_sample *)getbytes(MAXOVERLAP * sizeof(*x->x_sumbuf));
     
 /////////////////////////////////////////////////////////////////////////////////////
@@ -246,7 +249,7 @@ static void *rms_tilde_new(t_symbol *s, int ac, t_atom *av){
     for(i = 0; i < MAXOVERLAP; i++)
         x->x_sumbuf[i] = 0;
     for(i = 0; i < npoints; i++)
-        buf[i] = (1. - cos((2 * 3.14159 * i) / npoints))/npoints; // HANNING / npoints
+        buf[i] = (1.f - cosf((2 * 3.14159f * i) / npoints))/npoints; // HANNING / npoints
     for(; i < npoints+INITVSTAKEN; i++)
         buf[i] = 0;
     x->x_clock = clock_new(x, (t_method)rms_tilde_tick);

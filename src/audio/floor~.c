@@ -1,5 +1,8 @@
 // Porres 2017-2023
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <math.h>
 
@@ -14,7 +17,7 @@ static t_int * floor_perform(t_int *w){
     t_float *in = (t_float *)(w[2]);
     t_float *out = (t_float *)(w[3]);
     while(n--)
-        *out++ = floor(*in++);
+        *out++ = floorf(*in++);
     return(w+4);
 }
 

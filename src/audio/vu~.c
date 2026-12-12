@@ -1,12 +1,15 @@
 /* ---------------- vu~ - envelope follower. ----------------- */
 /* based on msp's env~ object: outputs both linear and dBFS vu */
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include "math.h"
 
 #define MAXOVERLAP 32
 #define INITVSTAKEN 64
-#define LOGTEN 2.302585092994
+#define LOGTEN 2.302585092994f
 
 typedef struct sigvu{
     t_object    x_obj;
@@ -56,7 +59,7 @@ static void vu_set(t_sigvu *x, t_floatarg f1, t_floatarg f2){
     for(i = 0; i < MAXOVERLAP; i++)
         x->x_sumbuf[i] = 0;
     for(i = 0; i < size; i++)
-        buf[i] = (1. - cos((2 * 3.14159 * i) / size))/size;
+        buf[i] = (1.f - cosf((2 * 3.14159f * i) / size))/size;
     for(;i < size+INITVSTAKEN; i++)
         buf[i] = 0;
 }
@@ -86,14 +89,14 @@ static void *vu_tilde_new(t_floatarg fnpoints, t_floatarg fperiod){
     for(i = 0; i < MAXOVERLAP; i++)
         x->x_sumbuf[i] = 0;
     for(i = 0; i < npoints; i++)
-        buf[i] = (1. - cos((2 * 3.14159 * i) / npoints))/npoints; // HANNING / npoints
+        buf[i] = (1.f - cosf((2 * 3.14159f * i) / npoints))/npoints; // HANNING / npoints
     for(; i < npoints+INITVSTAKEN; i++)
         buf[i] = 0;
     x->x_clock = clock_new(x, (t_method)vu_tilde_tick);
     x->x_out_rms = outlet_new(&x->x_obj, gensym("float"));
     x->x_out_peak = outlet_new(&x->x_obj, gensym("float"));
     x->x_allocforvs = INITVSTAKEN;
-    x->x_value = 0.;
+    x->x_value = 0.f;
     return(x);
 }
 
@@ -163,7 +166,7 @@ static float amp2db(t_float f){
     else if(f == 1)
         return(0);
     else{
-        float val = log(f) * 20./LOGTEN ;
+        float val = logf(f) * 20.f/LOGTEN ;
         return(val < -999 ? -999 : val);
     }
 }
@@ -174,7 +177,7 @@ static float pow2db(t_float f){
     else if(f == 1)
         return(0);
     else{
-        float val = log(f) * 10./LOGTEN ;
+        float val = logf(f) * 10.f/LOGTEN ;
         return(val < -999 ? -999 : val);
     }
 }

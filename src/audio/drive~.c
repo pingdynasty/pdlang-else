@@ -1,10 +1,13 @@
 // porres 2018
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <math.h>
 #include <m_pd.h>
 #include <stdlib.h>
 
-#define INV_HALF_PI 0.6366197723675814
+#define INV_HALF_PI 0.6366197723675814f
 
 typedef struct _drive{
     t_object  x_obj;
@@ -45,7 +48,7 @@ static t_int *drive_perform(t_int *w){
                         in = 3;
                     else if(in < -3)
                         in = -3;
-                    double insqr = in*in;
+                    PL_REAL insqr = in*in;
                     output = in * (27 + insqr) / (27 + 9*insqr);
                     break;
                 case 2: // Arctangent soft clipper
@@ -54,7 +57,7 @@ static t_int *drive_perform(t_int *w){
                 case 3: // Threshold soft clipper
                     if(f2 > 1)
                         f2 = 1;
-                    t_float abs_in = fabs(in);
+                    t_float abs_in = fabsf(in);
                     output = abs_in > f2 ? copysignf((1-(f2*(f2-2)+1) / (abs_in-2*f2+1)), in) : in;
                     break;
                 case 4: // Cubic soft clipper
@@ -63,10 +66,10 @@ static t_int *drive_perform(t_int *w){
                         in = 1;
                     else if(in < -1)
                         in = -1;
-                    output = (in - powf(in, 3)/3) * 1.5;
+                    output = (in - powf(in, 3)/3) * 1.5f;
                     break;
                 case 5: // Cubic soft clipper with saturation parameter input
-                    f2 *= 1.5;
+                    f2 *= 1.5f;
                     in /= f2;
                     if(in > 1)
                         in = 1;

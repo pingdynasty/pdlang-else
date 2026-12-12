@@ -1,5 +1,8 @@
 // porres
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <math.h>
 
@@ -17,8 +20,8 @@ t_int *car2pol_tilde_perform(t_int *w){
     int n = (int)(w[5]);
     while(n--){
         t_sample f1 = *in1++, f2 = *in2++;
-        *out1++ = sqrt(f1*f1 + f2*f2);
-        *out2++ = atan2(f2, f1);
+        *out1++ = sqrtf(f1*f1 + f2*f2);
+        *out2++ = atan2f(f2, f1);
     }
     return(w+6);
 }

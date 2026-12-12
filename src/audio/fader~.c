@@ -1,5 +1,8 @@
 // porres
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <buffer.h>
 
@@ -45,10 +48,10 @@ static t_int *fader_tilde_perform(t_int *w){
     t_float *out = (t_float *)(w[4]);
     while(n--){
         t_float phase = *in++;
-        if(phase < 0.)
-            phase = 0.;
-        if(phase > 1.)
-            phase = 1.;
+        if(phase < 0.f)
+            phase = 0.f;
+        if(phase > 1.f)
+            phase = 1.f;
         *out++ = read_fadetab(phase, x->x_table);
     }
     return(w+5);

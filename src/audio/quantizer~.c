@@ -1,5 +1,8 @@
 // Porres 2018-2023
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <math.h>
 
@@ -34,21 +37,21 @@ static t_int *quantizer_perform(t_int *w){
             float in = x->x_ch1 == 1 ? in1[i] : in1[j*n + i];
             float step = x->x_ch2 == 1 ? in2[i] : in2[j*n + i];
             float output;
-            if(step > 0.){ // quantize
+            if(step > 0.f){ // quantize
                 float div = in/step; // get division
                 if(x->x_mode == 0) // round
-                    output = step * round(div);
+                    output = step * roundf(div);
                 else if(x->x_mode == 1) // truncate
-                    output = step * trunc(div);
+                    output = step * truncf(div);
                 else if(x->x_mode == 2) // floor
-                    output = step * floor(div);
+                    output = step * floorf(div);
                 else if(x->x_mode == 3) // ceil
-                    output = step * ceil(div);
+                    output = step * ceilf(div);
                 else{ // floor & ceil (mode == 4)
                     if(in > 0)
-                        output = step * ceil(div);
+                        output = step * ceilf(div);
                     else
-                        output = step * floor(div);
+                        output = step * floorf(div);
                 }
             }
             else // step is <= 0, do nothing

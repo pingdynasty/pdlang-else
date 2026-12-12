@@ -1,5 +1,8 @@
 // porres
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 
 typedef struct _sig2float{
@@ -60,19 +63,19 @@ static void sig2float_stop(t_sig2float *x){
 }
 
 static void sig2float_float(t_sig2float *x, t_float f){
-    if(f != 0.)
+    if(f != 0.f)
         sig2float_start(x);
     else
         sig2float_stop(x);
 }
 
 static void sig2float_set(t_sig2float *x, t_floatarg f){
-    x->x_deltime = (f > 0. ? f : 0.);
+    x->x_deltime = (f > 0.f ? f : 0.f);
     sig2float_correct(x);
 }
 
 static void sig2float_ms(t_sig2float *x, t_floatarg f){
-    x->x_deltime = (f > 0. ? f : 0.);
+    x->x_deltime = (f > 0.f ? f : 0.f);
     sig2float_correct(x);
     x->x_nleft = x->x_offset;
 }
@@ -103,7 +106,7 @@ static t_int *sig2float_perform(t_int *w){
 static void sig2float_dsp(t_sig2float *x, t_signal **sp){
     int nchs = sp[0]->s_nchans;
     x->x_nblock = sp[0]->s_n;
-    x->x_ksr = sp[0]->s_sr * 0.001;
+    x->x_ksr = sp[0]->s_sr * 0.001f;
     if(nchs != x->x_nchs){
         x->x_vec = (t_atom *)resizebytes(x->x_vec,
             x->x_nchs * sizeof(t_atom), nchs * sizeof(t_atom));
@@ -132,10 +135,10 @@ static void *sig2float_new(t_symbol *s, int argc, t_atom * argv){
     SETFLOAT(x->x_vec, 0);
     x->x_nchs = 1;
     x->x_nblock = 64;  // ????
-    x->x_ksr = 44.1;  // ????
+    x->x_ksr = 44.1f;  // ????
     t_float interval, offset, active;
-    interval = 0.;
-    offset = 0.;
+    interval = 0.f;
+    offset = 0.f;
     active = 1;
     int argnum = 0;
     while(argc > 0){

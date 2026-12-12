@@ -1,5 +1,8 @@
 // porres 2023, rewrote from scratcg and ditched old version based on cyclone's
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 
 #define mtx_MAX_INOUT  4096
@@ -56,7 +59,7 @@ static void mtx_clear(t_mtx *x){
 
 static void mtx_ramp(t_mtx *x, t_floatarg f){
     x->x_ramp_ms = f < 0 ? 0 : f;
-    x->x_ramp = (int)((x->x_ramp_ms * x->x_ksr) + 0.5);
+    x->x_ramp = (int)((x->x_ramp_ms * x->x_ksr) + 0.5f);
 }
 
 static void mtx_print(t_mtx *x){
@@ -104,7 +107,7 @@ static void mtx_dsp(t_mtx *x, t_signal **sp){
         *(x->x_ins+i) = (*sigp++)->s_vec;
     for(i = 0; i < x->x_n_outs; i++) // 'n' outlets
         *(x->x_outs+i) = (*sigp++)->s_vec;
-    float ksr = sp[0]->s_sr * .001;
+    float ksr = sp[0]->s_sr * .001f;
     if(ksr != x->x_ksr){ // update
         x->x_ksr = ksr;
         mtx_ramp(x, x->x_ramp_ms);
@@ -131,9 +134,9 @@ static void *mtx_free(t_mtx *x){
 static void *mtx_new(t_symbol *s, int ac, t_atom *av){
     s = NULL;
     t_mtx *x = (t_mtx *)pd_new(mtx_class);
-    t_float rampms = 10.;
+    t_float rampms = 10.f;
     x->x_n_ins = x->x_n_outs = 1;
-    x->x_ksr = sys_getsr() * .001;
+    x->x_ksr = sys_getsr() * .001f;
     x->x_n = sys_getblksize();
     int i;
     if(ac){
@@ -157,7 +160,7 @@ static void *mtx_new(t_symbol *s, int ac, t_atom *av){
     x->x_nleft = getbytes(x->x_n_cells * sizeof(*x->x_nleft));
     x->x_inc = getbytes(x->x_n_cells * sizeof(*x->x_inc));
     for(i = 0; i < x->x_n_cells; i++)
-        x->x_tgain[i] = x->x_g[i] = x->x_nleft[i] = x->x_inc[i] = 0.;
+        x->x_tgain[i] = x->x_g[i] = x->x_nleft[i] = x->x_inc[i] = 0.f;
     mtx_ramp(x, rampms);
     for(i = 1; i < x->x_n_ins; i++)
         inlet_new(&x->x_obj, &x->x_obj.ob_pd, &s_signal, &s_signal);

@@ -1,5 +1,8 @@
 // Porres 2017
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <math.h>
 
@@ -47,7 +50,7 @@ static t_int *pulsediv_perform(t_int *w){
             t_float pulse = (in > 0 && lastin[j] <= 0);
             count[j] += pulse;
             if(count[j] >= 0)
-                count[j] = fmod(count[j], div);
+                count[j] = fmodf(count[j], div);
             out1[j*n + i] = pulse && count[j] == 0;
             out2[j*n + i] = pulse && count[j] != 0;
             lastin[j] = in;

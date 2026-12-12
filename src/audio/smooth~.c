@@ -1,5 +1,8 @@
 // porres 2017
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include "math.h"
 
@@ -60,7 +63,7 @@ static t_int *smooth_perform(t_int *w){
                 else if(in != last_in[j]){ // input change, update
                     x->x_delta[j] = (in - last_out[j]);
                     x->x_nleft[j] = x->x_n[j] - 1;
-                    x->x_b[j] = x->x_delta[j] / (1 - exp(x->x_curve));
+                    x->x_b[j] = x->x_delta[j] / (1 - expf(x->x_curve));
                     x->x_a[j] = last_out[j] + x->x_b[j];
                     output = last_out[j];
                     last_in[j] = in;
@@ -69,8 +72,8 @@ static t_int *smooth_perform(t_int *w){
                 else{
                     if(x->x_nleft[j] > 0){
                         x->x_nleft[j]--;
-                        if(fabs(x->x_curve) > 0.001){
-                            x->x_b[j] *= exp(x->x_curve / x->x_n[j]); // inc
+                        if(fabsf(x->x_curve) > 0.001f){
+                            x->x_b[j] *= expf(x->x_curve / x->x_n[j]); // inc
                             output = last_out[j]  = x->x_a[j] - x->x_b[j];
                         }
                         else
@@ -89,7 +92,7 @@ static t_int *smooth_perform(t_int *w){
 }
 
 static void smooth_dsp(t_smooth *x, t_signal **sp){
-    x->x_sr_khz = sp[0]->s_sr * 0.001;
+    x->x_sr_khz = sp[0]->s_sr * 0.001f;
     int chs = sp[0]->s_nchans, ch2 = sp[1]->s_nchans, n = sp[0]->s_n;
     signal_setmultiout(&sp[2], chs);
     if(x->x_nchans != chs){
@@ -140,8 +143,8 @@ static void *smooth_new(t_symbol *s, int ac, t_atom *av){
     x->x_a = (t_float *)getbytes(sizeof(*x->x_a));
     x->x_b = (t_float *)getbytes(sizeof(*x->x_b));
     float ms = 0;
-    x->x_sr_khz = sys_getsr() * 0.001;
-    x->x_last_in[0] = x->x_last_out[0] = x->x_delta[0] = 0.;
+    x->x_sr_khz = sys_getsr() * 0.001f;
+    x->x_last_in[0] = x->x_last_out[0] = x->x_delta[0] = 0.f;
     x->x_n[0] = x->x_nleft[0] = 0;
     x->x_reset = 0;
     x->x_curve = 0;

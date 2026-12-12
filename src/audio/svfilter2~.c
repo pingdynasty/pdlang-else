@@ -1,14 +1,17 @@
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 // based on plaits' ZDF SVF filter
 
 #include <math.h>
 #include <m_pd.h>
 
 #ifndef M_PI
-    #define M_PI 3.14159265358979323846
+    #define M_PI 3.14159265358979323846f
 #endif
 
-#define TWO_PI             (M_PI * 2.)
-#define svfilter2_MAXOMEGA  (M_PI * .5)
+#define TWO_PI             (M_PI * 2.f)
+#define svfilter2_MAXOMEGA  (M_PI * .5f)
 
 typedef struct _svfilter2{
     t_object    x_obj;
@@ -32,7 +35,7 @@ static t_class *svfilter2_class;
 
 static void svfilter2_clear(t_svfilter2 *x){
     for(int j = 0; j < x->x_nchans; j++){
-        x->x_state1[j] = x->x_state2[j] = 0.;
+        x->x_state1[j] = x->x_state2[j] = 0.f;
         x->x_lastf[j] = x->x_lastq[j] = -1;
     }
 }
@@ -59,10 +62,10 @@ static t_int *svfilter2_perform(t_int *w){
                 float omega = hz * x->x_srcoef;
                 if(omega > svfilter2_MAXOMEGA)
                     omega = svfilter2_MAXOMEGA;
-                x->x_g[j] = tanf(omega * 0.5);
+                x->x_g[j] = tanf(omega * 0.5f);
             }
             if(q < 0)
-                q = 0.01;
+                q = 0.01f;
             if(q != x->x_lastq[j] || hz != x->x_lastf[j]){
                 x->x_r[j] = 1.0f / q;
                 x->x_h[j] = 1.0f /
@@ -87,8 +90,8 @@ static t_int *svfilter2_perform(t_int *w){
             hout[j*x->x_n+i] = hp;
             nout[j*x->x_n+i] = lp + hp;
         }
-        x->x_state1[j] = PD_BIGORSMALL(state1) ? 0. : state1;
-        x->x_state2[j] = PD_BIGORSMALL(state2) ? 0. : state2;
+        x->x_state1[j] = PD_BIGORSMALL(state1) ? 0.f : state1;
+        x->x_state2[j] = PD_BIGORSMALL(state2) ? 0.f : state2;
     }
     return(w+9);
 }
@@ -119,7 +122,7 @@ static void svfilter2_dsp(t_svfilter2 *x, t_signal **sp){
         x->x_h = (float *)resizebytes(x->x_h,
             x->x_nchans * sizeof(float), chs * sizeof(float));
         for(int j = x->x_nchans; j < chs; j++){
-            x->x_state1[j] = x->x_state2[j] = 0.;
+            x->x_state1[j] = x->x_state2[j] = 0.f;
             x->x_g[j] = x->x_r[j] = 0;
             x->x_lastf[j] = x->x_lastq[j] = -1;
         }
@@ -156,7 +159,7 @@ static void *svfilter2_free(t_svfilter2 *x){
 static void *svfilter2_new(t_symbol *s, int ac, t_atom *av){
     (void)s;
     t_svfilter2 *x = (t_svfilter2 *)pd_new(svfilter2_class);
-    float freq = 0, qcoef = 0.01;
+    float freq = 0, qcoef = 0.01f;
     if(ac && av->a_type == A_FLOAT){
         freq = av->a_w.w_float;
         ac--; av++;

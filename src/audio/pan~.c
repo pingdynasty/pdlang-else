@@ -1,5 +1,8 @@
 // porres 2023-2025
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include "buffer.h"
 #include "magic.h"
@@ -74,8 +77,8 @@ static t_int *pan_perform(t_int *w){
             t_float pos = x->x_sig3 ? x->x_ins[2][i+ch*(x->x_ch3>1)] : x->x_pan_list[n];
             t_float spread = x->x_sig4 ? x->x_ins[3][i + ch * (x->x_ch4 > 1)] : x->x_spread_list[n];
             if(x->x_cartesian){
-                float amp = sqrt(g*g + pos*pos);
-                float angle = atan2(pos, g);
+                float amp = sqrtf(g*g + pos*pos);
+                float angle = atan2f(pos, g);
                 pos = angle/TWO_PI;
                 g = amp;
             }
@@ -84,15 +87,15 @@ static t_int *pan_perform(t_int *w){
             while(pos > 1)
                 pos -= 1;
             pos -= x->x_offset;
-            if(spread < 0.1)
-                spread = 0.1;
+            if(spread < 0.1f)
+                spread = 0.1f;
             pos = pos * (x->x_n_outlets-x->x_open) + spread;
             spread *= 2;
             float range = x->x_n_outlets / spread;
             for(int j = 0; j < x->x_n_outlets; j++){
                 float chanpos = (pos - j) / spread;
-                chanpos = chanpos - range * floor(chanpos/range);
-                float chanamp = chanpos > 1 ? 0 : read_sintab(chanpos*0.5);
+                chanpos = chanpos - range * floorf(chanpos/range);
+                float chanamp = chanpos > 1 ? 0 : read_sintab(chanpos*0.5f);
                 x->x_outs[j][i+ch] = (in * chanamp) * g;
             }
         }

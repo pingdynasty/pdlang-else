@@ -1,3 +1,6 @@
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 /*
 // Created by Timothy Schoen and Porres
 // Based on Elliptic BLEP by signalsmith-audio: https://github.com/Signalsmith-Audio/elliptic-blep
@@ -48,10 +51,10 @@ static t_int* blsquare_perform(t_int *w) {
         if(x->x_midi){
             if(freq > 127)
                 freq = 127;
-            freq = freq <= 0 ? 0 : pow(2, (freq - 69)/12) * 440;
+            freq = freq <= 0 ? 0 : powf(2, (freq - 69)/12) * 440;
         }
         // Update pulse width, limit between 0 and 1
-        pulse_width = fmax(fmin(0.99, pulse_width), 0.01);
+        pulse_width = fmax(fmin(0.99f, pulse_width), 0.01f);
         x->x_pulse_width = pulse_width;
 
         if(sync > 0 && sync <= 1){ // Phase sync
@@ -63,9 +66,9 @@ static t_int* blsquare_perform(t_int *w) {
             }
         }
         else { // Phase modulation
-            double phase_dev = phase_offset - x->x_last_phase_offset;
+            PL_REAL phase_dev = phase_offset - x->x_last_phase_offset;
             if(phase_dev >= 1 || phase_dev <= -1)
-                phase_dev = fmod(phase_dev, 1);
+                phase_dev = fmodf(phase_dev, 1);
             x->x_phase = phasewrap(x->x_phase + phase_dev);
         }
 
@@ -110,7 +113,7 @@ static void blsquare_free(t_blsquare *x){
 static void* blsquare_new(t_symbol *s, int ac, t_atom *av){
     s = NULL;
     t_blsquare* x = (t_blsquare *)pd_new(blsquare_class);
-    x->x_phase = 0.0;
+    x->x_phase = 0.0f;
     x->x_soft = 0;
     x->x_midi = 0;
     x->x_last_phase_offset = 0;
@@ -190,18 +193,18 @@ typedef struct _blsquare{
     t_inlet    *x_inlet_sync;
     t_inlet*    x_inlet_width;
     t_outlet   *x_outlet;
-    double      x_sr_rec;
+    PL_REAL      x_sr_rec;
 // MAGIC:
     t_glist    *x_glist; // object list
 }t_blsquare;
 
 static t_class *blsquare_class;
 
-double blsquare_wrap_phase(double phase){
+PL_REAL blsquare_wrap_phase(PL_REAL phase){
     while(phase >= 1)
-        phase -= 1.;
+        phase -= 1.f;
     while(phase < 0)
-        phase += 1.;
+        phase += 1.f;
     return(phase);
 }
 
@@ -217,25 +220,25 @@ static t_int *blsquare_perform(t_int *w){
     t_float *phase = x->x_phase;
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0, n = x->x_n; i < n; i++){
-            double hz = x->x_sig1 ? in1[j*n + i] : x->x_freq_list[j];
+            PL_REAL hz = x->x_sig1 ? in1[j*n + i] : x->x_freq_list[j];
 
             if(x->x_midi){
                 if(hz <= 0 || hz >= 127)
                     hz = 0;
                 else
-                    hz = pow(2, (hz - 69)/12) * 440;
+                    hz = powf(2, (hz - 69)/12) * 440;
             }
             if(x->x_midi && hz == 0)
-               out[j*n + i] = 0.;
+               out[j*n + i] = 0.f;
             else{
                 t_float pulse_width = x->x_ch2 == 1 ? in2[i] : in2[j*n + i];
                 t_float trig = x->x_ch3 == 1 ? in3[i] : in3[j*n + i];
-                double phase_offset = x->x_ch4 == 1 ? in4[i] : in4[j*n + i];
-                double phase_dev = phase_offset - x->x_last_phase_offset[j];
+                PL_REAL phase_offset = x->x_ch4 == 1 ? in4[i] : in4[j*n + i];
+                PL_REAL phase_dev = phase_offset - x->x_last_phase_offset[j];
                 x->x_last_phase_offset[j] = phase_offset;
-                double last_phase = phase[j];
-                double step = hz * x->x_sr_rec;
-                step = step > 0.5 ? 0.5 : step < -0.5 ? -0.5 : step;
+                PL_REAL last_phase = phase[j];
+                PL_REAL step = hz * x->x_sr_rec;
+                step = step > 0.5f ? 0.5f : step < -0.5f ? -0.5f : step;
 
                 if(dir[j] == 0) // initialize this just once
                     dir[j] = 1;
@@ -244,12 +247,12 @@ static t_int *blsquare_perform(t_int *w){
                 }
                 step *= dir[j];
 
-                double abs_step = fabs(step);
+                PL_REAL abs_step = fabsf(step);
                 if(abs_step > 0){
                     if(pulse_width < abs_step)
                         pulse_width = abs_step;
-                    else if(pulse_width > 1.0 - abs_step)
-                        pulse_width = 1.0 - abs_step;
+                    else if(pulse_width > 1.0f - abs_step)
+                        pulse_width = 1.0f - abs_step;
                 }
 
                 out[j*n + i] = (phase[j] <= pulse_width ? 1.0f : -1.0f) + elliptic_blep_get(&blep[j]);
@@ -281,7 +284,7 @@ static t_int *blsquare_perform(t_int *w){
 }
 
 static void blsquare_dsp(t_blsquare *x, t_signal **sp){
-    x->x_n = sp[0]->s_n, x->x_sr_rec = 1.0 / (double)sp[0]->s_sr;
+    x->x_n = sp[0]->s_n, x->x_sr_rec = 1.0f / (PL_REAL)sp[0]->s_sr;
     x->x_ch2 = sp[1]->s_nchans, x->x_ch3 = sp[2]->s_nchans, x->x_ch4 = sp[3]->s_nchans;
     x->x_sig1 = else_magic_inlet_connection((t_object *)x, x->x_glist, 0, &s_signal);
     int chs = x->x_sig1 ? sp[0]->s_nchans : x->x_list_size;

@@ -1,5 +1,8 @@
 // porres 2017-2020
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <stdlib.h>
 #include <buffer.h>
@@ -13,7 +16,7 @@ typedef struct _xgatemc{
     int       x_lastout;
     t_float  *x_input;
     int       x_ch_outs;
-    double    x_n_fade; // fade length in samples
+    PL_REAL    x_n_fade; // fade length in samples
     float     x_sr_khz;
     int       x_active_out[MAXOUTS];
     int       x_count[MAXOUTS];
@@ -38,7 +41,7 @@ void xgatemc_n(t_xgatemc *x, t_floatarg f){
 }
 
 static void xgatemc_time(t_xgatemc *x, t_floatarg f){
-    double last_fade_n = x->x_n_fade;
+    PL_REAL last_fade_n = x->x_n_fade;
     x->x_n_fade = (x->x_sr_khz * (f < 0 ? 0 : f)) + 1;
     for(int n = 0; n < x->x_ch_outs; n++)
         if(x->x_count[n]) // adjust counters
@@ -61,7 +64,7 @@ static t_int *xgatemc_perform(t_int *w){
                     x->x_count[j]++;
                 else if(!x->x_active_out[j] && x->x_count[j] > 0)
                     x->x_count[j]--;
-                float fade = read_sintab((x->x_count[j] / x->x_n_fade) * 0.25);
+                float fade = read_sintab((x->x_count[j] / x->x_n_fade) * 0.25f);
                 out[j*x->x_ch*n + ch*n + i] = in[ch*n + i] * fade;
             }
         }
@@ -96,7 +99,7 @@ static void *xgatemc_new(t_floatarg f1, t_floatarg f2, t_floatarg f3){
     x->x_input = (t_float *)getbytes(x->x_block*sizeof(*x->x_input));
     t_float out = f1, ms = f2, init_out = f3;
     x->x_ch_outs = out < 1 ? 1 : out > MAXOUTS ? MAXOUTS : (int)out;
-    x->x_sr_khz = sys_getsr() * 0.001;
+    x->x_sr_khz = sys_getsr() * 0.001f;
     x->x_n_fade = x->x_sr_khz * (ms > 0 ? ms : 0) + 1;
     x->x_lastout = 0;
     outlet_new(&x->x_obj, gensym("signal"));

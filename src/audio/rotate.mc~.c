@@ -1,5 +1,8 @@
 // porres 2023
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <buffer.h>
 
@@ -24,14 +27,14 @@ static t_int *rotatemc_perform(t_int *w){
 	for(int i = 0; i < n; i++){
         for(int j = 0; j < chs; j++)
             out[j*n + i] = 0;
-        double idx = position[i] * (double)chs; // pos inlet
+        PL_REAL idx = position[i] * (PL_REAL)chs; // pos inlet
         if(idx <= -chs || idx >= chs)
             idx = 0;
         while(idx < 0)
             idx += chs;
-        int offset = (int)floor(idx) % chs;
-        double pos = (idx - offset) * 0.25;
-        double amp1 = read_sintab(pos + 0.25), amp2 = read_sintab(pos);
+        int offset = (int)floorf(idx) % chs;
+        PL_REAL pos = (idx - offset) * 0.25f;
+        PL_REAL amp1 = read_sintab(pos + 0.25f), amp2 = read_sintab(pos);
         for(int j = 0; j < chs; j++){
             int ch1 = ((j+offset) % chs) * n, ch2 = ((j+offset+1) % chs) * n;
             out[ch1+i] += (amp1 * in[j*n + i]);

@@ -1,18 +1,21 @@
 // Porres
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <math.h>
 
-#define PI 3.14159265358979323846
-#define DC_BLOCK_FREQ 5.0
+#define PI 3.14159265358979323846f
+#define DC_BLOCK_FREQ 5.0f
 
 typedef struct _dcblock{
     t_object    x_obj;
     t_int       x_n;
     int         x_nchans;
-    double      x_R;
-    double     *x_xnm1;
-    double     *x_ynm1;
+    PL_REAL      x_R;
+    PL_REAL     *x_xnm1;
+    PL_REAL     *x_ynm1;
 }t_dcblock;
 
 static t_class *dcblock_class;
@@ -22,11 +25,11 @@ static t_int *dcblock_perform(t_int *w){
     t_sample *in = (t_sample *)(w[2]);
     t_sample *out = (t_sample *)(w[3]);
     for(int j = 0, n = x->x_n; j < x->x_nchans; j++){
-        double xnm1 = x->x_xnm1[j];
-        double ynm1 = x->x_ynm1[j];
+        PL_REAL xnm1 = x->x_xnm1[j];
+        PL_REAL ynm1 = x->x_ynm1[j];
         for(int i = 0; i < n; i++){
-            double xn = in[j*n+i];
-            double yn = xn - xnm1 + x->x_R * ynm1;
+            PL_REAL xn = in[j*n+i];
+            PL_REAL yn = xn - xnm1 + x->x_R * ynm1;
             out[j*n+i] = yn;
             xnm1 = xn;
             ynm1 = yn;
@@ -39,14 +42,14 @@ static t_int *dcblock_perform(t_int *w){
 
 static void dcblock_dsp(t_dcblock *x, t_signal **sp){
     x->x_n = sp[0]->s_n;
-    double sr = sp[0]->s_sr;
-    x->x_R = sr > 0 ? exp(-2.0 * PI * DC_BLOCK_FREQ / sr) : 0;
+    PL_REAL sr = sp[0]->s_sr;
+    x->x_R = sr > 0 ? expf(-2.0f * PI * DC_BLOCK_FREQ / sr) : 0;
     int chs = sp[0]->s_nchans;
     if(x->x_nchans != chs){
-        x->x_xnm1 = (double *)resizebytes(x->x_xnm1,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_ynm1 = (double *)resizebytes(x->x_ynm1,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
+        x->x_xnm1 = (PL_REAL *)resizebytes(x->x_xnm1,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_ynm1 = (PL_REAL *)resizebytes(x->x_ynm1,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
         for(int j = x->x_nchans; j < chs; j++){
             x->x_xnm1[j] = 0;
             x->x_ynm1[j] = 0;
@@ -71,8 +74,8 @@ static void *dcblock_free(t_dcblock *x){
 static void *dcblock_new(void){
     t_dcblock *x = (t_dcblock *)pd_new(dcblock_class);
     x->x_nchans = 1;
-    x->x_xnm1 = (double *)getbytes(sizeof(*x->x_xnm1));
-    x->x_ynm1 = (double *)getbytes(sizeof(*x->x_ynm1));
+    x->x_xnm1 = (PL_REAL *)getbytes(sizeof(*x->x_xnm1));
+    x->x_ynm1 = (PL_REAL *)getbytes(sizeof(*x->x_ynm1));
     x->x_xnm1[0] = 0;
     x->x_ynm1[0] = 0;
     x->x_R = 0;

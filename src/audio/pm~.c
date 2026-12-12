@@ -1,12 +1,15 @@
 // Porres 2017-2023
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <buffer.h>
 
 typedef struct _pm{
     t_object    x_obj;
-    double     *x_phase1;
-    double     *x_phase2;
+    PL_REAL     *x_phase1;
+    PL_REAL     *x_phase2;
     int         x_nchans;
     t_float     x_freq;
     t_inlet    *x_inlet_ratio;
@@ -17,16 +20,16 @@ typedef struct _pm{
     int         x_ch2;
     int         x_ch3;
     int         x_ch4;
-    double      x_sr_rec;
+    PL_REAL      x_sr_rec;
 }t_pm;
 
 static t_class *pm_class;
 
-double pm_wrap_phase(double phase){
+PL_REAL pm_wrap_phase(PL_REAL phase){
     while(phase >= 1)
-        phase -= 1.;
+        phase -= 1.f;
     while(phase < 0)
-        phase += 1.;
+        phase += 1.f;
     return(phase);
 }
 
@@ -38,17 +41,17 @@ static t_int *pm_perform(t_int *w){
     t_float *in4 = (t_float *)(w[5]);
     t_float *out = (t_float *)(w[6]);
     int n = x->x_n, ch2 = x->x_ch2, ch3 = x->x_ch3, ch4 = x->x_ch4;
-    double *phase1 = x->x_phase1;
-    double *phase2 = x->x_phase2;
+    PL_REAL *phase1 = x->x_phase1;
+    PL_REAL *phase2 = x->x_phase2;
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0; i < n; i++){
-            double carrier = in1[j*n + i];
-            double mod = ch2 == 1 ? in2[i] : in2[j*n + i];
+            PL_REAL carrier = in1[j*n + i];
+            PL_REAL mod = ch2 == 1 ? in2[i] : in2[j*n + i];
             mod *= carrier;
-            double index = ch3 == 1 ? in3[i] : in3[j*n + i];
-            double phase_offset = ch4 == 1 ? in4[i] : in4[j*n + i];
+            PL_REAL index = ch3 == 1 ? in3[i] : in3[j*n + i];
+            PL_REAL phase_offset = ch4 == 1 ? in4[i] : in4[j*n + i];
             
-            double modulator = read_sintab(pm_wrap_phase(phase2[j] + phase_offset)) * index;
+            PL_REAL modulator = read_sintab(pm_wrap_phase(phase2[j] + phase_offset)) * index;
             out[j*n + i] = read_sintab(pm_wrap_phase(phase1[j] + modulator));
             
             phase1[j] = pm_wrap_phase(phase1[j] + carrier * x->x_sr_rec);
@@ -61,16 +64,16 @@ static t_int *pm_perform(t_int *w){
 }
 
 static void pm_dsp(t_pm *x, t_signal **sp){
-    x->x_sr_rec = 1.0 / (double)sp[0]->s_sr;
+    x->x_sr_rec = 1.0f / (PL_REAL)sp[0]->s_sr;
     int chs = sp[0]->s_nchans;
     int ch2 = sp[1]->s_nchans, ch3 = sp[2]->s_nchans, ch4 = sp[3]->s_nchans;
     x->x_n = sp[0]->s_n;
     signal_setmultiout(&sp[4], chs);
     if(x->x_nchans != chs){
-        x->x_phase1 = (double *)resizebytes(x->x_phase1,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_phase2 = (double *)resizebytes(x->x_phase2,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
+        x->x_phase1 = (PL_REAL *)resizebytes(x->x_phase1,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_phase2 = (PL_REAL *)resizebytes(x->x_phase2,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
         x->x_nchans = chs;
     }
     if((ch2 > 1 && ch2 != x->x_nchans) || (ch3 > 1 && ch3 != x->x_nchans)
@@ -100,8 +103,8 @@ static void *pm_new(t_symbol *s, int ac, t_atom *av){
     s = NULL;
     t_pm *x = (t_pm *)pd_new(pm_class);
     t_float f1 = 0, f2 = 1, f3 = 0, f4 = 0;
-    x->x_phase1 = (double *)getbytes(sizeof(*x->x_phase1));
-    x->x_phase2 = (double *)getbytes(sizeof(*x->x_phase2));
+    x->x_phase1 = (PL_REAL *)getbytes(sizeof(*x->x_phase1));
+    x->x_phase2 = (PL_REAL *)getbytes(sizeof(*x->x_phase2));
     if(ac && av->a_type == A_FLOAT){
         f1 = av->a_w.w_float;
         ac--, av++;
@@ -124,7 +127,7 @@ static void *pm_new(t_symbol *s, int ac, t_atom *av){
     t_float init_phase = f4;
     init_phase = init_phase  < 0 ? 0 : init_phase >= 1 ? 0 : init_phase; // clipping phase input
     if(init_phase == 0 && init_freq > 0)
-        x->x_phase1[0] = 1.;
+        x->x_phase1[0] = 1.f;
     else
         x->x_phase1[0] = init_phase;
     x->x_freq = init_freq;

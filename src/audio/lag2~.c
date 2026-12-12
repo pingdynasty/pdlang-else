@@ -1,9 +1,12 @@
 // Porres 2017
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <math.h>
 
-#define LOG001 log(0.001)
+#define LOG001 logf(0.001f)
 
 typedef struct _lag2{
     t_object    x_obj;
@@ -12,7 +15,7 @@ typedef struct _lag2{
     t_inlet    *x_inlet_ms_down;
     t_outlet   *x_out;
     t_float     x_sr_khz;
-    double     *x_last_out;
+    PL_REAL     *x_last_out;
     int         x_reset;
     int         x_nchans;
     t_float    x_f;
@@ -29,14 +32,14 @@ static t_int *lag2_perform(t_int *w){
     t_float *in2 = (t_float *)(w[6]);
     t_float *in3 = (t_float *)(w[7]);
     t_float *out = (t_float *)(w[8]);
-    double *last_out = x->x_last_out;
+    PL_REAL *last_out = x->x_last_out;
     t_float sr_khz = x->x_sr_khz;
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0; i < n; i++){
-            double xn = in1[j*n + i];
-            double ms_up = ch2 == 1 ? in2[i] : in2[j*n + i];
-            double ms_down = ch3 == 1 ? in3[i] : in3[j*n + i];
-            double a, yn;
+            PL_REAL xn = in1[j*n + i];
+            PL_REAL ms_up = ch2 == 1 ? in2[i] : in2[j*n + i];
+            PL_REAL ms_down = ch3 == 1 ? in3[i] : in3[j*n + i];
+            PL_REAL a, yn;
             if(x->x_reset){ // reset
                 out[j*n + i] = last_out[j] = xn;
                 if(j == (x->x_nchans - 1))
@@ -44,9 +47,9 @@ static t_int *lag2_perform(t_int *w){
             }
             else{
                 if(xn >= last_out[j])
-                    a = ms_up > 0 ? exp(LOG001 / (ms_up * sr_khz)) : 0;
+                    a = ms_up > 0 ? expf(LOG001 / (ms_up * sr_khz)) : 0;
                 else
-                    a = ms_down > 0 ? exp(LOG001 / (ms_down * sr_khz)) : 0;
+                    a = ms_down > 0 ? expf(LOG001 / (ms_down * sr_khz)) : 0;
                 if(a == 0)
                     out[j*n + i] = yn = xn;
                 else
@@ -60,12 +63,12 @@ static t_int *lag2_perform(t_int *w){
 }
 
 static void lag2_dsp(t_lag2 *x, t_signal **sp){
-    x->x_sr_khz = sp[0]->s_sr * 0.001;
+    x->x_sr_khz = sp[0]->s_sr * 0.001f;
     int chs = sp[0]->s_nchans, ch2 = sp[1]->s_nchans, ch3 = sp[2]->s_nchans, n = sp[0]->s_n;
     signal_setmultiout(&sp[3], chs);
     if(x->x_nchans != chs){
-        x->x_last_out = (double *)resizebytes(x->x_last_out,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
+        x->x_last_out = (PL_REAL *)resizebytes(x->x_last_out,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
         x->x_nchans = chs;
     }
     if((ch2 > 1 && ch2 != x->x_nchans) || (ch3 > 1 && ch3 != x->x_nchans)){
@@ -90,7 +93,7 @@ static void *lag2_free(t_lag2 *x){
 
 static void *lag2_new(t_floatarg f1, t_floatarg f2){
     t_lag2 *x = (t_lag2 *)pd_new(lag2_class);
-    x->x_last_out = (double *)getbytes(sizeof(*x->x_last_out));
+    x->x_last_out = (PL_REAL *)getbytes(sizeof(*x->x_last_out));
     x->x_reset = 0;
     x->x_inlet_ms_up = inlet_new((t_object *)x, (t_pd *)x, &s_signal, &s_signal);
     pd_float((t_pd *)x->x_inlet_ms_up, f1);

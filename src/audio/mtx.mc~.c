@@ -1,5 +1,8 @@
 // porres 2023
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 
 #define MTXMC_MAX_INOUT  4096
@@ -72,7 +75,7 @@ static void mtxmc_outs(t_mtxmc *x, t_floatarg f){
 
 static void mtxmc_ramp(t_mtxmc *x, t_floatarg f){
     x->x_ramp_ms = f < 0 ? 0 : f;
-    x->x_ramp = (int)((x->x_ramp_ms * x->x_ksr) + 0.5);
+    x->x_ramp = (int)((x->x_ramp_ms * x->x_ksr) + 0.5f);
 }
 
 static void mtxmc_print(t_mtxmc *x){
@@ -131,7 +134,7 @@ static void mtxmc_dsp(t_mtxmc *x, t_signal **sp){
             x->x_n_cells*sizeof(t_float), n_cells * sizeof(int));
         x->x_n = n, x->x_n_ins = n_ins, x->x_n_cells = n_cells;
     }
-    float ksr = sp[0]->s_sr * .001;
+    float ksr = sp[0]->s_sr * .001f;
     if(ksr != x->x_ksr){ // update
         x->x_ksr = ksr;
         mtxmc_ramp(x, x->x_ramp_ms);
@@ -152,9 +155,9 @@ static void *mtxmc_free(t_mtxmc *x){
 static void *mtxmc_new(t_symbol *s, int ac, t_atom *av){
     s = NULL;
     t_mtxmc *x = (t_mtxmc *)pd_new(mtxmc_class);
-    t_float rampms = 10.;
+    t_float rampms = 10.f;
     x->x_n_ins = x->x_n_outs = 1;
-    x->x_ksr = sys_getsr() * .001;
+    x->x_ksr = sys_getsr() * .001f;
     x->x_n = sys_getblksize();
     int i;
     if(ac){
@@ -176,7 +179,7 @@ static void *mtxmc_new(t_symbol *s, int ac, t_atom *av){
     x->x_nleft = getbytes(x->x_n_cells * sizeof(*x->x_nleft));
     x->x_inc = getbytes(x->x_n_cells * sizeof(*x->x_inc));
     for(i = 0; i < x->x_n_cells; i++)
-        x->x_tgain[i] = x->x_g[i] = x->x_nleft[i] = x->x_inc[i] = 0.;
+        x->x_tgain[i] = x->x_g[i] = x->x_nleft[i] = x->x_inc[i] = 0.f;
     mtxmc_ramp(x, rampms);
     outlet_new(&x->x_obj, gensym("signal"));
     return(x);

@@ -1,9 +1,12 @@
 // Porres 2017-2026
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <math.h>
 
-#define LOG001 log(0.001)
+#define LOG001 logf(0.001f)
 
 typedef struct _decay{
     t_object    x_obj;
@@ -14,9 +17,9 @@ typedef struct _decay{
     int         x_nchans;
     int         x_nblock;
     int         x_norm;
-    double     *x_xnm1;
-    double     *x_ynm1;
-    double      x_f;
+    PL_REAL     *x_xnm1;
+    PL_REAL     *x_ynm1;
+    PL_REAL      x_f;
     t_symbol   *x_ignore;
 }t_decay;
 
@@ -27,7 +30,7 @@ static void decay_bang(t_decay *x){
 }
 
 static void decay_float(t_decay *x, t_float f){
-    x->x_f = x->x_norm ? (double)f : copysign(1, f);
+    x->x_f = x->x_norm ? (PL_REAL)f : copysignf(1, f);
     x->x_flag = 1;
 }
 
@@ -41,30 +44,30 @@ static t_int *decay_perform(t_int *w){
     t_float *in1 = (t_float *)(w[3]);
     t_float *in2 = (t_float *)(w[4]);
     t_float *out = (t_float *)(w[5]);
-    double *xnm1 = x->x_xnm1;
-    double *ynm1 = x->x_ynm1;
+    PL_REAL *xnm1 = x->x_xnm1;
+    PL_REAL *ynm1 = x->x_ynm1;
     t_float sr_khz = x->x_sr_khz;
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0; i < x->x_nblock; i++){
-            double in = in1[j*x->x_nblock + i];
-            double xn;
+            PL_REAL in = in1[j*x->x_nblock + i];
+            PL_REAL xn;
             if((in != 0 && xnm1[j] == 0)){
-                x->x_ynm1[j] = 0.;
-                xn = x->x_norm ? copysign(1, in) : in;
+                x->x_ynm1[j] = 0.f;
+                xn = x->x_norm ? copysignf(1, in) : in;
             }
             else
                 xn = 0;
-            double ms = ch2 == 1 ? in2[i] : in2[j*x->x_nblock + i];
+            PL_REAL ms = ch2 == 1 ? in2[i] : in2[j*x->x_nblock + i];
             if(x->x_flag){
                 xn = x->x_f;
-                x->x_ynm1[j] = 0.;
+                x->x_ynm1[j] = 0.f;
                 x->x_flag = 0;
             }
             if(ms <= 0)
                 out[j*x->x_nblock + i] = xn;
             else{
-                double a = exp(LOG001 / (ms * sr_khz));
-                double yn = xn + a * ynm1[j];
+                PL_REAL a = expf(LOG001 / (ms * sr_khz));
+                PL_REAL yn = xn + a * ynm1[j];
                 out[j*x->x_nblock + i] = yn;
                 ynm1[j] = yn;
             }
@@ -77,14 +80,14 @@ static t_int *decay_perform(t_int *w){
 }
 
 static void decay_dsp(t_decay *x, t_signal **sp){
-    x->x_sr_khz = sp[0]->s_sr * 0.001;
+    x->x_sr_khz = sp[0]->s_sr * 0.001f;
     x->x_nblock = sp[0]->s_n;
     int chs = sp[0]->s_nchans, ch2 = sp[1]->s_nchans;
     if(x->x_nchans != chs){
-       x->x_xnm1 = (double *)resizebytes(x->x_xnm1,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_ynm1 = (double *)resizebytes(x->x_ynm1,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
+       x->x_xnm1 = (PL_REAL *)resizebytes(x->x_xnm1,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_ynm1 = (PL_REAL *)resizebytes(x->x_ynm1,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
         x->x_nchans = chs;
     }
     signal_setmultiout(&sp[2], chs);
@@ -98,7 +101,7 @@ static void decay_dsp(t_decay *x, t_signal **sp){
 
 static void decay_clear(t_decay *x){
     for(int i = 0; i < x->x_nchans; i++){
-        x->x_xnm1[i] = x->x_ynm1[i] = 0.;
+        x->x_xnm1[i] = x->x_ynm1[i] = 0.f;
     }
 }
 
@@ -112,10 +115,10 @@ static void *decay_new(t_symbol *s, int ac, t_atom *av){
     t_decay *x = (t_decay *)pd_new(decay_class);
     (void)s;
     float ms = 1000;
-    x->x_f = 1.;
+    x->x_f = 1.f;
     x->x_norm = 0;
-    x->x_xnm1 = (double *)getbytes(sizeof(*x->x_xnm1));
-    x->x_ynm1 = (double *)getbytes(sizeof(*x->x_ynm1));
+    x->x_xnm1 = (PL_REAL *)getbytes(sizeof(*x->x_xnm1));
+    x->x_ynm1 = (PL_REAL *)getbytes(sizeof(*x->x_ynm1));
     x->x_xnm1[0] = x->x_ynm1[0] = 0;
 /////////////////////////////////////////////////////////////////////////////////////
     int argnum = 0;

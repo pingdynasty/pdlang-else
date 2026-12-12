@@ -1,9 +1,12 @@
 // 2026
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <math.h>
 #include "m_pd.h"
 
-#define PI 3.14159265358979323846
+#define PI 3.14159265358979323846f
 
 typedef struct _lop2{
     t_object    x_obj;
@@ -14,16 +17,16 @@ typedef struct _lop2{
     int         x_ch2;
     float       x_nyq;
     float       x_srcoef;
-    double     *x_ynm1;
-    double     *x_last_k;
-    double     *x_k;
+    PL_REAL     *x_ynm1;
+    PL_REAL     *x_last_k;
+    PL_REAL     *x_k;
 }t_lop2;
 
 static t_class *lop2_class;
 
 static void lop2_clear(t_lop2 *x){
     for(int j = 0; j < x->x_nchans; j++)
-        x->x_ynm1[j] = 0.;
+        x->x_ynm1[j] = 0.f;
 }
 
 static void lop2_coeff(t_lop2 *x, t_floatarg f){
@@ -35,21 +38,21 @@ static void lop2_coeff(t_lop2 *x, t_floatarg f){
     }
 }
 
-static double lop2_get_coeff(t_lop2 *x, double kin){
-    double k;
+static PL_REAL lop2_get_coeff(t_lop2 *x, PL_REAL kin){
+    PL_REAL k;
     if(x->x_coeff)
         k = kin;
     else{
-        double w = kin * x->x_srcoef; // radians
+        PL_REAL w = kin * x->x_srcoef; // radians
         if(kin < 50)
             k = w;
         else{
             if(kin > x->x_nyq)
                 k = 1;
             else{
-                double cosw = cos(w);
-                double twomincos = (2 - cosw);
-                k = sqrt((twomincos * twomincos) - 1) + cosw - 1;
+                PL_REAL cosw = cosf(w);
+                PL_REAL twomincos = (2 - cosw);
+                k = sqrtf((twomincos * twomincos) - 1) + cosw - 1;
             }
         }
     }
@@ -61,16 +64,16 @@ static t_int *lop2_perform(t_int *w){
     t_float *in1 = (t_float *)(w[2]);
     t_float *in2 = (t_float *)(w[3]);
     t_float *out = (t_float *)(w[4]);
-    double *ynm1 = x->x_ynm1;
-    double *last_k = x->x_last_k;
+    PL_REAL *ynm1 = x->x_ynm1;
+    PL_REAL *last_k = x->x_last_k;
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0, n = x->x_n; i < n; i++){
-            double in = (double)in1[n*j+i];
-            double kin;
+            PL_REAL in = (PL_REAL)in1[n*j+i];
+            PL_REAL kin;
             if(x->x_ch2 == 1)
-                kin = (double)in2[i];
+                kin = (PL_REAL)in2[i];
             else
-                kin = (double)in2[n*j+i];
+                kin = (PL_REAL)in2[n*j+i];
             if(kin < 0)
                 kin = 0;
             if(kin != last_k[j])
@@ -89,16 +92,16 @@ static t_int *lop2_perform(t_int *w){
 
 static void lop2_dsp(t_lop2 *x, t_signal **sp){
     x->x_n = sp[0]->s_n;
-    x->x_nyq = sp[0]->s_sr * 0.5;
+    x->x_nyq = sp[0]->s_sr * 0.5f;
     int chs = sp[0]->s_nchans;
     x->x_ch2 = sp[1]->s_nchans;
     if(x->x_nchans != chs){
-        x->x_ynm1 = (double *)resizebytes(x->x_ynm1,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_last_k = (double *)resizebytes(x->x_last_k,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_k = (double *)resizebytes(x->x_k,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
+        x->x_ynm1 = (PL_REAL *)resizebytes(x->x_ynm1,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_last_k = (PL_REAL *)resizebytes(x->x_last_k,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_k = (PL_REAL *)resizebytes(x->x_k,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
         for(int j = x->x_nchans; j < chs; j++){
             x->x_ynm1[j] = 0;
             x->x_last_k[j] = -1;
@@ -153,14 +156,14 @@ static void *lop2_new(t_symbol *s, int ac, t_atom *av){
         }
     }
     
-    x->x_ynm1 = (double *)getbytes(sizeof(*x->x_ynm1));
+    x->x_ynm1 = (PL_REAL *)getbytes(sizeof(*x->x_ynm1));
     x->x_ynm1[0] = 0;
-    x->x_last_k = (double *)getbytes(sizeof(*x->x_last_k));
+    x->x_last_k = (PL_REAL *)getbytes(sizeof(*x->x_last_k));
     x->x_last_k[0] = -1;
-    x->x_k = (double *)getbytes(sizeof(*x->x_k));
+    x->x_k = (PL_REAL *)getbytes(sizeof(*x->x_k));
     x->x_k[0] = 0;
     
-    x->x_nyq = sys_getsr() * 0.5;
+    x->x_nyq = sys_getsr() * 0.5f;
     x->x_srcoef = PI / x->x_nyq;
     x->x_inlet = inlet_new((t_object *)x, (t_pd *)x, &s_signal, &s_signal);
     pd_float((t_pd *)x->x_inlet, f);

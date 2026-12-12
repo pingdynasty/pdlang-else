@@ -1,5 +1,8 @@
 // porres
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <buffer.h>
 
@@ -30,8 +33,8 @@ static t_int *xgate2_perform(t_int *w){
         t_float input = x->x_in[i];
         t_float pos = x->x_ch_select[i];
         t_float spread = x->x_spread[i];
-        if(spread < 0.1)
-            spread = 0.1;
+        if(spread < 0.1f)
+            spread = 0.1f;
         if(!x->x_index)
             pos *= (x->x_n_outlets - 1);
         pos += spread;
@@ -40,7 +43,7 @@ static t_int *xgate2_perform(t_int *w){
             float chanpos = (pos - j) / spread;
             if(chanpos >= 1 || chanpos < 0)
                 chanpos = 0;
-            x->x_outs[j][i] = input * read_sintab(chanpos*0.5);
+            x->x_outs[j][i] = input * read_sintab(chanpos*0.5f);
         }
     };
     return(w+2);

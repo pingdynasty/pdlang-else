@@ -1,5 +1,8 @@
 // Porres 2017 - 2024
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <math.h>
 
@@ -70,7 +73,7 @@ static float rescale_convert(t_rescale *x, float f, float minout, float maxout){
             pd_error(x, "[rescale~]: intput range cannot contain '0' in reverse log mode");
             return(0);
         }
-        p = log(f / minin) / log(maxin / minin);
+        p = logf(f / minin) / logf(maxin / minin);
         return(minout + rangeout * p);
     }
     p = (f-minin)/rangein; // position
@@ -79,14 +82,14 @@ static float rescale_convert(t_rescale *x, float f, float minout, float maxout){
             pd_error(x, "[rescale~: output range cannot contain '0' in log mode");
             return(0);
         }
-        return(exp(p * log(maxout / minout)) * minout);
+        return(expf(p * logf(maxout / minout)) * minout);
     }
-    if(fabs(x->x_exp) == 1 || x->x_exp == 0) // linear
+    if(fabsf(x->x_exp) == 1 || x->x_exp == 0) // linear
         return(minout + rangeout * p);
     if(x->x_exp > 0) // exponential
-        return(pow(p, x->x_exp) * rangeout + minout);
+        return(powf(p, x->x_exp) * rangeout + minout);
     else // negative exponential
-        return((1 - pow(1-p, -x->x_exp)) * rangeout + minout);
+        return((1 - powf(1-p, -x->x_exp)) * rangeout + minout);
 }
 
 static t_int *rescale_perform(t_int *w){

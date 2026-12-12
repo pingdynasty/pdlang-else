@@ -1,5 +1,8 @@
 // porres
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <stdlib.h>
 
@@ -12,16 +15,16 @@ static t_class *biquads_class;
 typedef struct _biquads{
     t_object    x_obj;
     t_outlet   *x_outlet;
-    double     *x_xnm1;
-    double     *x_xnm2;
-    double     *x_ynm1;
-    double     *x_ynm2;
+    PL_REAL     *x_xnm1;
+    PL_REAL     *x_xnm2;
+    PL_REAL     *x_ynm1;
+    PL_REAL     *x_ynm2;
     int         x_bypass;
     int         x_n;
     int         x_nchans;
     int         x_numfilt; // number of biquad filters
     int         x_allocfilt;
-    double      x_coeff[MAX_COEFFS]; // array of coeffs
+    PL_REAL      x_coeff[MAX_COEFFS]; // array of coeffs
 // the coeff array is an easy/cheap way of doing this
 // without malloc/calloc-ing - maybe worth changing in the future
 }t_biquads;
@@ -30,7 +33,7 @@ void *biquads_new(void);
 
 void biquads_clear(t_biquads *x){
     for(int i = 0; i < x->x_allocfilt * x->x_nchans; i++)
-        x->x_xnm1[i] = x->x_xnm2[i] = x->x_ynm1[i] = x->x_ynm2[i] = 0.;
+        x->x_xnm1[i] = x->x_xnm2[i] = x->x_ynm1[i] = x->x_ynm2[i] = 0.f;
 }
 
 void biquads_bypass(t_biquads *x, t_floatarg f){
@@ -50,18 +53,18 @@ static void biquads_list(t_biquads *x, t_symbol *s, int ac, t_atom *av){
         numfilt = MAX_STAGES;
     }
     if(numfilt != x->x_allocfilt){
-        x->x_xnm1 = (double *)resizebytes(x->x_xnm1,
-            x->x_allocfilt * x->x_nchans * sizeof(double),
-            numfilt * x->x_nchans * sizeof(double));
-        x->x_xnm2 = (double *)resizebytes(x->x_xnm2,
-            x->x_allocfilt * x->x_nchans * sizeof(double),
-            numfilt * x->x_nchans * sizeof(double));
-        x->x_ynm1 = (double *)resizebytes(x->x_ynm1,
-            x->x_allocfilt * x->x_nchans * sizeof(double),
-            numfilt * x->x_nchans * sizeof(double));
-        x->x_ynm2 = (double *)resizebytes(x->x_ynm2,
-            x->x_allocfilt * x->x_nchans * sizeof(double),
-            numfilt * x->x_nchans * sizeof(double));
+        x->x_xnm1 = (PL_REAL *)resizebytes(x->x_xnm1,
+            x->x_allocfilt * x->x_nchans * sizeof(PL_REAL),
+            numfilt * x->x_nchans * sizeof(PL_REAL));
+        x->x_xnm2 = (PL_REAL *)resizebytes(x->x_xnm2,
+            x->x_allocfilt * x->x_nchans * sizeof(PL_REAL),
+            numfilt * x->x_nchans * sizeof(PL_REAL));
+        x->x_ynm1 = (PL_REAL *)resizebytes(x->x_ynm1,
+            x->x_allocfilt * x->x_nchans * sizeof(PL_REAL),
+            numfilt * x->x_nchans * sizeof(PL_REAL));
+        x->x_ynm2 = (PL_REAL *)resizebytes(x->x_ynm2,
+            x->x_allocfilt * x->x_nchans * sizeof(PL_REAL),
+            numfilt * x->x_nchans * sizeof(PL_REAL));
         x->x_allocfilt = numfilt;
         biquads_clear(x);
     }
@@ -81,8 +84,8 @@ static t_int *biquads_perform(t_int *w){
     t_float *in = (t_float *)(w[2]);
     t_float *out = (t_float *)(w[3]);
     int numfilt = x->x_numfilt, n = x->x_n;
-    double a0, a1, a2, b1, b2;
-    double xn, xnm1, xnm2, yn, ynm1, ynm2;
+    PL_REAL a0, a1, a2, b1, b2;
+    PL_REAL xn, xnm1, xnm2, yn, ynm1, ynm2;
     for(int j = 0; j < x->x_nchans; j++){
         unsigned int offset = j * x->x_allocfilt;
         for(int i = 0; i < n; i++){
@@ -120,18 +123,18 @@ static void biquads_dsp(t_biquads *x, t_signal **sp){
     int chs = sp[0]->s_nchans;
     if(chs != x->x_nchans){
         if(x->x_allocfilt > 0){
-            x->x_xnm1 = (double *)resizebytes(x->x_xnm1,
-                x->x_nchans * x->x_allocfilt * sizeof(double),
-                chs * x->x_allocfilt * sizeof(double));
-            x->x_xnm2 = (double *)resizebytes(x->x_xnm2,
-                x->x_nchans * x->x_allocfilt * sizeof(double),
-                chs * x->x_allocfilt * sizeof(double));
-            x->x_ynm1 = (double *)resizebytes(x->x_ynm1,
-                x->x_nchans * x->x_allocfilt * sizeof(double),
-                chs * x->x_allocfilt * sizeof(double));
-            x->x_ynm2 = (double *)resizebytes(x->x_ynm2,
-                x->x_nchans * x->x_allocfilt * sizeof(double),
-                chs * x->x_allocfilt * sizeof(double));
+            x->x_xnm1 = (PL_REAL *)resizebytes(x->x_xnm1,
+                x->x_nchans * x->x_allocfilt * sizeof(PL_REAL),
+                chs * x->x_allocfilt * sizeof(PL_REAL));
+            x->x_xnm2 = (PL_REAL *)resizebytes(x->x_xnm2,
+                x->x_nchans * x->x_allocfilt * sizeof(PL_REAL),
+                chs * x->x_allocfilt * sizeof(PL_REAL));
+            x->x_ynm1 = (PL_REAL *)resizebytes(x->x_ynm1,
+                x->x_nchans * x->x_allocfilt * sizeof(PL_REAL),
+                chs * x->x_allocfilt * sizeof(PL_REAL));
+            x->x_ynm2 = (PL_REAL *)resizebytes(x->x_ynm2,
+                x->x_nchans * x->x_allocfilt * sizeof(PL_REAL),
+                chs * x->x_allocfilt * sizeof(PL_REAL));
             x->x_nchans = chs;
             biquads_clear(x);
         }
@@ -143,10 +146,10 @@ static void biquads_dsp(t_biquads *x, t_signal **sp){
 }
 
 static void *biquads_free(t_biquads *x){
-    freebytes(x->x_xnm1, x->x_allocfilt * x->x_nchans * sizeof(double));
-    freebytes(x->x_xnm2, x->x_allocfilt * x->x_nchans * sizeof(double));
-    freebytes(x->x_ynm1, x->x_allocfilt * x->x_nchans * sizeof(double));
-    freebytes(x->x_ynm2, x->x_allocfilt * x->x_nchans * sizeof(double));
+    freebytes(x->x_xnm1, x->x_allocfilt * x->x_nchans * sizeof(PL_REAL));
+    freebytes(x->x_xnm2, x->x_allocfilt * x->x_nchans * sizeof(PL_REAL));
+    freebytes(x->x_ynm1, x->x_allocfilt * x->x_nchans * sizeof(PL_REAL));
+    freebytes(x->x_ynm2, x->x_allocfilt * x->x_nchans * sizeof(PL_REAL));
     outlet_free(x->x_outlet);
     return (void *)x;
 }
@@ -160,7 +163,7 @@ void *biquads_new(void){
     x->x_nchans = 1;
     x->x_xnm1 = x->x_xnm2 = x->x_ynm1 = x->x_ynm2 = NULL;
     for(int i = 0; i < MAX_COEFFS; i++)
-        x->x_coeff[i] = 0.;
+        x->x_coeff[i] = 0.f;
     return(x);
 }
 

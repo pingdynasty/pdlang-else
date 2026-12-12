@@ -1,5 +1,8 @@
 // Porres 2017-2024
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <magic.h>
 
@@ -10,8 +13,8 @@
 
 typedef struct _pimp{
     t_object    x_obj;
-    double     *x_phase;
-    double     *x_lastoffset;
+    PL_REAL     *x_phase;
+    PL_REAL     *x_lastoffset;
     int         x_nchans;
     t_int       x_n;
     t_int       x_sig1;
@@ -27,7 +30,7 @@ typedef struct _pimp{
     t_inlet    *x_inlet_sync;
     t_outlet   *x_out_0;
     t_outlet   *x_out_1;
-    double      x_sr_rec;
+    PL_REAL      x_sr_rec;
     int x_posfreq; // positive frequency flag
 // MAGIC:
     t_glist    *x_glist; // object list
@@ -37,11 +40,11 @@ typedef struct _pimp{
 
 static t_class *pimp_class;
 
-double pimp_wrap_phase(double phase){
+PL_REAL pimp_wrap_phase(PL_REAL phase){
     while(phase >= 1)
-        phase -= 1.;
+        phase -= 1.f;
     while(phase < 0)
-        phase += 1.;
+        phase += 1.f;
     return(phase);
 }
 
@@ -53,13 +56,13 @@ static t_int *pimp_perform(t_int *w){
     t_float *out1 = (t_float *)(w[5]);
     t_float *out2 = (t_float *)(w[6]);
     t_int *dir = x->x_dir;
-    double *phase = x->x_phase;
-    double *lastoffset = x->x_lastoffset;
+    PL_REAL *phase = x->x_phase;
+    PL_REAL *lastoffset = x->x_lastoffset;
 // Magic Start
     if(!x->x_sig2){
         t_float *scalar = x->x_signalscalar;
         if(!else_magic_isnan(*x->x_signalscalar)){
-            t_float input_phase = fmod(*scalar, 1);
+            t_float input_phase = fmodf(*scalar, 1);
             if(input_phase < 0)
                 input_phase += 1;
             for(int j = 0; j < x->x_nchans; j++)
@@ -70,18 +73,18 @@ static t_int *pimp_perform(t_int *w){
 // Magic End
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0, n = x->x_n; i < n; i++){
-            double hz = x->x_sig1 ? in1[j*n + i] : x->x_freq_list[j];
+            PL_REAL hz = x->x_sig1 ? in1[j*n + i] : x->x_freq_list[j];
             if(x->x_midi){
                 if(hz > 127)
                     hz = 127;
-                hz = hz <= 0 ? 0 : pow(2, (hz - 69)/12) * 440;
+                hz = hz <= 0 ? 0 : powf(2, (hz - 69)/12) * 440;
             }
-            double step = hz * x->x_sr_rec; // phase step
+            PL_REAL step = hz * x->x_sr_rec; // phase step
             step = step > 1 ? 1 : step < -1 ? -1 : step; // clipped phase_step
-            double phase_offset = x->x_ch3 == 1 ? in3[i] : in3[j*n + i];
-            double phase_dev = phase_offset - lastoffset[j];
+            PL_REAL phase_offset = x->x_ch3 == 1 ? in3[i] : in3[j*n + i];
+            PL_REAL phase_dev = phase_offset - lastoffset[j];
             if(phase_dev >= 1 || phase_dev <= -1)
-                phase_dev = fmod(phase_dev, 1); // fmod(phase_dev)
+                phase_dev = fmodf(phase_dev, 1); // fmodf(phase_dev)
             if(x->x_soft){
                 if(dir[j] == 0)
                     dir[j] = 1;
@@ -101,22 +104,22 @@ static t_int *pimp_perform(t_int *w){
             if(hz >= 0){ // POSITIVE freq
                 if(!synced) // if not synced
                     phase[j] += phase_dev;
-                out2[j*n + i] = phase[j] >= 1. || phase[j] < 0.;
+                out2[j*n + i] = phase[j] >= 1.f || phase[j] < 0.f;
                 if(phase_dev != 0 && phase[j] <= 0)
-                    phase[j] += 1.;
-                if(phase[j] >= 1.)
+                    phase[j] += 1.f;
+                if(phase[j] >= 1.f)
                     phase[j] -= 1; // wrapped phase
                 out1[j*n + i] = phase[j];
             }
             else{ // negative freq
-                if(synced && phase[j] == 1.)
-                    phase[j] = 0.;
+                if(synced && phase[j] == 1.f)
+                    phase[j] = 0.f;
                 if(!synced) // if not synced
                     phase[j] += phase_dev;
-                out2[j*n + i] = phase[j] > 1. || phase[j] <= 0.;
+                out2[j*n + i] = phase[j] > 1.f || phase[j] <= 0.f;
                 if(phase_dev != 0 && phase[j] > 1)
-                    phase[j] -= 1.;
-                if(phase[j] <= 0.)
+                    phase[j] -= 1.f;
+                if(phase[j] <= 0.f)
                     phase[j] += 1; // wrapped phase
                 out1[j*n + i] = phase[j];
             }
@@ -131,16 +134,16 @@ static t_int *pimp_perform(t_int *w){
 }
 
 static void pimp_dsp(t_pimp *x, t_signal **sp){
-    x->x_n = sp[0]->s_n, x->x_sr_rec = 1.0 / (double)sp[0]->s_sr;
+    x->x_n = sp[0]->s_n, x->x_sr_rec = 1.0f / (PL_REAL)sp[0]->s_sr;
     x->x_ch2 = sp[1]->s_nchans, x->x_ch3 = sp[2]->s_nchans;
     x->x_sig1 = else_magic_inlet_connection((t_object *)x, x->x_glist, 0, &s_signal);
     x->x_sig2 = else_magic_inlet_connection((t_object *)x, x->x_glist, 1, &s_signal);
     int chs = x->x_sig1 ? sp[0]->s_nchans : x->x_list_size;
     if(x->x_nchans != chs){
-        x->x_phase = (double *)resizebytes(x->x_phase,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_lastoffset = (double *)resizebytes(x->x_lastoffset,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
+        x->x_phase = (PL_REAL *)resizebytes(x->x_phase,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_lastoffset = (PL_REAL *)resizebytes(x->x_lastoffset,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
         x->x_dir = (t_int *)resizebytes(x->x_dir,
             x->x_nchans * sizeof(t_int), chs * sizeof(t_int));
         x->x_nchans = chs;
@@ -209,8 +212,8 @@ static void *pimp_new(t_symbol *s, int ac, t_atom *av){
     t_pimp *x = (t_pimp *)pd_new(pimp_class);
     x->x_midi = x->x_soft = 0;
     x->x_dir = (t_int *)getbytes(sizeof(*x->x_dir));
-    x->x_phase = (double *)getbytes(sizeof(*x->x_phase));
-    x->x_lastoffset = (double *)getbytes(sizeof(*x->x_lastoffset));
+    x->x_phase = (PL_REAL *)getbytes(sizeof(*x->x_phase));
+    x->x_lastoffset = (PL_REAL *)getbytes(sizeof(*x->x_lastoffset));
     x->x_freq_list = (float*)malloc(MAXLEN * sizeof(float));
     x->x_freq_list[0] = x->x_phase[0] = x->x_lastoffset[0] = 0;
     x->x_list_size = 1;

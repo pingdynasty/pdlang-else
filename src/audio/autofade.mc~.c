@@ -1,5 +1,8 @@
 // porres 2017-2024
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <buffer.h>
 
@@ -23,7 +26,7 @@ static t_class *autofademc_class;
 
 static void autofademc_fade(t_autofademc *x, t_floatarg f){
     x->x_fade_ms = f < 0 ? 0 : f;
-    x->x_fade = (int)((x->x_fade_ms * x->x_ksr) + 0.5);
+    x->x_fade = (int)((x->x_fade_ms * x->x_ksr) + 0.5f);
 }
 
 static void autofademc_quartic(t_autofademc *x){
@@ -70,17 +73,17 @@ static t_int *autofademc_perform(t_int *w){
         if((gate[n] <= 0 && lastgate > 0)
         || (gate[n] > 0 && lastgate <= 0)){ // gate status changed, update
             x->x_nleft = x->x_fade;
-            float inc = x->x_nleft > 0 ? 1./x->x_fade : 0;
+            float inc = x->x_nleft > 0 ? 1.f/x->x_fade : 0;
             x->x_start = lastfade;
             x->x_end = gate[n];
             x->x_delta = x->x_end - x->x_start;
             x->x_gate_on = gate[n] > 0;
             if(x->x_gate_on){ // gate on
-                phase = 0.;
+                phase = 0.f;
                 x->x_inc = inc;
             }
             else{ // gate off
-                phase = 1.;
+                phase = 1.f;
                 x->x_inc = -inc;
             }
         }
@@ -109,7 +112,7 @@ static t_int *autofademc_perform(t_int *w){
 
 static void autofademc_dsp(t_autofademc *x, t_signal **sp){
     int n = sp[0]->s_n, ch1 = sp[0]->s_nchans;
-    float ksr = sp[0]->s_sr * .001;
+    float ksr = sp[0]->s_sr * .001f;
     if(ksr != x->x_ksr){
         x->x_ksr = ksr;
         autofademc_fade(x, x->x_fade_ms);
@@ -135,9 +138,9 @@ static void *autofademc_free(t_autofademc *x){
 static void *autofademc_new(t_symbol *s, int ac, t_atom *av){
     s = NULL;
     t_autofademc *x = (t_autofademc *)pd_new(autofademc_class);
-    t_float fadems = 10.;
+    t_float fadems = 10.f;
     x->x_n_chans = 1;
-    x->x_ksr = sys_getsr() * .001;
+    x->x_ksr = sys_getsr() * .001f;
     x->x_n = sys_getblksize();
     x->x_table = 0; // quartic
     if(ac && av->a_type == A_SYMBOL){ // optional 1st symbol arg
@@ -163,7 +166,7 @@ static void *autofademc_new(t_symbol *s, int ac, t_atom *av){
         ac--, av++;
     }
     x->x_input = (t_float *)getbytes(x->x_n*x->x_n_chans*sizeof(*x->x_input));
-    x->x_end = x->x_nleft = x->x_inc = x->x_lastgate = 0.;
+    x->x_end = x->x_nleft = x->x_inc = x->x_lastgate = 0.f;
     autofademc_fade(x, fadems);
     inlet_new(&x->x_obj, &x->x_obj.ob_pd, &s_signal, &s_signal);
     outlet_new(&x->x_obj, gensym("signal"));

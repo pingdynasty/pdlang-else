@@ -2,6 +2,9 @@
 
 #define _USE_MATH_DEFINES
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <math.h>
 #include <string.h>
 #include <m_pd.h>
@@ -37,7 +40,7 @@ typedef struct _fdelay{
 }t_fdelay;
 
 static void fdelay_cutoff(t_fdelay *x, t_floatarg f){
-    x->x_cutoff = f < 20.0 ? 20.0 : f > 20000.0 ? 20000.0 : f;
+    x->x_cutoff = f < 20.0f ? 20.0f : f > 20000.0f ? 20000.0f : f;
 }
 
 static void fdelay_reson(t_fdelay *x, t_floatarg f){
@@ -49,14 +52,14 @@ static void fdelay_freeze(t_fdelay *x, t_floatarg f){
 }
 
 static void fdelay_wet(t_fdelay *x, t_floatarg f){
-    x->x_xfade = (f < 0 ? 0 : f > 1 ? 1 : f) * M_PI * 0.5;
+    x->x_xfade = (f < 0 ? 0 : f > 1 ? 1 : f) * ((float)M_PI) * 0.5f;
 }
 
 static void fdelay_clear(t_fdelay *x){
     memset(x->x_delay, 0, x->x_nchans * DELSIZE * sizeof(*x->x_delay));
     for(int j = 0; j < x->x_nchans; j++){
         x->x_readPos[j] = x->x_writePos[j] = 0;
-        x->X1[j] = x->X2[j] = x->Y1[j] = x->Y2[j] = 0.0;
+        x->X1[j] = x->X2[j] = x->Y1[j] = x->Y2[j] = 0.0f;
         x->dcOut[j] = x->dcIn[j] = 0.0f;
     }
 }
@@ -70,16 +73,16 @@ static t_int *fdelay_perform(t_int *w){
     int n = (int)(w[6]);
     float dcR = 1.0f - (126.0f / x->x_sr);
     float cutoff = x->x_cutoff;
-    float filterQ = (1.0 - x->x_reson) * (sqrt(2.0) - 0.1) + 0.1;
-    if(cutoff > x->x_sr * 0.5)
-        cutoff = x->x_sr * 0.5;
+    float filterQ = (1.0f - x->x_reson) * (sqrtf(2.0f) - 0.1f) + 0.1f;
+    if(cutoff > x->x_sr * 0.5f)
+        cutoff = x->x_sr * 0.5f;
     float f0 = cutoff / x->x_sr;
-    float C = (f0 < 0.1) ? 1.0 / (f0 * M_PI) : tan((0.5 - f0) * M_PI);
-    float A1 = 1.0 / (1.0 + filterQ * C + C * C);
-    float A2 = 2.0 * A1;
+    float C = (f0 < 0.1f) ? 1.0f / (f0 * ((float)M_PI)) : tanf((0.5f - f0) * ((float)M_PI));
+    float A1 = 1.0f / (1.0f + filterQ * C + C * C);
+    float A2 = 2.0f * A1;
     float A3 = A1;
-    float B1 = 2.0 * (1.0 - C * C) * A1;
-    float B2 = (1.0 - filterQ * C + C * C) * A1;
+    float B1 = 2.0f * (1.0f - C * C) * A1;
+    float B2 = (1.0f - filterQ * C + C * C) * A1;
     for(int j = 0; j < x->x_nchans; j++){
         t_float *in = input + j*n;
         t_float *timein = x->x_deltchans == 1 ? tin : tin + j*n;
@@ -108,9 +111,9 @@ static t_int *fdelay_perform(t_int *w){
                 delayTime = 1;
             if(delayTime >= DELSIZE - 2)
                 delayTime = DELSIZE - 2;
-            float delayTimeL = delayTime + 2.0;
+            float delayTimeL = delayTime + 2.0f;
             long delayLong = (long)delayTimeL;
-            float frac = 1.0 - (delayTimeL - (float)delayLong);
+            float frac = 1.0f - (delayTimeL - (float)delayLong);
             readPos = writePos - delayLong;
             readPos &= x->x_delayMask;
             float a = delay[(readPos - 1) & x->x_delayMask];
@@ -125,14 +128,14 @@ static t_int *fdelay_perform(t_int *w){
             Y1 = filter;
             if(x->x_cutoff >= 20000)
                 filter = del;
-            if(fabs(fb) > 1.0f){
+            if(fabsf(fb) > 1.0f){
                 float dcOut0 = filter - dcIn + dcR * dcOut;
                 dcIn = filter;
                 dcOut = filter = dcOut0;
             }
-            float wet = atan(filter);
+            float wet = atanf(filter);
             delay[writePos] = input_sample + wet * fb;
-            outch[i] = dry * cos(x->x_xfade) + wet * sin(x->x_xfade);
+            outch[i] = dry * cosf(x->x_xfade) + wet * sinf(x->x_xfade);
             writePos++;
             writePos &= x->x_delayMask;
         }
@@ -211,7 +214,7 @@ static void *fdelay_free(t_fdelay *x){
 
 static void *fdelay_new(t_symbol *s, int ac, t_atom *av){
     t_fdelay *x = (t_fdelay *)pd_new(fdelay_class);
-    float time = 0, fb = 0, cutoff = 20000.0, reson = 0.0, wet = 0.5;
+    float time = 0, fb = 0, cutoff = 20000.0f, reson = 0.0f, wet = 0.5f;
     x->x_freeze = 0;
     x->x_sr = sys_getsr();
     if(ac){

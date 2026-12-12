@@ -1,5 +1,8 @@
 // ffdelay~
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <buffer.h>
 #include <magic.h>
@@ -129,7 +132,7 @@ static t_int *ffdelay_perform(t_int *w){
         t_sample *wp = buf + x->x_phase;
         t_sample *input = in1 + (ch % x->x_chs1) * n;
         t_sample *time;
-        double del_time;
+        PL_REAL del_time;
         if(x->x_sig2)
             time = in2 + (ch % x->x_chs2) * n;
         else
@@ -139,8 +142,8 @@ static t_int *ffdelay_perform(t_int *w){
         while(k--){
             t_sample in = *input++;
             if(PD_BIGORSMALL(in))
-                in = 0.;
-            double del;
+                in = 0.f;
+            PL_REAL del;
             if(x->x_sig2)
                 del = *time++;
             else
@@ -180,7 +183,7 @@ static t_int *ffdelay_perform(t_int *w){
 }
 
 static void ffdelay_dsp(t_ffdelay *x, t_signal **sp){
-    x->x_sr_khz = sp[0]->s_sr * 0.001;
+    x->x_sr_khz = sp[0]->s_sr * 0.001f;
     x->x_n = sp[0]->s_length;
     x->x_sig2 = else_magic_inlet_connection((t_object *)x, x->x_glist, 1, &s_signal);
     x->x_chs1 = sp[0]->s_nchans, x->x_chs2 = x->x_sig2 ? sp[1]->s_nchans : x->x_list_size;
@@ -202,7 +205,7 @@ static void ffdelay_free(t_ffdelay *x){
 static void *ffdelay_new(t_symbol *s, int ac, t_atom *av){
     (void)s;
     t_ffdelay *x = (t_ffdelay *)pd_new(ffdelay_class);
-    x->x_sr_khz = sys_getsr() * 0.001;
+    x->x_sr_khz = sys_getsr() * 0.001f;
     float delsize = 0;
     float del_time = 0;
     x->x_freeze = 0;

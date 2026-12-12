@@ -1,5 +1,8 @@
 // Porres 2017-2025
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include "m_pd.h"
 #include "magic.h"
 #include "random.h"
@@ -15,9 +18,9 @@ typedef struct _tempo{
     t_inlet       *x_inlet_tempo;
     t_inlet       *x_inlet_swing;
     t_inlet       *x_inlet_sync;
-    double        *x_phase;
+    PL_REAL        *x_phase;
     int           *x_count;
-    double        *x_ms;
+    PL_REAL        *x_ms;
     int           *x_swing_index;
     t_float       *x_deviation;
     t_float       *x_last_gate;
@@ -33,7 +36,7 @@ typedef struct _tempo{
     int            x_cycle;
     float         *x_swing_array;
     float         *x_slack;
-    double         x_swing_ratio;
+    PL_REAL         x_swing_ratio;
     t_float        x_set_tempo;
     t_glist       *x_glist;
     t_float       *x_sigscalar1;
@@ -65,16 +68,16 @@ static float tempo_get_noise(t_tempo *x){
     
 static void tempo_set_swing_array(t_tempo *x, int j){
     int offset = j*LEN;
-    double sum = 0, total_slack = 0;
-    double max = x->x_swing_ratio;
-    double min = 1./max;
+    PL_REAL sum = 0, total_slack = 0;
+    PL_REAL max = x->x_swing_ratio;
+    PL_REAL min = 1.f/max;
     int i;
     for(i = 0; i < x->x_cycle; i++){
-        double deviation = exp(log(x->x_swing_ratio) * tempo_get_noise(x));
+        PL_REAL deviation = expf(logf(x->x_swing_ratio) * tempo_get_noise(x));
         x->x_swing_array[offset+i] = deviation;
         sum += deviation;
     }
-    double diff = x->x_cycle - sum;
+    PL_REAL diff = x->x_cycle - sum;
     for(i = 0; i < x->x_cycle; i++){
         if(diff < 0)
             x->x_slack[i] = x->x_swing_array[offset+i] - min;
@@ -99,7 +102,7 @@ static void tempo_update_deviation(t_tempo *x, t_floatarg swing, int j){
     float actual_swing = x->x_sig3 ? swing : x->x_swing_list[j];
     if(actual_swing < 0)
         actual_swing = 0;
-    x->x_swing_ratio = (actual_swing/100.) + 1;
+    x->x_swing_ratio = (actual_swing/100.f) + 1;
     if(x->x_cycle > 0){
         if(x->x_cycle == 1)
             x->x_deviation[j] = 1;
@@ -114,7 +117,7 @@ static void tempo_update_deviation(t_tempo *x, t_floatarg swing, int j){
         }
     }
     else
-        x->x_deviation[j] = exp(log(x->x_swing_ratio) * tempo_get_noise(x));
+        x->x_deviation[j] = expf(logf(x->x_swing_ratio) * tempo_get_noise(x));
 }
 
 static t_int *tempo_perform(t_int *w){
@@ -128,9 +131,9 @@ static t_int *tempo_perform(t_int *w){
     float *last_gate = x->x_last_gate; // last gate state
     float *last_sync = x->x_last_sync;
     float *deviation = x->x_deviation;
-    double *phase = x->x_phase;
+    PL_REAL *phase = x->x_phase;
     int *count = x->x_count;
-    double sr = x->x_sr;
+    PL_REAL sr = x->x_sr;
     int n = x->x_n;
     if(!x->x_sig2){
         t_float *scalar = x->x_sigscalar1;
@@ -153,7 +156,7 @@ static t_int *tempo_perform(t_int *w){
     for(int j = 0; j < x->x_nchs; j++){
         for(int i = 0; i < n; i++){
             float gate = x->x_ch1 == 1 ? in1[i] : in1[j*n + i];
-            double tempo;
+            PL_REAL tempo;
             if(x->x_ch2 == 1)
                 tempo = x->x_sig2 ? in2[i] : x->x_tempo_list[0];
             else
@@ -177,7 +180,7 @@ static t_int *tempo_perform(t_int *w){
             }
             if(tempo < 0)
                 tempo = 0;
-            double t = (double)tempo, ms;
+            PL_REAL t = (PL_REAL)tempo, ms;
             int zero = 0;
             if(x->x_mode == 0){ // bpm
                 zero = t == 0;
@@ -186,19 +189,19 @@ static t_int *tempo_perform(t_int *w){
                     ms = x->x_ms[j];
                 }
                 else
-                    ms = 60000./t;
+                    ms = 60000.f/t;
             }
             else if(x->x_mode == 1) // ms
                 ms = t;
             else // x->x_mode == 2 is hz
-                ms = 1000./t;
+                ms = 1000.f/t;
             x->x_ms[j] = ms;
-            ms *= (deviation[j]/(double)x->x_current_mul);
-            int period = (int)((ms / 1000.) * sr);
+            ms *= (deviation[j]/(PL_REAL)x->x_current_mul);
+            int period = (int)((ms / 1000.f) * sr);
             if(period < 1)
                 period = 1;
-            double hz = 1000./ms;
-            double phase_step;
+            PL_REAL hz = 1000.f/ms;
+            PL_REAL phase_step;
             if(zero)
                 phase_step = 0;
             else
@@ -227,7 +230,7 @@ static t_int *tempo_perform(t_int *w){
                     x->x_swing_index[j] = 0;
                 }
                 if(x->x_synced){ // synced update mode, use count
-                    if(phase[j] >= 1.){
+                    if(phase[j] >= 1.f){
                         phase[j] = 0;
                         count[j] = period;
                     }
@@ -238,13 +241,13 @@ static t_int *tempo_perform(t_int *w){
                         x->x_current_mul = x->x_mul;
                         tempo_update_deviation(x, swing, j);
                     }
-                    out2 = phase[j] = (double)count[j]/(double)period;
+                    out2 = phase[j] = (PL_REAL)count[j]/(PL_REAL)period;
                     if(!zero)
                         count[j]++;
                 }
                 else{ // adaptive, use phase step
-                    output = phase[j] >= 1.;
-                    if(phase[j] >= 1.){
+                    output = phase[j] >= 1.f;
+                    if(phase[j] >= 1.f){
                         x->x_tempo_list[j] = x->x_set_tempo_list[j];
                         phase[j] -= 1; // wrapped phase
                         x->x_current_mul = x->x_mul;
@@ -291,10 +294,10 @@ static void tempo_dsp(t_tempo *x, t_signal **sp){
             x->x_nchs * LEN * sizeof(float), chs * LEN * sizeof(float));
         x->x_slack = (float *)resizebytes(x->x_slack,
             x->x_nchs * LEN * sizeof(float), chs * LEN * sizeof(float));
-        x->x_phase = (double *)resizebytes(x->x_phase,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
-        x->x_ms = (double *)resizebytes(x->x_ms,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
+        x->x_phase = (PL_REAL *)resizebytes(x->x_phase,
+            x->x_nchs * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_ms = (PL_REAL *)resizebytes(x->x_ms,
+            x->x_nchs * sizeof(PL_REAL), chs * sizeof(PL_REAL));
         x->x_count = (int *)resizebytes(x->x_count,
             x->x_nchs * sizeof(int), chs * sizeof(int));
         x->x_swing_index = (int *)resizebytes(x->x_swing_index,
@@ -334,7 +337,7 @@ static void tempo_bang(t_tempo *x){
 }
 
 static void tempo_mul(t_tempo *x, t_floatarg f){
-    x->x_mul = f <= 0 ? 0.0000000000000001 : f;
+    x->x_mul = f <= 0 ? 0.0000000000000001f : f;
 }
 
 static void tempo_stop(t_tempo *x){
@@ -461,9 +464,9 @@ static void *tempo_new(t_symbol *s, int ac, t_atom *av){
     x->x_synced = 0;
     int flag_no_more = 0;
     x->x_nchs = 1;
-    x->x_phase = (double*)malloc(sizeof(double));
+    x->x_phase = (PL_REAL*)malloc(sizeof(PL_REAL));
     x->x_phase[0] = 1;
-    x->x_ms = (double*)malloc(sizeof(double));
+    x->x_ms = (PL_REAL*)malloc(sizeof(PL_REAL));
     x->x_ms[0] = 0;
     x->x_swing_index = (int*)malloc(sizeof(int));
     x->x_swing_index[0] = 0;
