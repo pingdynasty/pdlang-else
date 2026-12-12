@@ -1,0 +1,781 @@
+# what census/inventory.py table reads of a pd-else checkout and of the descriptor generator's log of the probe run, written by `inventory.py inputs` (README.md, "The inventory")
+class	above~	Source/Audio/above~.c	src/audio/above~.c	above_tilde_setup	class
+class	add~	Source/Audio/add~.c	src/audio/add~.c	add_tilde_setup	class
+class	adsr~	Source/Audio/adsr~.c	src/audio/adsr~.c	adsr_tilde_setup	class
+class	allpass.2nd~	Source/Audio/allpass.2nd~.c	src/audio/allpass.2nd~.c	setup_allpass0x2e2nd_tilde	class
+class	allpass.filt~	Source/Audio/allpass.filt~.c	src/audio/allpass.filt~.c	setup_allpass0x2efilt_tilde	class
+class	allpass.rev~	Source/Audio/allpass.rev~.c	src/audio/allpass.rev~.c	setup_allpass0x2erev_tilde	class
+class	asr~	Source/Audio/asr~.c	src/audio/asr~.c	asr_tilde_setup	class
+class	atan2~	Source/Audio/atan2~.c	src/audio/atan2~.c	atan2_tilde_setup	class
+class	autofade.mc~	Source/Audio/autofade.mc~.c	src/audio/autofade.mc~.c	setup_autofade0x2emc_tilde	class
+class	autofade2.mc~	Source/Audio/autofade2.mc~.c	src/audio/autofade2.mc~.c	setup_autofade20x2emc_tilde	class
+class	autofade2~	Source/Audio/autofade2~.c	src/audio/autofade2~.c	autofade2_tilde_setup	class
+class	autofade~	Source/Audio/autofade~.c	src/audio/autofade~.c	autofade_tilde_setup	class
+class	balance~	Source/Audio/balance~.c	src/audio/balance~.c	balance_tilde_setup	class
+class	bandpass~	Source/Audio/bandpass~.c	src/audio/bandpass~.c	bandpass_tilde_setup	class
+class	bandstop~	Source/Audio/bandstop~.c	src/audio/bandstop~.c	bandstop_tilde_setup	class
+class	beat~	Source/Audio/beat~.c	src/audio/beat~.c	beat_tilde_setup	class
+class	biquads~	Source/Audio/biquads~.c	src/audio/biquads~.c	biquads_tilde_setup	class
+class	bitnormal~	Source/Audio/bitnormal~.c	src/audio/bitnormal~.c	bitnormal_tilde_setup	class
+class	bl.imp2~	Source/Audio/bl.imp2~.c	src/audio/bl.imp2~.c	setup_bl0x2eimp2_tilde	class
+class	bl.imp~	Source/Audio/bl.imp~.c	src/audio/bl.imp~.c	setup_bl0x2eimp_tilde	class
+class	bl.saw2~	Source/Audio/bl.saw2~.c	src/audio/bl.saw2~.c	setup_bl0x2esaw2_tilde	class
+class	bl.saw~	Source/Audio/bl.saw~.c	src/audio/bl.saw~.c	setup_bl0x2esaw_tilde	class
+class	bl.square~	Source/Audio/bl.square~.c	src/audio/bl.square~.c	setup_bl0x2esquare_tilde	class
+class	bl.tri~	Source/Audio/bl.tri~.c	src/audio/bl.tri~.c	setup_bl0x2etri_tilde	class
+class	bl.vsaw~	Source/Audio/bl.vsaw~.c	src/audio/bl.vsaw~.c	setup_bl0x2evsaw_tilde	class
+class	blocksize~	Source/Audio/blocksize~.c	src/audio/blocksize~.c	blocksize_tilde_setup	class
+class	brown~	Source/Audio/brown~.c	src/audio/brown~.c	brown_tilde_setup	class
+class	car2pol~	Source/Audio/car2pol~.c	src/audio/car2pol~.c	car2pol_tilde_setup	class
+class	cartopol~	Source/Audio/car2pol~.c	src/audio/car2pol~.c	cartopol_tilde_setup	class
+class	ceil~	Source/Audio/ceil~.c	src/audio/ceil~.c	ceil_tilde_setup	class
+class	cents2ratio~	Source/Audio/cents2ratio~.c	src/audio/cents2ratio~.c	cents2ratio_tilde_setup	class
+class	chance~	Source/Audio/chance~.c	src/audio/chance~.c	chance_tilde_setup	class
+class	changed2~	Source/Audio/changed2~.c	src/audio/changed2~.c	changed2_tilde_setup	class
+class	changed~	Source/Audio/changed~.c	src/audio/changed~.c	changed_tilde_setup	class
+class	comb.filt~	Source/Audio/comb.filt~.c	src/audio/comb.filt~.c	setup_comb0x2efilt_tilde	class
+class	comb.rev~	Source/Audio/comb.rev~.c	src/audio/comb.rev~.c	setup_comb0x2erev_tilde	class
+class	conv.filt~	Source/Audio/conv.filt~.c	src/audio/conv.filt~.c	setup_conv0x2efilt_tilde	class
+class	conv~	Source/Audio/conv~.c	src/audio/conv~.c	conv_tilde_setup	class
+class	cosine~	Source/Audio/cosine~.c	src/audio/cosine~.c	cosine_tilde_setup	class
+class	crackle~	Source/Audio/crackle~.c	src/audio/crackle~.c	crackle_tilde_setup	class
+class	crossover~	Source/Audio/crossover~.c	src/audio/crossover~.c	crossover_tilde_setup	class
+class	cusp~	Source/Audio/cusp~.c	src/audio/cusp~.c	cusp_tilde_setup	class
+class	db2lin~	Source/Audio/db2lin~.c	src/audio/db2lin~.c	db2lin_tilde_setup	class
+class	dbgain~	Source/Audio/dbgain~.c	src/audio/dbgain~.c	dbgain_tilde_setup	class
+class	dcblock~	Source/Audio/dcblock~.c	src/audio/dcblock~.c	dcblock_tilde_setup	class
+class	decay~	Source/Audio/decay~.c	src/audio/decay~.c	decay_tilde_setup	class
+class	del.in~	Source/Audio/del.in~.c	src/audio/del.in~.c	setup_del0x2ein_tilde	class
+class	del.out~	Source/Audio/del.out~.c	src/audio/del.out~.c	setup_del0x2eout_tilde	class
+class	delace~	Source/Audio/delace~.c	src/audio/delace~.c	delace_tilde_setup	class
+class	detect~	Source/Audio/detect~.c	src/audio/detect~.c	detect_tilde_setup	class
+class	downsample~	Source/Audio/downsample~.c	src/audio/downsample~.c	downsample_tilde_setup	class
+class	drive~	Source/Audio/drive~.c	src/audio/drive~.c	drive_tilde_setup	class
+class	dust2~	Source/Audio/dust2~.c	src/audio/dust2~.c	dust2_tilde_setup	class
+class	dust~	Source/Audio/dust~.c	src/audio/dust~.c	dust_tilde_setup	class
+class	envgen~	Source/Audio/envgen~.c	src/audio/envgen~.c	envgen_tilde_setup	class
+class	eq~	Source/Audio/eq~.c	src/audio/eq~.c	eq_tilde_setup	class
+class	fader~	Source/Audio/fader~.c	src/audio/fader~.c	fader_tilde_setup	class
+class	fbdelay2~	Source/Audio/fbdelay2~.c	src/audio/fbdelay2~.c	fbdelay2_tilde_setup	class
+class	fbdelay~	Source/Audio/fbdelay~.c	src/audio/fbdelay~.c	fbdelay_tilde_setup	class
+class	fbsine2~	Source/Audio/fbsine2~.c	src/audio/fbsine2~.c	fbsine2_tilde_setup	class
+class	fbsine~	Source/Audio/fbsine~.c	src/audio/fbsine~.c	fbsine_tilde_setup	class
+class	fdn.rev~	Source/Audio/fdn.rev~.c	src/audio/fdn.rev~.c	setup_fdn0x2erev_tilde	class
+class	ffdelay~	Source/Audio/ffdelay~.c	src/audio/ffdelay~.c	ffdelay_tilde_setup	class
+class	filterdelay~	Source/Audio/filterdelay~.c	src/audio/filterdelay~.c	filterdelay_tilde_setup	class
+class	floor~	Source/Audio/floor~.c	src/audio/floor~.c	floor_tilde_setup	class
+class	fm~	Source/Audio/fm~.c	src/audio/fm~.c	fm_tilde_setup	class
+class	fold~	Source/Audio/fold~.c	src/audio/fold~.c	fold_tilde_setup	class
+class	follow~	Source/Audio/follow~.c	src/audio/follow~.c	follow_tilde_setup	class
+class	formant~	Source/Audio/formant~.c	src/audio/formant~.c	formant_tilde_setup	class
+class	formlet~	Source/Audio/formlet~.c	src/audio/formlet~.c	formlet_tilde_setup	class
+class	freq.shift~	Source/Audio/freq.shift~.c	src/audio/freq.shift~.c	setup_freq0x2eshift_tilde	class
+class	function~	Source/Audio/function~.c	src/audio/function~.c	function_tilde_setup	class
+class	gate2imp~	Source/Audio/gate2imp~.c	src/audio/gate2imp~.c	gate2imp_tilde_setup	class
+class	gatedelay~	Source/Audio/gatedelay~.c	src/audio/gatedelay~.c	gatedelay_tilde_setup	class
+class	gaussian~	Source/Audio/gaussian~.c	src/audio/gaussian~.c	gaussian_tilde_setup	class
+class	gbman~	Source/Audio/gbman~.c	src/audio/gbman~.c	gbman_tilde_setup	class
+class	gendyn~	Source/Audio/gendyn~.c	src/audio/gendyn~.c	gendyn_tilde_setup	class
+class	get~	Source/Audio/get~.c	src/audio/get~.c	get_tilde_setup	class
+class	giga.rev~	Source/Audio/giga.rev~.c	src/audio/giga.rev~.c	setup_giga0x2erev_tilde	class
+class	glide2~	Source/Audio/glide2~.c	src/audio/glide2~.c	glide2_tilde_setup	class
+class	glide~	Source/Audio/glide~.c	src/audio/glide~.c	glide_tilde_setup	class
+class	gray~	Source/Audio/gray~.c	src/audio/gray~.c	gray_tilde_setup	class
+class	group~	Source/Audio/group~.c	src/audio/group~.c	group_tilde_setup	class
+class	henon~	Source/Audio/henon~.c	src/audio/henon~.c	henon_tilde_setup	class
+class	highpass~	Source/Audio/highpass~.c	src/audio/highpass~.c	highpass_tilde_setup	class
+class	highshelf~	Source/Audio/highshelf~.c	src/audio/highshelf~.c	highshelf_tilde_setup	class
+class	hip2~	Source/Audio/hip2~.c	src/audio/hip2~.c	hip2_tilde_setup	class
+class	ikeda~	Source/Audio/ikeda~.c	src/audio/ikeda~.c	ikeda_tilde_setup	class
+class	impseq~	Source/Audio/impseq~.c	src/audio/impseq~.c	impseq_tilde_setup	class
+class	impulse2~	Source/Audio/impulse2~.c	src/audio/impulse2~.c	impulse2_tilde_setup	class
+class	impulse~	Source/Audio/impulse~.c	src/audio/impulse~.c	impulse_tilde_setup	class
+class	lace~	Source/Audio/lace~.c	src/audio/lace~.c	lace_tilde_setup	class
+class	lag2~	Source/Audio/lag2~.c	src/audio/lag2~.c	lag2_tilde_setup	class
+class	lag~	Source/Audio/lag~.c	src/audio/lag~.c	lag_tilde_setup	class
+class	lastvalue~	Source/Audio/lastvalue~.c	src/audio/lastvalue~.c	lastvalue_tilde_setup	class
+class	latoocarfian~	Source/Audio/latoocarfian~.c	src/audio/latoocarfian~.c	latoocarfian_tilde_setup	class
+class	lfnoise~	Source/Audio/lfnoise~.c	src/audio/lfnoise~.c	lfnoise_tilde_setup	class
+class	limit~	Source/Audio/limit~.c	src/audio/limit~.c	limit_tilde_setup	class
+class	lin2db~	Source/Audio/lin2db~.c	src/audio/lin2db~.c	lin2db_tilde_setup	class
+class	lincong~	Source/Audio/lincong~.c	src/audio/lincong~.c	lincong_tilde_setup	class
+class	logistic~	Source/Audio/logistic~.c	src/audio/logistic~.c	logistic_tilde_setup	class
+class	lop2~	Source/Audio/lop2~.c	src/audio/lop2~.c	lop2_tilde_setup	class
+class	lop3~	Source/Audio/lop3~.c	src/audio/lop3~.c	lop3_tilde_setup	class
+class	lorenz~	Source/Audio/lorenz~.c	src/audio/lorenz~.c	lorenz_tilde_setup	class
+class	lowpass~	Source/Audio/lowpass~.c	src/audio/lowpass~.c	lowpass_tilde_setup	class
+class	lowshelf~	Source/Audio/lowshelf~.c	src/audio/lowshelf~.c	lowshelf_tilde_setup	class
+class	match~	Source/Audio/match~.c	src/audio/match~.c	match_tilde_setup	class
+class	median~	Source/Audio/median~.c	src/audio/median~.c	median_tilde_setup	class
+class	merge~	Source/Audio/merge~.c	src/audio/merge~.c	merge_tilde_setup	class
+class	mix~	Source/Audio/mix~.c	src/audio/mix~.c	mix_tilde_setup	class
+class	moog~	Source/Audio/moog~.c	src/audio/moog~.c	moog_tilde_setup	class
+class	mov.avg~	Source/Audio/mov.avg~.c	src/audio/mov.avg~.c	setup_mov0x2eavg_tilde	class
+class	mov.rms~	Source/Audio/mov.rms~.c	src/audio/mov.rms~.c	setup_mov0x2erms_tilde	class
+class	mtx.mc~	Source/Audio/mtx.mc~.c	src/audio/mtx.mc~.c	setup_mtx0x2emc_tilde	class
+class	mtx~	Source/Audio/mtx~.c	src/audio/mtx~.c	mtx_tilde_setup	class
+class	nchs~	Source/Audio/nchs~.c	src/audio/nchs~.c	nchs_tilde_setup	class
+class	numbox~	Source/Audio/numbox~.c	src/audio/numbox~.c	numbox_tilde_setup	class
+class	nyquist~	Source/Audio/nyquist~.c	src/audio/nyquist~.c	nyquist_tilde_setup	class
+class	op~	Source/Audio/op~.c	src/audio/op~.c	op_tilde_setup	class
+class	paf~	Source/Audio/paf~.c	src/audio/paf~.c	paf_tilde_setup	class
+class	pan.mc~	Source/Audio/pan.mc~.c	src/audio/pan.mc~.c	setup_pan0x2emc_tilde	class
+class	pan.stereo~	Source/Audio/pan.stereo~.c	src/audio/pan.stereo~.c	setup_pan0x2estereo_tilde	class
+class	pan2~	Source/Audio/pan2~.c	src/audio/pan2~.c	pan2_tilde_setup	class
+class	pan4~	Source/Audio/pan4~.c	src/audio/pan4~.c	pan4_tilde_setup	class
+class	pan~	Source/Audio/pan~.c	src/audio/pan~.c	pan_tilde_setup	class
+class	parabolic~	Source/Audio/parabolic~.c	src/audio/parabolic~.c	parabolic_tilde_setup	class
+class	pdlink~	Source/Audio/pdlink~.c	src/audio/pdlink~.c	pdlink_tilde_setup	class
+class	peak~	Source/Audio/peak~.c	src/audio/peak~.c	peak_tilde_setup	class
+class	phaseseq~	Source/Audio/phaseseq~.c	src/audio/phaseseq~.c	phaseseq_tilde_setup	class
+class	pick~	Source/Audio/pick~.c	src/audio/pick~.c	pick_tilde_setup	class
+class	pimpmul~	Source/Audio/pimpmul~.c	src/audio/pimpmul~.c	pimpmul_tilde_setup	class
+class	pimp~	Source/Audio/pimp~.c	src/audio/pimp~.c	pimp_tilde_setup	class
+class	pink~	Source/Audio/pink~.c	src/audio/pink~.c	pink_tilde_setup	class
+class	play.file~	Source/Audio/play.file~.c	src/audio/play.file~.c	setup_play0x2efile_tilde	class
+class	pluck~	Source/Audio/pluck~.c	src/audio/pluck~.c	pluck_tilde_setup	class
+class	pm2~	Source/Audio/pm2~.c	src/audio/pm2~.c	pm2_tilde_setup	class
+class	pm4~	Source/Audio/pm4~.c	src/audio/pm4~.c	pm4_tilde_setup	class
+class	pm6~	Source/Audio/pm6~.c	src/audio/pm6~.c	pm6_tilde_setup	class
+class	pm~	Source/Audio/pm~.c	src/audio/pm~.c	pm_tilde_setup	class
+class	pol2car~	Source/Audio/pol2car~.c	src/audio/pol2car~.c	pol2car_tilde_setup	class
+class	poltocar~	Source/Audio/pol2car~.c	src/audio/pol2car~.c	poltocar_tilde_setup	class
+class	power~	Source/Audio/power~.c	src/audio/power~.c	power_tilde_setup	class
+class	pulsecount~	Source/Audio/pulsecount~.c	src/audio/pulsecount~.c	pulsecount_tilde_setup	class
+class	pulsediv~	Source/Audio/pulsediv~.c	src/audio/pulsediv~.c	pulsediv_tilde_setup	class
+class	pulse~	Source/Audio/pulse~.c	src/audio/pulse~.c	pulse_tilde_setup	class
+class	pvretune~	Source/Audio/pvretune~.c	src/audio/pvretune~.c	pvretune_tilde_setup	class
+class	quad~	Source/Audio/quad~.c	src/audio/quad~.c	quad_tilde_setup	class
+class	quantizer~	Source/Audio/quantizer~.c	src/audio/quantizer~.c	quantizer_tilde_setup	class
+class	rampnoise~	Source/Audio/rampnoise~.c	src/audio/rampnoise~.c	rampnoise_tilde_setup	class
+class	ramp~	Source/Audio/ramp~.c	src/audio/ramp~.c	ramp_tilde_setup	class
+class	rand.f~	Source/Audio/rand.f~.c	src/audio/rand.f~.c	setup_rand0x2ef_tilde	class
+class	rand.i~	Source/Audio/rand.i~.c	src/audio/rand.i~.c	setup_rand0x2ei_tilde	class
+class	randpulse2~	Source/Audio/randpulse2~.c	src/audio/randpulse2~.c	randpulse2_tilde_setup	class
+class	randpulse~	Source/Audio/randpulse~.c	src/audio/randpulse~.c	randpulse_tilde_setup	class
+class	range~	Source/Audio/range~.c	src/audio/range~.c	range_tilde_setup	class
+class	ratio2cents~	Source/Audio/ratio2cents~.c	src/audio/ratio2cents~.c	ratio2cents_tilde_setup	class
+class	repeat~	Source/Audio/repeat~.c	src/audio/repeat~.c	repeat_tilde_setup	class
+class	rescale~	Source/Audio/rescale~.c	src/audio/rescale~.c	rescale_tilde_setup	class
+class	resonant~	Source/Audio/resonant~.c	src/audio/resonant~.c	resonant_tilde_setup	class
+class	resonator2~	Source/Audio/resonator2~.c	src/audio/resonator2~.c	resonator2_tilde_setup	class
+class	resonator~	Source/Audio/resonator~.c	src/audio/resonator~.c	resonator_tilde_setup	class
+class	rint~	Source/Audio/rint~.c	src/audio/rint~.c	rint_tilde_setup	class
+class	rms~	Source/Audio/rms~.c	src/audio/rms~.c	rms_tilde_setup	class
+class	rotate.mc~	Source/Audio/rotate.mc~.c	src/audio/rotate.mc~.c	setup_rotate0x2emc_tilde	class
+class	rotate~	Source/Audio/rotate~.c	src/audio/rotate~.c	rotate_tilde_setup	class
+class	saw2~	Source/Audio/saw2~.c	src/audio/saw2~.c	saw2_tilde_setup	class
+class	saw~	Source/Audio/saw~.c	src/audio/saw~.c	saw_tilde_setup	class
+class	schmitt~	Source/Audio/schmitt~.c	src/audio/schmitt~.c	schmitt_tilde_setup	class
+class	scope~	Source/Audio/scope~.c	src/audio/scope~.c	scope_tilde_setup	class
+class	_handle	Source/Audio/scope~.c	src/audio/scope~.c	scope_tilde_setup	internal
+class	select~	Source/Audio/select~.c	src/audio/select~.c	select_tilde_setup	class
+class	sequencer~	Source/Audio/sequencer~.c	src/audio/sequencer~.c	sequencer_tilde_setup	class
+class	shaper~	Source/Audio/shaper~.c	src/audio/shaper~.c	shaper_tilde_setup	class
+class	sh~	Source/Audio/sh~.c	src/audio/sh~.c	sh_tilde_setup	class
+class	sig2float~	Source/Audio/sig2float~.c	src/audio/sig2float~.c	sig2float_tilde_setup	class
+class	s2f~	Source/Audio/sig2float~.c	src/audio/sig2float~.c	s2f_tilde_setup	class
+class	sign~	Source/Audio/sign~.c	src/audio/sign~.c	sign_tilde_setup	class
+class	sine~	Source/Audio/sine~.c	src/audio/sine~.c	sine_tilde_setup	class
+class	sin~	Source/Audio/sin~.c	src/audio/sin~.c	sin_tilde_setup	class
+class	slew2~	Source/Audio/slew2~.c	src/audio/slew2~.c	slew2_tilde_setup	class
+class	slew~	Source/Audio/slew~.c	src/audio/slew~.c	slew_tilde_setup	class
+class	slice~	Source/Audio/slice~.c	src/audio/slice~.c	slice_tilde_setup	class
+class	smooth2~	Source/Audio/smooth2~.c	src/audio/smooth2~.c	smooth2_tilde_setup	class
+class	smooth~	Source/Audio/smooth~.c	src/audio/smooth~.c	smooth_tilde_setup	class
+class	spread.mc~	Source/Audio/spread.mc~.c	src/audio/spread.mc~.c	setup_spread0x2emc_tilde	class
+class	spread~	Source/Audio/spread~.c	src/audio/spread~.c	spread_tilde_setup	class
+class	square~	Source/Audio/square~.c	src/audio/square~.c	square_tilde_setup	class
+class	sr~	Source/Audio/sr~.c	src/audio/sr~.c	sr_tilde_setup	class
+class	standard~	Source/Audio/standard~.c	src/audio/standard~.c	standard_tilde_setup	class
+class	status~	Source/Audio/status~.c	src/audio/status~.c	status_tilde_setup	class
+class	stepnoise~	Source/Audio/stepnoise~.c	src/audio/stepnoise~.c	stepnoise_tilde_setup	class
+class	streamin~	Source/Audio/streamin~.c	src/audio/streamin~.c	streamin_tilde_setup	class
+class	streamout~	Source/Audio/streamout~.c	src/audio/streamout~.c	streamout_tilde_setup	class
+class	sum~	Source/Audio/sum~.c	src/audio/sum~.c	sum_tilde_setup	class
+class	susloop~	Source/Audio/susloop~.c	src/audio/susloop~.c	susloop_tilde_setup	class
+class	svfilter2~	Source/Audio/svfilter2~.c	src/audio/svfilter2~.c	svfilter2_tilde_setup	class
+class	svfilter~	Source/Audio/svfilter~.c	src/audio/svfilter~.c	svfilter_tilde_setup	class
+class	tabplayer~	Source/Audio/tabplayer~.c	src/audio/tabplayer~.c	tabplayer_tilde_setup	class
+class	tabreader~	Source/Audio/tabreader~.c	src/audio/tabreader~.c	tabreader_tilde_setup	class
+class	tabwriter~	Source/Audio/tabwriter~.c	src/audio/tabwriter~.c	tabwriter_tilde_setup	class
+class	tanh~	Source/Audio/tanh~.c	src/audio/tanh~.c	tanh_tilde_setup	class
+class	tempo~	Source/Audio/tempo~.c	src/audio/tempo~.c	tempo_tilde_setup	class
+class	timed.gate~	Source/Audio/timed.gate~.c	src/audio/timed.gate~.c	setup_timed0x2egate_tilde	class
+class	toggleff~	Source/Audio/toggleff~.c	src/audio/toggleff~.c	toggleff_tilde_setup	class
+class	trig.delay~	Source/Audio/trig.delay~.c	src/audio/trig.delay~.c	setup_trig0x2edelay_tilde	class
+class	trighold~	Source/Audio/trighold~.c	src/audio/trighold~.c	trighold_tilde_setup	class
+class	tri~	Source/Audio/tri~.c	src/audio/tri~.c	tri_tilde_setup	class
+class	trunc~	Source/Audio/trunc~.c	src/audio/trunc~.c	trunc_tilde_setup	class
+class	unmerge~	Source/Audio/unmerge~.c	src/audio/unmerge~.c	unmerge_tilde_setup	class
+class	velvet~	Source/Audio/velvet~.c	src/audio/velvet~.c	velvet_tilde_setup	class
+class	vosim~	Source/Audio/vosim~.c	src/audio/vosim~.c	vosim_tilde_setup	class
+class	vsaw~	Source/Audio/vsaw~.c	src/audio/vsaw~.c	vsaw_tilde_setup	class
+class	vu~	Source/Audio/vu~.c	src/audio/vu~.c	vu_tilde_setup	class
+class	wavetable~	Source/Audio/wavetable~.c	src/audio/wavetable~.c	wavetable_tilde_setup	class
+class	white~	Source/Audio/white~.c	src/audio/white~.c	white_tilde_setup	class
+class	width~	Source/Audio/width~.c	src/audio/width~.c	width_tilde_setup	class
+class	wrap2~	Source/Audio/wrap2~.c	src/audio/wrap2~.c	wrap2_tilde_setup	class
+class	wt2d~	Source/Audio/wt2d~.c	src/audio/wt2d~.c	wt2d_tilde_setup	class
+class	xfade.mc~	Source/Audio/xfade.mc~.c	src/audio/xfade.mc~.c	setup_xfade0x2emc_tilde	class
+class	xfade~	Source/Audio/xfade~.c	src/audio/xfade~.c	xfade_tilde_setup	class
+class	xgate.mc~	Source/Audio/xgate.mc~.c	src/audio/xgate.mc~.c	setup_xgate0x2emc_tilde	class
+class	xgate2.mc~	Source/Audio/xgate2.mc~.c	src/audio/xgate2.mc~.c	setup_xgate20x2emc_tilde	class
+class	xgate2~	Source/Audio/xgate2~.c	src/audio/xgate2~.c	xgate2_tilde_setup	class
+class	xgate~	Source/Audio/xgate~.c	src/audio/xgate~.c	xgate_tilde_setup	class
+class	xmod2~	Source/Audio/xmod2~.c	src/audio/xmod2~.c	xmod2_tilde_setup	class
+class	xmod~	Source/Audio/xmod~.c	src/audio/xmod~.c	xmod_tilde_setup	class
+class	xselect.mc~	Source/Audio/xselect.mc~.c	src/audio/xselect.mc~.c	setup_xselect0x2emc_tilde	class
+class	xselect2.mc~	Source/Audio/xselect2.mc~.c	src/audio/xselect2.mc~.c	setup_xselect20x2emc_tilde	class
+class	xselect2~	Source/Audio/xselect2~.c	src/audio/xselect2~.c	xselect2_tilde_setup	class
+class	xselect~	Source/Audio/xselect~.c	src/audio/xselect~.c	xselect_tilde_setup	class
+class	zerocross~	Source/Audio/zerocross~.c	src/audio/zerocross~.c	zerocross_tilde_setup	class
+class	args	Source/Control/args.c	src/control/args.c	args_setup	class
+class	bend.in	Source/Control/bend.in.c	src/control/bend.in.c	setup_bend0x2ein	class
+class	bend.out	Source/Control/bend.out.c	src/control/bend.out.c	setup_bend0x2eout	class
+class	bicoeff	Source/Control/bicoeff.c	src/control/bicoeff.c	bicoeff_setup	class
+class	bicoeff2	Source/Control/bicoeff2.c	src/control/bicoeff2.c	bicoeff2_setup	class
+class	break	Source/Control/break.c	src/control/break.c	break_setup	class
+class	buffer	Source/Control/buffer.c	src/control/buffer.c	buffer_setup	class
+class	buffer proxy	Source/Control/buffer.c	src/control/buffer.c	buffer_setup	internal
+class	button	Source/Control/button.c	src/control/button.c	button_setup	class
+class	_active_gui	Source/Control/canvas.active.c	src/control/canvas.active.c	-	internal
+class	canvas.active	Source/Control/canvas.active.c	src/control/canvas.active.c	setup_canvas0x2eactive	class
+class	canvas.bounds	Source/Control/canvas.bounds.c	src/control/canvas.bounds.c	setup_canvas0x2ebounds	class
+class	canvas.edit	Source/Control/canvas.edit.c	src/control/canvas.edit.c	setup_canvas0x2eedit	class
+class	canvas.gop	Source/Control/canvas.gop.c	src/control/canvas.gop.c	setup_canvas0x2egop	class
+class	canvas.mouse	Source/Control/canvas.mouse.c	src/control/canvas.mouse.c	setup_canvas0x2emouse	class
+class	canvas.name	Source/Control/canvas.name.c	src/control/canvas.name.c	setup_canvas0x2ename	class
+class	canvas.pos	Source/Control/canvas.pos.c	src/control/canvas.pos.c	setup_canvas0x2epos	class
+class	canvas.setname	Source/Control/canvas.setname.c	src/control/canvas.setname.c	setup_canvas0x2esetname	class
+class	canvas.vis	Source/Control/canvas.vis.c	src/control/canvas.vis.c	setup_canvas0x2evis	class
+class	canvas.zoom	Source/Control/canvas.zoom.c	src/control/canvas.zoom.c	setup_canvas0x2ezoom	class
+class	car2pol	Source/Control/car2pol.c	src/control/car2pol.c	car2pol_setup	class
+class	cartopol	Source/Control/car2pol.c	src/control/car2pol.c	cartopol_setup	class
+class	ceil	Source/Control/ceil.c	src/control/ceil.c	ceil_setup	class
+class	cents2ratio	Source/Control/cents2ratio.c	src/control/cents2ratio.c	cents2ratio_setup	class
+class	chance	Source/Control/chance.c	src/control/chance.c	chance_setup	class
+class	changed	Source/Control/changed.c	src/control/changed.c	changed_setup	class
+class	changed proxy	Source/Control/changed.c	src/control/changed.c	changed_setup	internal
+class	click	Source/Control/click.c	src/control/click.c	click_setup	class
+class	closebang	Source/Control/closebang.c	src/control/closebang.c	closebang_setup	class
+class	colors	Source/Control/colors.c	src/control/colors.c	colors_setup	class
+class	ctl.in	Source/Control/ctl.in.c	src/control/ctl.in.c	setup_ctl0x2ein	class
+class	ctl.out	Source/Control/ctl.out.c	src/control/ctl.out.c	setup_ctl0x2eout	class
+class	datetime	Source/Control/datetime.c	src/control/datetime.c	datetime_setup	class
+class	default	Source/Control/default.c	src/control/default.c	default_setup	class
+class	default proxy	Source/Control/default.c	src/control/default.c	default_setup	internal
+class	delace	Source/Control/delace.c	src/control/delace.c	delace_setup	class
+class	dict.add	Source/Control/dict.add.c	src/control/dict.add.c	setup_dict0x2eadd	class
+class	dict.define	Source/Control/dict.define.c	src/control/dict.define.c	setup_dict0x2edefine	class
+class	dict	Source/Control/dict.define.c	src/control/dict.define.c	dict_setup	class
+class	dict.delete	Source/Control/dict.delete.c	src/control/dict.delete.c	setup_dict0x2edelete	class
+class	dict.get	Source/Control/dict.get.c	src/control/dict.get.c	setup_dict0x2eget	class
+class	dict.has	Source/Control/dict.has.c	src/control/dict.has.c	setup_dict0x2ehas	class
+class	dict.keys	Source/Control/dict.keys.c	src/control/dict.keys.c	setup_dict0x2ekeys	class
+class	dict.set	Source/Control/dict.set.c	src/control/dict.set.c	setup_dict0x2eset	class
+class	dict.size	Source/Control/dict.size.c	src/control/dict.size.c	setup_dict0x2esize	class
+class	dollsym	Source/Control/dollsym.c	src/control/dollsym.c	dollsym_setup	class
+class	elapsed	Source/Control/elapsed.c	src/control/elapsed.c	elapsed_setup	class
+class	else	Source/Control/else.c	src/control/else.c	else_setup	class
+class	factor	Source/Control/factor.c	src/control/factor.c	factor_setup	class
+class	float2bits	Source/Control/float2bits.c	src/control/float2bits.c	float2bits_setup	class
+class	floor	Source/Control/floor.c	src/control/floor.c	floor_setup	class
+class	fold	Source/Control/fold.c	src/control/fold.c	fold_setup	class
+class	fonts	Source/Control/fonts.c	src/control/fonts.c	fonts_setup	class
+class	fontsize	Source/Control/fontsize.c	src/control/fontsize.c	fontsize_setup	class
+class	format	Source/Control/format.c	src/control/format.c	format_setup	class
+class	_format_proxy	Source/Control/format.c	src/control/format.c	format_setup	internal
+class	function	Source/Control/function.c	src/control/function.c	function_setup	class
+class	gcd	Source/Control/gcd.c	src/control/gcd.c	gcd_setup	class
+class	hot	Source/Control/hot.c	src/control/hot.c	hot_setup	class
+class	_hot_proxy	Source/Control/hot.c	src/control/hot.c	hot_setup	internal
+class	hz2rad	Source/Control/hz2rad.c	src/control/hz2rad.c	hz2rad_setup	class
+class	initmess	Source/Control/initmess.c	src/control/initmess.c	initmess_setup	class
+class	keyboard	Source/Control/keyboard.c	src/control/keyboard.c	keyboard_setup	class
+class	keycode	Source/Control/keycode.c	src/control/keycode.c	keycode_setup	class
+class	knob	Source/Control/knob.c	src/control/knob.c	knob_setup	class
+class	lace-inlet	Source/Control/lace.c	src/control/lace.c	lace_setup	internal
+class	lace	Source/Control/lace.c	src/control/lace.c	lace_setup	class
+class	limit	Source/Control/limit.c	src/control/limit.c	limit_setup	class
+class	listspread	Source/Control/listspread.c	src/control/listspread.c	listspread_setup	class
+class	loadbanger	Source/Control/loadbanger.c	src/control/loadbanger.c	loadbanger_setup	class
+class	loop	Source/Control/loop.c	src/control/loop.c	loop_setup	class
+class	merge-inlet	Source/Control/merge.c	src/control/merge.c	merge_setup	internal
+class	merge	Source/Control/merge.c	src/control/merge.c	merge_setup	class
+class	message	Source/Control/message.c	src/control/message.c	message_setup	class
+class	message proxy	Source/Control/message.c	src/control/message.c	message_setup	internal
+class	messbox	Source/Control/messbox.c	src/control/messbox.c	messbox_setup	class
+class	messcoll	Source/Control/messcoll.c	src/control/messcoll.c	messcoll_setup	class
+class	metronome	Source/Control/metronome.c	src/control/metronome.c	metronome_setup	class
+class	midi	Source/Control/midi.c	src/control/midi.c	midi_setup	class
+class	mouse	Source/Control/mouse.c	src/control/mouse.c	mouse_setup	class
+class	mpe.in	Source/Control/mpe.in.c	src/control/mpe.in.c	setup_mpe0x2ein	class
+class	nlist.append	Source/Control/nlist.append.c	src/control/nlist.append.c	setup_nlist0x2eappend	class
+class	nlist.define	Source/Control/nlist.define.c	src/control/nlist.define.c	setup_nlist0x2edefine	class
+class	nlist	Source/Control/nlist.define.c	src/control/nlist.define.c	nlist_setup	class
+class	nlist.delete	Source/Control/nlist.delete.c	src/control/nlist.delete.c	setup_nlist0x2edelete	class
+class	nlist.depth	Source/Control/nlist.depth.c	src/control/nlist.depth.c	setup_nlist0x2edepth	class
+class	nlist.flat	Source/Control/nlist.flat.c	src/control/nlist.flat.c	setup_nlist0x2eflat	class
+class	nlist.get	Source/Control/nlist.get.c	src/control/nlist.get.c	setup_nlist0x2eget	class
+class	nlist.insert	Source/Control/nlist.insert.c	src/control/nlist.insert.c	setup_nlist0x2einsert	class
+class	nlist.iter	Source/Control/nlist.iter.c	src/control/nlist.iter.c	setup_nlist0x2eiter	class
+class	nlist.len	Source/Control/nlist.len.c	src/control/nlist.len.c	setup_nlist0x2elen	class
+class	nlist.prepend	Source/Control/nlist.prepend.c	src/control/nlist.prepend.c	setup_nlist0x2eprepend	class
+class	nlist.set	Source/Control/nlist.set.c	src/control/nlist.set.c	setup_nlist0x2eset	class
+class	nlist.traverse	Source/Control/nlist.traverse.c	src/control/nlist.traverse.c	setup_nlist0x2etraverse	class
+class	note	Source/Control/note.c	src/control/note.c	note_setup	class
+class	_notesink	Source/Control/note.c	src/control/note.c	note_setup	internal
+class	note.in	Source/Control/note.in.c	src/control/note.in.c	setup_note0x2ein	class
+class	note.out	Source/Control/note.out.c	src/control/note.out.c	setup_note0x2eout	class
+class	noteinfo	Source/Control/noteinfo.c	src/control/noteinfo.c	noteinfo_setup	class
+class	op	Source/Control/op.c	src/control/op.c	op_setup	class
+class	op proxy	Source/Control/op.c	src/control/op.c	op_setup	internal
+class	openfile	Source/Control/openfile.c	src/control/openfile.c	openfile_setup	class
+class	order	Source/Control/order.c	src/control/order.c	order_setup	class
+class	osc.format	Source/Control/osc.format.c	src/control/osc.format.c	setup_osc0x2eformat	class
+class	osc.parse	Source/Control/osc.parse.c	src/control/osc.parse.c	setup_osc0x2eparse	class
+class	osc.route	Source/Control/osc.route.c	src/control/osc.route.c	setup_osc0x2eroute	class
+class	pack2-inlet	Source/Control/pack2.c	src/control/pack2.c	pack2_setup	internal
+class	pack2	Source/Control/pack2.c	src/control/pack2.c	pack2_setup	class
+class	pad	Source/Control/pad.c	src/control/pad.c	pad_setup	class
+class	panic	Source/Control/panic.c	src/control/panic.c	panic_setup	class
+class	pdlink	Source/Control/pdlink.c	src/control/pdlink.c	pdlink_setup	class
+class	pgm.in	Source/Control/pgm.in.c	src/control/pgm.in.c	setup_pgm0x2ein	class
+class	pgm.out	Source/Control/pgm.out.c	src/control/pgm.out.c	setup_pgm0x2eout	class
+class	pic	Source/Control/pic.c	src/control/pic.c	pic_setup	class
+class	pipe2	Source/Control/pipe2.c	src/control/pipe2.c	pipe2_setup	class
+class	pol2car	Source/Control/pol2car.c	src/control/pol2car.c	pol2car_setup	class
+class	poltocar	Source/Control/pol2car.c	src/control/pol2car.c	poltocar_setup	class
+class	popmenu	Source/Control/popmenu.c	src/control/popmenu.c	popmenu_setup	class
+class	properties	Source/Control/properties.c	src/control/properties.c	properties_setup	class
+class	ptouch.in	Source/Control/ptouch.in.c	src/control/ptouch.in.c	setup_ptouch0x2ein	class
+class	ptouch.out	Source/Control/ptouch.out.c	src/control/ptouch.out.c	setup_ptouch0x2eout	class
+class	quantizer	Source/Control/quantizer.c	src/control/quantizer.c	quantizer_setup	class
+class	rad2hz	Source/Control/rad2hz.c	src/control/rad2hz.c	rad2hz_setup	class
+class	rand.f	Source/Control/rand.f.c	src/control/rand.f.c	setup_rand0x2ef	class
+class	rand.hist	Source/Control/rand.hist.c	src/control/rand.hist.c	setup_rand0x2ehist	class
+class	rand.i	Source/Control/rand.i.c	src/control/rand.i.c	setup_rand0x2ei	class
+class	rand.u	Source/Control/rand.u.c	src/control/rand.u.c	setup_rand0x2eu	class
+class	ratio2cents	Source/Control/ratio2cents.c	src/control/ratio2cents.c	ratio2cents_setup	class
+class	_rec_track	Source/Control/rec.c	src/control/rec.c	rec_setup	internal
+class	rec	Source/Control/rec.c	src/control/rec.c	rec_setup	class
+class	receiver	Source/Control/receiver.c	src/control/receiver.c	receiver_setup	class
+class	receiver proxy	Source/Control/receiver.c	src/control/receiver.c	receiver_setup	internal
+class	rescale	Source/Control/rescale.c	src/control/rescale.c	rescale_setup	class
+class	rint	Source/Control/rint.c	src/control/rint.c	rint_setup	class
+class	robin	Source/Control/robin.c	src/control/robin.c	robin_setup	class
+class	route2	Source/Control/route2.c	src/control/route2.c	route2_setup	class
+class	routeall	Source/Control/routeall.c	src/control/routeall.c	routeall_setup	class
+class	router	Source/Control/router.c	src/control/router.c	router_setup	class
+class	routetype	Source/Control/routetype.c	src/control/routetype.c	routetype_setup	class
+class	selector	Source/Control/selector.c	src/control/selector.c	selector_setup	class
+class	_selector_proxy	Source/Control/selector.c	src/control/selector.c	selector_setup	internal
+class	sender	Source/Control/sender.c	src/control/sender.c	sender_setup	class
+class	separate	Source/Control/separate.c	src/control/separate.c	separate_setup	class
+class	sfinfo	Source/Control/sfinfo.c	src/control/sfinfo.c	sfinfo_setup	class
+class	sfload	Source/Control/sfload.c	src/control/sfload.c	sfload_setup	class
+class	shift	Source/Control/shift.c	src/control/shift.c	shift_setup	class
+class	sign	Source/Control/sign.c	src/control/sign.c	sign_setup	class
+class	slice	Source/Control/slice.c	src/control/slice.c	slice_setup	class
+class	sort	Source/Control/sort.c	src/control/sort.c	sort_setup	class
+class	spread	Source/Control/spread.c	src/control/spread.c	spread_setup	class
+class	suspedal	Source/Control/suspedal.c	src/control/suspedal.c	suspedal_setup	class
+class	symbol2any	Source/Control/symbol2any.c	src/control/symbol2any.c	symbol2any_setup	class
+class	tabreader	Source/Control/tabreader.c	src/control/tabreader.c	tabreader_setup	class
+class	tanh	Source/Control/tanh.c	src/control/tanh.c	tanh_setup	class
+class	tempo	Source/Control/tempo.c	src/control/tempo.c	tempo_setup	class
+class	touch.in	Source/Control/touch.in.c	src/control/touch.in.c	setup_touch0x2ein	class
+class	touch.out	Source/Control/touch.out.c	src/control/touch.out.c	setup_touch0x2eout	class
+class	trunc	Source/Control/trunc.c	src/control/trunc.c	trunc_setup	class
+class	unique	Source/Control/unique.c	src/control/unique.c	unique_setup	class
+class	unmerge	Source/Control/unmerge.c	src/control/unmerge.c	unmerge_setup	class
+class	var	Source/Control/var.c	src/control/var.c	var_setup	class
+class	voices	Source/Control/voices.c	src/control/voices.c	voices_setup	class
+class	wrap2	Source/Control/wrap2.c	src/control/wrap2.c	wrap2_setup	class
+class	del~ in	Source/Extra/Aliases/del~.c	src/aliases/del~.c	del_tilde_setup	internal
+class	del~	Source/Extra/Aliases/del~.c	src/aliases/del~.c	del_tilde_setup	class
+class	else/del~	Source/Extra/Aliases/del~.c	src/aliases/del~.c	del_tilde_setup	alias of del~
+class	del~ out	Source/Extra/Aliases/del~.c	src/aliases/del~.c	del_tilde_setup	internal
+class	imp2~	Source/Extra/Aliases/imp2~.c	src/aliases/imp2~.c	imp2_tilde_setup	class
+class	imp~	Source/Extra/Aliases/imp~.c	src/aliases/imp~.c	imp_tilde_setup	class
+class	lb	Source/Extra/Aliases/lb.c	src/aliases/lb.c	lb_setup	class
+class	trig.delay2~	Source/Extra/Aliases/trig.delay2~.c	src/aliases/trig.delay2~.c	setup_trig0x2edelay2_tilde	class
+class	wt~	Source/Extra/Aliases/wt~.c	src/aliases/wt~.c	wt_tilde_setup	class
+class	_elsefile	Source/Shared/elsefile.c	src/shared/elsefile.c	-	internal
+class	circuit~	Source/Audio/circuit~/Source/circuit~.c	-	circuit_tilde_setup	class
+class	plaits~	Source/Audio/plaits~/plaits~.cpp	-	plaits_tilde_setup	class
+class	sfont~	Source/Audio/sfont~/sfont~.c	-	sfont_tilde_setup	class
+class	sfz~	Source/Audio/sfz~/sfz~.c	-	sfz_tilde_setup	class
+refused	beat~	does not compile: beat~.c:4:10: fatal error: aubio/src/aubio.h: No such file or directory
+refused	bend.in	calls pd_bind
+refused	bend.out	does not compile: bend.out.c:4:10: fatal error: s_stuff.h: No such file or directory
+refused	bicoeff	does not compile: bicoeff.c:128:29: error: ‘THISGUI’ undeclared (first use in this function)
+refused	blocksize~	does not compile: blocksize~.c:5:10: fatal error: s_stuff.h: No such file or directory
+refused	buffer	does not compile: buffer.c:94:5: error: unknown type name ‘t_template’; did you mean ‘t_sample’?
+refused	button	does not compile: button.c:102:38: error: ‘THISGUI’ undeclared (first use in this function)
+refused	canvas.active	does not compile: canvas.active.c:187:25: error: invalid use of undefined type ‘struct _glist’
+refused	canvas.bounds	does not compile: canvas.bounds.c:56:33: error: invalid use of undefined type ‘struct _glist’
+refused	canvas.gop	does not compile: canvas.gop.c:15:29: error: invalid use of undefined type ‘struct _glist’
+refused	canvas.mouse	does not compile: canvas.mouse.c:33:35: error: invalid use of undefined type ‘struct _glist’
+refused	canvas.name	does not compile: canvas.name.c:22:32: error: invalid use of undefined type ‘struct _glist’
+refused	canvas.pos	does not compile: canvas.pos.c:14:29: error: invalid use of undefined type ‘struct _glist’
+refused	canvas.vis	does not compile: canvas.vis.c:56:33: error: invalid use of undefined type ‘struct _glist’
+refused	canvas.zoom	does not compile: canvas.zoom.c:23:62: error: invalid use of undefined type ‘struct _glist’
+refused	changed	inlet_new to another object
+refused	colors	does not compile: colors.c:312:14: fatal error: ../Extra/else_tcl_utils.h: No such file or directory
+refused	conv.filt~	calls garray_class
+refused	conv~	does not compile: conv~.c:9:10: fatal error: kiss_fft/kiss_fft.h: No such file or directory
+refused	ctl.in	calls pd_bind
+refused	ctl.out	does not compile: ctl.out.c:4:10: fatal error: s_stuff.h: No such file or directory
+refused	datetime	calls gettimeofday
+refused	del.in~	calls canvas_getrootfor
+refused	del.out~	calls canvas_getrootfor
+refused	delace~	dsp method failed
+refused	del~	calls canvas_getrootfor
+refused	dict	calls binbuf_add
+refused	dict.add	calls cJSONUtils_GetPointerCaseSensitive
+refused	dict.define	calls binbuf_add
+refused	dict.delete	calls cJSONUtils_GetPointerCaseSensitive
+refused	dict.get	calls cJSONUtils_GetPointerCaseSensitive
+refused	dict.has	calls cJSONUtils_GetPointerCaseSensitive
+refused	dict.keys	calls cJSON_GetArraySize
+refused	dict.set	calls cJSONUtils_GetPointerCaseSensitive
+refused	dict.size	calls cJSON_GetArraySize
+refused	else	does not compile: else.c:30:44: error: invalid use of undefined type ‘struct _class’
+refused	fdn.rev~	constructor failed
+refused	fonts	calls canvas_getrootfor
+refused	fontsize	does not compile: fontsize.c:59:29: error: invalid use of undefined type ‘struct _glist’
+refused	function	does not compile: function.c:96:38: error: ‘THISGUI’ undeclared (first use in this function)
+refused	hot	calls class_addpointer
+refused	keyboard	does not compile: keyboard.c:222:52: error: invalid use of undefined type ‘struct _glist’
+refused	keycode	calls pd_bind
+refused	lace	inlet_new to another object
+refused	lace~	dsp method failed
+refused	merge	inlet_new to another object
+refused	merge~	dsp method failed
+refused	messbox	does not compile: messbox.c:74:27: error: ‘IOWIDTH’ undeclared (first use in this function); did you mean ‘MIN_WIDTH’?
+refused	messcoll	calls __strcat_chk
+refused	metronome	calls canvas_getrootfor
+refused	midi	calls binbuf_add
+refused	mouse	does not compile: mouse.c:28:25: error: invalid use of undefined type ‘struct _glist’
+refused	mpe.in	calls pd_bind
+refused	nchs~	calls pd_bind
+refused	nlist	calls binbuf_add
+refused	nlist.append	calls nlist_dirty
+refused	nlist.define	calls binbuf_add
+refused	nlist.delete	calls nlist_clear_nodes
+refused	nlist.depth	calls nlist_get
+refused	nlist.flat	calls nlist_count_leaves
+refused	nlist.get	calls nlist_count_leaves
+refused	nlist.insert	calls nlist_dirty
+refused	nlist.iter	calls nlist_get
+refused	nlist.len	calls nlist_get
+refused	nlist.prepend	calls nlist_dirty
+refused	nlist.set	calls nlist_clear_nodes
+refused	nlist.traverse	calls nlist_get
+refused	note	does not compile: note.c:117:35: error: ‘THISGUI’ undeclared (first use in this function)
+refused	note.in	calls pd_bind
+refused	note.out	does not compile: note.out.c:4:10: fatal error: s_stuff.h: No such file or directory
+refused	numbox~	does not compile: numbox~.c:187:18: error: invalid use of undefined type ‘struct _glist’
+refused	nyquist~	calls value_get
+refused	op	inlet_new to another object
+refused	openfile	does not compile: openfile.c:26:13: error: invalid use of undefined type ‘struct _glist’
+refused	osc.format	calls atom_string
+refused	osc.parse	calls gettimeofday
+refused	osc.route	outlet 0 is a list outlet whose length is 0/1/3/9 atoms, not one constant of 1..64 atoms
+refused	pack2	inlet_new to another object
+refused	pad	does not compile: pad.c:90:38: error: ‘THISGUI’ undeclared (first use in this function)
+refused	pan.mc~	dsp method failed
+refused	pdlink	does not compile: pdlink.c:20:5: error: unknown type name ‘t_link_handle’
+refused	pdlink~	does not compile: opus_compression.h:1:10: fatal error: opus.h: No such file or directory
+refused	pgm.in	calls pd_bind
+refused	pgm.out	does not compile: pgm.out.c:4:10: fatal error: s_stuff.h: No such file or directory
+refused	pic	does not compile: pic.c:70:28: error: ‘THISGUI’ undeclared (first use in this function)
+refused	pipe2	calls atom_string
+refused	play.file~	does not compile: play.file~.c:3:10: fatal error: libavcodec/avcodec.h: No such file or directory
+refused	pluck~	calls obj_list
+refused	popmenu	does not compile: popmenu.c:331:20: error: ‘IOWIDTH’ undeclared (first use in this function)
+refused	properties	does not compile: properties.c:153:22: error: invalid use of undefined type ‘struct _glist’
+refused	ptouch.in	calls pd_bind
+refused	ptouch.out	does not compile: ptouch.out.c:4:10: fatal error: s_stuff.h: No such file or directory
+refused	pvretune~	does not compile: pvretune~.c:4:10: fatal error: fftease/fftease.h: No such file or directory
+refused	rec	calls __fprintf_chk
+refused	route2	outlet 0 is a list outlet whose length is 0/3/9 atoms, not one constant of 1..64 atoms
+refused	routetype	calls class_addpointer
+refused	scope~	does not compile: scope~.c:113:45: error: ‘THISGUI’ undeclared (first use in this function)
+refused	selector	inlet_new to another object
+refused	sfinfo	does not compile: sfinfo.c:4:10: fatal error: libavcodec/avcodec.h: No such file or directory
+refused	sfload	does not compile: sfload.c:3:10: fatal error: libavcodec/avcodec.h: No such file or directory
+refused	shaper~	calls garray_class
+refused	slice	outlet 0 is a list outlet whose length is 1/3/9 atoms, not one constant of 1..64 atoms
+refused	sort	outlet 0 is a list outlet whose length is 1/3/4/9/10 atoms, not one constant of 1..64 atoms
+refused	spread	outlet 0 is a list outlet whose length is never sent, not one constant of 1..64 atoms
+refused	spread.mc~	dsp method failed
+refused	sr~	calls value_get
+refused	streamin~	does not compile: streamin~.c:3:10: fatal error: libavcodec/avcodec.h: No such file or directory
+refused	streamout~	does not compile: streamout~.c:25:10: fatal error: vorbis/codec.h: No such file or directory
+refused	tabplayer~	calls garray_class
+refused	tabreader	calls garray_class
+refused	tabreader~	calls garray_class
+refused	tabwriter~	calls garray_class
+refused	touch.in	calls pd_bind
+refused	touch.out	does not compile: touch.out.c:4:10: fatal error: s_stuff.h: No such file or directory
+refused	unique	outlet 0 is a list outlet whose length is 1/3/4/9/10 atoms, not one constant of 1..64 atoms
+refused	voices	outlet 1 is a list outlet whose length is 0/2/3/9 atoms, not one constant of 1..64 atoms
+refused	wavetable~	calls garray_class
+refused	wt2d~	calls garray_class
+refused	wt~	calls garray_class
+refused	xgate2.mc~	dsp method failed
+refused	xgate~	a list outlet on a class whose lets the `sends` measurement does not cover
+refused	xmod~	crashed under the externals runtime (exit -11)
+refused	xselect~	a list outlet on a class whose lets the `sends` measurement does not cover
+wrote	above~
+wrote	add~
+wrote	adsr~
+wrote	allpass.2nd~
+wrote	allpass.filt~
+wrote	allpass.rev~
+wrote	asr~
+wrote	atan2~
+wrote	autofade.mc~
+wrote	autofade2.mc~
+wrote	autofade2~
+wrote	autofade~
+wrote	balance~
+wrote	bandpass~
+wrote	bandstop~
+wrote	bicoeff2
+wrote	biquads~
+wrote	bitnormal~
+wrote	bl.imp2~
+wrote	bl.imp~
+wrote	bl.saw2~
+wrote	bl.saw~
+wrote	bl.square~
+wrote	bl.tri~
+wrote	bl.vsaw~
+wrote	break
+wrote	brown~
+wrote	car2pol
+wrote	car2pol~
+wrote	cartopol
+wrote	cartopol~
+wrote	ceil
+wrote	ceil~
+wrote	cents2ratio
+wrote	cents2ratio~
+wrote	chance
+wrote	chance~
+wrote	changed2~
+wrote	changed~
+wrote	closebang
+wrote	comb.filt~
+wrote	comb.rev~
+wrote	cosine~
+wrote	crackle~
+wrote	crossover~
+wrote	cusp~
+wrote	db2lin~
+wrote	dbgain~
+wrote	dcblock~
+wrote	decay~
+wrote	delace
+wrote	detect~
+wrote	downsample~
+wrote	drive~
+wrote	dust2~
+wrote	dust~
+wrote	elapsed
+wrote	envgen~
+wrote	eq~
+wrote	factor
+wrote	fader~
+wrote	fbdelay2~
+wrote	fbdelay~
+wrote	fbsine2~
+wrote	fbsine~
+wrote	ffdelay~
+wrote	filterdelay~
+wrote	float2bits
+wrote	floor
+wrote	floor~
+wrote	fm~
+wrote	fold
+wrote	fold~
+wrote	follow~
+wrote	formant~
+wrote	formlet~
+wrote	freq.shift~
+wrote	function~
+wrote	gate2imp~
+wrote	gatedelay~
+wrote	gaussian~
+wrote	gbman~
+wrote	gcd
+wrote	gendyn~
+wrote	get~
+wrote	giga.rev~
+wrote	glide2~
+wrote	glide~
+wrote	gray~
+wrote	group~
+wrote	henon~
+wrote	highpass~
+wrote	highshelf~
+wrote	hip2~
+wrote	hz2rad
+wrote	ikeda~
+wrote	imp2~
+wrote	impseq~
+wrote	impulse2~
+wrote	impulse~
+wrote	imp~
+wrote	initmess
+wrote	lag2~
+wrote	lag~
+wrote	lastvalue~
+wrote	latoocarfian~
+wrote	lb
+wrote	lfnoise~
+wrote	limit
+wrote	limit~
+wrote	lin2db~
+wrote	lincong~
+wrote	listspread
+wrote	loadbanger
+wrote	logistic~
+wrote	loop
+wrote	lop2~
+wrote	lop3~
+wrote	lorenz~
+wrote	lowpass~
+wrote	lowshelf~
+wrote	match~
+wrote	median~
+wrote	mix~
+wrote	moog~
+wrote	mov.avg~
+wrote	mov.rms~
+wrote	mtx.mc~
+wrote	mtx~
+wrote	noteinfo
+wrote	op~
+wrote	order
+wrote	paf~
+wrote	pan.stereo~
+wrote	pan2~
+wrote	pan4~
+wrote	panic
+wrote	pan~
+wrote	parabolic~
+wrote	peak~
+wrote	phaseseq~
+wrote	pick~
+wrote	pimpmul~
+wrote	pimp~
+wrote	pink~
+wrote	pm2~
+wrote	pm4~
+wrote	pm6~
+wrote	pm~
+wrote	pol2car
+wrote	pol2car~
+wrote	poltocar
+wrote	poltocar~
+wrote	power~
+wrote	pulsecount~
+wrote	pulsediv~
+wrote	pulse~
+wrote	quad~
+wrote	quantizer
+wrote	quantizer~
+wrote	rad2hz
+wrote	rampnoise~
+wrote	ramp~
+wrote	rand.f
+wrote	rand.f~
+wrote	rand.hist
+wrote	rand.i
+wrote	rand.i~
+wrote	rand.u
+wrote	randpulse2~
+wrote	randpulse~
+wrote	range~
+wrote	ratio2cents
+wrote	ratio2cents~
+wrote	repeat~
+wrote	rescale
+wrote	rescale~
+wrote	resonant~
+wrote	resonator2~
+wrote	resonator~
+wrote	rint
+wrote	rint~
+wrote	rms~
+wrote	robin
+wrote	rotate.mc~
+wrote	rotate~
+wrote	routeall
+wrote	router
+wrote	s2f~
+wrote	saw2~
+wrote	saw~
+wrote	schmitt~
+wrote	select~
+wrote	separate
+wrote	sequencer~
+wrote	shift
+wrote	sh~
+wrote	sig2float~
+wrote	sign
+wrote	sign~
+wrote	sine~
+wrote	sin~
+wrote	slew2~
+wrote	slew~
+wrote	slice~
+wrote	smooth2~
+wrote	smooth~
+wrote	spread~
+wrote	square~
+wrote	standard~
+wrote	status~
+wrote	stepnoise~
+wrote	sum~
+wrote	susloop~
+wrote	suspedal
+wrote	svfilter2~
+wrote	svfilter~
+wrote	symbol2any
+wrote	tanh
+wrote	tanh~
+wrote	tempo
+wrote	tempo~
+wrote	timed.gate~
+wrote	toggleff~
+wrote	trig.delay2~
+wrote	trig.delay~
+wrote	trighold~
+wrote	tri~
+wrote	trunc
+wrote	trunc~
+wrote	unmerge
+wrote	unmerge~
+wrote	velvet~
+wrote	vosim~
+wrote	vsaw~
+wrote	vu~
+wrote	white~
+wrote	width~
+wrote	wrap2
+wrote	wrap2~
+wrote	xfade.mc~
+wrote	xfade~
+wrote	xgate.mc~
+wrote	xgate2~
+wrote	xmod2~
+wrote	xselect.mc~
+wrote	xselect2.mc~
+wrote	xselect2~
+wrote	zerocross~

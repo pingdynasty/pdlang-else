@@ -2,8 +2,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The inventory of ELSE's compiled classes (census/inventory.tsv, docs/INVENTORY.md).
 
-It reads a checkout of pd-else (the commit is manifest.txt's `commit`) and the descriptor generator's log of a run over
-every class, and writes one row per compiled class: the class, the source file that makes it, its setup function, what
+It reads what a checkout of pd-else (the commit is manifest.txt's `commit`) and the descriptor generator's log of a run
+over every class say, kept in census/inventory-inputs.tsv so that the table is checked without the checkout, and writes
+one row per compiled class: the class, the source file that makes it, its setup function, what
 the class is (a box class, an alias another class adds with `class_addcreator`, or an internal class with no box: a
 proxy or a name with a space or a leading `_`), and its outcome here:
 
@@ -16,8 +17,13 @@ proxy or a name with a space or a leading `_`), and its outcome here:
       a tree to run the generator over every box class: DIR/manifest.txt (a row per class, no creation argument) and the
       sources under DIR/src/ as this repository lays them out, Source/Shared's headers in DIR/src/shared; copy the
       Makefile beside it and run `make descriptors` there (README.md, "The inventory")
-  python3 census/inventory.py table --else DIR --log FILE
-      census/inventory.tsv on stdout, FILE the generator's log of that run (`$(O)/descriptors.log`)
+  python3 census/inventory.py inputs --else DIR --log FILE
+      census/inventory-inputs.tsv on stdout: the classes of the checkout DIR (source, setup function, role) and the
+      refusals and descriptors of FILE, the generator's log of that run (`$(O)/descriptors.log`)
+  python3 census/inventory.py table
+      census/inventory.tsv on stdout, from census/inventory-inputs.tsv and manifest.txt
+  python3 census/inventory.py table --check
+      census/inventory.tsv is what `table` writes
   python3 census/inventory.py doc
       docs/INVENTORY.md on stdout, from census/inventory.tsv and manifest.txt
   python3 census/inventory.py doc --check
@@ -34,6 +40,7 @@ from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TABLE = os.path.join(ROOT, "census", "inventory.tsv")
+INPUTS = os.path.join(ROOT, "census", "inventory-inputs.tsv")
 DOC = os.path.join(ROOT, "docs", "INVENTORY.md")
 MANIFEST = os.path.join(ROOT, "manifest.txt")
 DESCRIPTORS = os.path.join(ROOT, "descriptors")
@@ -225,11 +232,46 @@ def clean(reason):
     return reason.replace("\t", " ").strip()
 
 
-def table(else_dir, log):
+def inputs_text(else_dir, log):
+    """census/inventory-inputs.tsv: what `table` reads of a pd-else checkout (`classes`) and of the generator's log
+    (`read_log`), one line each: `class <name> <upstream source> <tree path or -> <setup> <role>`, `refused <name>
+    <reason>`, `wrote <name>`, tab-separated."""
     refused, wrote = read_log(log)
+    out = ["# what census/inventory.py table reads of a pd-else checkout and of the descriptor generator's log of the "
+           "probe run, written by `inventory.py inputs` (README.md, \"The inventory\")"]
+    for c in classes(else_dir):
+        out.append("\t".join(("class", c["cls"], c["up"], c["src"] or "-", c["setup"], c["role"])))
+    out += ["\t".join(("refused", name, refused[name])) for name in sorted(refused)]
+    out += ["\t".join(("wrote", name)) for name in sorted(wrote)]
+    return "\n".join(out) + "\n"
+
+
+def read_inputs(path):
+    """The classes, refusals and written descriptors of census/inventory-inputs.tsv (`inputs_text`), as `classes` and
+    `read_log` give them."""
+    rows, refused, wrote = [], {}, set()
+    with open(path) as f:
+        for n, ln in enumerate(f, 1):
+            if not ln.strip() or ln.startswith("#"):
+                continue
+            p = ln.rstrip("\n").split("\t")
+            if p[0] == "class" and len(p) == 6:
+                rows.append(dict(cls=p[1], up=p[2], src=None if p[3] == "-" else p[3], setup=p[4], role=p[5]))
+            elif p[0] == "refused" and len(p) == 3:
+                refused[p[1]] = p[2]
+            elif p[0] == "wrote" and len(p) == 2:
+                wrote.add(p[1])
+            else:
+                sys.exit("inventory: %s:%d: not a `class`, `refused` or `wrote` line of its fields" % (path, n))
+    return rows, refused, wrote
+
+
+def table_text(rows, refused, wrote):
+    """census/inventory.tsv from the classes (`classes`), the generator's refusals and written descriptors (`read_log`),
+    manifest.txt and LOWERED."""
     described = set(manifest_classes(MANIFEST))
     lines = ["\t".join(COLUMNS)]
-    for c in classes(else_dir):
+    for c in rows:
         name = c["cls"]
         if name in described:
             outcome, reason = "described", "-"
@@ -248,7 +290,25 @@ def table(else_dir, log):
         else:
             outcome, reason = "not tried", "not in the probe run's log"
         lines.append("\t".join((name, c["up"], c["setup"], c["role"], outcome, reason)))
-    sys.stdout.write("\n".join(lines) + "\n")
+    return "\n".join(lines) + "\n"
+
+
+def table_check():
+    """census/inventory.tsv against what `table` writes from the committed inputs: each differing line named."""
+    want = table_text(*read_inputs(INPUTS)).splitlines()
+    with open(TABLE) as f:
+        have = f.read().splitlines()
+    if have == want:
+        print("inventory: PASS (census/inventory.tsv is what `inventory.py table` writes from "
+              "census/inventory-inputs.tsv and manifest.txt, %d classes)" % (len(want) - 1))
+        return 0
+    for ln in sorted(set(have) - set(want)):
+        print("inventory: census/inventory.tsv has a line `table` does not write: %s" % ln, file=sys.stderr)
+    for ln in sorted(set(want) - set(have)):
+        print("inventory: census/inventory.tsv lacks a line `table` writes: %s" % ln, file=sys.stderr)
+    if set(have) == set(want):
+        print("inventory: census/inventory.tsv has the lines `table` writes in another order", file=sys.stderr)
+    return 1
 
 
 def read_table():
@@ -675,20 +735,28 @@ def check():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=("probe", "table", "doc"))
+    ap.add_argument("mode", choices=("probe", "inputs", "table", "doc"))
     ap.add_argument("--else", dest="else_dir", help="the pd-else checkout")
     ap.add_argument("--out", help="probe: the directory to write (new)")
-    ap.add_argument("--log", help="table: the generator's log of the probe run")
-    ap.add_argument("--check", action="store_true", help="doc: check docs/INVENTORY.md and the table against the manifest")
+    ap.add_argument("--log", help="inputs: the generator's log of the probe run")
+    ap.add_argument("--check", action="store_true",
+                    help="table: check census/inventory.tsv against the committed inputs; doc: check "
+                         "docs/INVENTORY.md and the table against the manifest")
     a = ap.parse_args()
     if a.mode == "probe":
         if not (a.else_dir and a.out):
             ap.error("probe needs --else and --out")
         probe(a.else_dir, a.out)
-    elif a.mode == "table":
+    elif a.mode == "inputs":
         if not (a.else_dir and a.log):
-            ap.error("table needs --else and --log")
-        table(a.else_dir, a.log)
+            ap.error("inputs needs --else and --log")
+        sys.stdout.write(inputs_text(a.else_dir, a.log))
+    elif a.mode == "table":
+        if a.else_dir or a.log:
+            ap.error("table reads census/inventory-inputs.tsv: write it with `inputs --else DIR --log FILE`")
+        if a.check:
+            return table_check()
+        sys.stdout.write(table_text(*read_inputs(INPUTS)))
     elif a.check:
         return check()
     else:

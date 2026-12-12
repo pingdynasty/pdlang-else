@@ -99,18 +99,6 @@ REFUSED_OWN = {
         "the symbol argument `-in` is not lowered for a C external yet",
         "pluck~'s `-in` flag (a fifth signal inlet, the noise it excites the string with): pdlang refuses a symbol "
         "creation argument of a C external, and the inlet count it changes is not one descriptor's shape"),
-    "pel_u_pluck_refused_list": (
-        "a float or a list of floats into the main signal inlet of a C external",
-        "a `list <pitch> <velocity>` into pluck~ (its list method, the MIDI trigger): pdlang refuses a list of "
-        "floats into the main signal inlet of a C external, which Pd gives to the list method"),
-    "pel_u_pluck_refused_float": (
-        "a float or a list of floats into the main signal inlet of a C external",
-        "a `list <frequency>` into pluck~ (its list method hands it to obj_list, a float into the main inlet): "
-        "pdlang refuses a list of floats into the main signal inlet of a C external"),
-    "pel_u_pluck_refused_midi": (
-        "a float or a list of floats into the main signal inlet of a C external",
-        "pluck~'s `midi 1` and then its list trigger: pdlang refuses the list into the main signal inlet of a C "
-        "external"),
     "pel_i_refused_init_out": (
         "box inside an abstraction bangs when Pd has read the abstraction's file",
         "an `lb -init` inside an abstraction whose bang reaches its outlet into the parent and a send to receivers "

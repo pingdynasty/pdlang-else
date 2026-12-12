@@ -17,7 +17,7 @@ pdlang writes, which carries pdlang's externals runtime, is linked with this lib
 | `src/` | The vendored C, laid out as ELSE's `Source/`: `src/audio/` (`Source/Audio`), `src/control/` (`Source/Control`), `src/aliases/` (`Source/Extra/Aliases`), `src/shared/` (the `Source/Shared` headers the sources include). Verbatim copies; never edit them. |
 | `descriptors/` | `<class>.desc` for each class of the manifest: what pdlang knows of a class (its lets, methods, sizes, heap). Written by `make descriptors`, committed. |
 | `PROVENANCE`, `licenses/` | One line per vendored file (path, upstream path, commit, sha256, licence), and ELSE's licence. |
-| `census/inventory.py`, `census/inventory.tsv`, `docs/INVENTORY.md` | The inventory: one row per class ELSE's C makes (its source, setup function, role, and its outcome: described, refused with the generator's reason, lowered by pdlang itself, or not tried and why), and its summary. "The inventory" below. |
+| `census/inventory.py`, `census/inventory-inputs.tsv`, `census/inventory.tsv`, `docs/INVENTORY.md` | The inventory: what an ELSE checkout and the descriptor generator's run over every class said (the inputs), one row per class ELSE's C makes (its source, setup function, role, and its outcome: described, refused with the generator's reason, lowered by pdlang itself, or not tried and why), and its summary. "The inventory" below. |
 | `tests/signal/`, `tests/pd/<row>/`, `tests/lib/` | The test patches: one per class pdlang builds (`pel_s_<name>.pd` for a class with a signal let, `pel_c_<name>/pel_c_<name>.pd` for one without, written by `scripts/gen_probes.py`, with its method rows `pel_m_<row>/pel_m_<row>.pd`), and the patches the suite also links with the library alone (`tests/lib/pel_l_dcblock_phasor.pd`; `tests/lib/pel_l_sin_white.pd`, whose classes call the shared sources; `tests/lib/pel_l_vosim_gendyn.pd`, whose classes call `fmin` and `remainder`). "The tests" below. |
 | `tests/suite/` | Those patches as the `else` family of pdlang's compliance suite (`cases/else.mk`, `patches/else/` links to them, `deviations.tsv`), written by `scripts/gen_suite.py`; `make suite` runs them. |
 | `tests/arm-pools-known.txt` | The pools of pdlang's arm runtime the classes are known to outgrow, with their measured use and why (read by pdlang's `externals/ext_pool_check.sh --known`). |
@@ -98,7 +98,7 @@ may be mounted read-only:
 | `make lib TARGET=native\|wasm32\|arm` | `$(O)/lib/$(TARGET)/libpdlang_else.a`: every manifest class, no runtime (`externals/build.sh --classes`); `$(O)/lib/$(TARGET)/classes.txt` has one `ok` or `fail` line per class. |
 | `make check-provenance` | Every file of `src/` and `licenses/` has its `PROVENANCE` line, sha256 and licence. Needs no `PDLANG`. |
 | `make check-suite` | `tests/suite/` is what `scripts/gen_suite.py` writes, every class of kind `signal`, `mixed` or `control` is created by a row, and the script's self-test of that rule. Needs no `PDLANG`. |
-| `make check-inventory` | `docs/INVENTORY.md` is what `census/inventory.py doc` writes from `census/inventory.tsv` and `manifest.txt`, and every described row of the table has its manifest row and descriptor. Needs no `PDLANG`. |
+| `make check-inventory` | `census/inventory.tsv` is what `census/inventory.py table` writes from `census/inventory-inputs.tsv` and `manifest.txt`, `docs/INVENTORY.md` is what `census/inventory.py doc` writes from those, and every described row of the table has its manifest row and descriptor. Needs no `PDLANG` and no ELSE checkout. |
 | `make check` | All of the above, `lib` for the three targets; prints `check: PASS`. |
 | `make suite BIN=<pdlang compiler> [GOLDEN_CACHE=<dir>] [ROWS=<patterns>] [-j N]` | The rows of `tests/suite/` through pdlang's compliance suite (pdlang's `tests/README.md`, "Running another repository's rows"): each row's `-libpd` and `-pdlang` build `exact` and `trace` against the golden vanilla Pd renders with the classes' C linked (`golden/libpd-c/`), and the `tests/lib` row's `-extlib` rows (native, wasm32 bit for bit, thumbv7em link). |
 
@@ -170,15 +170,21 @@ the manifest's commit:
 python3 -I census/inventory.py probe --else "$E" --out "$SCRATCH_DIR/probe"     # every box class, its source copied
 cp Makefile "$SCRATCH_DIR/probe/"
 ci/container.sh run sh -c 'make -C "$SCRATCH_DIR/probe" descriptors PDLANG="$PWD" O="$SCRATCH_DIR/probe-o"'  # from pdlang; exits 1 at a refusal
-python3 -I census/inventory.py table --else "$E" --log "$SCRATCH_DIR/probe-o/descriptors.log" > census/inventory.tsv
+python3 -I census/inventory.py inputs --else "$E" --log "$SCRATCH_DIR/probe-o/descriptors.log" > census/inventory-inputs.tsv
+python3 -I census/inventory.py table > census/inventory.tsv
 python3 -I census/inventory.py doc > docs/INVENTORY.md
-python3 -I census/inventory.py doc --check
+python3 -I census/inventory.py table --check && python3 -I census/inventory.py doc --check
 ```
 
-A class the probe run describes that the manifest lacks gets the outcome `not tried` with that reason in the table: add
-its row (and its source, `PROVENANCE` line and descriptor) to describe it. `doc --check` fails when `docs/INVENTORY.md`
-is not the table's or a described class lacks its manifest row or descriptor; `make check` runs it (`check-inventory`),
-so a change to the table, the manifest or the rows is committed with the page `doc` writes.
+`census/inventory-inputs.tsv` holds all that `table` reads of the checkout and the log: a `class` line per class (its
+upstream source, its path in this tree or `-`, its setup function, its role), a `refused` line per class the generator
+refused (its reason without the run's paths) and a `wrote` line per class it described. A class the probe run describes
+that the manifest lacks gets the outcome `not tried` with that reason in the table: add its row (and its source,
+`PROVENANCE` line and descriptor) to describe it. `table --check` fails when `census/inventory.tsv` is not what `table`
+writes (a hand-edited row, or a manifest or `LOWERED` change without the table), naming each differing line; `doc
+--check` fails when `docs/INVENTORY.md` is not the table's or a described class lacks its manifest row or descriptor.
+`make check` runs both (`check-inventory`), so a change to the inputs, the table, the manifest or the rows is committed
+with the table `table` and the page `doc` write.
 
 ## Copying this repository for another library
 
