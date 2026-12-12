@@ -16,11 +16,10 @@ object pool of function~|131184|its breakpoint arrays are in the object
 object pool of envgen~|24872|its breakpoint arrays are in the object
 object pool of xgate.mc~|4192|the state of its channels is in the object
 object pool of xselect.mc~|4168|the state of its channels is in the object
-# The symbol pools are measured with every one of the 247 classes set up and one instance of each, in one patch: a patch
+# The symbol pools are measured with every one of the 249 classes set up and one instance of each, in one patch: a patch
 # that uses a few of the classes interns far fewer (each setup interns its class name and method selectors).
-symbols|449|the setups of all 248 classes and one instance of each intern 449 symbols; a patch of a few classes interns fewer
-symbol characters|3118|the characters of those 449 symbols
-# pm4~ (a four-operator phase-modulation synth) names 38 methods, its operators' frequency, ratio and index messages; the
-# compiler sizes a patch's method table from its classes' descriptors, so the line is information only. pm6~ (66 method
-# table entries) is left out of manifest.txt: the generator describes 64 of them (census/inventory.py LEFT_OUT).
-methods of one class|38|pm4~'s named methods (its operators' frequency, ratio and index messages)
+symbols|478|the setups of all 249 classes and one instance of each intern 478 symbols; a patch of a few classes interns fewer
+symbol characters|3273|the characters of those 478 symbols
+# pm6~ (a six-operator phase-modulation synth) names 66 methods, its operators' matrix, ratio, detune, volume and pan
+# messages; the compiler sizes a patch's method table from its classes' descriptors, so the line is information only.
+methods of one class|66|pm6~'s named methods (its operators' matrix, ratio, detune, volume and pan messages)
