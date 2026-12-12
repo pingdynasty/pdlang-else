@@ -205,9 +205,6 @@ TRACE_EXCEPT = {
 HELD_OUT = {
     "pel_s_moog": ("moog~ differs from vanilla Pd by at most 4.5e-10 (outputs near 1e-9) from frame 98, in both pd "
                    "modes: not exact, the cause not found"),
-    "pel_m_pm6_free": ("pm6~'s unconnected signal inlets read 0 in pdlang's build, the 1 its constructor gives each "
-                       "with `pd_float` in Pd: the descriptor has no `inlet_scalars` line, as the generator's probe "
-                       "argument vectors are refused (`[pm6~]: improper args`); 48127 samples differ in both pd modes"),
 }
 
 

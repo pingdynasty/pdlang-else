@@ -2,7 +2,6 @@
 # written by scripts/gen_suite.py from them and manifest.txt (do not edit; run the script again). `make suite`
 # runs them (README.md).
 #
-# Left out: pel_m_pm6_free (pm6~'s unconnected signal inlets read 0 in pdlang's build, the 1 its constructor gives each with `pd_float` in Pd: the descriptor has no `inlet_scalars` line, as the generator's probe argument vectors are refused (`[pm6~]: improper args`); 48127 samples differ in both pd modes).
 # Left out: pel_s_moog (moog~ differs from vanilla Pd by at most 4.5e-10 (outputs near 1e-9) from frame 98, in both pd modes: not exact, the cause not found).
 
 ORACLE_INC.else := src/shared
@@ -541,6 +540,27 @@ pel_m_follow_times-libpd pel_m_follow_times-pdlang: golden/libpd-c/pel_m_follow_
 EXT_PATH.pel_m_lastvalue_float := descriptors
 ORACLE_C.pel_m_lastvalue_float := lastvalue_tilde_setup=src/audio/lastvalue~.c
 pel_m_lastvalue_float-libpd pel_m_lastvalue_float-pdlang: golden/libpd-c/pel_m_lastvalue_float.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_m_pm2_free := descriptors
+ORACLE_C.pel_m_pm2_free := pm2_tilde_setup=src/audio/pm2~.c
+ORACLE_SHARED.pel_m_pm2_free := src/shared/buffer.c
+pel_m_pm2_free-libpd pel_m_pm2_free-pdlang: golden/libpd-c/pel_m_pm2_free.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_m_pm4_free := descriptors
+ORACLE_C.pel_m_pm4_free := pm4_tilde_setup=src/audio/pm4~.c
+ORACLE_SHARED.pel_m_pm4_free := src/shared/buffer.c
+pel_m_pm4_free-libpd pel_m_pm4_free-pdlang: golden/libpd-c/pel_m_pm4_free.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_m_pm6_free := descriptors
+ORACLE_C.pel_m_pm6_free := pm6_tilde_setup=src/audio/pm6~.c
+ORACLE_SHARED.pel_m_pm6_free := src/shared/buffer.c
+pel_m_pm6_free-libpd pel_m_pm6_free-pdlang: golden/libpd-c/pel_m_pm6_free.out
 	exact $@ $^
 	trace $@ $^
 
@@ -1120,6 +1140,12 @@ pel_s_fm-libpd pel_s_fm-pdlang: golden/libpd-c/pel_s_fm.out
 EXT_PATH.pel_s_fold := descriptors
 ORACLE_C.pel_s_fold := fold_tilde_setup=src/audio/fold~.c
 pel_s_fold-libpd pel_s_fold-pdlang: golden/libpd-c/pel_s_fold.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_fold_ctor := descriptors
+ORACLE_C.pel_s_fold_ctor := fold_tilde_setup=src/audio/fold~.c
+pel_s_fold_ctor-libpd pel_s_fold_ctor-pdlang: golden/libpd-c/pel_s_fold_ctor.out
 	exact $@ $^
 	trace $@ $^
 
@@ -2057,6 +2083,12 @@ pel_s_width-libpd pel_s_width-pdlang: golden/libpd-c/pel_s_width.out
 EXT_PATH.pel_s_wrap2 := descriptors
 ORACLE_C.pel_s_wrap2 := wrap2_tilde_setup=src/audio/wrap2~.c
 pel_s_wrap2-libpd pel_s_wrap2-pdlang: golden/libpd-c/pel_s_wrap2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_wrap2_ctor := descriptors
+ORACLE_C.pel_s_wrap2_ctor := wrap2_tilde_setup=src/audio/wrap2~.c
+pel_s_wrap2_ctor-libpd pel_s_wrap2_ctor-pdlang: golden/libpd-c/pel_s_wrap2_ctor.out
 	exact $@ $^
 	trace $@ $^
 

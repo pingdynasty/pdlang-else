@@ -325,8 +325,13 @@ METHOD_ROWS = {
     "pel_m_pm6_free": ("pm6~", 220, lambda p, o: message(p, p.box("loadbang"), PM6_METHODS, o, 0)),
     # the operators' last pan method (the method table's 66th entry)
     "pel_m_pm6_pan6": ("pm6~", 220, lambda p, o: wired(p, "pm6~", o, "pan6 0.3")),
+    # pm4~ and pm2~ the same with their signal inlets unconnected, each reading the constructor's 1 (`<k>=const:1`)
+    "pel_m_pm4_free": ("pm4~", 220, lambda p, o: message(p, p.box("loadbang"), PM4_METHODS, o, 0)),
+    "pel_m_pm2_free": ("pm2~", 220, lambda p, o: message(p, p.box("loadbang"), PM2_METHODS, o, 0)),
 }
 PM6_METHODS = "1to2 0.5 \\, ratio2 2 \\, vol 1 0.5 0.5 0.5 0.5 0.5"
+PM4_METHODS = "1to2 0.5 \\, ratio2 2 \\, vol 1 0.5 0.5 0.5"
+PM2_METHODS = "1to2 0.5 \\, ratio2 2 \\, vol 1 0.5"
 
 
 def wired(p, cls, obj, text):
@@ -339,11 +344,14 @@ def wired(p, cls, obj, text):
 # CTOR_ROWS: row -> box, a row of tests/signal each: a class whose descriptor gives a signal inlet the constructor's own
 # scalar (`<inlet>=ctor`), with creation arguments that set it and keep the descriptor's lets, every signal inlet but those
 # driven by an `osc~` as in the class's row, so the box reads the scalar pdlang's externals runtime supplies, as Pd's unconnected inlet
-# reads it. rand.f~ / rand.i~ truncate their bounds (-3.7 to -3, 5.5 to 5); the other classes' first argument is their
-# channel or input count at its default, which keeps the no-argument lets.
+# reads it. rand.f~ / rand.i~ truncate their bounds (-3.7 to -3, 5.5 to 5); fold~ / wrap2~ take a lower bound of -1 with
+# no argument, 0 with one and the first of two; the other classes' first argument is their channel or input count at its
+# default, which keeps the no-argument lets.
 CTOR_ROWS = {
     "pel_s_rand_f_ctor": "rand.f~ -3.7 5.5",
     "pel_s_rand_i_ctor": "rand.i~ -3.7 5.5",
+    "pel_s_fold_ctor": "fold~ -0.3 0.4",
+    "pel_s_wrap2_ctor": "wrap2~ -0.3 0.4",
     "pel_s_rotate_ctor": "rotate~ 2 0.3",
     "pel_s_spread_ctor": "spread~ 2 2 0.4",
     "pel_s_xfade_ctor": "xfade~ 1 0.3",
