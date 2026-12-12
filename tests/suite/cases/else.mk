@@ -2,10 +2,7 @@
 # written by scripts/gen_suite.py from them and manifest.txt (do not edit; run the script again). `make suite`
 # runs them (README.md).
 #
-# Left out: pel_s_mix (mix~'s perform routine clears its outputs before it reads its gain and pan inputs, so where the host's output buffer is an input's, that input reads 0: its right outlet is 1.0 in vanilla Pd and 0.0 in pdlang from frame 0, in both pd modes).
 # Left out: pel_s_moog (moog~ differs from vanilla Pd by at most 4.5e-10 (outputs near 1e-9) from frame 98, in both pd modes: not exact, the cause not found).
-# Left out: pel_s_rotate_mc (rotate.mc~'s perform routine clears its output before it reads its position input, so where the host's output buffer is the position's, the position reads 0: vanilla Pd's output is its input (a position of 0), pdlang's is not (from frame 1, max |diff| 0.414)).
-# Left out: pel_s_xselect2_mc (xselect2.mc~'s perform routine adds into its output without clearing it, so its result is what the host's output buffer held plus the selection: 1.0 in vanilla Pd, 2.0 in pdlang from frame 0).
 
 ORACLE_INC.else := src/shared
 
@@ -1392,6 +1389,13 @@ pel_s_median-libpd pel_s_median-pdlang: golden/libpd-c/pel_s_median.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_s_mix := descriptors
+ORACLE_C.pel_s_mix := mix_tilde_setup=src/audio/mix~.c
+ORACLE_SHARED.pel_s_mix := src/shared/buffer.c src/shared/magic.c
+pel_s_mix-libpd pel_s_mix-pdlang: golden/libpd-c/pel_s_mix.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_s_mov_avg := descriptors
 ORACLE_C.pel_s_mov_avg := setup_mov0x2eavg_tilde=src/audio/mov.avg~.c
 pel_s_mov_avg-libpd pel_s_mov_avg-pdlang: golden/libpd-c/pel_s_mov_avg.out
@@ -1714,6 +1718,13 @@ EXT_PATH.pel_s_rotate_ctor := descriptors
 ORACLE_C.pel_s_rotate_ctor := rotate_tilde_setup=src/audio/rotate~.c
 ORACLE_SHARED.pel_s_rotate_ctor := src/shared/buffer.c
 pel_s_rotate_ctor-libpd pel_s_rotate_ctor-pdlang: golden/libpd-c/pel_s_rotate_ctor.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_rotate_mc := descriptors
+ORACLE_C.pel_s_rotate_mc := setup_rotate0x2emc_tilde=src/audio/rotate.mc~.c
+ORACLE_SHARED.pel_s_rotate_mc := src/shared/buffer.c
+pel_s_rotate_mc-libpd pel_s_rotate_mc-pdlang: golden/libpd-c/pel_s_rotate_mc.out
 	exact $@ $^
 	trace $@ $^
 
@@ -2079,6 +2090,13 @@ EXT_PATH.pel_s_xselect2_ctor := descriptors
 ORACLE_C.pel_s_xselect2_ctor := xselect2_tilde_setup=src/audio/xselect2~.c
 ORACLE_SHARED.pel_s_xselect2_ctor := src/shared/buffer.c
 pel_s_xselect2_ctor-libpd pel_s_xselect2_ctor-pdlang: golden/libpd-c/pel_s_xselect2_ctor.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_xselect2_mc := descriptors
+ORACLE_C.pel_s_xselect2_mc := setup_xselect20x2emc_tilde=src/audio/xselect2.mc~.c
+ORACLE_SHARED.pel_s_xselect2_mc := src/shared/buffer.c
+pel_s_xselect2_mc-libpd pel_s_xselect2_mc-pdlang: golden/libpd-c/pel_s_xselect2_mc.out
 	exact $@ $^
 	trace $@ $^
 

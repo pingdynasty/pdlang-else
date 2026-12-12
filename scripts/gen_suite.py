@@ -203,15 +203,6 @@ TRACE_EXCEPT = {
                           "use just [trig.delay~] now`; pdlang's build of the class posts nothing"),
 }
 HELD_OUT = {
-    "pel_s_rotate_mc": ("rotate.mc~'s perform routine clears its output before it reads its position input, so where "
-                        "the host's output buffer is the position's, the position reads 0: vanilla Pd's output is its "
-                        "input (a position of 0), pdlang's is not (from frame 1, max |diff| 0.414)"),
-    "pel_s_xselect2_mc": ("xselect2.mc~'s perform routine adds into its output without clearing it, so its result is "
-                          "what the host's output buffer held plus the selection: 1.0 in vanilla Pd, 2.0 in pdlang from "
-                          "frame 0"),
-    "pel_s_mix": ("mix~'s perform routine clears its outputs before it reads its gain and pan inputs, so where the "
-                  "host's output buffer is an input's, that input reads 0: its right outlet is 1.0 in vanilla Pd and 0.0 "
-                  "in pdlang from frame 0, in both pd modes"),
     "pel_s_moog": ("moog~ differs from vanilla Pd by at most 4.5e-10 (outputs near 1e-9) from frame 98, in both pd "
                    "modes: not exact, the cause not found"),
 }

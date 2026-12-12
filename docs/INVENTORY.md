@@ -124,9 +124,9 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 
 | Header | Outcome | Classes |
 |---|---|---|
-| `m_imp.h` | described, its row exact | `allpass.2nd~`, `allpass.filt~`, `bandpass~`, `bandstop~`, `bl.imp2~`, `bl.imp~`, `bl.saw2~`, `bl.saw~`, `bl.square~`, `bl.tri~`, `bl.vsaw~`, `cosine~`, `cusp~`, `dust~`, `eq~`, `fbsine2~`, `fbsine~`, `formant~`, `formlet~`, `gaussian~`, `gbman~`, `gendyn~`, `henon~`, `highpass~`, `highshelf~`, `ikeda~`, `impulse2~`, `impulse~`, `latoocarfian~`, `lfnoise~`, `lincong~`, `logistic~`, `lorenz~`, `lowpass~`, `lowshelf~`, `op~`, `paf~`, `pan.stereo~`, `pan2~`, `pan~`, `parabolic~`, `pimp~`, `pluck~`, `pulse~`, `quad~`, `rampnoise~`, `randpulse2~`, `randpulse~`, `resonant~`, `saw2~`, `saw~`, `sine~`, `square~`, `standard~`, `stepnoise~`, `tempo~`, `tri~`, `vosim~`, `vsaw~`, `width~`, `imp2~`, `imp~` |
+| `m_imp.h` | described, its row exact | `allpass.2nd~`, `allpass.filt~`, `bandpass~`, `bandstop~`, `bl.imp2~`, `bl.imp~`, `bl.saw2~`, `bl.saw~`, `bl.square~`, `bl.tri~`, `bl.vsaw~`, `cosine~`, `cusp~`, `dust~`, `eq~`, `fbsine2~`, `fbsine~`, `formant~`, `formlet~`, `gaussian~`, `gbman~`, `gendyn~`, `henon~`, `highpass~`, `highshelf~`, `ikeda~`, `impulse2~`, `impulse~`, `latoocarfian~`, `lfnoise~`, `lincong~`, `logistic~`, `lorenz~`, `lowpass~`, `lowshelf~`, `mix~`, `op~`, `paf~`, `pan.stereo~`, `pan2~`, `pan~`, `parabolic~`, `pimp~`, `pluck~`, `pulse~`, `quad~`, `rampnoise~`, `randpulse2~`, `randpulse~`, `resonant~`, `saw2~`, `saw~`, `sine~`, `square~`, `standard~`, `stepnoise~`, `tempo~`, `tri~`, `vosim~`, `vsaw~`, `width~`, `imp2~`, `imp~` |
 | `m_imp.h` | refused: calls garray_class | `tabplayer~`, `tabwriter~`, `wavetable~`, `wt2d~`, `wt~` |
-| `m_imp.h` | held out | `mix~`, `moog~` |
+| `m_imp.h` | held out | `moog~` |
 | `m_imp.h` | no row | `ffdelay~` |
 | `m_imp.h` | refused: does not compile: bicoeff.c:128:29: error: ‘THISGUI’ undeclared (first use in this function) | `bicoeff` |
 | `m_imp.h` | refused: does not compile: else.c:30:44: error: invalid use of undefined type ‘struct _class’ | `else` |
@@ -195,7 +195,7 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 them the `else` family of pdlang's compliance suite (`tests/suite/`; README.md, "The tests"): each row's `-libpd` and
 `-pdlang` builds are judged exact, audio and trace, against vanilla Pd running the class's C.
 
-Of the 248 described classes, 236 have a row; the family has 345 rows (with `tests/lib`'s). The manifest's kind of a
+Of the 248 described classes, 236 have a row; the family has 348 rows (with `tests/lib`'s). The manifest's kind of a
 class whose row is in the family is the one pdlang derives from its descriptor: 185 `signal`, 5 `mixed`, 42 `control`; the class of a row held out
 and a class with no row are `described`.
 
@@ -249,10 +249,7 @@ Rows held out of the family (`scripts/gen_suite.py` `HELD_OUT`):
 
 | Row | Why |
 |---|---|
-| `pel_s_mix` | mix~'s perform routine clears its outputs before it reads its gain and pan inputs, so where the host's output buffer is an input's, that input reads 0: its right outlet is 1.0 in vanilla Pd and 0.0 in pdlang from frame 0, in both pd modes |
 | `pel_s_moog` | moog~ differs from vanilla Pd by at most 4.5e-10 (outputs near 1e-9) from frame 98, in both pd modes: not exact, the cause not found |
-| `pel_s_rotate_mc` | rotate.mc~'s perform routine clears its output before it reads its position input, so where the host's output buffer is the position's, the position reads 0: vanilla Pd's output is its input (a position of 0), pdlang's is not (from frame 1, max \|diff\| 0.414) |
-| `pel_s_xselect2_mc` | xselect2.mc~'s perform routine adds into its output without clearing it, so its result is what the host's output buffer held plus the selection: 1.0 in vanilla Pd, 2.0 in pdlang from frame 0 |
 
 Rows whose trace check leaves out a post (`TRACE_EXCEPT`, a `trace-except` line of `tests/suite/deviations.tsv`;
 their audio is exact):
