@@ -471,7 +471,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("format lowered by pdlang's control layer (no descriptor: format.c linked into the oracle), its "
                  "refusals by name, and 8 rows", 2.0),
                 ("canvas.setname lowered by pdlang's control layer (no descriptor: canvas.setname.c linked into the "
-                 "oracle), its refusals by name, and 7 rows", 0.6))
+                 "oracle), its refusals by name, and 7 rows", 0.6),
+                ("the runtime's `obj_list` (Pd's list rule) and pluck~ it describes, with 3 rows and the 4 refused "
+                 "ones of its list trigger and `-in` flag", 0.5))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",

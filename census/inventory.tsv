@@ -133,7 +133,7 @@ pimpmul~	Source/Audio/pimpmul~.c	pimpmul_tilde_setup	class	described	-
 pimp~	Source/Audio/pimp~.c	pimp_tilde_setup	class	described	-
 pink~	Source/Audio/pink~.c	pink_tilde_setup	class	described	-
 play.file~	Source/Audio/play.file~.c	setup_play0x2efile_tilde	class	refused	does not compile: play.file~.c:3:10: fatal error: libavcodec/avcodec.h: No such file or directory
-pluck~	Source/Audio/pluck~.c	pluck_tilde_setup	class	refused	calls obj_list
+pluck~	Source/Audio/pluck~.c	pluck_tilde_setup	class	described	-
 pm2~	Source/Audio/pm2~.c	pm2_tilde_setup	class	described	-
 pm4~	Source/Audio/pm4~.c	pm4_tilde_setup	class	described	-
 pm6~	Source/Audio/pm6~.c	pm6_tilde_setup	class	not tried	described by the probe run, its manifest row not checked yet

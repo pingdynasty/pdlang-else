@@ -1503,6 +1503,24 @@ pel_s_pink-libpd pel_s_pink-pdlang: golden/libpd-c/pel_s_pink.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_s_pluck := descriptors
+ORACLE_C.pel_s_pluck := pluck_tilde_setup=src/audio/pluck~.c
+ORACLE_SHARED.pel_s_pluck := src/shared/random.c src/shared/magic.c
+pel_s_pluck-libpd pel_s_pluck-pdlang: golden/libpd-c/pel_s_pluck.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_pluck_refused_in := descriptors
+pel_s_pluck_refused_in-libpd pel_s_pluck_refused_in-pdlang:
+	refused $@ $^ 'the symbol argument `-in` is not lowered for a C external yet'
+
+EXT_PATH.pel_s_pluck_trig := descriptors
+ORACLE_C.pel_s_pluck_trig := pluck_tilde_setup=src/audio/pluck~.c
+ORACLE_SHARED.pel_s_pluck_trig := src/shared/random.c src/shared/magic.c
+pel_s_pluck_trig-libpd pel_s_pluck_trig-pdlang: golden/libpd-c/pel_s_pluck_trig.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_s_pm := descriptors
 ORACLE_C.pel_s_pm := pm_tilde_setup=src/audio/pm~.c
 ORACLE_SHARED.pel_s_pm := src/shared/buffer.c
@@ -2108,3 +2126,22 @@ pel_t_refused_obj-libpd pel_t_refused_obj-pdlang:
 EXT_PATH.pel_t_refused_wired := descriptors
 pel_t_refused_wired-libpd pel_t_refused_wired-pdlang:
 	refused $@ $^ 'its `name`, `depth` and `mode` methods re-bind the canvas name while the patch runs'
+
+EXT_PATH.pel_u_pluck_clear := descriptors
+ORACLE_C.pel_u_pluck_clear := pluck_tilde_setup=src/audio/pluck~.c
+ORACLE_SHARED.pel_u_pluck_clear := src/shared/random.c src/shared/magic.c
+pel_u_pluck_clear-libpd pel_u_pluck_clear-pdlang: golden/libpd-c/pel_u_pluck_clear.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_u_pluck_refused_float := descriptors
+pel_u_pluck_refused_float-libpd pel_u_pluck_refused_float-pdlang:
+	refused $@ $^ 'a float or a list of floats into the main signal inlet of a C external'
+
+EXT_PATH.pel_u_pluck_refused_list := descriptors
+pel_u_pluck_refused_list-libpd pel_u_pluck_refused_list-pdlang:
+	refused $@ $^ 'a float or a list of floats into the main signal inlet of a C external'
+
+EXT_PATH.pel_u_pluck_refused_midi := descriptors
+pel_u_pluck_refused_midi-libpd pel_u_pluck_refused_midi-pdlang:
+	refused $@ $^ 'a float or a list of floats into the main signal inlet of a C external'
