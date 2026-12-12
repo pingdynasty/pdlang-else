@@ -20,7 +20,7 @@ object pool of xselect.mc~|4168|the state of its channels is in the object
 # that uses a few of the classes interns far fewer (each setup interns its class name and method selectors).
 symbols|449|the setups of all 248 classes and one instance of each intern 449 symbols; a patch of a few classes interns fewer
 symbol characters|3118|the characters of those 449 symbols
-# pm4~ (a four-operator phase-modulation synth) names 38 methods, its operators' frequency, ratio and index messages: a
-# device's method table holds 16 per class, so its setup fails there. pm6~ (66 methods, 9 signal lets) is left out of
-# manifest.txt: its signal lets would be a line above the 8 a device holds, which the leg's signals check needs at 8.
+# pm4~ (a four-operator phase-modulation synth) names 38 methods, its operators' frequency, ratio and index messages; the
+# compiler sizes a patch's method table from its classes' descriptors, so the line is information only. pm6~ (66 method
+# table entries) is left out of manifest.txt: the generator describes 64 of them (census/inventory.py LEFT_OUT).
 methods of one class|38|pm4~'s named methods (its operators' frequency, ratio and index messages)

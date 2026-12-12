@@ -102,7 +102,11 @@ LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOP
                      "run-time float into an integer slot or symbol into `%s` from a finite set by a lookup, the "
                      "output over its slots' strings (pdlang docs/DESIGN-else-canvas.md); its rows link format.c into "
                      "the oracle"}
-COLUMNS = ("class", "source", "setup", "role", "outcome", "reason")
+# The box classes the probe run describes that are left out of manifest.txt, with why (their outcome `not tried`).
+LEFT_OUT = {"pm6~": "left out: the generator's description drops its last two methods (pan5, pan6), as pdlang's "
+                    "describe build of the runtime holds 64 method-table entries of a class and pm6~ adds 66; a "
+                    "patch's `[pan5 0.3(` then posts `error: pm6~: no method for 'pan5'`, where Pd pans"}
+COLUMNS =("class", "source", "setup", "role", "outcome", "reason")
 
 CLASS_NEW = re.compile(r"class_new\s*\(\s*gensym\s*\(\s*\"([^\"]+)\"")
 CREATOR = re.compile(r"class_addcreator\s*\(([^;]*?)gensym\s*\(\s*\"([^\"]+)\"", re.S)
@@ -268,7 +272,7 @@ def read_inputs(path):
 
 def table_text(rows, refused, wrote):
     """census/inventory.tsv from the classes (`classes`), the generator's refusals and written descriptors (`read_log`),
-    manifest.txt and LOWERED."""
+    manifest.txt, LOWERED and LEFT_OUT."""
     described = set(manifest_classes(MANIFEST))
     lines = ["\t".join(COLUMNS)]
     for c in rows:
@@ -285,6 +289,8 @@ def table_text(rows, refused, wrote):
             outcome, reason = "not tried", "a sub-project (C++ or many files with their own libraries)"
         elif name in refused:
             outcome, reason = "refused", refused[name]
+        elif name in LEFT_OUT:
+            outcome, reason = "not tried", LEFT_OUT[name]
         elif name in wrote:
             outcome, reason = "not tried", "described by the probe run, its manifest row not checked yet"
         else:
@@ -536,7 +542,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "ones of its list trigger and `-in` flag", 0.85),
                 ("pdlang's call of a float or list into a main signal inlet whose scalar is the constructor's: "
                  "pluck~'s list, float and midi trigger rows exact, and `check-inventory` regenerating the table from "
-                 "the inputs it read of the ELSE checkout and the generator's log, committed", 0.55))
+                 "the inputs it read of the ELSE checkout and the generator's log, committed", 0.55),
+                ("pm6~ measured and left out: the generator describes 64 of its 66 methods (pan5 and pan6 dropped); "
+                 "with that limit lifted its class row and two method rows are exact, and its free signal inlets "
+                 "read 0 where Pd's read its constructor's 1", 1.0))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
