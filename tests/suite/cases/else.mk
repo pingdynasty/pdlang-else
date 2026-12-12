@@ -2134,14 +2134,23 @@ pel_u_pluck_clear-libpd pel_u_pluck_clear-pdlang: golden/libpd-c/pel_u_pluck_cle
 	exact $@ $^
 	trace $@ $^
 
-EXT_PATH.pel_u_pluck_refused_float := descriptors
-pel_u_pluck_refused_float-libpd pel_u_pluck_refused_float-pdlang:
-	refused $@ $^ 'a float or a list of floats into the main signal inlet of a C external'
+EXT_PATH.pel_u_pluck_float := descriptors
+ORACLE_C.pel_u_pluck_float := pluck_tilde_setup=src/audio/pluck~.c
+ORACLE_SHARED.pel_u_pluck_float := src/shared/random.c src/shared/magic.c
+pel_u_pluck_float-libpd pel_u_pluck_float-pdlang: golden/libpd-c/pel_u_pluck_float.out
+	exact $@ $^
+	trace $@ $^
 
-EXT_PATH.pel_u_pluck_refused_list := descriptors
-pel_u_pluck_refused_list-libpd pel_u_pluck_refused_list-pdlang:
-	refused $@ $^ 'a float or a list of floats into the main signal inlet of a C external'
+EXT_PATH.pel_u_pluck_list := descriptors
+ORACLE_C.pel_u_pluck_list := pluck_tilde_setup=src/audio/pluck~.c
+ORACLE_SHARED.pel_u_pluck_list := src/shared/random.c src/shared/magic.c
+pel_u_pluck_list-libpd pel_u_pluck_list-pdlang: golden/libpd-c/pel_u_pluck_list.out
+	exact $@ $^
+	trace $@ $^
 
-EXT_PATH.pel_u_pluck_refused_midi := descriptors
-pel_u_pluck_refused_midi-libpd pel_u_pluck_refused_midi-pdlang:
-	refused $@ $^ 'a float or a list of floats into the main signal inlet of a C external'
+EXT_PATH.pel_u_pluck_midi := descriptors
+ORACLE_C.pel_u_pluck_midi := pluck_tilde_setup=src/audio/pluck~.c
+ORACLE_SHARED.pel_u_pluck_midi := src/shared/random.c src/shared/magic.c
+pel_u_pluck_midi-libpd pel_u_pluck_midi-pdlang: golden/libpd-c/pel_u_pluck_midi.out
+	exact $@ $^
+	trace $@ $^

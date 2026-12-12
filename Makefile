@@ -14,8 +14,9 @@
 #                                                         `shared` sources (no runtime)
 #   make check-provenance                                 every file of src/ and licenses/ has its PROVENANCE line and sha256
 #   make check-suite                                      tests/suite/ is what scripts/gen_suite.py writes (and its self-test)
-#   make check-inventory                                  docs/INVENTORY.md is what census/inventory.py doc writes (a
-#                                                         library with that script)
+#   make check-inventory                                  census/inventory.tsv is what census/inventory.py table writes
+#                                                         from its committed inputs, and docs/INVENTORY.md what its
+#                                                         doc writes (a library with that script)
 #   make check PDLANG=<pdlang> O=<dir>                    all of them, `lib` for the three targets
 #   make suite PDLANG=<pdlang> BIN=<compiler> O=<dir> [GOLDEN_CACHE=<dir>] [ROWS=<patterns>] [-j N]
 #                                                         tests/suite/'s rows through pdlang's compliance suite
@@ -85,11 +86,14 @@ check-census: need-pdlang need-o
 	PDLANG="$(PDLANG)" $(PYTHON) census/test_ext_census.py > "$(O)/census.log" 2>&1 || { grep -v '^PASS' "$(O)/census.log"; exit 1; }
 	@echo "check-census: PASS ($$(grep -c '^PASS' "$(O)/census.log") census cases; docs/EXTERNALS.md is the table's)"
 
-# the inventory of the library's classes (census/inventory.py): docs/INVENTORY.md is what `inventory.py doc` writes from
-# census/inventory.tsv and manifest.txt, and every described row of the table has its manifest row and descriptor
+# the inventory of the library's classes (census/inventory.py): census/inventory.tsv is what `inventory.py table` writes
+# from census/inventory-inputs.tsv (what it read of an ELSE checkout and the generator's log) and manifest.txt,
+# docs/INVENTORY.md is what `inventory.py doc` writes from those, and every described row of the table has its manifest
+# row and descriptor
 check-inventory:
+	@$(PYTHON) -I census/inventory.py table --check
 	@$(PYTHON) -I census/inventory.py doc --check
-	@echo "check-inventory: PASS (docs/INVENTORY.md is what census/inventory.py doc writes)"
+	@echo "check-inventory: PASS (census/inventory.tsv is what census/inventory.py table writes, docs/INVENTORY.md what its doc writes)"
 
 check-classes: need-pdlang need-o
 	PDLANG="$(PDLANG)" SCRATCH_DIR="$(O)/scratch" $(PYTHON) census/test_classes.py > "$(O)/classes.log" 2>&1 \
