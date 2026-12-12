@@ -22,7 +22,8 @@ of them with an ordinary source:
   loadbang'd setting message into inlet 0.
 
 - the method rows (tests/pd/pel_m_<row>/pel_m_<row>.pd, METHOD_ROWS): a signal class's message inlets driven, a
-  method message (follow~'s `reset`) from a loadbang'd message box or from the metro, and the metro's counter into the
+  method message (follow~'s `reset`, pm6~'s matrix, numbered and list methods) from a loadbang'd message box or from
+  the metro, and the metro's counter into the
   `c:float` inlets (follow~'s attack and release times, lastvalue~'s last value), the class's signal outlet into the
   dac~.
 - the ctor rows (tests/signal/<row>.pd, CTOR_ROWS): a class whose descriptor gives an inlet the constructor's own
@@ -317,7 +318,22 @@ METHOD_ROWS = {
     "pel_m_sine_sync_float": ("sine~", 0, lambda p, o: ctor_floats(p, o, 1)),
     "pel_m_sine_sync_metro": ("sine~", 0, lambda p, o: scaled(p, counter(p), "/ 7", o, 1)),
     "pel_m_saw_sync_metro": ("saw~", 0, lambda p, o: scaled(p, counter(p), "/ 7", o, 1)),
+    # pm6~'s methods from a loadbang'd message box into its left inlet: a matrix entry, a numbered method and a list
+    # method; `_wired` with its other signal inlets driven as in its class row, `_free` with them unconnected, where
+    # Pd's inlets read the 1 the constructor gives each
+    "pel_m_pm6_wired": ("pm6~", 220, lambda p, o: wired(p, "pm6~", o, PM6_METHODS)),
+    "pel_m_pm6_free": ("pm6~", 220, lambda p, o: message(p, p.box("loadbang"), PM6_METHODS, o, 0)),
+    # the operators' last pan method (the method table's 66th entry)
+    "pel_m_pm6_pan6": ("pm6~", 220, lambda p, o: wired(p, "pm6~", o, "pan6 0.3")),
 }
+PM6_METHODS = "1to2 0.5 \\, ratio2 2 \\, vol 1 0.5 0.5 0.5 0.5 0.5"
+
+
+def wired(p, cls, obj, text):
+    """An `osc~` (SIG_FREQS) into each signal inlet of the class but the left, and a loadbang'd [text( into the left."""
+    for k, f in enumerate(SIG_FREQS[1:len(desc(cls)[0])], 1):
+        p.wire(p.box(f"osc~ {f}"), 0, obj, k)
+    message(p, p.box("loadbang"), text, obj, 0)
 
 
 # CTOR_ROWS: row -> box, a row of tests/signal each: a class whose descriptor gives a signal inlet the constructor's own
