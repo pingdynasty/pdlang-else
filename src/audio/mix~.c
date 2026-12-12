@@ -1,8 +1,5 @@
 // porres 2025
 
-#ifndef PL_REAL
-#define PL_REAL float /* this class in single precision */
-#endif
 #include <m_pd.h>
 #include "buffer.h"
 #include "magic.h"
@@ -73,7 +70,7 @@ static void mix_db(t_mix *x, t_symbol *s, int ac, t_atom *av){
         if(db <= -100)
             x->x_gain_list[i] = 0;
         else
-            x->x_gain_list[i] = powf(10.f, db/20.f);
+            x->x_gain_list[i] = pow(10., db/20.);
     }
 }
 
@@ -107,12 +104,12 @@ static t_int *mix_perform(t_int *w){
             t_float g = x->x_sig2 ? x->x_ins[1][i+ch*mc] : x->x_gain_list[n*mc];
             mc = x->x_ch3 > 1;
             t_float pan = x->x_sig3 ? x->x_ins[2][i+ch*mc] : x->x_pan_list[n*mc];
-            pan = pan < -1 ? 0 : pan > 1 ? 1 : pan * 0.5f + 0.5f;
+            pan = pan < -1 ? 0 : pan > 1 ? 1 : pan * 0.5 + 0.5;
             float pos = pan + 1;
             for(int j = 0; j < NOUTS; j++){
-                float chanpos = (pos - j) * 0.5f;
-                chanpos -= floorf(chanpos);
-                float chanamp = chanpos > 1 ? 0 : read_sintab(chanpos*0.5f);
+                float chanpos = (pos - j) * 0.5;
+                chanpos -= floor(chanpos);
+                float chanamp = chanpos > 1 ? 0 : read_sintab(chanpos*0.5);
                 x->x_outs[j][i] += (in * chanamp) * g;
             }
         }
@@ -207,7 +204,7 @@ static void *mix_new(t_symbol *s, int ac, t_atom *av){
                     if(db <= -100)
                         x->x_gain_list[i] = 0;
                     else
-                        x->x_gain_list[i] = powf(10.f, db/20.f);
+                        x->x_gain_list[i] = pow(10., db/20.);
                     ac--, av++, i++;
                 }
                 x->x_gain_size = i;

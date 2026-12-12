@@ -1,15 +1,13 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2024
 
-#ifndef PL_REAL
-#define PL_REAL float /* this class in single precision */
-#endif
 #include <m_pd.h>
 #include <random.h>
 
 typedef struct _velvet{
     t_object    x_obj;
-    PL_REAL     *x_phase;
-    PL_REAL     *x_lastphase;
+    double     *x_phase;
+    double     *x_lastphase;
     t_int      *x_1st;
     t_float    *x_rand;
     int         x_nchans;
@@ -23,7 +21,7 @@ typedef struct _velvet{
     t_inlet    *x_inlet_ireg;
     t_inlet    *x_inlet_bias;
     t_outlet   *x_outlet;
-    PL_REAL      x_sr_rec;
+    double      x_sr_rec;
     int         x_id;
     t_random_state x_rstate;
 }t_velvet;
@@ -58,12 +56,12 @@ static t_int *velvet_perform(t_int *w){
     t_float *in3 = (t_float *)(w[5]); // reg
     t_float *in4 = (t_float *)(w[6]); // ireg
     t_float *out = (t_float *)(w[7]);
-    PL_REAL *phase = x->x_phase;
-    PL_REAL *lastphase = x->x_lastphase;
+    double *phase = x->x_phase;
+    double *lastphase = x->x_lastphase;
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0, n = x->x_n; i < n; i++){
-            PL_REAL hz = chs == 1 ? in1[i] : in1[j*x->x_n + i];
-            PL_REAL step = hz * x->x_sr_rec; // phase step
+            float hz = chs == 1 ? in1[i] : in1[j*x->x_n + i];
+            double step = hz * x->x_sr_rec; // phase step
             step = step > 1 ? 1 : step < 0 ? 0 : step; // clip step
             t_float bias = x->x_ch2 == 1 ? in2[i] : in2[j*n + i];
             bias = bias > 1 ? 1 : bias < 0 ? 0 : bias; // clip bias
@@ -97,18 +95,18 @@ static t_int *velvet_perform(t_int *w){
 }
 
 static void velvet_dsp(t_velvet *x, t_signal **sp){
-    x->x_n = sp[0]->s_n, x->x_sr_rec = 1.0f / (PL_REAL)sp[0]->s_sr;
+    x->x_n = sp[0]->s_n, x->x_sr_rec = 1.0 / (double)sp[0]->s_sr;
     int chs = sp[0]->s_nchans;
     if(chs == 1)
         chs = x->x_ch;
     x->x_ch2 = sp[1]->s_nchans, x->x_ch3 = sp[2]->s_nchans, x->x_ch4 = sp[3]->s_nchans;
     if(x->x_nchans != chs){
-        x->x_lastphase = (PL_REAL *)resizebytes(x->x_lastphase,
-            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_lastphase = (double *)resizebytes(x->x_lastphase,
+            x->x_nchans * sizeof(double), chs * sizeof(double));
         x->x_1st = (t_int *)resizebytes(x->x_1st,
             x->x_nchans * sizeof(t_int), chs * sizeof(t_int));
-        x->x_phase = (PL_REAL *)resizebytes(x->x_phase,
-            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_phase = (double *)resizebytes(x->x_phase,
+            x->x_nchans * sizeof(double), chs * sizeof(double));
         x->x_rand = (t_float *)resizebytes(x->x_rand,
             x->x_nchans * sizeof(t_float), chs * sizeof(t_float));
         x->x_nchans = chs;
@@ -144,14 +142,14 @@ static void *velvet_new(t_symbol *s, int ac, t_atom *av){
     t_velvet *x = (t_velvet *)pd_new(velvet_class);
     x->x_id = random_get_id();
     x->x_nchans = 0;
-    x->x_phase = (PL_REAL *)getbytes(sizeof(*x->x_phase));
-    x->x_lastphase = (PL_REAL *)getbytes(sizeof(*x->x_lastphase));
+    x->x_phase = (double *)getbytes(sizeof(*x->x_phase));
+    x->x_lastphase = (double *)getbytes(sizeof(*x->x_lastphase));
     x->x_1st = (t_int *)getbytes(sizeof(*x->x_1st));
     x->x_rand = (t_float *)getbytes(sizeof(*x->x_rand));
     x->x_phase[0] = x->x_lastphase[0] = 0;
     x->x_hz = 0;
     x->x_ch = 1;
-    float bias = 0.5f;
+    float bias = 0.5;
     float reg = 0;
     float ireg = 0;
     velvet_seed(x, s, 0, NULL);

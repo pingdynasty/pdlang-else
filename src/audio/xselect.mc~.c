@@ -1,8 +1,5 @@
 // porres
 
-#ifndef PL_REAL
-#define PL_REAL float /* this class in single precision */
-#endif
 #include <m_pd.h>
 #include <buffer.h>
 
@@ -61,7 +58,7 @@ static t_int *xselectmc_perform(t_int *w){
                 if(x->x_count[j]){
                     float fadeval;
                     if(x->x_count[j] < fade)
-                        fadeval = read_sintab(((float)x->x_count[j] / fade) * 0.25f);
+                        fadeval = read_sintab(((float)x->x_count[j] / fade) * 0.25);
                     else
                         fadeval = 1;
                     sum += in[j*nblock + n*nblock + i] * fadeval;
@@ -75,7 +72,7 @@ static t_int *xselectmc_perform(t_int *w){
 
 static void xselectmc_dsp(t_xselectmc *x, t_signal **sp){
     signal_setmultiout(&sp[1], x->x_n);
-    x->x_sr_khz = sp[0]->s_sr * 0.001f;
+    x->x_sr_khz = sp[0]->s_sr * 0.001;
     dsp_add(xselectmc_perform, 5, x, (t_int)sp[0]->s_n, (t_int)sp[0]->s_nchans, sp[0]->s_vec, sp[1]->s_vec);
 }
 
@@ -83,7 +80,7 @@ static void *xselectmc_new(t_symbol *s, int ac, t_atom *av){
     s = NULL;
     t_xselectmc *x = (t_xselectmc *)pd_new(xselectmc_class);
     x->x_ch = x->x_last_ch = 0;
-    x->x_sr_khz = sys_getsr() * 0.001f;
+    x->x_sr_khz = sys_getsr() * 0.001;
     int ch = 0;
     float ms = 0;
     x->x_n = 1;

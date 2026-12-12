@@ -1,15 +1,12 @@
 // porres 2018-2025
 
-#ifndef PL_REAL
-#define PL_REAL float /* this class in single precision */
-#endif
 #include <m_pd.h>
 #include "buffer.h"
 #include <stdlib.h>
 #include <math.h>
 
 #define MAX_SIZE  4096
-#define LOG001 logf(0.001f)
+#define LOG001 log(0.001)
 
 enum { LINEAR, CURVE, POWER, LAG, SINE, DUMMY, HANN };
 
@@ -37,7 +34,7 @@ static void function_set_curve(t_function *x, int n){
         n = 0;
     if(x->x_at_exp[n].a_type == A_FLOAT){
         x->x_curve = x->x_at_exp[n].a_w.w_float * -4;
-        x->x_lintype = fabsf(x->x_curve) > 0.001f ? CURVE : LINEAR;
+        x->x_lintype = fabs(x->x_curve) > 0.001 ? CURVE : LINEAR;
     }
     else{
         char p[MAXPDSTRING];
@@ -61,7 +58,7 @@ static void function_set_curve(t_function *x, int n){
         sprintf(p, "%s", sym->s_name);
         if(p[0] == '^'){
             x->x_curve = atof(p + 1); // convert after '^'
-            if(x->x_curve == 0 || fabsf(x->x_curve) == 1)
+            if(x->x_curve == 0 || fabs(x->x_curve) == 1)
                 x->x_lintype = LINEAR;
             else
                 x->x_lintype = POWER;
@@ -80,7 +77,7 @@ static float function_getval(t_function *x, float phase, int n){
     float dur_m1 = x->x_dur[n-1], dur = x->x_dur[n];
     float frac = (phase-dur_m1)/(dur-dur_m1);
     if(x->x_lintype == SINE || x->x_lintype == HANN){
-        float d = c-b, i = d > 0 ? frac : 1.0f - frac;
+        float d = c-b, i = d > 0 ? frac : 1.0 - frac;
         float sin = read_fadetab(i, x->x_lintype);
         float step = d > 0 ? sin * d : (1 - sin) * d;
         return(b + step);
@@ -152,7 +149,7 @@ static void function_init(t_function *x, int ac, t_atom* av){
     dur = x->x_dur;
     val = x->x_points;
     *val = atom_getfloat(av++);
-    *dur = 0.0f;
+    *dur = 0.0;
     ac--;
     dur++;
     while(ac > 0){

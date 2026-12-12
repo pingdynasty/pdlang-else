@@ -1,8 +1,6 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2017-2023
 
-#ifndef PL_REAL
-#define PL_REAL float /* this class in single precision */
-#endif
 #include <m_pd.h>
 #include <stdlib.h>
 #include <math.h>
@@ -12,8 +10,8 @@
 
 typedef struct _impulse2{
     t_object    x_obj;
-    PL_REAL     *x_phase;
-    PL_REAL     *x_lastoffset;
+    double     *x_phase;
+    double     *x_lastoffset;
     t_float    *x_lastout;
     int         x_nchans;
     t_int       x_n;
@@ -32,7 +30,7 @@ typedef struct _impulse2{
     t_inlet    *x_inlet_phase;
     t_inlet    *x_inlet_sync;
     t_outlet   *x_outlet;
-    PL_REAL      x_sr_rec;
+    double      x_sr_rec;
 // MAGIC:
     t_glist    *x_glist; // object list
     t_float    *x_signalscalar; // right inlet's float field
@@ -49,10 +47,10 @@ static t_int *impulse2_perform(t_int *w){
     t_float *in4 = (t_float *)(w[5]);
     t_float *out = (t_float *)(w[6]);
     t_int *dir = x->x_dir;
-    PL_REAL *phase = x->x_phase;
-    PL_REAL *lastoffset = x->x_lastoffset;
+    double *phase = x->x_phase;
+    double *lastoffset = x->x_lastoffset;
     t_float *lastout = x->x_lastout;
-    PL_REAL output;
+    float output;
 // Magic Start
     if(!x->x_sig2){
         t_float *scalar = x->x_signalscalar;
@@ -68,21 +66,21 @@ static t_int *impulse2_perform(t_int *w){
 // Magic End
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0, n = x->x_n; i < n; i++){
-            PL_REAL hz = x->x_sig1 ? in1[j*n + i] : x->x_freq_list[j];
+            float hz = x->x_sig1 ? in1[j*n + i] : x->x_freq_list[j];
             if(x->x_midi){
                 if(hz > 127)
                     hz = 127;
                 hz = hz <= 0 ? 0 : powf(2, (hz - 69)/12) * 440;
             }
-            PL_REAL step = hz * x->x_sr_rec; // phase step
+            double step = hz * x->x_sr_rec; // phase step
             step = step > 1 ? 1 : step < -1 ? -1 : step; // clipped phase_step
-            PL_REAL width = x->x_ch2 == 1 ? in2[i] : in2[j*n + i];
+            float width = x->x_ch2 == 1 ? in2[i] : in2[j*n + i];
             if(width < 0)
                 width = 0;
             if(width > 1)
                 width = 1;
-            PL_REAL phase_offset = x->x_ch4 == 1 ? in4[i] : in4[j*n + i];
-            PL_REAL phase_dev = phase_offset - lastoffset[j];
+            float phase_offset = x->x_ch4 == 1 ? in4[i] : in4[j*n + i];
+            double phase_dev = phase_offset - lastoffset[j];
             if(phase_dev >= 1 || phase_dev <= -1)
                 phase_dev = fmodf(phase_dev, 1); // fmodf(phase_dev)
             if(x->x_soft){
@@ -141,16 +139,16 @@ static t_int *impulse2_perform(t_int *w){
 }
 
 static void impulse2_dsp(t_impulse2 *x, t_signal **sp){
-    x->x_n = sp[0]->s_n, x->x_sr_rec = 1.0f / (PL_REAL)sp[0]->s_sr;
+    x->x_n = sp[0]->s_n, x->x_sr_rec = 1.0 / (double)sp[0]->s_sr;
     x->x_ch2 = sp[1]->s_nchans, x->x_ch3 = sp[2]->s_nchans, x->x_ch4 = sp[3]->s_nchans;
     x->x_sig1 = else_magic_inlet_connection((t_object *)x, x->x_glist, 0, &s_signal);
     x->x_sig2 = else_magic_inlet_connection((t_object *)x, x->x_glist, 2, &s_signal);
     int chs = x->x_sig1 ? sp[0]->s_nchans : x->x_list_size;
     if(x->x_nchans != chs){
-        x->x_phase = (PL_REAL *)resizebytes(x->x_phase,
-            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
-        x->x_lastoffset = (PL_REAL *)resizebytes(x->x_lastoffset,
-            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_phase = (double *)resizebytes(x->x_phase,
+            x->x_nchans * sizeof(double), chs * sizeof(double));
+        x->x_lastoffset = (double *)resizebytes(x->x_lastoffset,
+            x->x_nchans * sizeof(double), chs * sizeof(double));
         x->x_lastout = (t_float *)resizebytes(x->x_lastout,
             x->x_nchans * sizeof(t_float), chs * sizeof(t_float));
         x->x_dir = (t_int *)resizebytes(x->x_dir,
@@ -222,8 +220,8 @@ static void *impulse2_new(t_symbol *s, int ac, t_atom *av){
     x->x_midi = x->x_soft = 0;
     t_float width = 0.5f;
     x->x_dir = (t_int *)getbytes(sizeof(*x->x_dir));
-    x->x_phase = (PL_REAL *)getbytes(sizeof(*x->x_phase));
-    x->x_lastoffset = (PL_REAL *)getbytes(sizeof(*x->x_lastoffset));
+    x->x_phase = (double *)getbytes(sizeof(*x->x_phase));
+    x->x_lastoffset = (double *)getbytes(sizeof(*x->x_lastoffset));
     x->x_lastout = (t_float *)getbytes(sizeof(*x->x_lastout));
     x->x_freq_list = (float*)malloc(MAXLEN * sizeof(float));
     x->x_freq_list[0] = x->x_phase[0] = x->x_lastoffset[0] = x->x_lastout[0] = 0;

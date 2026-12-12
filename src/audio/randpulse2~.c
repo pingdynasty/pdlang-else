@@ -1,8 +1,5 @@
 // Porres 2017-2024
 
-#ifndef PL_REAL
-#define PL_REAL float /* this class in single precision */
-#endif
 #include <m_pd.h>
 #include <stdlib.h>
 #include "random.h"
@@ -25,7 +22,7 @@ typedef struct _randpulse2{
     t_float        x_sr_rec;
     t_float        x_freq;
     t_int          x_list_size;
-    PL_REAL        *x_phase;
+    double        *x_phase;
     t_float       *x_lastout;
     t_float       *x_output;
     t_float       *x_ynp1;
@@ -41,7 +38,7 @@ static void randpulse2_rand(t_randpulse2 *x, t_float f){
 
 static void randpulse2_seed(t_randpulse2 *x, t_symbol *s, int ac, t_atom *av){
     for(int i = 0; i < x->x_nchans; i++)
-        x->x_phase[i] = x->x_freq_list[i] >= 0 ? 1.0f : 0.0f;
+        x->x_phase[i] = x->x_freq_list[i] >= 0 ? 1.0 : 0.0;
     random_init(&x->x_rstate, get_seed(s, ac, av, x->x_id));
 }
 
@@ -87,7 +84,7 @@ static t_int *randpulse2_perform(t_int *w){
     t_float *ynp1 = x->x_ynp1, *yn = x->x_yn;
     t_float *lastout = x->x_lastout, *output = x->x_output;
     t_float *random = x->x_random;
-    PL_REAL *phase = x->x_phase;
+    double *phase = x->x_phase;
     for(int i = 0, n = x->x_n; i < n; i++){
         for(int j = 0; j < x->x_nchans; j++){ // for 'n' out channels
             t_float hz;
@@ -100,10 +97,10 @@ static t_int *randpulse2_perform(t_int *w){
                     hz = x->x_freq_list[j];
             }
             float amp;
-            PL_REAL phase_step = hz * x->x_sr_rec;
-            phase_step = phase_step > 1 ? 1.f : phase_step < -1 ? -1 : phase_step;
+            double phase_step = hz * x->x_sr_rec;
+            phase_step = phase_step > 1 ? 1. : phase_step < -1 ? -1 : phase_step;
             if(hz >= 0){
-                if(phase[j] >= 1.f){  // update
+                if(phase[j] >= 1.){  // update
                     random[j] = (t_float)(random_frand(s1, s2, s3));
                     phase[j] -= 1;
                     yn[j] = ynp1[j];
@@ -112,7 +109,7 @@ static t_int *randpulse2_perform(t_int *w){
                 amp = (yn[j] + (ynp1[j] - yn[j]) * (phase[j]));
             }
             else{
-                if(phase[j] <= 0.f){ // update
+                if(phase[j] <= 0.){ // update
                     random[j] = (t_float)(random_frand(s1, s2, s3));
                     phase[j] += 1;
                     yn[j] = ynp1[j];
@@ -143,7 +140,7 @@ static t_int *randpulse2_perform(t_int *w){
 }
 
 static void randpulse2_dsp(t_randpulse2 *x, t_signal **sp){
-    x->x_sr_rec = 1.f/sp[0]->s_sr;
+    x->x_sr_rec = 1./sp[0]->s_sr;
     x->x_n = sp[0]->s_n;
     x->x_sig1 = else_magic_inlet_connection((t_object *)x, x->x_glist, 0, &s_signal);
     int chs = x->x_sig1 ? sp[0]->s_nchans : x->x_list_size;
@@ -152,8 +149,8 @@ static void randpulse2_dsp(t_randpulse2 *x, t_signal **sp){
         chs = x->x_ch;
     int old_chs = x->x_nchans;
     if(old_chs != chs){
-        x->x_phase = (PL_REAL *)resizebytes(x->x_phase,
-            old_chs * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_phase = (double *)resizebytes(x->x_phase,
+            old_chs * sizeof(double), chs * sizeof(double));
         x->x_random = (t_float *)resizebytes(x->x_random,
             old_chs * sizeof(t_float), chs * sizeof(t_float));
         x->x_lastout = (t_float *)resizebytes(x->x_lastout,
@@ -169,10 +166,10 @@ static void randpulse2_dsp(t_randpulse2 *x, t_signal **sp){
             uint32_t *s2 = &x->x_rstate.s2;
             uint32_t *s3 = &x->x_rstate.s3;
             for(int i = old_chs; i < chs; i++){
-                x->x_phase[i] = 1.f;
-                x->x_random[i] = 0.f;
-                x->x_lastout[i] = 0.f;
-                x->x_output[i] = 0.f;
+                x->x_phase[i] = 1.;
+                x->x_random[i] = 0.;
+                x->x_lastout[i] = 0.;
+                x->x_output[i] = 0.;
                 x->x_yn[i] = (t_float)(random_frand(s1, s2, s3));
                 x->x_ynp1[i] = (t_float)(random_frand(s1, s2, s3));
             }
@@ -200,14 +197,14 @@ static void *randpulse2_new(t_symbol *s, int ac, t_atom *av){
     x->x_nchans = 1;
     x->x_ch = 1;
     x->x_freq_list = (float*)malloc(MAXLEN * sizeof(float));
-    x->x_phase = (PL_REAL *)getbytes(sizeof(*x->x_phase));
+    x->x_phase = (double *)getbytes(sizeof(*x->x_phase));
     x->x_random = (t_float *)getbytes(sizeof(*x->x_random));
     x->x_lastout = (t_float *)getbytes(sizeof(*x->x_lastout));
     x->x_output = (t_float *)getbytes(sizeof(*x->x_output));
     x->x_ynp1 = (t_float *)getbytes(sizeof(*x->x_ynp1));
     x->x_yn = (t_float *)getbytes(sizeof(*x->x_yn));
     x->x_freq_list[0] = x->x_phase[0] = x->x_random[0] = 0;
-    x->x_lastout[0] = x->x_output[0] = 0.f;
+    x->x_lastout[0] = x->x_output[0] = 0.;
     x->x_list_size = 1;
     randpulse2_seed(x, s, 0, NULL);
     if(ac){

@@ -1,8 +1,5 @@
 // Porres 2017
 
-#ifndef PL_REAL
-#define PL_REAL float /* this class in single precision */
-#endif
 #include <m_pd.h>
 #include "math.h"
 
@@ -12,7 +9,7 @@ static t_class *susloop_class;
 
 typedef struct _susloop{
     t_object    x_obj;
-    PL_REAL      x_phase;
+    double      x_phase;
     float       x_start;
     float       x_end;
     float       x_max;
@@ -99,14 +96,14 @@ static t_int *susloop_perform(t_int *w){
     t_float *in1 = (t_float *)(w[3]); // gate
     t_float *in2 = (t_float *)(w[4]); // rate
     t_float *out = (t_float *)(w[5]);
-    PL_REAL phase = x->x_phase;
+    double phase = x->x_phase;
     float loop_start = x->x_start;
     float loop_end = x->x_end;
     float max = x->x_max;
     t_float lastin = x->x_lastin;
     while(nblock--){
         float gate = *in1++;
-        PL_REAL phase_step = *in2++;
+        double phase_step = *in2++;
         if(phase_step > 0 && !x->x_up)
             x->x_up = 1;
         if(phase_step < 0 && x->x_up)
@@ -171,7 +168,7 @@ static t_int *susloop_perform(t_int *w){
                     }
                     else if(phase > loop_end && phase_step > 0){ // loop
                         float range = loop_end - loop_start;
-                        phase = fmodf(phase - loop_start, range)+ loop_start; // looped phase
+                        phase = fmod(phase - loop_start, range)+ loop_start; // looped phase
                     }
                 }
             }
@@ -198,8 +195,8 @@ static void *susloop_new(t_symbol *s, int argc, t_atom *argv){
     x->x_lastin = 0;
     x->x_start = 0;
     x->x_end = x->x_max = MAX_LIMIT;
-    x->x_inc = 1.f;
-    x->x_loop = 1.f;
+    x->x_inc = 1.;
+    x->x_loop = 1.;
     x->x_continue = x->x_pause = x->x_status = 0;
     if(argc){
         int numargs = 0;

@@ -1,8 +1,5 @@
 // Porres 2017
 
-#ifndef PL_REAL
-#define PL_REAL float /* this class in single precision */
-#endif
 #include <m_pd.h>
 #include "math.h"
 
@@ -12,7 +9,7 @@ static t_class *ramp_class;
 
 typedef struct _ramp{
     t_object    x_obj;
-    PL_REAL      x_phase;
+    double      x_phase;
     float       x_min;
     float       x_max;
     float       x_inc;
@@ -78,13 +75,13 @@ static t_int *ramp_perform(t_int *w){
     t_float *in3 = (t_float *)(w[5]); // min
     t_float *in4 = (t_float *)(w[6]); // max
     t_float *out = (t_float *)(w[7]);
-    PL_REAL phase = x->x_phase;
+    double phase = x->x_phase;
     float reset = x->x_reset; // reset point
     t_float lastin = x->x_lastin;
-    PL_REAL output;
+    double output;
     while(nblock--){
         float trig = *in1++;        // trigger
-        PL_REAL phase_step = *in2++; // phase_step
+        double phase_step = *in2++; // phase_step
         float min = *in3++;         // min
         float max = *in4++;         // max
         float range = max - min;
@@ -184,11 +181,11 @@ static void *ramp_new(t_symbol *s, int argc, t_atom *argv){
     t_symbol *curarg = s; // get rid of warning
     x->x_lastin = 0;
     x->x_reset = 0;
-    x->x_min = 0.f;
+    x->x_min = 0.;
     x->x_max = MAX_LIMIT;
-    x->x_inc = 1.f;
-    x->x_continue = 1.f;
-    float mode = 0.f;
+    x->x_inc = 1.;
+    x->x_continue = 1.;
+    float mode = 0.;
     int numargs = 0;
     while(argc > 0 ){
         if(argv->a_type == A_FLOAT){
@@ -233,7 +230,7 @@ static void *ramp_new(t_symbol *s, int argc, t_atom *argv){
     };
 ///////////////////////////
     x->x_mode = mode <= 0 ? 0 : mode >= 2 ? 2 : mode;
-    x->x_phase = (PL_REAL)x->x_reset ;
+    x->x_phase = (double)x->x_reset ;
     x->x_inlet_inc = inlet_new((t_object *)x, (t_pd *)x, &s_signal, &s_signal);
         pd_float((t_pd *)x->x_inlet_inc, x->x_inc);
     x->x_inlet_min = inlet_new((t_object *)x, (t_pd *)x, &s_signal, &s_signal);

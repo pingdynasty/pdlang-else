@@ -1,8 +1,5 @@
 // porres 2018-2025
 
-#ifndef PL_REAL
-#define PL_REAL float /* this class in single precision */
-#endif
 #include <m_pd.h>
 #include "else_alloca.h"
 #include "buffer.h"
@@ -10,7 +7,7 @@
 #include <math.h>
 
 #define MAX_SEGS  1024 // maximum line segments
-#define LOG001 logf(0.001f)
+#define LOG001 log(0.001)
 
 enum { LINEAR, CURVE, POWER, LAG, SINE, DUMMY, HANN };
 
@@ -71,15 +68,15 @@ static float envgen_get_step(t_envgen *x, int j){
     float step = x->x_inc[j]/(float)x->x_n[j];
     if(x->x_curve > 0){ // positive power exponential
         if((x->x_delta[j] > 0) == (x->x_gain[j] > 0))
-            step = powf(step, x->x_curve);
+            step = pow(step, x->x_curve);
         else
-            step = 1-powf(1-step, x->x_curve);
+            step = 1-pow(1-step, x->x_curve);
     }
     else{ // negative
         if((x->x_delta[j] > 0) == (x->x_gain[j] > 0))
-            step = 1-powf(1-step, -x->x_curve);
+            step = 1-pow(1-step, -x->x_curve);
         else
-            step = powf(step, -x->x_curve);
+            step = pow(step, -x->x_curve);
     }
     x->x_inc[j]++;
     return(step * x->x_delta[j]);
@@ -89,7 +86,7 @@ static int envgen_get_nleft(t_envgen *x, float time){
     if(x->x_samps)
         return((int)(time * x->x_mul));
     else
-        return((int)(time * x->x_mul * sys_getsr()*0.001f + 0.5f));
+        return((int)(time * x->x_mul * sys_getsr()*0.001 + 0.5));
 }
 
 static void envgen_set_line_type(t_envgen *x, int j){
@@ -97,7 +94,7 @@ static void envgen_set_line_type(t_envgen *x, int j){
     x->x_exp_idx[j]++;
     if(x->x_at_exp[n].a_type == A_FLOAT){
         x->x_curve = x->x_at_exp[n].a_w.w_float;
-        x->x_lintype = fabsf(x->x_curve) > 0.001f ? CURVE : LINEAR;
+        x->x_lintype = fabs(x->x_curve) > 0.001 ? CURVE : LINEAR;
     }
     else{
         char p[MAXPDSTRING];
@@ -128,7 +125,7 @@ static void envgen_set_line_type(t_envgen *x, int j){
             x->x_lintype = LINEAR;
             return;
         }
-        if(x->x_curve == 0 || fabsf(x->x_curve) == 1)
+        if(x->x_curve == 0 || fabs(x->x_curve) == 1)
             x->x_lintype = LINEAR;
     }
 }
@@ -152,7 +149,7 @@ static void envgen_retarget(t_envgen *x, int j){
         x->x_n[j] = x->x_nleft[j];
         x->x_inc[j] = x->x_delta[j] != 0 ? x->x_delta[j] / x->x_n[j] : 0;
 
-        x->x_b[j] = x->x_delta[j] / (1 - expf(x->x_curve));
+        x->x_b[j] = x->x_delta[j] / (1 - exp(x->x_curve));
         x->x_a[j] = x->x_value[j] + x->x_b[j];
     }
     if(x->x_nleft[j] == 0)
@@ -173,17 +170,17 @@ static void envgen_retarget(t_envgen *x, int j){
     if(x->x_lintype == LINEAR)
         x->x_inc[j] = x->x_delta[j] / (float)x->x_n[j];
     else if(x->x_lintype == CURVE){ // CURVE
-        x->x_b[j] = x->x_delta[j] / (1 - expf(x->x_curve));
+        x->x_b[j] = x->x_delta[j] / (1 - exp(x->x_curve));
         x->x_a[j] = x->x_value[j] + x->x_b[j];
-        x->x_inc[j] = expf(x->x_curve / (float)x->x_n[j]);
+        x->x_inc[j] = exp(x->x_curve / (float)x->x_n[j]);
     }
     else if(x->x_lintype == POWER)
         x->x_inc[j] = 1; // sample count
     else if(x->x_lintype == LAG)
-        x->x_inc[j] = expf(LOG001 / (float)x->x_n[j]);
+        x->x_inc[j] = exp(LOG001 / (float)x->x_n[j]);
     else if(x->x_lintype == SINE || x->x_lintype == HANN){
-        x->x_phase[j] = 0.0f;
-        x->x_inc[j] = 1.0f / (float)x->x_n[j];
+        x->x_phase[j] = 0.0;
+        x->x_inc[j] = 1.0 / (float)x->x_n[j];
     }
 }
 
@@ -302,7 +299,7 @@ static void envgen_bang(t_envgen *x){
 
 static void envgen_float(t_envgen *x, t_floatarg f){
     if(f != 0){
-        x->x_gain[0] = x->x_norm ? copysignf(1, f) : f;
+        x->x_gain[0] = x->x_norm ? copysign(1, f) : f;
         envgen_attack(x, x->x_ac, x->x_av, 0);
     }
     else{
@@ -376,14 +373,14 @@ static t_int *envgen_perform(t_int *w){
             t_float retrig = ch2 == 1 ? in2[i] : in2[j*n + i];
             x->x_mul = ch3 == 1 ? in3[i] : in3[j*n + i];
             if(f != 0 && lastin[j] == 0){ // set attack ramp
-                x->x_gain[j] = x->x_norm ? copysignf(1, f) : f;
+                x->x_gain[j] = x->x_norm ? copysign(1, f) : f;
                 envgen_attack(x, x->x_ac, x->x_av, j);
             }
             else if(x->x_release[j] && f == 0 && lastin[j] != 0) // set release ramp
                 envgen_release(x, x->x_ac_rel, x->x_av_rel, j);
             if(f != 0 && lastin[j] != 0){ // gate on
                 if(retrig != 0){ // retrigger
-                    x->x_gain[j] = x->x_norm ? copysignf(1, f) : f;
+                    x->x_gain[j] = x->x_norm ? copysign(1, f) : f;
                     envgen_attack(x, x->x_ac, x->x_av, j);
                 }
             }
@@ -408,7 +405,7 @@ static t_int *envgen_perform(t_int *w){
                     else if(x->x_lintype == SINE || x->x_lintype == HANN){
                         output = x->x_value[j];
                         x->x_phase[j] += x->x_inc[j];
-                        float phase = x->x_delta[j] > 0 ? x->x_phase[j] : 1.0f - x->x_phase[j];
+                        float phase = x->x_delta[j] > 0 ? x->x_phase[j] : 1.0 - x->x_phase[j];
                         float sin = read_fadetab(phase, x->x_lintype);
                         float step = x->x_delta[j] > 0 ? sin * x->x_delta[j] : (1 - sin) * x->x_delta[j];
                         x->x_value[j] = x->x_last_target[j] + step;
@@ -437,7 +434,7 @@ static t_int *envgen_perform(t_int *w){
                         }
                         else if(x->x_lintype == SINE || x->x_lintype == HANN){
                             x->x_phase[j] += x->x_inc[j];
-                            float phase = x->x_delta[j] > 0 ? x->x_phase[j] : 1.0f - x->x_phase[j];
+                            float phase = x->x_delta[j] > 0 ? x->x_phase[j] : 1.0 - x->x_phase[j];
                             float sin = read_fadetab(phase, x->x_lintype);
                             float step = x->x_delta[j] > 0 ? sin * x->x_delta[j] : (1 - sin) * x->x_delta[j];
                             x->x_value[j] = x->x_last_target[j] + step;
@@ -563,11 +560,11 @@ static void *envgen_new(t_symbol *s, int ac, t_atom *av){
     x->x_nleft = (int *)getbytes(sizeof(*x->x_nleft));
     x->x_n = (int *)getbytes(sizeof(*x->x_n));
     x->x_release = (int *)getbytes(sizeof(*x->x_release));
-    x->x_lastin[0] = x->x_value[0] = x->x_delta[0] = 0.f;
+    x->x_lastin[0] = x->x_value[0] = x->x_delta[0] = 0.;
     x->x_gain[0] = 1;
     x->x_phase[0] = 0;
-    x->x_target[0] = x->x_last_target[0] = x->x_inc[0] = 0.f;
-    x->x_a[0] = x->x_b[0] = 0.f;
+    x->x_target[0] = x->x_last_target[0] = x->x_inc[0] = 0.;
+    x->x_a[0] = x->x_b[0] = 0.;
     x->x_n[0] = x->x_exp_idx[0] = x->x_nleft[0] = x->x_release[0] = 0;
     x->x_n_lines[0] = x->x_line_idx[0] = x->x_running[0] = 0;
     x->x_retrigger = 0;

@@ -1,6 +1,6 @@
 #!/bin/bash
 # scripts/single/compare.sh: every suite patch rendered (native, 2 s) with the double and the single-precision library,
-# each pair bit-identical or judged by judge.py (pdlang's harness/inexact/tolerance.py); results.tsv in $OUT.
+# (ELSE_SUITE=tests/single for the precision probes) each pair bit-identical or judged by judge.py (pdlang's harness/inexact/tolerance.py); results.tsv in $OUT.
 # Env: PDLANG_BIN, PDLANG (a pdlang checkout), HOST_O, EXTRT_LIB, LIB_DOUBLE, LIB_SINGLE; attribute.py then lists the
 # converted classes a failing patch uses.
 P=${PDLANG_BIN:?the pdlang binary}

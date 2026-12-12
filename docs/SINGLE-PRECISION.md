@@ -16,11 +16,17 @@ pdlang's `harness/inexact/tolerance.py`. It passes when:
 - the third-octave bands are within 0.5 dB;
 - the print trace is the same, its numbers within a relative 1e-4.
 
-A class stays float only when every suite patch that uses it passes (`scripts/single/attribute.py`).
+A class stays float only when it has at least one test and every test that uses it passes
+(`scripts/single/attribute.py`). The tests are the suite patches and, for the classes no suite patch uses, the precision
+probes in `tests/single` (`scripts/single/probes.py` writes them; run `compare.sh` with `ELSE_SUITE=tests/single`).
+A probe drives each signal inlet of its class with a tone, noise, a gate, a step or a slow sweep, sets the class up with
+its messages at load, and prints its control outlets, and its double render must not be silent.
 
 ## Result (pdlang ce6fbe9c)
 
-- Of the 343 suite patches that compile, 289 render bit-identically and 54 within the limits.
+- 88 classes are float and 36 mixed precision (below); every one of them has a test that uses it.
+- Of the 343 suite patches that compile, 262 render bit-identically and 80 within the limits; of the 55 probes, 48
+  bit-identically and 7 within them.
 - The closest are `bl.saw2~` (65 dB), `lop2~` and `pm~` (70 dB); the largest band difference is 0.07 dB (`tri~`
   with arguments).
 - In an M4 build, the software double calls of the converted classes go from 7,080 to 406: defines and shared
@@ -95,6 +101,17 @@ They fall into a few groups:
 - **Non-finite outputs**: `power~`, `ratio2cents~`, `lin2db~`, `resonator2~` and `fbdelay~`, where the double or the
   single render is silent or non-finite.
 
+## Back to double: no test
+
+A first round made 62 classes float that no suite patch uses. They have probes now; these 16 went back to double:
+
+- `adsr~`, `asr~`, `envgen~`, `susloop~` (they send messages from their perform routine), `ffdelay~`, `ramp~` (a clock
+  and a signal inlet): pdlang refuses them, so their precision never matters to a pdlang build.
+- `function~` (its function is set by a message into its signal inlet, which pdlang refuses), `biquads~` (its
+  coefficient list is dropped, the heap full, in both builds), `mix~`, `mtx~`, `mtx.mc~`, `xgate.mc~`, `xselect.mc~`
+  (silent without a multichannel input): the probes cannot exercise them.
+- `randpulse2~` (29 dB) failed; `impulse2~` (14 dB) and `velvet~` (10 dB) failed float and are mixed precision now.
+
 ## Mixed precision
 
 Each of the 50 classes above is searched for the part that needs double (`scripts/single/mixed.py`). The search starts
@@ -106,11 +123,13 @@ float / double conversion is a call of its own on the M4. A class stays double w
 the software double calls (`__aeabi_d*`) and double libm calls in an M4 build's perform functions
 (`scripts/single/perf_double.py`), as call sites, not as a count per sample.
 
-34 classes are mixed. Over the 50, the per-sample double calls go from 1533 to 1160, and the whole suite (343 patches)
+36 classes are mixed (34 of the 50, `impulse2~` and `velvet~`). Over the 50, the per-sample double calls go from 1533 to 1160, and the whole suite (343 patches)
 stays within the limits: 262 bit-identical and 80 within them.
 
 | Class | Per-sample double calls, double | Mixed | Stays double |
 |---|---|---|---|
+| `impulse2~` | 49 | 37 | `x_sr_rec`, `step`, buffers |
+| `velvet~` | 24 | 12 | `x_sr_rec`, `step`, buffers |
 | `pm4~` | 191 | 118 | `pm4_wrap_phase`, buffers |
 | `formlet~` | 88 | 49 | libm calls, `a` |
 | `pm2~` | 95 | 58 | `pm2_wrap_phase`, buffers |
@@ -177,6 +196,6 @@ What needs double, by kind of class:
   their cutoff through 0 Hz. `hip2~` and `lop3~` need only their `cos(omega)`.
 - **Chaotic maps and random generators**: the iterated state.
 
-## Single (104 classes)
+## Single (88 classes)
 
-`adsr~`, `allpass.rev~`, `asr~`, `autofade.mc~`, `autofade2.mc~`, `autofade2~`, `autofade~`, `balance~`, `biquads~`, `bl.saw2~`, `bl.saw~`, `bl.square~`, `bl.tri~`, `bl.vsaw~`, `car2pol~`, `ceil~`, `comb.filt~`, `cosine~`, `crossover~`, `db2lin~`, `dbgain~`, `dcblock~`, `decay~`, `drive~`, `dust2~`, `dust~`, `envgen~`, `fader~`, `ffdelay~`, `filterdelay~`, `floor~`, `follow~`, `formant~`, `freq.shift~`, `function~`, `gatedelay~`, `gaussian~`, `giga.rev~`, `glide2~`, `glide~`, `group~`, `impulse2~`, `lag2~`, `lag~`, `limit~`, `lop2~`, `mix~`, `moog~`, `mov.avg~`, `mov.rms~`, `mtx.mc~`, `mtx~`, `op~`, `paf~`, `pan.stereo~`, `pan2~`, `pan4~`, `pan~`, `parabolic~`, `peak~`, `phaseseq~`, `pimpmul~`, `pimp~`, `pluck~`, `pm~`, `pulsediv~`, `quantizer~`, `rampnoise~`, `ramp~`, `rand.f~`, `rand.i~`, `randpulse2~`, `rescale~`, `resonator~`, `rint~`, `rms~`, `rotate.mc~`, `rotate~`, `saw2~`, `sig2float~`, `sin~`, `smooth2~`, `smooth~`, `spread~`, `susloop~`, `svfilter2~`, `svfilter~`, `tempo~`, `timed.gate~`, `toggleff~`, `trig.delay~`, `tri~`, `trunc~`, `velvet~`, `vu~`, `wrap2~`, `xfade.mc~`, `xfade~`, `xgate.mc~`, `xgate2~`, `xmod2~`, `xselect.mc~`, `xselect2.mc~`, `xselect2~`
+`allpass.rev~`, `autofade.mc~`, `autofade2.mc~`, `autofade2~`, `autofade~`, `balance~`, `bl.saw2~`, `bl.saw~`, `bl.square~`, `bl.tri~`, `bl.vsaw~`, `car2pol~`, `ceil~`, `comb.filt~`, `cosine~`, `crossover~`, `db2lin~`, `dbgain~`, `dcblock~`, `decay~`, `drive~`, `dust2~`, `dust~`, `fader~`, `filterdelay~`, `floor~`, `follow~`, `formant~`, `freq.shift~`, `gatedelay~`, `gaussian~`, `giga.rev~`, `glide2~`, `glide~`, `group~`, `lag2~`, `lag~`, `limit~`, `lop2~`, `moog~`, `mov.avg~`, `mov.rms~`, `op~`, `paf~`, `pan.stereo~`, `pan2~`, `pan4~`, `pan~`, `parabolic~`, `peak~`, `phaseseq~`, `pimpmul~`, `pimp~`, `pluck~`, `pm~`, `pulsediv~`, `quantizer~`, `rampnoise~`, `rand.f~`, `rand.i~`, `rescale~`, `resonator~`, `rint~`, `rms~`, `rotate.mc~`, `rotate~`, `saw2~`, `sig2float~`, `sin~`, `smooth2~`, `smooth~`, `spread~`, `svfilter2~`, `svfilter~`, `tempo~`, `timed.gate~`, `toggleff~`, `trig.delay~`, `tri~`, `trunc~`, `vu~`, `wrap2~`, `xfade.mc~`, `xfade~`, `xgate2~`, `xmod2~`, `xselect2.mc~`, `xselect2~`
