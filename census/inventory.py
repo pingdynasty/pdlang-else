@@ -103,10 +103,8 @@ LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOP
                      "output over its slots' strings (pdlang docs/DESIGN-else-canvas.md); its rows link format.c into "
                      "the oracle"}
 # The box classes the probe run describes that are left out of manifest.txt, with why (their outcome `not tried`).
-LEFT_OUT = {"pm6~": "left out: the generator's description drops its last two methods (pan5, pan6), as pdlang's "
-                    "describe build of the runtime holds 64 method-table entries of a class and pm6~ adds 66; a "
-                    "patch's `[pan5 0.3(` then posts `error: pm6~: no method for 'pan5'`, where Pd pans"}
-COLUMNS =("class", "source", "setup", "role", "outcome", "reason")
+LEFT_OUT = {}
+COLUMNS = ("class", "source", "setup", "role", "outcome", "reason")
 
 CLASS_NEW = re.compile(r"class_new\s*\(\s*gensym\s*\(\s*\"([^\"]+)\"")
 CREATOR = re.compile(r"class_addcreator\s*\(([^;]*?)gensym\s*\(\s*\"([^\"]+)\"", re.S)
@@ -545,7 +543,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "the inputs it read of the ELSE checkout and the generator's log, committed", 0.55),
                 ("pm6~ measured and left out: the generator describes 64 of its 66 methods (pan5 and pan6 dropped); "
                  "with that limit lifted its class row and two method rows are exact, and its free signal inlets "
-                 "read 0 where Pd's read its constructor's 1", 1.0))
+                 "read 0 where Pd's read its constructor's 1", 1.0),
+                ("pm6~ described with all 66 methods (pdlang's generator holds 256 a class and refuses a setup past "
+                 "them) and its inlet scalars, with pm2~'s, pm4~'s, fold~'s and wrap2~'s (the probe vectors cut to the "
+                 "arguments a constructor takes): pel_m_pm6_free back in the family, and 4 rows of their free inlets", 1.0))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",

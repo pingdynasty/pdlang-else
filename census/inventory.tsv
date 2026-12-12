@@ -136,7 +136,7 @@ play.file~	Source/Audio/play.file~.c	setup_play0x2efile_tilde	class	refused	does
 pluck~	Source/Audio/pluck~.c	pluck_tilde_setup	class	described	-
 pm2~	Source/Audio/pm2~.c	pm2_tilde_setup	class	described	-
 pm4~	Source/Audio/pm4~.c	pm4_tilde_setup	class	described	-
-pm6~	Source/Audio/pm6~.c	pm6_tilde_setup	class	not tried	left out: the generator's description drops its last two methods (pan5, pan6), as pdlang's describe build of the runtime holds 64 method-table entries of a class and pm6~ adds 66; a patch's `[pan5 0.3(` then posts `error: pm6~: no method for 'pan5'`, where Pd pans
+pm6~	Source/Audio/pm6~.c	pm6_tilde_setup	class	described	-
 pm~	Source/Audio/pm~.c	pm_tilde_setup	class	described	-
 pol2car~	Source/Audio/pol2car~.c	pol2car_tilde_setup	class	described	-
 poltocar~	Source/Audio/pol2car~.c	poltocar_tilde_setup	class	described	-

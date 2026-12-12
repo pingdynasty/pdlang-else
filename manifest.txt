@@ -181,6 +181,7 @@ pan4~                | pan4_tilde_setup               | src/audio/pan4~.c       
 pink~                | pink_tilde_setup               | src/audio/pink~.c                  | Source/Audio/pink~.c                   | WTFPL | signal    | 0 | -
 pm2~                 | pm2_tilde_setup                | src/audio/pm2~.c                   | Source/Audio/pm2~.c                    | WTFPL | signal    | 0 | -
 pm4~                 | pm4_tilde_setup                | src/audio/pm4~.c                   | Source/Audio/pm4~.c                    | WTFPL | signal    | 0 | -
+pm6~                 | pm6_tilde_setup                | src/audio/pm6~.c                   | Source/Audio/pm6~.c                    | WTFPL | signal    | 0 | -
 pm~                  | pm_tilde_setup                 | src/audio/pm~.c                    | Source/Audio/pm~.c                     | WTFPL | signal    | 0 | -
 rotate.mc~           | setup_rotate0x2emc_tilde       | src/audio/rotate.mc~.c             | Source/Audio/rotate.mc~.c              | WTFPL | described | 0 | -
 sin~                 | sin_tilde_setup                | src/audio/sin~.c                   | Source/Audio/sin~.c                    | WTFPL | signal    | 0 | -
