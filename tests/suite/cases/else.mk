@@ -2076,3 +2076,35 @@ ORACLE_C.pel_s_zerocross := zerocross_tilde_setup=src/audio/zerocross~.c
 pel_s_zerocross-libpd pel_s_zerocross-pdlang: golden/libpd-c/pel_s_zerocross.out
 	exact $@ $^
 	trace $@ $^
+
+EXT_PATH.pel_t_d1 := descriptors
+ORACLE_C.pel_t_d1 := setup_canvas0x2esetname=src/control/canvas.setname.c pel_prefix_setup=tests/suite/prefix.c
+pel_t_d1-libpd pel_t_d1-pdlang: golden/libpd-c/pel_t_d1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_t_d2 := descriptors
+ORACLE_C.pel_t_d2 := setup_canvas0x2esetname=src/control/canvas.setname.c
+pel_t_d2-libpd pel_t_d2-pdlang: golden/libpd-c/pel_t_d2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_t_refused_clear := descriptors
+pel_t_refused_clear-libpd pel_t_refused_clear-pdlang:
+	refused $@ $^ '`clear` from `msg` ('
+
+EXT_PATH.pel_t_refused_connect := descriptors
+pel_t_refused_connect-libpd pel_t_refused_connect-pdlang:
+	refused $@ $^ '`connect` sent to the canvas name `pelt-c` (an editing method'
+
+EXT_PATH.pel_t_refused_nomethod := descriptors
+pel_t_refused_nomethod-libpd pel_t_refused_nomethod-pdlang:
+	refused $@ $^ 'Pd posts `canvas: no method for '\''vis_size'\''`'
+
+EXT_PATH.pel_t_refused_obj := descriptors
+pel_t_refused_obj-libpd pel_t_refused_obj-pdlang:
+	refused $@ $^ '`obj` from `msg` ('
+
+EXT_PATH.pel_t_refused_wired := descriptors
+pel_t_refused_wired-libpd pel_t_refused_wired-pdlang:
+	refused $@ $^ 'its `name`, `depth` and `mode` methods re-bind the canvas name while the patch runs'

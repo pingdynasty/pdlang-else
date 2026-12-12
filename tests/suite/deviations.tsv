@@ -43,3 +43,13 @@ pel_r_refused_twice-libpd	refused	a `symbol` into a `receiver` twice at load: th
 pel_r_refused_twice-pdlang	refused	a `symbol` into a `receiver` twice at load: the second re-binds it, which pdlang's load-time bind does not model	pdlang docs/DESIGN-externals.md
 pel_s_trig_delay2-libpd	trace-except	Pd posts trig.delay2~'s creation-time `error: [trig.delay2]: is deprecated, use just [trig.delay~] now`; pdlang's build of the class posts nothing (the same audio)	scripts/gen_suite.py TRACE_EXCEPT
 pel_s_trig_delay2-pdlang	trace-except	Pd posts trig.delay2~'s creation-time `error: [trig.delay2]: is deprecated, use just [trig.delay~] now`; pdlang's build of the class posts nothing (the same audio)	scripts/gen_suite.py TRACE_EXCEPT
+pel_t_refused_clear-libpd	refused	a `clear` sent to a `canvas.setname` name: it deletes the canvas's boxes, dynamic patching	pdlang docs/DESIGN-externals.md
+pel_t_refused_clear-pdlang	refused	a `clear` sent to a `canvas.setname` name: it deletes the canvas's boxes, dynamic patching	pdlang docs/DESIGN-externals.md
+pel_t_refused_connect-libpd	refused	a `connect` sent to a `canvas.setname` name: dynamic patching, which changes the canvas pdlang has built	pdlang docs/DESIGN-externals.md
+pel_t_refused_connect-pdlang	refused	a `connect` sent to a `canvas.setname` name: dynamic patching, which changes the canvas pdlang has built	pdlang docs/DESIGN-externals.md
+pel_t_refused_nomethod-libpd	refused	a selector the canvas has no method for, sent to a `canvas.setname` name: Pd posts an error	pdlang docs/DESIGN-externals.md
+pel_t_refused_nomethod-pdlang	refused	a selector the canvas has no method for, sent to a `canvas.setname` name: Pd posts an error	pdlang docs/DESIGN-externals.md
+pel_t_refused_obj-libpd	refused	an `obj` sent to a `canvas.setname` name: dynamic patching, which changes the canvas pdlang has built	pdlang docs/DESIGN-externals.md
+pel_t_refused_obj-pdlang	refused	an `obj` sent to a `canvas.setname` name: dynamic patching, which changes the canvas pdlang has built	pdlang docs/DESIGN-externals.md
+pel_t_refused_wired-libpd	refused	a `depth` into a `canvas.setname`: it re-binds the name to another canvas while the patch runs, which pdlang does not model	pdlang docs/DESIGN-externals.md
+pel_t_refused_wired-pdlang	refused	a `depth` into a `canvas.setname`: it re-binds the name to another canvas while the patch runs, which pdlang does not model	pdlang docs/DESIGN-externals.md

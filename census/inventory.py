@@ -69,6 +69,16 @@ LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOP
            "canvas.edit": "pdlang's loader replaces a box fed only bangs with an init number box of value 0, which "
                           "sends 0 at load and on a bang as canvas.edit does with no editor (pdlang "
                           "docs/DESIGN-else-canvas.md); its rows link canvas.edit.c into the oracle",
+           "sr~": "pdlang's desugaring replaces the box with an init bang into samplerate~ and its arithmetic, a "
+                  "[value] name argument refused (its C calls value_get; pdlang docs/DESIGN-externals.md); its rows "
+                  "link sr~.c into the oracle",
+           "nyquist~": "pdlang's desugaring replaces the box with an init bang into samplerate~ and its arithmetic, a "
+                       "[value] name argument refused (its C calls value_get; pdlang docs/DESIGN-externals.md); its "
+                       "rows link nyquist~.c into the oracle",
+           "canvas.setname": "pdlang's control layer reads the name of a box with nothing wired into it as a "
+                             "canvas's and removes the box: the GUI methods sent there (vis, dirty, goprect, "
+                             "donecanvasdialog) are dropped with a warning, every other message is refused by name "
+                             "(pdlang docs/DESIGN-else-canvas.md); its rows link canvas.setname.c into the oracle",
            "receiver": "pdlang's loader replaces a box whose names are creation arguments, with nothing wired into "
                        "it, with a vanilla [r] per name it binds (realised against the canvas its depth walks to, "
                        "-local per canvas) into a route giving a list of one atom as its atom, and a box fed one "
@@ -459,7 +469,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("dollsym lowered by pdlang's loader and control layer (no descriptor: dollsym.c linked into the "
                  "oracle), its refusals by name, and 6 rows", 1.5),
                 ("format lowered by pdlang's control layer (no descriptor: format.c linked into the oracle), its "
-                 "refusals by name, and 8 rows", 2.0))
+                 "refusals by name, and 8 rows", 2.0),
+                ("canvas.setname lowered by pdlang's control layer (no descriptor: canvas.setname.c linked into the "
+                 "oracle), its refusals by name, and 7 rows", 0.6))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",

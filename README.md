@@ -66,8 +66,10 @@ and its control layer realises symbols against (a constant at compile time, a fi
 table; an open set, or a symbol that does not realise to one plain symbol, is refused), and `format`, whose slots
 its control layer formats as ELSE's C does (a constant input at compile time, a run-time float into an integer slot
 or symbol into `%s` from a finite set through a table; an open set, a run-time float into a float or `%s` slot, a
-symbol into a number slot and a format ELSE posts about are refused) (`else/args`, `else/default`,
-`else/var`, `else/canvas.edit`, `else/receiver`, `else/sender`, `else/dollsym`, `else/format` always, the bare names with a descriptor of this library on `--ext-path`; pdlang's `docs/DESIGN-externals.md` and
+symbol into a number slot and a format ELSE posts about are refused), and `canvas.setname`, whose name its control
+layer reads as a canvas's, the box removed: a `vis`, `dirty`, `goprect` or `donecanvasdialog` sent there is dropped
+with a warning, any other message is refused, as is a box with one wired into it (`else/args`, `else/default`,
+`else/var`, `else/canvas.edit`, `else/canvas.setname`, `else/receiver`, `else/sender`, `else/dollsym`, `else/format` always, the bare names with a descriptor of this library on `--ext-path`; pdlang's `docs/DESIGN-externals.md` and
 `docs/DESIGN-else-canvas.md`); their C has no descriptor and is linked into the oracle of their rows only
 (`scripts/gen_suite.py` `LOWERED_BY_PDLANG`). `lb` and `loadbanger` keep their descriptors (so the bare names are ELSE's
 classes), but pdlang's desugaring replaces each box with vanilla boxes that bang at Pd's `LB_LOAD`, `LB_INIT` (`-init`) or

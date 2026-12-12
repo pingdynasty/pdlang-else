@@ -73,11 +73,13 @@ LOWERED = ("signal", "mixed", "control")
 # `canvas.edit`, `receiver` or `sender` box by vanilla boxes (its crates/pdlang-front/src/pdtree/elseargs.rs,
 # elsedefault.rs, elsevar.rs, elsenames.rs), rewrites a `dollsym` box with its canvas environment, which its control
 # layer lowers (elsedollsym.rs, crates/pdlang-control/src/control/dollsym.rs), its control layer a `format` box
-# (crates/pdlang-control/src/control/elseformat.rs), and its desugaring an `sr~`, `nyquist~`
+# (crates/pdlang-control/src/control/elseformat.rs) and reads a `canvas.setname` box's name as a canvas's, removing
+# the box (crates/pdlang-control/src/control/desugar/canvasmeth.rs), and its desugaring an `sr~`, `nyquist~`
 # or `message` box, and drops a `click` box (crates/pdlang-control/src/control/desugar/extload/elseinit.rs); the golden
 # is vanilla Pd running ELSE's C.
 LOWERED_BY_PDLANG = {"args": ("args_setup", "src/control/args.c"),
                      "canvas.edit": ("setup_canvas0x2eedit", "src/control/canvas.edit.c"),
+                     "canvas.setname": ("setup_canvas0x2esetname", "src/control/canvas.setname.c"),
                      "click": ("click_setup", "src/control/click.c"),
                      "default": ("default_setup", "src/control/default.c"),
                      "dollsym": ("dollsym_setup", "src/control/dollsym.c"),
@@ -171,6 +173,22 @@ REFUSED_OWN = {
     "pel_q_refused_type": (
         "slot of `%c`, `%a` / `%A` or an `L` modifier",
         "a `format` `%c` slot: pdlang does not format a character slot"),
+    "pel_t_refused_obj": (
+        "`obj` from `msg` (",
+        "an `obj` sent to a `canvas.setname` name: dynamic patching, which changes the canvas pdlang has built"),
+    "pel_t_refused_connect": (
+        "`connect` sent to the canvas name `pelt-c` (an editing method",
+        "a `connect` sent to a `canvas.setname` name: dynamic patching, which changes the canvas pdlang has built"),
+    "pel_t_refused_clear": (
+        "`clear` from `msg` (",
+        "a `clear` sent to a `canvas.setname` name: it deletes the canvas's boxes, dynamic patching"),
+    "pel_t_refused_nomethod": (
+        "Pd posts `canvas: no method for 'vis_size'`",
+        "a selector the canvas has no method for, sent to a `canvas.setname` name: Pd posts an error"),
+    "pel_t_refused_wired": (
+        "its `name`, `depth` and `mode` methods re-bind the canvas name while the patch runs",
+        "a `depth` into a `canvas.setname`: it re-binds the name to another canvas while the patch runs, which "
+        "pdlang does not model"),
 }
 # TRACE_EXCEPT: row -> (the text of the Pd posts its trace check leaves out, why), for a row whose audio is exact but
 # whose trace holds posts pdlang does not make; judged `exact` and `trace-except`, with a deviations line.

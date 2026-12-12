@@ -1,0 +1,9 @@
+#N canvas 0 0 900 700 10;
+#X obj 20 20 loadbang;
+#X msg 20 50 depth 2;
+#X obj 20 80 else/canvas.setname \$0-cnv;
+#X obj 20 260 osc~ 440;
+#X obj 20 290 dac~;
+#X connect 0 0 1 0;
+#X connect 1 0 2 0;
+#X connect 3 0 4 0;
