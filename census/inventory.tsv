@@ -247,7 +247,7 @@ canvas.gop	Source/Control/canvas.gop.c	setup_canvas0x2egop	class	refused	does no
 canvas.mouse	Source/Control/canvas.mouse.c	setup_canvas0x2emouse	class	refused	does not compile: canvas.mouse.c:33:35: error: invalid use of undefined type ‘struct _glist’
 canvas.name	Source/Control/canvas.name.c	setup_canvas0x2ename	class	refused	does not compile: canvas.name.c:22:32: error: invalid use of undefined type ‘struct _glist’
 canvas.pos	Source/Control/canvas.pos.c	setup_canvas0x2epos	class	refused	does not compile: canvas.pos.c:14:29: error: invalid use of undefined type ‘struct _glist’
-canvas.setname	Source/Control/canvas.setname.c	setup_canvas0x2esetname	class	refused	does not compile: canvas.setname.c:28:23: error: invalid use of undefined type ‘struct _glist’
+canvas.setname	Source/Control/canvas.setname.c	setup_canvas0x2esetname	class	lowered by pdlang	pdlang's control layer reads the name of a box with nothing wired into it as a canvas's and removes the box: the GUI methods sent there (vis, dirty, goprect, donecanvasdialog) are dropped with a warning, every other message is refused by name (pdlang docs/DESIGN-else-canvas.md); its rows link canvas.setname.c into the oracle
 canvas.vis	Source/Control/canvas.vis.c	setup_canvas0x2evis	class	refused	does not compile: canvas.vis.c:56:33: error: invalid use of undefined type ‘struct _glist’
 canvas.zoom	Source/Control/canvas.zoom.c	setup_canvas0x2ezoom	class	refused	does not compile: canvas.zoom.c:23:62: error: invalid use of undefined type ‘struct _glist’
 car2pol	Source/Control/car2pol.c	car2pol_setup	class	described	-
