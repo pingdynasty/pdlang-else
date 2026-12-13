@@ -136,7 +136,7 @@ play.file~	Source/Audio/play.file~.c	setup_play0x2efile_tilde	class	refused	does
 pluck~	Source/Audio/pluck~.c	pluck_tilde_setup	class	described	-
 pm2~	Source/Audio/pm2~.c	pm2_tilde_setup	class	described	-
 pm4~	Source/Audio/pm4~.c	pm4_tilde_setup	class	described	-
-pm6~	Source/Audio/pm6~.c	pm6_tilde_setup	class	not tried	described by the probe run, its manifest row not checked yet
+pm6~	Source/Audio/pm6~.c	pm6_tilde_setup	class	described	-
 pm~	Source/Audio/pm~.c	pm_tilde_setup	class	described	-
 pol2car~	Source/Audio/pol2car~.c	pol2car_tilde_setup	class	described	-
 poltocar~	Source/Audio/pol2car~.c	poltocar_tilde_setup	class	described	-
@@ -255,7 +255,7 @@ cartopol	Source/Control/car2pol.c	cartopol_setup	class	described	-
 ceil	Source/Control/ceil.c	ceil_setup	class	described	-
 cents2ratio	Source/Control/cents2ratio.c	cents2ratio_setup	class	described	-
 chance	Source/Control/chance.c	chance_setup	class	described	-
-changed	Source/Control/changed.c	changed_setup	class	refused	inlet_new to another object
+changed	Source/Control/changed.c	changed_setup	class	described	-
 changed proxy	Source/Control/changed.c	changed_setup	internal	not tried	an internal class (no box of its own)
 click	Source/Control/click.c	click_setup	class	lowered by pdlang	pdlang's desugaring drops the box with its connections and a never-fires warning: only Pd's editor sends its canvas the click it bangs on (pdlang docs/DESIGN-externals.md); its rows link click.c into the oracle
 closebang	Source/Control/closebang.c	closebang_setup	class	not tried	described by the probe run, its manifest row not checked yet
@@ -296,13 +296,13 @@ keyboard	Source/Control/keyboard.c	keyboard_setup	class	refused	does not compile
 keycode	Source/Control/keycode.c	keycode_setup	class	refused	calls pd_bind
 knob	Source/Control/knob.c	knob_setup	class	lowered by pdlang	lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOPE.md)
 lace-inlet	Source/Control/lace.c	lace_setup	internal	not tried	an internal class (no box of its own)
-lace	Source/Control/lace.c	lace_setup	class	refused	inlet_new to another object
+lace	Source/Control/lace.c	lace_setup	class	refused	outlet 0 is a list outlet whose length is 0/1/2/3/4/9/10 atoms, not one constant of 1..64 atoms
 limit	Source/Control/limit.c	limit_setup	class	described	-
 listspread	Source/Control/listspread.c	listspread_setup	class	described	-
 loadbanger	Source/Control/loadbanger.c	loadbanger_setup	class	described	-
 loop	Source/Control/loop.c	loop_setup	class	described	-
 merge-inlet	Source/Control/merge.c	merge_setup	internal	not tried	an internal class (no box of its own)
-merge	Source/Control/merge.c	merge_setup	class	refused	inlet_new to another object
+merge	Source/Control/merge.c	merge_setup	class	refused	outlet 0 is a list outlet whose length is 0/1/2/3/4/5/9/10/11 atoms, not one constant of 1..64 atoms
 message	Source/Control/message.c	message_setup	class	lowered by pdlang	pdlang's desugaring replaces a box fed only bangs, its right inlet free, with a vanilla message box of its arguments' messages (pdlang docs/DESIGN-externals.md); its rows link message.c into the oracle
 message proxy	Source/Control/message.c	message_setup	internal	not tried	an internal class (no box of its own)
 messbox	Source/Control/messbox.c	messbox_setup	class	refused	does not compile: messbox.c:74:27: error: ‘IOWIDTH’ undeclared (first use in this function); did you mean ‘MIN_WIDTH’?
@@ -329,7 +329,7 @@ _notesink	Source/Control/note.c	note_setup	internal	not tried	an internal class 
 note.in	Source/Control/note.in.c	setup_note0x2ein	class	refused	calls pd_bind
 note.out	Source/Control/note.out.c	setup_note0x2eout	class	refused	does not compile: note.out.c:4:10: fatal error: s_stuff.h: No such file or directory
 noteinfo	Source/Control/noteinfo.c	noteinfo_setup	class	described	-
-op	Source/Control/op.c	op_setup	class	refused	inlet_new to another object
+op	Source/Control/op.c	op_setup	class	described	-
 op proxy	Source/Control/op.c	op_setup	internal	not tried	an internal class (no box of its own)
 openfile	Source/Control/openfile.c	openfile_setup	class	refused	does not compile: openfile.c:26:13: error: invalid use of undefined type ‘struct _glist’
 order	Source/Control/order.c	order_setup	class	described	-
@@ -337,7 +337,7 @@ osc.format	Source/Control/osc.format.c	setup_osc0x2eformat	class	refused	calls a
 osc.parse	Source/Control/osc.parse.c	setup_osc0x2eparse	class	refused	calls gettimeofday
 osc.route	Source/Control/osc.route.c	setup_osc0x2eroute	class	refused	outlet 0 is a list outlet whose length is 0/1/3/9 atoms, not one constant of 1..64 atoms
 pack2-inlet	Source/Control/pack2.c	pack2_setup	internal	not tried	an internal class (no box of its own)
-pack2	Source/Control/pack2.c	pack2_setup	class	refused	inlet_new to another object
+pack2	Source/Control/pack2.c	pack2_setup	class	described	-
 pad	Source/Control/pad.c	pad_setup	class	refused	does not compile: pad.c:90:38: error: ‘THISGUI’ undeclared (first use in this function)
 panic	Source/Control/panic.c	panic_setup	class	described	-
 pdlink	Source/Control/pdlink.c	pdlink_setup	class	refused	does not compile: pdlink.c:20:5: error: unknown type name ‘t_link_handle’
@@ -369,7 +369,7 @@ route2	Source/Control/route2.c	route2_setup	class	refused	outlet 0 is a list out
 routeall	Source/Control/routeall.c	routeall_setup	class	described	-
 router	Source/Control/router.c	router_setup	class	described	-
 routetype	Source/Control/routetype.c	routetype_setup	class	refused	calls class_addpointer
-selector	Source/Control/selector.c	selector_setup	class	refused	inlet_new to another object
+selector	Source/Control/selector.c	selector_setup	class	described	-
 _selector_proxy	Source/Control/selector.c	selector_setup	internal	not tried	an internal class (no box of its own)
 sender	Source/Control/sender.c	sender_setup	class	lowered by pdlang	pdlang's loader replaces a box whose names are creation arguments, with nothing wired into its name inlets, with a vanilla [s] per name, the first name sent first (pdlang docs/DESIGN-else-canvas.md); its rows link sender.c into the oracle
 separate	Source/Control/separate.c	separate_setup	class	described	-
@@ -377,8 +377,8 @@ sfinfo	Source/Control/sfinfo.c	sfinfo_setup	class	refused	does not compile: sfin
 sfload	Source/Control/sfload.c	sfload_setup	class	refused	does not compile: sfload.c:3:10: fatal error: libavcodec/avcodec.h: No such file or directory
 shift	Source/Control/shift.c	shift_setup	class	described	-
 sign	Source/Control/sign.c	sign_setup	class	described	-
-slice	Source/Control/slice.c	slice_setup	class	refused	outlet 0 is a list outlet whose length is 1/3/9 atoms, not one constant of 1..64 atoms
-sort	Source/Control/sort.c	sort_setup	class	refused	outlet 0 is a list outlet whose length is 1/3/4/9/10 atoms, not one constant of 1..64 atoms
+slice	Source/Control/slice.c	slice_setup	class	refused	outlet 1 is a list outlet whose length is 2/8 atoms, not one constant of 1..64 atoms
+sort	Source/Control/sort.c	sort_setup	class	not tried	described by the probe run, its manifest row not checked yet
 spread	Source/Control/spread.c	spread_setup	class	refused	outlet 0 is a list outlet whose length is never sent, not one constant of 1..64 atoms
 suspedal	Source/Control/suspedal.c	suspedal_setup	class	described	-
 symbol2any	Source/Control/symbol2any.c	symbol2any_setup	class	described	-
@@ -388,7 +388,7 @@ tempo	Source/Control/tempo.c	tempo_setup	class	described	-
 touch.in	Source/Control/touch.in.c	setup_touch0x2ein	class	refused	calls pd_bind
 touch.out	Source/Control/touch.out.c	setup_touch0x2eout	class	refused	does not compile: touch.out.c:4:10: fatal error: s_stuff.h: No such file or directory
 trunc	Source/Control/trunc.c	trunc_setup	class	described	-
-unique	Source/Control/unique.c	unique_setup	class	refused	outlet 0 is a list outlet whose length is 1/3/4/9/10 atoms, not one constant of 1..64 atoms
+unique	Source/Control/unique.c	unique_setup	class	refused	outlet 1 is a list outlet whose length is never sent, not one constant of 1..64 atoms
 unmerge	Source/Control/unmerge.c	unmerge_setup	class	described	-
 var	Source/Control/var.c	var_setup	class	lowered by pdlang	pdlang's loader replaces a box with value names, fed bangs, floats and lists of floats, with vanilla boxes that read the named values into a list on a bang and set them from a list (pdlang docs/DESIGN-else-canvas.md); its rows link var.c into the oracle
 voices	Source/Control/voices.c	voices_setup	class	refused	outlet 1 is a list outlet whose length is 0/2/3/9 atoms, not one constant of 1..64 atoms

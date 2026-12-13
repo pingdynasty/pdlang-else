@@ -1,0 +1,17 @@
+class              pack2
+setup              pack2_setup
+library            else ea4610c  Source/Control/pack2.c  sha256 b393e59b464db57a1d0848417009b888962bf1654bd05abd8d946cc71a64b93f  licence WTFPL
+pd                 0.56-5 f009fd8d  extrt 1
+creation           A_GIMME
+inlets             c c
+outlets            c:list2
+methods            (none)
+size               88
+heap_ctor          const 160
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+proxy_inlets       0=pack2-inlet:float,symbol,list,set(g) 1=pack2-inlet:float,symbol,list,set(g)
+sends              0:float=0:1 0:symbol=0:1 0:list=0:1 0:set=none 1:float=0:1 1:symbol=0:1 1:list=none 1:set=none

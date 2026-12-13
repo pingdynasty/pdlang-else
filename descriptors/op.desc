@@ -1,0 +1,17 @@
+class              op
+setup              op_setup
+library            else ea4610c  Source/Control/op.c  sha256 a31a608eac17defd9a652529cd2e04ddd9c0a66c1abf1e0770f6db5896071894  licence WTFPL
+pd                 0.56-5 f009fd8d  extrt 1
+creation           A_GIMME
+inlets             c c
+outlets            c:list1
+methods            float list <() >() <\x3d() >\x3d() !\x3d() \x3d\x3d() &&() ||() !() &() |() ~() ^() <<() >>() %() *() /() +() -() !-() !/() min() max() pow() log()
+size               104
+heap_ctor          const 32
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+proxy_inlets       1=op\x20proxy:float,list
+sends              float=0:1 list=0:1 <=none >=none <\x3d=none >\x3d=none !\x3d=none \x3d\x3d=none &&=none ||=none !=none &=none |=none ~=none ^=none <<=none >>=none %=none *=none /=none +=none -=none !-=none !/=none min=none max=none pow=none log=none 1:float=none 1:list=none

@@ -22,7 +22,11 @@ What it writes:
   descriptors/, the classes' descriptors pdlang builds it with. The family's `ORACLE_INC.else` argument is the
   manifest's include folders. A row whose classes call a function of a manifest `shared` source (one its header,
   `<stem>.h` beside it, declares: random.c's `get_seed`, buffer.c's `read_sintab`, ...) has the argument
-  `ORACLE_SHARED.<row>` naming those sources, linked beside the classes in the oracle and in pdlang's build. A row that creates no manifest class has neither argument and is judged against
+  `ORACLE_SHARED.<row>` naming those sources, linked beside the classes in the oracle and in pdlang's build. A row
+  creating a class that seeds its generator with `get_seed` and has no `seed` method (moog~) also names
+  tests/suite/clock0.c (written here, `CLOCK_SOURCE`): `get_seed` then reads the wall clock, `time(NULL)`, which
+  pdlang's externals runtime reads as 0 and vanilla Pd as the second the render runs in, so each render would draw
+  other numbers; clock0.c's `time` reads 0 for both builds of the row. A row that creates no manifest class has neither argument and is judged against
   libpd's own golden, golden/libpd/<row>.out. A box written with the manifest's library prefix, `else/<class>`, is the
   class `<class>`, as pdlang and Pd read it; the row's `ORACLE_C` argument then also names tests/suite/prefix.c (written
   here, `prefix_source`), whose setup gives the oracle the creators `else/<class>` of those classes. A `_refused_` row has `EXT_PATH` only and the check `refused` with the refusal's text, no golden (that text, and a
@@ -64,6 +68,18 @@ DESCRIPTORS = "descriptors"
 # the oracle's creators of the prefixed boxes (prefix_source), linked into the golden of each row that has one
 PREFIX_C = os.path.join(SUITE, "prefix.c")
 PREFIX_SETUP = "pel_prefix_setup"
+# the clock of the rows whose class seeds its generator from it (generate): a `time` that reads 0, linked into both
+# builds of such a row, where it takes the place of the C library's
+CLOCK_C = os.path.join(SUITE, "clock0.c")
+CLOCK_SOURCE = (f"/* {CLOCK_C}: written by scripts/gen_suite.py (do not edit; run the script again). The clock of a row\n"
+                " * whose class seeds its generator with random.c's `get_seed` and has no `seed` method: `get_seed` then\n"
+                " * reads `time(NULL)`, which pdlang's externals runtime reads as 0 and vanilla Pd as the wall clock. Linked\n"
+                " * into the oracle and into pdlang's build of the row, this `time` reads 0 in both. */\n"
+                "#include <time.h>\n\n"
+                "time_t time(time_t *t) {\n"
+                "    if (t) *t = 0;\n"
+                "    return 0;\n}\n")
+SEED_METHOD = 'gensym("seed")'
 HOST = 512
 OBJ = re.compile(r"^#X obj -?[0-9]+ -?[0-9]+ ([^ ;]+)", re.M)
 # the kinds of class pdlang lowers (manifest.txt: `described` classes are described only)
@@ -95,6 +111,19 @@ REFUSED = "_refused_"
 REFUSAL = "methods of C externals are not lowered yet"
 # REFUSED_OWN: a `_refused_` row refused for another reason: row -> (a part of pdlang's refusal text, why).
 REFUSED_OWN = {
+    "pel_v_refused_changed": (
+        "a message into a C external other than a bang, a float, a list of floats",
+        "a float into `changed`'s proxy inlet and its main one: each reaches an `anything` method (the proxy class's "
+        "only one, and `changed`'s), which pdlang does not lower"),
+    "pel_v_chg_refused_out1": (
+        "a connection from an outlet of a C external that sends neither a float, a bang nor a list of floats",
+        "a connection from `changed`'s right outlet, declared a bang outlet: it sends the message `changed` got when it "
+        "is the last one again, any message (`c:anything`), which pdlang does not lower; only bangs reach `changed` here, "
+        "which send from its left outlet alone"),
+    "pel_v_refused_selector_main": (
+        "a message into a C external other than a bang, a float, a list of floats",
+        "a float into `selector`'s main inlet: its only method is `anything`, which pdlang does not lower (its proxy "
+        "inlets' floats are lowered: `pel_v_selector`)"),
     "pel_s_pluck_refused_in": (
         "the symbol argument `-in` is not lowered for a C external yet",
         "pluck~'s `-in` flag (a fifth signal inlet, the noise it excites the string with): pdlang refuses a symbol "
@@ -202,10 +231,7 @@ TRACE_EXCEPT = {
     "pel_s_trig_delay2": ("is deprecated", "Pd posts trig.delay2~'s creation-time `error: [trig.delay2]: is deprecated, "
                           "use just [trig.delay~] now`; pdlang's build of the class posts nothing"),
 }
-HELD_OUT = {
-    "pel_s_moog": ("moog~ differs from vanilla Pd by at most 4.5e-10 (outputs near 1e-9) from frame 98, in both pd "
-                   "modes: not exact, the cause not found"),
-}
+HELD_OUT = {}
 
 
 def recipe_arg(row, text):
@@ -371,6 +397,7 @@ def generate():
     dev = [f"# The deviations of the {FAMILY} family (pdlang's tests/deviations.tsv has the format), written by "
            "scripts/gen_suite.py: the `_refused_` rows and TRACE_EXCEPT's; every other check is exact."]
     prefixed_all = set()
+    clocked = False
     for row, kind, path in found:
         used, prefixed = boxes(row_text(kind, path))
         items = [f"{setup}={src}" for name, setup, src, _ in classes if name in used]
@@ -380,6 +407,12 @@ def generate():
             items.append(f"{PREFIX_SETUP}={PREFIX_C}")
         srcs = [open(os.path.join(HERE, src)).read() for name, _, src, _ in classes if name in used]
         needs = [s for s in shared if any(calls[s].search(t) for t in srcs)]
+        if any("get_seed(" in t and SEED_METHOD not in t for t in srcs):
+            if kind == "lib":
+                sys.exit(f"gen_suite: {row}: a library row cannot link {CLOCK_C} (its library build already reads "
+                         "pdlang's clock)")
+            needs.append(CLOCK_C)
+            clocked = True
         mk.append("")
         if REFUSED in row:
             mk.append(f"EXT_PATH.{row} := {DESCRIPTORS}")
@@ -421,6 +454,8 @@ def generate():
     files[DEVIATIONS] = "\n".join(dev) + "\n"
     if prefixed_all:
         files[PREFIX_C] = prefix_source(prefixed_all)
+    if clocked:
+        files[CLOCK_C] = CLOCK_SOURCE
     return files, links
 
 

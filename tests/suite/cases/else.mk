@@ -1,8 +1,6 @@
 # The repository's test patches (tests/pd, tests/signal, tests/lib) as a family of pdlang's compliance suite,
 # written by scripts/gen_suite.py from them and manifest.txt (do not edit; run the script again). `make suite`
 # runs them (README.md).
-#
-# Left out: pel_s_moog (moog~ differs from vanilla Pd by at most 4.5e-10 (outputs near 1e-9) from frame 98, in both pd modes: not exact, the cause not found).
 
 ORACLE_INC.else := src/shared
 
@@ -151,9 +149,21 @@ pel_c_noteinfo-libpd pel_c_noteinfo-pdlang: golden/libpd-c/pel_c_noteinfo.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_c_op := descriptors
+ORACLE_C.pel_c_op := op_setup=src/control/op.c
+pel_c_op-libpd pel_c_op-pdlang: golden/libpd-c/pel_c_op.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_c_order := descriptors
 ORACLE_C.pel_c_order := order_setup=src/control/order.c
 pel_c_order-libpd pel_c_order-pdlang: golden/libpd-c/pel_c_order.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_c_pack2 := descriptors
+ORACLE_C.pel_c_pack2 := pack2_setup=src/control/pack2.c
+pel_c_pack2-libpd pel_c_pack2-pdlang: golden/libpd-c/pel_c_pack2.out
 	exact $@ $^
 	trace $@ $^
 
@@ -540,6 +550,41 @@ pel_m_follow_times-libpd pel_m_follow_times-pdlang: golden/libpd-c/pel_m_follow_
 EXT_PATH.pel_m_lastvalue_float := descriptors
 ORACLE_C.pel_m_lastvalue_float := lastvalue_tilde_setup=src/audio/lastvalue~.c
 pel_m_lastvalue_float-libpd pel_m_lastvalue_float-pdlang: golden/libpd-c/pel_m_lastvalue_float.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_m_pm2_free := descriptors
+ORACLE_C.pel_m_pm2_free := pm2_tilde_setup=src/audio/pm2~.c
+ORACLE_SHARED.pel_m_pm2_free := src/shared/buffer.c
+pel_m_pm2_free-libpd pel_m_pm2_free-pdlang: golden/libpd-c/pel_m_pm2_free.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_m_pm4_free := descriptors
+ORACLE_C.pel_m_pm4_free := pm4_tilde_setup=src/audio/pm4~.c
+ORACLE_SHARED.pel_m_pm4_free := src/shared/buffer.c
+pel_m_pm4_free-libpd pel_m_pm4_free-pdlang: golden/libpd-c/pel_m_pm4_free.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_m_pm6_free := descriptors
+ORACLE_C.pel_m_pm6_free := pm6_tilde_setup=src/audio/pm6~.c
+ORACLE_SHARED.pel_m_pm6_free := src/shared/buffer.c
+pel_m_pm6_free-libpd pel_m_pm6_free-pdlang: golden/libpd-c/pel_m_pm6_free.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_m_pm6_pan6 := descriptors
+ORACLE_C.pel_m_pm6_pan6 := pm6_tilde_setup=src/audio/pm6~.c
+ORACLE_SHARED.pel_m_pm6_pan6 := src/shared/buffer.c
+pel_m_pm6_pan6-libpd pel_m_pm6_pan6-pdlang: golden/libpd-c/pel_m_pm6_pan6.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_m_pm6_wired := descriptors
+ORACLE_C.pel_m_pm6_wired := pm6_tilde_setup=src/audio/pm6~.c
+ORACLE_SHARED.pel_m_pm6_wired := src/shared/buffer.c
+pel_m_pm6_wired-libpd pel_m_pm6_wired-pdlang: golden/libpd-c/pel_m_pm6_wired.out
 	exact $@ $^
 	trace $@ $^
 
@@ -1108,6 +1153,12 @@ pel_s_fold-libpd pel_s_fold-pdlang: golden/libpd-c/pel_s_fold.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_s_fold_ctor := descriptors
+ORACLE_C.pel_s_fold_ctor := fold_tilde_setup=src/audio/fold~.c
+pel_s_fold_ctor-libpd pel_s_fold_ctor-pdlang: golden/libpd-c/pel_s_fold_ctor.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_s_follow := descriptors
 ORACLE_C.pel_s_follow := follow_tilde_setup=src/audio/follow~.c
 pel_s_follow-libpd pel_s_follow-pdlang: golden/libpd-c/pel_s_follow.out
@@ -1396,6 +1447,13 @@ pel_s_mix-libpd pel_s_mix-pdlang: golden/libpd-c/pel_s_mix.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_s_moog := descriptors
+ORACLE_C.pel_s_moog := moog_tilde_setup=src/audio/moog~.c
+ORACLE_SHARED.pel_s_moog := src/shared/random.c src/shared/magic.c tests/suite/clock0.c
+pel_s_moog-libpd pel_s_moog-pdlang: golden/libpd-c/pel_s_moog.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_s_mov_avg := descriptors
 ORACLE_C.pel_s_mov_avg := setup_mov0x2eavg_tilde=src/audio/mov.avg~.c
 pel_s_mov_avg-libpd pel_s_mov_avg-pdlang: golden/libpd-c/pel_s_mov_avg.out
@@ -1543,6 +1601,13 @@ EXT_PATH.pel_s_pm4 := descriptors
 ORACLE_C.pel_s_pm4 := pm4_tilde_setup=src/audio/pm4~.c
 ORACLE_SHARED.pel_s_pm4 := src/shared/buffer.c
 pel_s_pm4-libpd pel_s_pm4-pdlang: golden/libpd-c/pel_s_pm4.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_pm6 := descriptors
+ORACLE_C.pel_s_pm6 := pm6_tilde_setup=src/audio/pm6~.c
+ORACLE_SHARED.pel_s_pm6 := src/shared/buffer.c
+pel_s_pm6-libpd pel_s_pm6-pdlang: golden/libpd-c/pel_s_pm6.out
 	exact $@ $^
 	trace $@ $^
 
@@ -2038,6 +2103,12 @@ pel_s_wrap2-libpd pel_s_wrap2-pdlang: golden/libpd-c/pel_s_wrap2.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_s_wrap2_ctor := descriptors
+ORACLE_C.pel_s_wrap2_ctor := wrap2_tilde_setup=src/audio/wrap2~.c
+pel_s_wrap2_ctor-libpd pel_s_wrap2_ctor-pdlang: golden/libpd-c/pel_s_wrap2_ctor.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_s_xfade := descriptors
 ORACLE_C.pel_s_xfade := xfade_tilde_setup=src/audio/xfade~.c
 ORACLE_SHARED.pel_s_xfade := src/shared/buffer.c
@@ -2170,5 +2241,47 @@ EXT_PATH.pel_u_pluck_midi := descriptors
 ORACLE_C.pel_u_pluck_midi := pluck_tilde_setup=src/audio/pluck~.c
 ORACLE_SHARED.pel_u_pluck_midi := src/shared/random.c src/shared/magic.c
 pel_u_pluck_midi-libpd pel_u_pluck_midi-pdlang: golden/libpd-c/pel_u_pluck_midi.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_v_chg_refused_out1 := descriptors
+pel_v_chg_refused_out1-libpd pel_v_chg_refused_out1-pdlang:
+	refused $@ $^ 'a connection from an outlet of a C external that sends neither a float, a bang nor a list of floats'
+
+EXT_PATH.pel_v_op := descriptors
+ORACLE_C.pel_v_op := op_setup=src/control/op.c
+pel_v_op-libpd pel_v_op-pdlang: golden/libpd-c/pel_v_op.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_v_op_nomethod := descriptors
+ORACLE_C.pel_v_op_nomethod := op_setup=src/control/op.c
+pel_v_op_nomethod-libpd pel_v_op_nomethod-pdlang: golden/libpd-c/pel_v_op_nomethod.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_v_pack2 := descriptors
+ORACLE_C.pel_v_pack2 := pack2_setup=src/control/pack2.c
+pel_v_pack2-libpd pel_v_pack2-pdlang: golden/libpd-c/pel_v_pack2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_v_pack2_bang := descriptors
+ORACLE_C.pel_v_pack2_bang := pack2_setup=src/control/pack2.c
+pel_v_pack2_bang-libpd pel_v_pack2_bang-pdlang: golden/libpd-c/pel_v_pack2_bang.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_v_refused_changed := descriptors
+pel_v_refused_changed-libpd pel_v_refused_changed-pdlang:
+	refused $@ $^ 'a message into a C external other than a bang, a float, a list of floats'
+
+EXT_PATH.pel_v_refused_selector_main := descriptors
+pel_v_refused_selector_main-libpd pel_v_refused_selector_main-pdlang:
+	refused $@ $^ 'a message into a C external other than a bang, a float, a list of floats'
+
+EXT_PATH.pel_v_selector := descriptors
+ORACLE_C.pel_v_selector := selector_setup=src/control/selector.c
+pel_v_selector-libpd pel_v_selector-pdlang: golden/libpd-c/pel_v_selector.out
 	exact $@ $^
 	trace $@ $^
