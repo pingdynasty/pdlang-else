@@ -571,7 +571,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("the `multiout` line's value entries (a creation atom's `arg<i>`, a method's first atom's `v:`, their "
                  "own `vunconnected` condition): the 19 classes whose `ch`, `n`, `outs` or float sets their channels "
                  "listed, repeat~'s, group~'s, xgate.mc~'s and mtx.mc~'s creation values with them, refused by name "
-                 "with 7 rows and their value-1 shapes exact with 3", 1.4))
+                 "with 7 rows and their value-1 shapes exact with 3", 1.4),
+                ("the `letvalues` line and the argument-count vectors: a probe of every described class for the lets "
+                 "a creation value or the argument count sets, the 18 and 6 classes it found refused by name at "
+                 "those shapes with 22 rows", 0.6))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
