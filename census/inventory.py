@@ -574,7 +574,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "with 7 rows and their value-1 shapes exact with 3", 1.4),
                 ("the `letvalues` line and the argument-count vectors: a probe of every described class for the lets "
                  "a creation value or the argument count sets, the 18 and 6 classes it found refused by name at "
-                 "those shapes with 22 rows", 0.6))
+                 "those shapes with 22 rows", 0.6),
+                ("the `letvalues` ranges: each atom measured on a grid of values, the 18 lines written as ranges, "
+                 "`xfade~ 0`, `xfade~ 1.5` and `rotate~ -1` exact and `xfade~ 2.5` refused with 4 rows", 1.5))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -716,24 +718,28 @@ MULTIOUT_FORMS = (
 LETVALUES_FORMS = (
     ("`xfade~`, `rotate~`, `spread~`, `mtx~`, `select~`, `unmerge~`, `xgate2~`, `xselect2~`, `pan~`, `autofade~`, "
      "`autofade2~` with no creation argument, or with the one that sets their lets at a value that gives the "
-     "descriptor's lets (`xfade~ 1 0.3`, `rotate~ 2 0.3`, `spread~ 2 2 0.4`, `xselect2~ 2 0.6`, `select~ 2`)",
+     "descriptor's lets (`xfade~ 1 0.3`, `rotate~ 2 0.3`, `spread~ 2 2 0.4`, `xselect2~ 2 0.6`, `select~ 2`), "
+     "including a value Pd clips or truncates to those lets (`xfade~ 0`, `xfade~ 1.5`, `rotate~ -1`)",
      "exact: `pel_s_xfade`, `pel_s_xfade_ctor`, `pel_s_rotate`, `pel_s_rotate_ctor`, `pel_s_spread`, "
      "`pel_s_spread_ctor`, `pel_s_mtx`, `pel_s_select`, `pel_s_unmerge`, `pel_s_xgate2`, `pel_s_xselect2`, "
-     "`pel_s_xselect2_ctor`, `pel_s_pan`, `pel_s_autofade`, `pel_s_autofade2`"),
-    ("`xfade~ <n>` (`arg0=1`: 2n signal inlets and the mix, n outlets), `rotate~ <n>` (`arg0=1,2`: values below 2 are "
-     "2), `spread~ <ins> <outs>` (`arg0=1,2 arg1=1,2`), `mtx~ <ins> <outs>` (`arg0=1 arg1=1`), `select~ <n>` "
-     "(`arg0=2`: n signal inlets), `unmerge~ <n>`, `xgate2~ <n>`, `xselect2~ <n>`, `pan~ <n>` (`arg0=1,2`), "
-     "`autofade~ <ms> <ch>` (`arg1=1`), `autofade2~ <in> <out> <ch>` (`arg2=1`), with another value there",
+     "`pel_s_xselect2_ctor`, `pel_s_pan`, `pel_s_autofade`, `pel_s_autofade2`, `pel_z_xfade_0`, "
+     "`pel_z_xfade_1p5`, `pel_z_rotate_m1`"),
+    ("`xfade~ <n>` (`arg0=<2`: 2n signal inlets and the mix, n outlets, n truncated), `rotate~ <n>` (`arg0=<3`: "
+     "values below 2 are 2), `spread~ <ins> <outs>` (`arg0=<3 arg1=<3`), `mtx~ <ins> <outs>` (`arg0=<2 arg1=<2`), "
+     "`select~ <n>` (`arg0=2..<3`: n signal inlets, below 1 one), `unmerge~ <n>`, `xselect2~ <n>` (`arg0=<3`), "
+     "`xgate2~ <n>`, `pan~ <n>` (`arg0=<=2`: the float itself counts the outlets, so 2.5 makes three), "
+     "`autofade~ <ms> <ch>` (`arg1=<2`), `autofade2~ <in> <out> <ch>` (`arg2=<2`), with a value outside the ranges",
      "refused: Pd's box has other inlets and outlets than the descriptor's, which pdlang builds (the descriptor's "
-     "`letvalues` line; `pel_y_xfade_refused_2`, `pel_y_rotate_refused_3`, `pel_y_spread_refused_3_2`, "
-     "`pel_y_spread_refused_2_3`, `pel_y_mtx_refused_2`, `pel_y_select_refused_3_2`, `pel_y_unmergesig_refused_3`, "
-     "`pel_y_xgate2_refused_3`, `pel_y_xselect2_refused_3`, `pel_y_pan_refused_3`, `pel_y_autofade_refused_ch2`, "
-     "`pel_y_autofade2_refused_ch2`). The values 1 to 4 were measured: 0, a negative value and a fraction are "
-     "refused too, though Pd's constructor clips or truncates some of them to the descriptor's lets"),
+     "`letvalues` line; `pel_y_xfade_refused_2`, `pel_z_xfade_refused_2p5`, `pel_y_rotate_refused_3`, "
+     "`pel_y_spread_refused_3_2`, `pel_y_spread_refused_2_3`, `pel_y_mtx_refused_2`, `pel_y_select_refused_3_2`, "
+     "`pel_y_unmergesig_refused_3`, `pel_y_xgate2_refused_3`, `pel_y_xselect2_refused_3`, `pel_y_pan_refused_3`, "
+     "`pel_y_autofade_refused_ch2`, `pel_y_autofade2_refused_ch2`). The ranges were measured on a grid, the "
+     "integers -2 to 8, each +- 2^-8, and -100; a range ends at 8, past which nothing was measured"),
     ("`delace`, `shift`, `unmerge`, `selector` with no creation argument or one that gives the descriptor's lets "
      "(`delace 2`, `selector 2`)", "exact: `pel_c_delace`, `pel_c_shift`, `pel_c_unmerge`, `pel_v_selector`"),
-    ("`delace <n>`, `unmerge <n>`, `selector <n>` (`arg0=1,2`), `shift <n>` (`arg0=1`) with another value; `router <n>` "
-     "(`arg0=1,2`), `robin <n>` (`arg0=1`), `listspread <n>` (`arg0=2`), classes pdlang only describes",
+    ("`delace <n>`, `unmerge <n>`, `selector <n>` (`arg0=<3`), `shift <n>` (`arg0=<2`) with another value; "
+     "`router <n>` (`arg0=<3`), `robin <n>` (`arg0=<2`), `listspread <n>` (`arg0=<1,2..<3`: 1 makes one outlet), "
+     "classes pdlang only describes",
      "refused (`letvalues`; `pel_y_delace_refused_3`, `pel_y_shift_refused_2`, `pel_y_unmerge_refused_3`, "
      "`pel_y_selector_refused_3`)"),
     ("`chance~`, `match~`, `chance`, `routeall`, `limit` with no or one creation argument, `pack2` with none or two",
@@ -839,18 +845,20 @@ def tests_section():
         w("| %s | %s |" % (form, cell(what)))
     w("")
     w("The classes whose inlets and outlets a creation value or the number of creation arguments sets: pdlang builds")
-    w("only the lets of a descriptor's `inlets` / `outlets` lines, so the generator probes the values 1 to 4 of the first")
-    w("three float creation atoms of the classes `manifest.txt` lists under `letvalues` (the descriptor's `letvalues`")
-    w("line), and the vectors of 0 to 3 atoms of those whose argument count sets them (a `variadic table`); pdlang")
-    w("refuses each other shape by name (pdlang docs/DESIGN-externals.md 2.3):")
+    w("only the lets of a descriptor's `inlets` / `outlets` lines, so the generator probes the first three float creation")
+    w("atoms of the classes `manifest.txt` lists under `letvalues` at a grid of values, and the descriptor's `letvalues`")
+    w("line lists the ranges of values that give those lets (`arg0=<2`, `arg0=<=2`, `arg0=<1,2..<3`); it probes the")
+    w("vectors of 0 to 3 atoms of those whose argument count sets them (a `variadic table`); pdlang refuses each other")
+    w("shape by name (pdlang docs/DESIGN-externals.md 2.3):")
     w("")
     w("| Form | Outcome |")
     w("|---|---|")
     for form, what in LETVALUES_FORMS:
         w("| %s | %s |" % (form, cell(what)))
     w("")
-    w("A probe of every described class with the runtime, at 0 to 3 float creation atoms and at each value 1 to 4 of")
-    w("its first three, found no other shape whose lets pdlang neither builds nor refuses.")
+    w("A probe of every described class with the runtime, at 0 to 5 float creation atoms and at each value 1 to 4, 0,")
+    w("-1, 0.5, 1.5 and 2.5 of its first five, found no other shape whose lets pdlang neither builds nor refuses; one")
+    w("class's constructor, `rand.hist`'s, crashes at a negative weight from its third atom on, whatever its lets.")
     w("")
     w("Every class a probe of every class with the runtime showed multichannel for two or more float atoms (creation")
     w("arguments or a method's message), or for one atom of a value above one (a creation atom, a method's first atom,")
