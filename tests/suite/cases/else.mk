@@ -1,8 +1,6 @@
 # The repository's test patches (tests/pd, tests/signal, tests/lib) as a family of pdlang's compliance suite,
 # written by scripts/gen_suite.py from them and manifest.txt (do not edit; run the script again). `make suite`
 # runs them (README.md).
-#
-# Left out: pel_s_moog (moog~ differs from vanilla Pd by at most 4.5e-10 (outputs near 1e-9) from frame 98, in both pd modes: not exact, the cause not found).
 
 ORACLE_INC.else := src/shared
 
@@ -1446,6 +1444,13 @@ EXT_PATH.pel_s_mix := descriptors
 ORACLE_C.pel_s_mix := mix_tilde_setup=src/audio/mix~.c
 ORACLE_SHARED.pel_s_mix := src/shared/buffer.c src/shared/magic.c
 pel_s_mix-libpd pel_s_mix-pdlang: golden/libpd-c/pel_s_mix.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_moog := descriptors
+ORACLE_C.pel_s_moog := moog_tilde_setup=src/audio/moog~.c
+ORACLE_SHARED.pel_s_moog := src/shared/random.c src/shared/magic.c tests/suite/clock0.c
+pel_s_moog-libpd pel_s_moog-pdlang: golden/libpd-c/pel_s_moog.out
 	exact $@ $^
 	trace $@ $^
 

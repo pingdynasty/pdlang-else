@@ -488,7 +488,8 @@ def doc():
 # the runtime's setup pool, `time` and larger default pools, the suite's shared sources with the rows of their callers, and
 # the constructor's own inlet scalars with the classes they admit, a float into such an inlet with the larger heap, and
 # a C external's bang outlet with the classes it admits, rand.hist's drawing row, the library prefix, `args`,
-# `default`, and the libm and compiler-runtime symbols the generator allows with the classes they admit.
+# `default`, the libm and compiler-runtime symbols the generator allows with the classes they admit, and the clock of a
+# class seeded from it with no `seed` method (moog~).
 WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang's generic fixes and their rows", 1.2),
                 ("the runtime's error prefix, separate's row and the method rows", 0.5),
                 ("the last-argument inlet scalar, the runtime's allocator and further objects, and their 17 rows", 1.0),
@@ -551,7 +552,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "op, pack2 and selector lowered with 5 pel_v_* rows and pel_c_op, pel_c_pack2, changed described "
                  "with 2 refused rows, lace and merge refused by their list outlets", 1.5),
                 ("the generator's repeated probe and a bang outlet described by what it sends: changed's right outlet "
-                 "`c:anything`, and its refused row", 0.5))
+                 "`c:anything`, and its refused row", 0.5),
+                ("moog~'s row measured: the class has no `seed` method, so `get_seed` seeds its noise from the wall "
+                 "clock and vanilla Pd's renders differ from each other second to second, and the suite's clock0.c "
+                 "(a `time` reading 0, as pdlang's runtime's) linked into both builds makes pel_s_moog exact", 0.5))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
