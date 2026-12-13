@@ -2314,6 +2314,17 @@ pel_v_selector-libpd pel_v_selector-pdlang: golden/libpd-c/pel_v_selector.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_w_bandpass_freq1 := descriptors
+ORACLE_C.pel_w_bandpass_freq1 := bandpass_tilde_setup=src/audio/bandpass~.c
+ORACLE_SHARED.pel_w_bandpass_freq1 := src/shared/magic.c
+pel_w_bandpass_freq1-libpd pel_w_bandpass_freq1-pdlang: golden/libpd-c/pel_w_bandpass_freq1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w_bandpass_refused_freq := descriptors
+pel_w_bandpass_refused_freq-libpd pel_w_bandpass_refused_freq-pdlang:
+	refused $@ $^ 'a `freq` message of 2 atoms into `bandpass~ 1000 1`: Pd'\''s `dsp` makes the output of `bandpass~` multichannel'
+
 EXT_PATH.pel_w_ffdelay_refused_args := descriptors
 pel_w_ffdelay_refused_args-libpd pel_w_ffdelay_refused_args-pdlang:
 	refused $@ $^ '`ffdelay~ 10 20` has 2 float creation arguments: Pd'\''s `dsp` makes the output of `ffdelay~` multichannel'
@@ -2330,5 +2341,59 @@ EXT_PATH.pel_w_ffdelay_sig2 := descriptors
 ORACLE_C.pel_w_ffdelay_sig2 := ffdelay_tilde_setup=src/audio/ffdelay~.c
 ORACLE_SHARED.pel_w_ffdelay_sig2 := src/shared/buffer.c src/shared/magic.c
 pel_w_ffdelay_sig2-libpd pel_w_ffdelay_sig2-pdlang: golden/libpd-c/pel_w_ffdelay_sig2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w_formant_cf1 := descriptors
+ORACLE_C.pel_w_formant_cf1 := formant_tilde_setup=src/audio/formant~.c
+ORACLE_SHARED.pel_w_formant_cf1 := src/shared/buffer.c src/shared/magic.c
+pel_w_formant_cf1-libpd pel_w_formant_cf1-pdlang: golden/libpd-c/pel_w_formant_cf1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w_formant_refused_cf := descriptors
+pel_w_formant_refused_cf-libpd pel_w_formant_refused_cf-pdlang:
+	refused $@ $^ 'a `cf` message of 2 atoms into `formant~ 220`: Pd'\''s `dsp` makes the output of `formant~` multichannel'
+
+EXT_PATH.pel_w_get_arg1 := descriptors
+ORACLE_C.pel_w_get_arg1 := get_tilde_setup=src/audio/get~.c
+pel_w_get_arg1-libpd pel_w_get_arg1-pdlang: golden/libpd-c/pel_w_get_arg1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w_get_refused_args := descriptors
+pel_w_get_refused_args-libpd pel_w_get_refused_args-pdlang:
+	refused $@ $^ '`get~ 1 2` has 2 float creation arguments: Pd'\''s `dsp` makes the output of `get~` multichannel'
+
+EXT_PATH.pel_w_paf_cf1 := descriptors
+ORACLE_C.pel_w_paf_cf1 := paf_tilde_setup=src/audio/paf~.c
+ORACLE_SHARED.pel_w_paf_cf1 := src/shared/buffer.c src/shared/magic.c
+pel_w_paf_cf1-libpd pel_w_paf_cf1-pdlang: golden/libpd-c/pel_w_paf_cf1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w_paf_refused_cf := descriptors
+pel_w_paf_refused_cf-libpd pel_w_paf_refused_cf-pdlang:
+	refused $@ $^ 'a `cf` message of 2 atoms into `paf~ 220`: Pd'\''s `dsp` makes the output of `paf~` multichannel'
+
+EXT_PATH.pel_w_saw_list1 := descriptors
+ORACLE_C.pel_w_saw_list1 := saw_tilde_setup=src/audio/saw~.c
+ORACLE_SHARED.pel_w_saw_list1 := src/shared/magic.c
+pel_w_saw_list1-libpd pel_w_saw_list1-pdlang: golden/libpd-c/pel_w_saw_list1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w_saw_refused_list := descriptors
+pel_w_saw_refused_list-libpd pel_w_saw_refused_list-pdlang:
+	refused $@ $^ 'a `list` message of 2 atoms into `saw~`: Pd'\''s `dsp` makes the output of `saw~` multichannel'
+
+EXT_PATH.pel_w_tempo_refused_tempo := descriptors
+pel_w_tempo_refused_tempo-libpd pel_w_tempo_refused_tempo-pdlang:
+	refused $@ $^ 'a `tempo` message of 2 atoms into `tempo~`: Pd'\''s `dsp` makes the output of `tempo~` multichannel'
+
+EXT_PATH.pel_w_tempo_tempo1 := descriptors
+ORACLE_C.pel_w_tempo_tempo1 := tempo_tilde_setup=src/audio/tempo~.c
+ORACLE_SHARED.pel_w_tempo_tempo1 := src/shared/random.c src/shared/magic.c
+pel_w_tempo_tempo1-libpd pel_w_tempo_tempo1-pdlang: golden/libpd-c/pel_w_tempo_tempo1.out
 	exact $@ $^
 	trace $@ $^

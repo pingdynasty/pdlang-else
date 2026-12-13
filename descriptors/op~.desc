@@ -14,3 +14,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 inlet_scalars      0=ctor 1=ctor
+multiout           unconnected=1 args=1
