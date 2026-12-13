@@ -129,6 +129,16 @@ cp -r ../pdlang-else "$SCRATCH_DIR/else" && ci/container.sh run sh -c \
 To change a descriptor, edit the manifest (or update a source with its `PROVENANCE` line), run `make descriptors`,
 read the difference, and copy `$(O)/descriptors/*.desc` over `descriptors/`.
 
+The creation-value lets survey (no target: the Makefile is the pdlang-cyclone repository's) creates each described
+class under pdlang's externals runtime at 0 to 5 float creation atoms and at a set of values in each atom, and prints
+one line per class whose lets at a shape pdlang does not refuse are not those its descriptor's lines give, a crash
+named as such, then a summary line (docs/INVENTORY.md, "The tests", has its result):
+
+```sh
+ci/container.sh run python3 -I harness/ext_descgen.py --survey --manifest "$SCRATCH_DIR/else/manifest.txt" \
+  --desc-dir "$SCRATCH_DIR/else/descriptors"
+```
+
 ## The tests
 
 `scripts/gen_probes.py OUT` writes one patch per class from its descriptor's lets (its docstring has the forms): a
