@@ -557,7 +557,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "clock and vanilla Pd's renders differ from each other second to second, and the suite's clock0.c "
                  "(a `time` reading 0, as pdlang's runtime's) linked into both builds makes pel_s_moog exact", 0.5),
                 ("the generator's vectors with symbol atoms: pluck~'s `-in`, lb's and loadbanger's `-init` / `-fin` "
-                 "and initmess's `-2.5 foo` probed, pel_s_pluck_refused_in pinned to the variadic table's other lets", 1.0))
+                 "and initmess's `-2.5 foo` probed, pel_s_pluck_refused_in pinned to the variadic table's other lets", 1.0),
+                ("pdlang's unit with a clock and only signal outlets: ffdelay~ described with its 4 rows, its clock "
+                 "firing measured (Pd's DSP re-sort makes its output two channels, which the runtime has not), and "
+                 "ramp~ kept refused for its message outlet beside them", 1.0))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",

@@ -51,8 +51,9 @@ object compiled with `-fextrt=external` imports the runtime instead and also lin
 ("C externals") describes the host side, and `-emit-header` names the setup symbols the object needs.
 
 The manifest's kind column says what the tests show of each class (pdlang's `docs/DESIGN-externals.md` 2.10): `signal`
-(a unit of pdlang's signal seam: a class with a signal let), `mixed` (one of those with a clock or with only message
-outlets: `peak~`, `rms~`, `vu~`), `control` (no signal let: a call target of pdlang's run-time queue) for a class whose
+(a unit of pdlang's signal seam: a class with a signal let; `ffdelay~` too, whose clock only re-sorts the DSP graph),
+`mixed` (one of those with no signal outlet, a clock or a message outlet sending what reaches the patch: `peak~`,
+`rms~`, `vu~`), `control` (no signal let: a call target of pdlang's run-time queue) for a class whose
 row of `tests/` is exact against vanilla Pd running the class's C, and `described` for the others: pdlang has the
 descriptor, and the class either does not build or its row is held out ("The tests"). pdlang derives the kind from the
 descriptor itself; the generator does not read the column. pdlang embeds no ELSE class except `knob`, which it lowers itself as a
