@@ -15,6 +15,13 @@
 #                 (`ffdelay~ 10 20`, a `list` of two frequencies) and one atom's value (`repeat~ 4`, `white~`'s `ch 2`,
 #                 `group~`'s `n 2`, `mtx.mc~`'s `outs 2`: one above 1, or one only the running patch knows, is refused;
 #                 a value of 1 builds; docs/INVENTORY.md, "The tests")
+#   letvalues     a class whose inlets and outlets a creation value sets (repeatable): the generator probes the values
+#                 1..4 of each of its first three float creation atoms, and the descriptor's `letvalues` line lists
+#                 the values that give the lets of its `inlets` / `outlets` lines (`xfade~`'s `arg0=1`, `spread~`'s
+#                 `arg0=1,2 arg1=1,2`); pdlang refuses by name an instance with another float there (`xfade~ 2`,
+#                 `spread~ 3 2`; docs/DESIGN-externals.md 2.3 in pdlang). A class whose lets the NUMBER of its
+#                 arguments sets (`chance~ 50 50`, `pack2 5`) has vectors of 0..3 atoms instead, which make its
+#                 descriptor's `variadic table`: an instance whose row has other lets is refused the same way
 #
 # A class row: the class name; its setup function; its source; the source's path upstream; its licence (the word the
 # descriptor records); the kind (`signal` a unit of pdlang's signal seam, `control` a call target of its run-time queue,
@@ -251,7 +258,7 @@ tanh                 | tanh_setup                     | src/control/tanh.c      
 trunc                | trunc_setup                    | src/control/trunc.c                | Source/Control/trunc.c                 | WTFPL | control   | 0 | -
 unmerge              | unmerge_setup                  | src/control/unmerge.c              | Source/Control/unmerge.c               | WTFPL | control   | 0 | -
 wrap2                | wrap2_setup                    | src/control/wrap2.c                | Source/Control/wrap2.c                 | WTFPL | control   | 0 | -
-limit                | limit_setup                    | src/control/limit.c                | Source/Control/limit.c                 | WTFPL | control   | 0 | -;1;1 2;1 2 3
+limit                | limit_setup                    | src/control/limit.c                | Source/Control/limit.c                 | WTFPL | control   | 0 | -;1;1 2
 listspread           | listspread_setup               | src/control/listspread.c           | Source/Control/listspread.c            | WTFPL | described | 0 | -
 suspedal             | suspedal_setup                 | src/control/suspedal.c             | Source/Control/suspedal.c              | WTFPL | control   | 0 | -
 trig.delay2~         | setup_trig0x2edelay2_tilde     | src/aliases/trig.delay2~.c         | Source/Extra/Aliases/trig.delay2~.c    | WTFPL | signal    | 0 | -
