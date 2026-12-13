@@ -2532,3 +2532,28 @@ pel_y_xgate2_refused_3-libpd pel_y_xgate2_refused_3-pdlang:
 EXT_PATH.pel_y_xselect2_refused_3 := descriptors
 pel_y_xselect2_refused_3-libpd pel_y_xselect2_refused_3-pdlang:
 	refused $@ $^ '`xselect2~ 3` has creation argument 0 of 3: the constructor of `xselect2~` makes other lets for it'
+
+EXT_PATH.pel_z_rotate_m1 := descriptors
+ORACLE_C.pel_z_rotate_m1 := rotate_tilde_setup=src/audio/rotate~.c
+ORACLE_SHARED.pel_z_rotate_m1 := src/shared/buffer.c
+pel_z_rotate_m1-libpd pel_z_rotate_m1-pdlang: golden/libpd-c/pel_z_rotate_m1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_z_xfade_0 := descriptors
+ORACLE_C.pel_z_xfade_0 := xfade_tilde_setup=src/audio/xfade~.c
+ORACLE_SHARED.pel_z_xfade_0 := src/shared/buffer.c
+pel_z_xfade_0-libpd pel_z_xfade_0-pdlang: golden/libpd-c/pel_z_xfade_0.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_z_xfade_1p5 := descriptors
+ORACLE_C.pel_z_xfade_1p5 := xfade_tilde_setup=src/audio/xfade~.c
+ORACLE_SHARED.pel_z_xfade_1p5 := src/shared/buffer.c
+pel_z_xfade_1p5-libpd pel_z_xfade_1p5-pdlang: golden/libpd-c/pel_z_xfade_1p5.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_z_xfade_refused_2p5 := descriptors
+pel_z_xfade_refused_2p5-libpd pel_z_xfade_refused_2p5-pdlang:
+	refused $@ $^ '`xfade~ 2.5` has creation argument 0 of 2.5: the constructor of `xfade~` makes other lets for it than its `inlets` / `outlets` lines (`in s s s out s`), and its descriptor'\''s `letvalues` line (`arg0=<2`) lists only values below 2 there'

@@ -14,4 +14,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 inlet_scalars      3=ctor
-letvalues          arg0=1,2
+letvalues          arg0=<3

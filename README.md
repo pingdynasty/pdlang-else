@@ -58,7 +58,9 @@ makes multichannel (an oscillator's or noise's `list` of frequencies, a filter's
 the 19 classes' shapes whose channel count is one atom's value above 1 or one only the running patch knows
 (`white~`'s `ch 2`, `group~`'s `n 2`, `mtx.mc~`'s `outs 2`, `repeat~ 4`), while a value of 1 builds:
 docs/INVENTORY.md, "The tests"; the 18 classes whose inlets and outlets a creation value sets, the manifest's
-`letvalues` (`xfade~ 2`, `rotate~ 3`, `spread~ 3 2`, `select~ 3`, `autofade~ 10 2`), and the 6 whose argument count
+`letvalues` (`xfade~ 2`, `rotate~ 3`, `spread~ 3 2`, `select~ 3`, `autofade~ 10 2`; each descriptor's `letvalues`
+line lists the ranges of values that give its lets, `xfade~`'s `arg0=<2`, so `xfade~ 0` and `xfade~ 1.5` build
+and `xfade~ 2.5` is refused), and the 6 whose argument count
 sets them, a `variadic table` (`chance~ 50 50`, `match~ 1 2`, `pack2 5`), build only at the shapes that give the
 descriptor's `inlets` / `outlets` lines' lets and stay refused by name at the others),
 `mixed` (one of those with no signal outlet, a clock or a message outlet sending what reaches the patch: `peak~`,

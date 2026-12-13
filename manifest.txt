@@ -15,12 +15,16 @@
 #                 (`ffdelay~ 10 20`, a `list` of two frequencies) and one atom's value (`repeat~ 4`, `white~`'s `ch 2`,
 #                 `group~`'s `n 2`, `mtx.mc~`'s `outs 2`: one above 1, or one only the running patch knows, is refused;
 #                 a value of 1 builds; docs/INVENTORY.md, "The tests")
-#   letvalues     a class whose inlets and outlets a creation value sets (repeatable): the generator probes the values
-#                 1..4 of each of its first three float creation atoms, and the descriptor's `letvalues` line lists
-#                 the values that give the lets of its `inlets` / `outlets` lines (`xfade~`'s `arg0=1`, `spread~`'s
-#                 `arg0=1,2 arg1=1,2`); pdlang refuses by name an instance with another float there (`xfade~ 2`,
-#                 `spread~ 3 2`; docs/DESIGN-externals.md 2.3 in pdlang). A class whose lets the NUMBER of its
-#                 arguments sets (`chance~ 50 50`, `pack2 5`) has vectors of 0..3 atoms instead, which make its
+#   letvalues     a class whose inlets and outlets a creation value sets (repeatable): the generator probes each of
+#                 its first three float creation atoms at a grid of values (the integers -2..8, each +- 2^-8, and
+#                 -100), and the descriptor's `letvalues` line lists, per atom, the ranges of values that give the
+#                 lets of its `inlets` / `outlets` lines, `arg<i>=<range>[,<range>...]`, each range `<b`, `<=b`,
+#                 `a..<b`, `a..<=b`, `a<..<b`, `a<..<=b` or one value (`xfade~`'s `arg0=<2`: Pd truncates the value
+#                 and clips it to one channel; `xgate2~`'s `arg0=<=2`, `listspread`'s `arg0=<1,2..<3`); pdlang builds
+#                 an instance with a float in a range (`xfade~ 0`, `xfade~ 1.5`) and refuses by name one with
+#                 another (`xfade~ 2`, `xfade~ 2.5`, `spread~ 3 2`; docs/DESIGN-externals.md 2.3 in pdlang). A class
+#                 whose lets the NUMBER of its arguments sets (`chance~ 50 50`, `pack2 5`) has vectors of 0..3 atoms
+#                 instead, which make its
 #                 descriptor's `variadic table`: an instance whose row has other lets is refused the same way
 #
 # A class row: the class name; its setup function; its source; the source's path upstream; its licence (the word the

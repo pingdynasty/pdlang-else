@@ -14,4 +14,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 sends              bang=0:1 float=0:1 rev=none freeze=none shift=0:1 set=none
-letvalues          arg0=1
+letvalues          arg0=<2

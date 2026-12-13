@@ -337,7 +337,16 @@ for _row, (_box, _at, _pd) in LETS_REFUSED.items():
         REFUSED_OWN[_row] = (
             f"`{_box}` has creation argument {_at[0]} of {_at[1]}: the constructor of `{_cls}` makes other lets for it",
             f"a `{_box}`: its creation argument {_at[0]} sets its lets (Pd's box has {_pd}), and pdlang builds only the "
-            "lets of the descriptor's `inlets` / `outlets` lines (its `letvalues` line lists the values that give them)")
+            "lets of the descriptor's `inlets` / `outlets` lines (its `letvalues` line lists the ranges of values that "
+            "give them)")
+# A value between two of a range's integers that Pd truncates out of it: the row pins the range the refusal names.
+REFUSED_OWN["pel_z_xfade_refused_2p5"] = (
+    "`xfade~ 2.5` has creation argument 0 of 2.5: the constructor of `xfade~` makes other lets for it than its "
+    "`inlets` / `outlets` lines (`in s s s out s`), and its descriptor's `letvalues` line (`arg0=<2`) lists only "
+    "values below 2 there",
+    "a `xfade~ 2.5`: Pd truncates its creation argument 0 to two channels (five signal inlets and two outlets), and "
+    "pdlang builds only the lets of the descriptor's `inlets` / `outlets` lines, which its `letvalues` line gives "
+    "values below 2 (`xfade~ 0` and `xfade~ 1.5` build)")
 # TRACE_EXCEPT: row -> (the text of the Pd posts its trace check leaves out, why), for a row whose audio is exact but
 # whose trace holds posts pdlang does not make; judged `exact` and `trace-except`, with a deviations line.
 # HELD_OUT: row -> why, for a row that is not exact against its golden, left out of the family (named in its row
