@@ -563,7 +563,11 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "ramp~ kept refused for its message outlet beside them", 1.0),
                 ("pdlang's `multiout` descriptor line (the shapes Pd makes multichannel, probed for a class the "
                  "manifest lists): ffdelay~'s two-time creation and `time` lists refused by name with 3 rows, its "
-                 "two-time box with a signal into its right inlet exact, and a probe of every class for those shapes", 0.75))
+                 "two-time box with a signal into its right inlet exact, and a probe of every class for those shapes", 0.75),
+                ("the 59 other classes of that probe listed under `multiout` (oscillators' and noises' lists, filters' "
+                 "coefficient lists, formant~'s, paf~'s and vosim~'s `cf` / `bw`, tempo~'s lists, get~'s, mtx.mc~'s "
+                 "and op~'s creation arguments), refused by name with 6 rows and their one-atom shapes exact with 6, "
+                 "and a probe of every class for the shapes a float's value makes multichannel", 1.0))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -654,10 +658,44 @@ MULTIOUT_FORMS = (
      "message box or at run time", "refused: Pd's output then has one channel per atom (`m:time=1`; "
      "`pel_w_ffdelay_refused_time`, `pel_w_ffdelay_refused_rtime`), even where a float into the right inlet or a "
      "one-atom `time` would bring it back to one"),
+    ("a one-atom `list` into an oscillator or noise whose `list` sets its frequencies (`cosine~`, `cusp~`, `dust~`, "
+     "`fbsine2~`, `gaussian~`, `gbman~`, `henon~`, `ikeda~`, `impulse~`, `impulse2~`, `latoocarfian~`, `lfnoise~`, "
+     "`lincong~`, `logistic~`, `lorenz~`, `parabolic~`, `pimp~`, `pulse~`, `quad~`, `rampnoise~`, `randpulse~`, "
+     "`randpulse2~`, `saw~`, `saw2~`, `sine~`, `square~`, `standard~`, `stepnoise~`, `tri~`, `vsaw~`, `imp~`, `imp2~`, "
+     "the seven `bl.*`, `gendyn~`; `formant~`, `paf~`, `vosim~` too)", "exact: `pel_w_saw_list1`"),
+    ("a `list` of two or more floats into one of those with no signal into its left inlet, from a message box or at "
+     "run time", "refused: Pd's output then has one channel per frequency (`unconnected=0 m:list=1`; "
+     "`pel_w_saw_refused_list`); with a signal into the left inlet Pd's channel count is that signal's, one. "
+     "`formant~`'s, `paf~`'s and `vosim~`'s `m:list=1` is refused whatever reaches their signal inlets"),
+    ("a one-atom `freq`, `reson`, `slope`, `db`, `attack` or `decay` into a filter (`allpass.2nd~`, `allpass.filt~`, "
+     "`bandpass~`, `bandstop~`, `eq~`, `formlet~`, `highpass~`, `highshelf~`, `lowpass~`, `lowshelf~`, `moog~`, "
+     "`resonant~`)", "exact: `pel_w_bandpass_freq1`"),
+    ("one of those messages of two or more atoms into the filter", "refused: Pd's output then has one channel per "
+     "atom, whatever reaches its signal inlets (`m:freq=1` ...; `pel_w_bandpass_refused_freq`)"),
+    ("a one-atom `cf` or `bw` into `formant~` or `paf~` (`cf` into `vosim~`)", "exact: `pel_w_formant_cf1`, "
+     "`pel_w_paf_cf1`"),
+    ("a `cf` or `bw` of two or more atoms into one of them", "refused: one channel per atom (`m:cf=1`, `m:bw=1`; "
+     "`pel_w_formant_refused_cf`, `pel_w_paf_refused_cf`)"),
+    ("a one-atom `tempo`, `set` or `swing` into `tempo~`", "exact: `pel_w_tempo_tempo1`"),
+    ("one of those of two or more atoms", "refused: one channel per atom (`m:tempo=1 m:set=1 m:swing=1`; "
+     "`pel_w_tempo_refused_tempo`)"),
+    ("`get~` with no or one creation argument", "exact: `pel_s_get`, `pel_w_get_arg1`"),
+    ("`get~` with two or more float creation arguments or a `list` of two or more", "refused: one channel per "
+     "channel number (`args=1 m:list=1`; `pel_w_get_refused_args`)"),
+    ("`mtx.mc~` with two or more float creation arguments; `op~` with two or more and no signal into its right inlet",
+     "refused (`args=1`; `op~`'s `unconnected=1 args=1`): `mtx.mc~ 1 2`'s output has two channels. Every float counts, "
+     "so `mtx.mc~ 2 1` and a ramp time as third argument are refused though Pd's has one channel"),
 )
-# The classes besides those of MULTIOUT_FORMS whose output a probe of every class with the runtime showed multichannel (a
-# list of two or more floats into a method, or creation arguments), which the manifest does not list under `multiout`.
-MULTIOUT_UNLISTED = 59
+# The classes whose output Pd makes multichannel for one float of a value above one (`ch 2`, `outs 2`, `n 2`, a float
+# into `repeat~`), with every signal inlet unconnected: the `multiout` line counts atoms, never a value, so pdlang
+# compiles those shapes with one channel where Pd has more (a probe of every class with the runtime).
+MULTIOUT_BY_VALUE = (
+    ("`ch`", "`brown~`, `dust~`, `dust2~`, `gray~`, `lfnoise~`, `pink~`, `rampnoise~`, `rand.f~`, `rand.i~`, "
+     "`randpulse~`, `randpulse2~`, `stepnoise~`, `velvet~`, `white~`"),
+    ("`n`", "`group~`, `xgate.mc~`, `xselect.mc~`"),
+    ("`outs`", "`mtx.mc~`"),
+    ("a float", "`repeat~`"),
+)
 # The signal-inlet "magic" (Source/Shared/magic.c) hosted by the runtime, a scope of its own, its worker hours (wall time) counted apart: the runtime's m_imp.h and g_canvas.h, the connection traverser and the
 # classes it describes, with their rows, and the inventory of the classes both headers held back.
 MAGIC_HOURS = 1.1
@@ -744,11 +782,15 @@ def tests_section():
     for form, what in MULTIOUT_FORMS:
         w("| %s | %s |" % (form, cell(what)))
     w("")
-    w("%d more described classes give their output more than one channel for a list of two or more floats into a method"
-      % MULTIOUT_UNLISTED)
-    w("(`bandpass~`'s `freq 1 2`, `cosine~`'s `list 1 2`) or for creation arguments (`get~`, `mtx.mc~`, `op~`), measured")
-    w("by the same probe run over every class; the manifest does not list them under `multiout` yet, so pdlang does not")
-    w("refuse those shapes, and none of their rows sends one.")
+    w("Every class a probe of every class with the runtime showed multichannel for two or more float atoms (creation")
+    w("arguments or a method's message) is listed. The `multiout` line counts atoms, never their value, so these classes")
+    w("give their output more than one channel for one float above one, a shape pdlang compiles with one channel (the")
+    w("same probe, a one-float message of 2 and of 4):")
+    w("")
+    w("| Message | Classes |")
+    w("|---|---|")
+    for form, what in MULTIOUT_BY_VALUE:
+        w("| %s | %s |" % (form, cell(what)))
     w("")
     if gen_suite.HELD_OUT:
         w("Rows held out of the family (`scripts/gen_suite.py` `HELD_OUT`):")

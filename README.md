@@ -53,7 +53,10 @@ object compiled with `-fextrt=external` imports the runtime instead and also lin
 The manifest's kind column says what the tests show of each class (pdlang's `docs/DESIGN-externals.md` 2.10): `signal`
 (a unit of pdlang's signal seam: a class with a signal let; `ffdelay~` too, whose clock only re-sorts the DSP graph;
 its shapes that Pd makes multichannel, two or more delay times as creation arguments or in a `time` message with no
-signal into its right inlet, stay refused by name: docs/INVENTORY.md, "The tests"),
+signal into its right inlet, stay refused by name, as do the other 59 classes' shapes of two or more floats that Pd
+makes multichannel (an oscillator's or noise's `list` of frequencies, a filter's `freq` list, `get~ 1 2`); a shape
+whose channel count is one float's value (`white~`'s `ch 2`, `mtx.mc~`'s `outs 2`) is compiled with one channel:
+docs/INVENTORY.md, "The tests"),
 `mixed` (one of those with no signal outlet, a clock or a message outlet sending what reaches the patch: `peak~`,
 `rms~`, `vu~`), `control` (no signal let: a call target of pdlang's run-time queue) for a class whose
 row of `tests/` is exact against vanilla Pd running the class's C, and `described` for the others: pdlang has the

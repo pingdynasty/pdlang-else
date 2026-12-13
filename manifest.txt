@@ -11,7 +11,9 @@
 #   lib           the static library `make lib` writes, lib<lib>.a
 #   multiout      a class whose multichannel shapes the generator probes (repeatable): the creation atoms and method
 #                 messages for which Pd's `dsp` gives its outlets more than one channel, which pdlang refuses by name
-#                 (the descriptor's `multiout` line; docs/DESIGN-externals.md 2.3 in pdlang)
+#                 (the descriptor's `multiout` line; docs/DESIGN-externals.md 2.3 in pdlang). It counts float atoms:
+#                 a shape whose channel count is a float's value (`white~`'s `ch 2`) stays one channel in pdlang
+#                 (docs/INVENTORY.md, "The tests")
 #
 # A class row: the class name; its setup function; its source; the source's path upstream; its licence (the word the
 # descriptor records); the kind (`signal` a unit of pdlang's signal seam, `control` a call target of its run-time queue,
