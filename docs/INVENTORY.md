@@ -194,7 +194,7 @@ them the `else` family of pdlang's compliance suite (`tests/suite/`; README.md, 
 `-pdlang` builds are judged exact, audio and trace, against vanilla Pd running the class's C.
 
 Of the 253 described classes, 239 have a row; the family has 367 rows (with `tests/lib`'s). The manifest's kind of a
-class whose row is in the family is the one pdlang derives from its descriptor: 186 `signal`, 5 `mixed`, 44 `control`; the class of a row held out
+class whose row is in the family is the one pdlang derives from its descriptor: 187 `signal`, 5 `mixed`, 44 `control`; the class of a row held out
 and a class with no row are `described`.
 
 The family's rows beside the classes' own are the method rows (`scripts/gen_probes.py` `METHOD_ROWS`), which drive

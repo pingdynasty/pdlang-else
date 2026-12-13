@@ -234,7 +234,7 @@ lorenz~              | lorenz_tilde_setup             | src/audio/lorenz~.c     
 lowpass~             | lowpass_tilde_setup            | src/audio/lowpass~.c               | Source/Audio/lowpass~.c                | WTFPL | signal    | 0 | -
 lowshelf~            | lowshelf_tilde_setup           | src/audio/lowshelf~.c              | Source/Audio/lowshelf~.c               | WTFPL | signal    | 0 | -
 mix~                 | mix_tilde_setup                | src/audio/mix~.c                   | Source/Audio/mix~.c                    | WTFPL | described   | 0 | -
-moog~                | moog_tilde_setup               | src/audio/moog~.c                  | Source/Audio/moog~.c                   | WTFPL | described   | 0 | -
+moog~                | moog_tilde_setup               | src/audio/moog~.c                  | Source/Audio/moog~.c                   | WTFPL | signal    | 0 | -
 op~                  | op_tilde_setup                 | src/audio/op~.c                    | Source/Audio/op~.c                     | WTFPL | signal    | 0 | -
 paf~                 | paf_tilde_setup                | src/audio/paf~.c                   | Source/Audio/paf~.c                    | WTFPL | signal    | 0 | -
 pan.stereo~          | setup_pan0x2estereo_tilde      | src/audio/pan.stereo~.c            | Source/Audio/pan.stereo~.c             | WTFPL | signal    | 0 | -
