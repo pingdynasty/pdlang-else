@@ -192,7 +192,7 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 them the `else` family of pdlang's compliance suite (`tests/suite/`; README.md, "The tests"): each row's `-libpd` and
 `-pdlang` builds are judged exact, audio and trace, against vanilla Pd running the class's C.
 
-Of the 253 described classes, 240 have a row; the family has 397 rows (with `tests/lib`'s). The manifest's kind of a
+Of the 253 described classes, 240 have a row; the family has 419 rows (with `tests/lib`'s). The manifest's kind of a
 class whose row is in the family is the one pdlang derives from its descriptor: 188 `signal`, 5 `mixed`, 44 `control`; the class of a row held out
 and a class with no row are `described`.
 
@@ -278,6 +278,25 @@ one-channel signals do not have: the generator probes them for the classes `mani
 | `repeat~`, `group~` or `xgate.mc~` with a first creation argument above 1, `mtx.mc~` with a second one | refused: Pd's output has that many channels, `repeat~`'s that many copies of its input (`arg0=1`, `mtx.mc~`'s `arg1=1` beside its `args=1`; `pel_x_repeat_refused_arg`); with none they build (`pel_s_repeat`, `pel_s_group`, `pel_s_xgate_mc`) |
 | a float into `repeat~` | refused: pdlang does not lower the float method of a C external's main signal inlet (`v:float=1` names the shape it would make; `pel_x_repeat_refused_float`) |
 | `xselect.mc~ -n <n>`, a noise's `-ch <n>` | refused: pdlang does not lower a C external's symbol creation arguments (`pel_x_xselect_refused_n`) |
+
+The classes whose inlets and outlets a creation value or the number of creation arguments sets: pdlang builds
+only the lets of a descriptor's `inlets` / `outlets` lines, so the generator probes the values 1 to 4 of the first
+three float creation atoms of the classes `manifest.txt` lists under `letvalues` (the descriptor's `letvalues`
+line), and the vectors of 0 to 3 atoms of those whose argument count sets them (a `variadic table`); pdlang
+refuses each other shape by name (pdlang docs/DESIGN-externals.md 2.3):
+
+| Form | Outcome |
+|---|---|
+| `xfade~`, `rotate~`, `spread~`, `mtx~`, `select~`, `unmerge~`, `xgate2~`, `xselect2~`, `pan~`, `autofade~`, `autofade2~` with no creation argument, or with the one that sets their lets at a value that gives the descriptor's lets (`xfade~ 1 0.3`, `rotate~ 2 0.3`, `spread~ 2 2 0.4`, `xselect2~ 2 0.6`, `select~ 2`) | exact: `pel_s_xfade`, `pel_s_xfade_ctor`, `pel_s_rotate`, `pel_s_rotate_ctor`, `pel_s_spread`, `pel_s_spread_ctor`, `pel_s_mtx`, `pel_s_select`, `pel_s_unmerge`, `pel_s_xgate2`, `pel_s_xselect2`, `pel_s_xselect2_ctor`, `pel_s_pan`, `pel_s_autofade`, `pel_s_autofade2` |
+| `xfade~ <n>` (`arg0=1`: 2n signal inlets and the mix, n outlets), `rotate~ <n>` (`arg0=1,2`: values below 2 are 2), `spread~ <ins> <outs>` (`arg0=1,2 arg1=1,2`), `mtx~ <ins> <outs>` (`arg0=1 arg1=1`), `select~ <n>` (`arg0=2`: n signal inlets), `unmerge~ <n>`, `xgate2~ <n>`, `xselect2~ <n>`, `pan~ <n>` (`arg0=1,2`), `autofade~ <ms> <ch>` (`arg1=1`), `autofade2~ <in> <out> <ch>` (`arg2=1`), with another value there | refused: Pd's box has other inlets and outlets than the descriptor's, which pdlang builds (the descriptor's `letvalues` line; `pel_y_xfade_refused_2`, `pel_y_rotate_refused_3`, `pel_y_spread_refused_3_2`, `pel_y_spread_refused_2_3`, `pel_y_mtx_refused_2`, `pel_y_select_refused_3_2`, `pel_y_unmergesig_refused_3`, `pel_y_xgate2_refused_3`, `pel_y_xselect2_refused_3`, `pel_y_pan_refused_3`, `pel_y_autofade_refused_ch2`, `pel_y_autofade2_refused_ch2`). The values 1 to 4 were measured: 0, a negative value and a fraction are refused too, though Pd's constructor clips or truncates some of them to the descriptor's lets |
+| `delace`, `shift`, `unmerge`, `selector` with no creation argument or one that gives the descriptor's lets (`delace 2`, `selector 2`) | exact: `pel_c_delace`, `pel_c_shift`, `pel_c_unmerge`, `pel_v_selector` |
+| `delace <n>`, `unmerge <n>`, `selector <n>` (`arg0=1,2`), `shift <n>` (`arg0=1`) with another value; `router <n>` (`arg0=1,2`), `robin <n>` (`arg0=1`), `listspread <n>` (`arg0=2`), classes pdlang only describes | refused (`letvalues`; `pel_y_delace_refused_3`, `pel_y_shift_refused_2`, `pel_y_unmerge_refused_3`, `pel_y_selector_refused_3`) |
+| `chance~`, `match~`, `chance`, `routeall`, `limit` with no or one creation argument, `pack2` with none or two | exact: `pel_s_chance`, `pel_s_match`, `pel_c_chance`, `pel_c_routeall`, `pel_c_limit`, `pel_c_pack2`, `pel_v_pack2` |
+| `chance~ <p> <p>...`, `match~ <v> <v>...`, `chance`, `routeall` with two or more creation arguments, `limit` with two, `pack2` with one or three or more | refused: the number of arguments sets their lets (their descriptor's `variadic table`, from vectors of 0..3 atoms: a row of other lets, or no row for four or more; `pel_y_chance_t_refused_2`, `pel_y_match_refused_2`, `pel_y_chance_refused_2`, `pel_y_routeall_refused_2`, `pel_y_limit_refused_2`, `pel_y_pack2_refused_1`) |
+| the channels of their output | one: of these classes only `select~` calls `signal_setmultiout`, giving its outlet the channels of the selected input, which in pdlang's build is one signal of one channel; `xfade~`, `rotate~`, `spread~`, `mtx~`, `autofade~`, `autofade2~` and `chance~` never make a multichannel outlet (their sources hold no `signal_setmultiout`, `s_nchans` or `CLASS_MULTICHANNEL`) |
+
+A probe of every described class with the runtime, at 0 to 3 float creation atoms and at each value 1 to 4 of
+its first three, found no other shape whose lets pdlang neither builds nor refuses.
 
 Every class a probe of every class with the runtime showed multichannel for two or more float atoms (creation
 arguments or a method's message), or for one atom of a value above one (a creation atom, a method's first atom,

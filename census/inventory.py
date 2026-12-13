@@ -707,6 +707,45 @@ MULTIOUT_FORMS = (
     ("`xselect.mc~ -n <n>`, a noise's `-ch <n>`", "refused: pdlang does not lower a C external's symbol creation "
      "arguments (`pel_x_xselect_refused_n`)"),
 )
+# The shapes of the classes whose inlets and outlets a creation value sets (manifest.txt's `letvalues`) or the number
+# of their creation arguments (vectors of 0..3 atoms: a `variadic table`), (form, its rows or why pdlang refuses it),
+# and the channel count of each one's output (none of them is multichannel in pdlang's one-channel build).
+LETVALUES_FORMS = (
+    ("`xfade~`, `rotate~`, `spread~`, `mtx~`, `select~`, `unmerge~`, `xgate2~`, `xselect2~`, `pan~`, `autofade~`, "
+     "`autofade2~` with no creation argument, or with the one that sets their lets at a value that gives the "
+     "descriptor's lets (`xfade~ 1 0.3`, `rotate~ 2 0.3`, `spread~ 2 2 0.4`, `xselect2~ 2 0.6`, `select~ 2`)",
+     "exact: `pel_s_xfade`, `pel_s_xfade_ctor`, `pel_s_rotate`, `pel_s_rotate_ctor`, `pel_s_spread`, "
+     "`pel_s_spread_ctor`, `pel_s_mtx`, `pel_s_select`, `pel_s_unmerge`, `pel_s_xgate2`, `pel_s_xselect2`, "
+     "`pel_s_xselect2_ctor`, `pel_s_pan`, `pel_s_autofade`, `pel_s_autofade2`"),
+    ("`xfade~ <n>` (`arg0=1`: 2n signal inlets and the mix, n outlets), `rotate~ <n>` (`arg0=1,2`: values below 2 are "
+     "2), `spread~ <ins> <outs>` (`arg0=1,2 arg1=1,2`), `mtx~ <ins> <outs>` (`arg0=1 arg1=1`), `select~ <n>` "
+     "(`arg0=2`: n signal inlets), `unmerge~ <n>`, `xgate2~ <n>`, `xselect2~ <n>`, `pan~ <n>` (`arg0=1,2`), "
+     "`autofade~ <ms> <ch>` (`arg1=1`), `autofade2~ <in> <out> <ch>` (`arg2=1`), with another value there",
+     "refused: Pd's box has other inlets and outlets than the descriptor's, which pdlang builds (the descriptor's "
+     "`letvalues` line; `pel_y_xfade_refused_2`, `pel_y_rotate_refused_3`, `pel_y_spread_refused_3_2`, "
+     "`pel_y_spread_refused_2_3`, `pel_y_mtx_refused_2`, `pel_y_select_refused_3_2`, `pel_y_unmergesig_refused_3`, "
+     "`pel_y_xgate2_refused_3`, `pel_y_xselect2_refused_3`, `pel_y_pan_refused_3`, `pel_y_autofade_refused_ch2`, "
+     "`pel_y_autofade2_refused_ch2`). The values 1 to 4 were measured: 0, a negative value and a fraction are "
+     "refused too, though Pd's constructor clips or truncates some of them to the descriptor's lets"),
+    ("`delace`, `shift`, `unmerge`, `selector` with no creation argument or one that gives the descriptor's lets "
+     "(`delace 2`, `selector 2`)", "exact: `pel_c_delace`, `pel_c_shift`, `pel_c_unmerge`, `pel_v_selector`"),
+    ("`delace <n>`, `unmerge <n>`, `selector <n>` (`arg0=1,2`), `shift <n>` (`arg0=1`) with another value; `router <n>` "
+     "(`arg0=1,2`), `robin <n>` (`arg0=1`), `listspread <n>` (`arg0=2`), classes pdlang only describes",
+     "refused (`letvalues`; `pel_y_delace_refused_3`, `pel_y_shift_refused_2`, `pel_y_unmerge_refused_3`, "
+     "`pel_y_selector_refused_3`)"),
+    ("`chance~`, `match~`, `chance`, `routeall`, `limit` with no or one creation argument, `pack2` with none or two",
+     "exact: `pel_s_chance`, `pel_s_match`, `pel_c_chance`, `pel_c_routeall`, `pel_c_limit`, `pel_c_pack2`, "
+     "`pel_v_pack2`"),
+    ("`chance~ <p> <p>...`, `match~ <v> <v>...`, `chance`, `routeall` with two or more creation arguments, `limit` "
+     "with two, `pack2` with one or three or more",
+     "refused: the number of arguments sets their lets (their descriptor's `variadic table`, from vectors of 0..3 "
+     "atoms: a row of other lets, or no row for four or more; `pel_y_chance_t_refused_2`, `pel_y_match_refused_2`, "
+     "`pel_y_chance_refused_2`, `pel_y_routeall_refused_2`, `pel_y_limit_refused_2`, `pel_y_pack2_refused_1`)"),
+    ("the channels of their output", "one: of these classes only `select~` calls `signal_setmultiout`, giving its "
+     "outlet the channels of the selected input, which in pdlang's build is one signal of one channel; "
+     "`xfade~`, `rotate~`, `spread~`, `mtx~`, `autofade~`, `autofade2~` and `chance~` never make a multichannel "
+     "outlet (their sources hold no `signal_setmultiout`, `s_nchans` or `CLASS_MULTICHANNEL`)"),
+)
 # The classes whose output Pd makes multichannel for one float of a value above one that pdlang compiles with one
 # channel: (message, classes). The `multiout` line's value entries refuse each such shape the probe found.
 MULTIOUT_BY_VALUE = ()
@@ -795,6 +834,20 @@ def tests_section():
     w("|---|---|")
     for form, what in MULTIOUT_FORMS:
         w("| %s | %s |" % (form, cell(what)))
+    w("")
+    w("The classes whose inlets and outlets a creation value or the number of creation arguments sets: pdlang builds")
+    w("only the lets of a descriptor's `inlets` / `outlets` lines, so the generator probes the values 1 to 4 of the first")
+    w("three float creation atoms of the classes `manifest.txt` lists under `letvalues` (the descriptor's `letvalues`")
+    w("line), and the vectors of 0 to 3 atoms of those whose argument count sets them (a `variadic table`); pdlang")
+    w("refuses each other shape by name (pdlang docs/DESIGN-externals.md 2.3):")
+    w("")
+    w("| Form | Outcome |")
+    w("|---|---|")
+    for form, what in LETVALUES_FORMS:
+        w("| %s | %s |" % (form, cell(what)))
+    w("")
+    w("A probe of every described class with the runtime, at 0 to 3 float creation atoms and at each value 1 to 4 of")
+    w("its first three, found no other shape whose lets pdlang neither builds nor refuses.")
     w("")
     w("Every class a probe of every class with the runtime showed multichannel for two or more float atoms (creation")
     w("arguments or a method's message), or for one atom of a value above one (a creation atom, a method's first atom,")
