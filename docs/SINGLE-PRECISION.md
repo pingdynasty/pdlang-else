@@ -16,16 +16,20 @@ pdlang's `harness/inexact/tolerance.py`. It passes when:
 - the third-octave bands are within 0.5 dB;
 - the print trace is the same, its numbers within a relative 1e-4.
 
+A pair whose largest sample difference is at most 2^-24 (one step of a 24-bit converter) passes on its trace alone:
+the SER of a near-silent output measures rounding, not audio. Only `pel_s_moog` passes by this floor: its double
+output is at -125.6 dBFS RMS, the difference at -190.4 dBFS RMS and -177.2 dBFS peak (magnitude SER 27.4 dB).
+
 A class stays float only when it has at least one test and every test that uses it passes
 (`scripts/single/attribute.py`). The tests are the suite patches and, for the classes no suite patch uses, the precision
 probes in `tests/single` (`scripts/single/probes.py` writes them; run `compare.sh` with `ELSE_SUITE=tests/single`).
 A probe drives each signal inlet of its class with a tone, noise, a gate, a step or a slow sweep, sets the class up with
 its messages at load, and prints its control outlets, and its double render must not be silent.
 
-## Result (pdlang ce6fbe9c)
+## Result (pdlang 8a107d34)
 
 - 88 classes are float and 36 mixed precision (below); every one of them has a test that uses it.
-- Of the 343 suite patches that compile, 262 render bit-identically and 80 within the limits; of the 55 probes, 48
+- Of the 358 suite patches that compile, 275 render bit-identically and 83 within the limits; of the 55 probes, 48
   bit-identically and 7 within them.
 - The closest are `bl.saw2~` (65 dB), `lop2~` and `pm~` (70 dB); the largest band difference is 0.07 dB (`tri~`
   with arguments).

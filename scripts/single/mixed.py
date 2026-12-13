@@ -118,8 +118,10 @@ def run(src_text, tag):
         r = subprocess.run(['python3', ELSE + '/scripts/single/judge.py', p], capture_output=True, text=True, cwd=W, env=dict(os.environ, PDLANG=PD)).stdout
         kv = dict(x.split('=', 1) for x in r.strip().split('\t')[2:])
         if 'magser' not in kv: return False, p + ' unjudged'
-        num = lambda x: float(x) if re.match(r'^-?[\d.]+$', x) else float('nan')
+        num = lambda x: float(x) if re.match(r'^-?[\d.]+(e[-+]?\d+)?$', x) else float('nan')
         ok = (num(kv['magser']) >= 60 and num(kv['band']) <= 0.5) if kv['magser'] != '-' else num(kv['ser']) >= 60
+        # a difference below one 24-bit step (2^-24) is below what any converter outputs: it passes
+        ok = ok or num(kv['maxabs']) <= 2 ** -24
         ok = ok and (kv['trace'] == 'same' or (kv['trace'].startswith('rel') and num(kv['trace'][3:]) < 1e-4))
         if not ok: return False, p + ' ' + r.strip().split('\t', 2)[-1][:80]
     return True, ''

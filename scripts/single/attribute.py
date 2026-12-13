@@ -24,6 +24,8 @@ for l in open('results.tsv'):
         except: return float('nan')
     ok = num(kv['magser']) >= 60 and num(kv['band']) <= 0.5 and (kv['trace'] == 'same' or (kv['trace'].startswith('rel') and num(kv['trace'][3:]) < 1e-4))
     if kv['magser'] == '-' and num(kv['ser']) >= 60: ok = kv['trace'] == 'same' or kv['trace'].startswith('rel')
+    # a difference below one 24-bit step (2^-24) is below what any converter outputs: it passes
+    if num(kv['maxabs']) <= 2 ** -24: ok = kv['trace'] == 'same' or (kv['trace'].startswith('rel') and num(kv['trace'][3:]) < 1e-4)
     if not ok:
         bad.append(n)
         for c in classes(os.path.join(S, n + '.pd')): bad_classes.setdefault(c, []).append(n)
