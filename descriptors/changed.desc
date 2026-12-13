@@ -4,7 +4,7 @@ library            else ea4610c  Source/Control/changed.c  sha256 4f70306e988c30
 pd                 0.56-5 f009fd8d  extrt 1
 creation           A_GIMME
 inlets             c c
-outlets            c:list1 c:bang
+outlets            c:list1 c:anything
 methods            bang anything
 size               65624
 heap_ctor          const 0
@@ -14,4 +14,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 proxy_inlets       1=changed\x20proxy:anything
-sends              bang=0:1 anything=0:1 1:anything=none
+sends              bang=0:1 anything=0:1,1:1 1:anything=none

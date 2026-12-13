@@ -99,6 +99,11 @@ REFUSED_OWN = {
         "a message into a C external other than a bang, a float, a list of floats",
         "a float into `changed`'s proxy inlet and its main one: each reaches an `anything` method (the proxy class's "
         "only one, and `changed`'s), which pdlang does not lower"),
+    "pel_v_chg_refused_out1": (
+        "a connection from an outlet of a C external that sends neither a float, a bang nor a list of floats",
+        "a connection from `changed`'s right outlet, declared a bang outlet: it sends the message `changed` got when it "
+        "is the last one again, any message (`c:anything`), which pdlang does not lower; only bangs reach `changed` here, "
+        "which send from its left outlet alone"),
     "pel_v_refused_selector_main": (
         "a message into a C external other than a bang, a float, a list of floats",
         "a float into `selector`'s main inlet: its only method is `anything`, which pdlang does not lower (its proxy "

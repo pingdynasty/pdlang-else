@@ -549,7 +549,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "arguments a constructor takes): pel_m_pm6_free back in the family, and 4 rows of their free inlets", 1.0),
                 ("proxy inlets in pdlang's runtime (an inlet to an object the instance owns forwards its messages): "
                  "op, pack2 and selector lowered with 5 pel_v_* rows and pel_c_op, pel_c_pack2, changed described "
-                 "with 2 refused rows, lace and merge refused by their list outlets", 1.5))
+                 "with 2 refused rows, lace and merge refused by their list outlets", 1.5),
+                ("the generator's repeated probe and a bang outlet described by what it sends: changed's right outlet "
+                 "`c:anything`, and its refused row", 0.5))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
