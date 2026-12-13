@@ -102,6 +102,8 @@ LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOP
                      "run-time float into an integer slot or symbol into `%s` from a finite set by a lookup, the "
                      "output over its slots' strings (pdlang docs/DESIGN-else-canvas.md); its rows link format.c into "
                      "the oracle"}
+# The box classes the probe run describes that are left out of manifest.txt, with why (their outcome `not tried`).
+LEFT_OUT = {}
 COLUMNS = ("class", "source", "setup", "role", "outcome", "reason")
 
 CLASS_NEW = re.compile(r"class_new\s*\(\s*gensym\s*\(\s*\"([^\"]+)\"")
@@ -268,7 +270,7 @@ def read_inputs(path):
 
 def table_text(rows, refused, wrote):
     """census/inventory.tsv from the classes (`classes`), the generator's refusals and written descriptors (`read_log`),
-    manifest.txt and LOWERED."""
+    manifest.txt, LOWERED and LEFT_OUT."""
     described = set(manifest_classes(MANIFEST))
     lines = ["\t".join(COLUMNS)]
     for c in rows:
@@ -285,6 +287,8 @@ def table_text(rows, refused, wrote):
             outcome, reason = "not tried", "a sub-project (C++ or many files with their own libraries)"
         elif name in refused:
             outcome, reason = "refused", refused[name]
+        elif name in LEFT_OUT:
+            outcome, reason = "not tried", LEFT_OUT[name]
         elif name in wrote:
             outcome, reason = "not tried", "described by the probe run, its manifest row not checked yet"
         else:
@@ -484,7 +488,8 @@ def doc():
 # the runtime's setup pool, `time` and larger default pools, the suite's shared sources with the rows of their callers, and
 # the constructor's own inlet scalars with the classes they admit, a float into such an inlet with the larger heap, and
 # a C external's bang outlet with the classes it admits, rand.hist's drawing row, the library prefix, `args`,
-# `default`, and the libm and compiler-runtime symbols the generator allows with the classes they admit.
+# `default`, the libm and compiler-runtime symbols the generator allows with the classes they admit, and the clock of a
+# class seeded from it with no `seed` method (moog~).
 WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang's generic fixes and their rows", 1.2),
                 ("the runtime's error prefix, separate's row and the method rows", 0.5),
                 ("the last-argument inlet scalar, the runtime's allocator and further objects, and their 17 rows", 1.0),
@@ -536,7 +541,21 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "ones of its list trigger and `-in` flag", 0.85),
                 ("pdlang's call of a float or list into a main signal inlet whose scalar is the constructor's: "
                  "pluck~'s list, float and midi trigger rows exact, and `check-inventory` regenerating the table from "
-                 "the inputs it read of the ELSE checkout and the generator's log, committed", 0.55))
+                 "the inputs it read of the ELSE checkout and the generator's log, committed", 0.55),
+                ("pm6~ measured and left out: the generator describes 64 of its 66 methods (pan5 and pan6 dropped); "
+                 "with that limit lifted its class row and two method rows are exact, and its free signal inlets "
+                 "read 0 where Pd's read its constructor's 1", 1.0),
+                ("pm6~ described with all 66 methods (pdlang's generator holds 256 a class and refuses a setup past "
+                 "them) and its inlet scalars, with pm2~'s, pm4~'s, fold~'s and wrap2~'s (the probe vectors cut to the "
+                 "arguments a constructor takes): pel_m_pm6_free back in the family, and 4 rows of their free inlets", 1.0),
+                ("proxy inlets in pdlang's runtime (an inlet to an object the instance owns forwards its messages): "
+                 "op, pack2 and selector lowered with 5 pel_v_* rows and pel_c_op, pel_c_pack2, changed described "
+                 "with 2 refused rows, lace and merge refused by their list outlets", 1.5),
+                ("the generator's repeated probe and a bang outlet described by what it sends: changed's right outlet "
+                 "`c:anything`, and its refused row", 0.5),
+                ("moog~'s row measured: the class has no `seed` method, so `get_seed` seeds its noise from the wall "
+                 "clock and vanilla Pd's renders differ from each other second to second, and the suite's clock0.c "
+                 "(a `time` reading 0, as pdlang's runtime's) linked into both builds makes pel_s_moog exact", 0.5))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",

@@ -153,7 +153,9 @@ A class that calls a helper of the manifest's `shared` sources (`src/shared/rand
 row's `ORACLE_SHARED` argument naming them (`scripts/gen_suite.py`), so pdlang's suite links them beside the class in
 the oracle and in pdlang's build. A class that seeds a generator through `get_seed` gets a loadbang'd `seed 1` into
 its left inlet: unseeded, it reads the wall clock (vanilla Pd's; the externals runtime's reads 0), and pdlang refuses the
-`-seed 1` creation arguments (a symbol creation argument of a C external).
+`-seed 1` creation arguments (a symbol creation argument of a C external). A class that calls `get_seed` and has no
+`seed` method (`moog~`) cannot be seeded: its row's `ORACLE_SHARED` also names `tests/suite/clock0.c`, a `time` that
+reads 0, so the oracle and pdlang's build of the row draw the same numbers.
 
 ## The inventory
 
