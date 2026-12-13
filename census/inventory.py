@@ -567,7 +567,7 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("the 59 other classes of that probe listed under `multiout` (oscillators' and noises' lists, filters' "
                  "coefficient lists, formant~'s, paf~'s and vosim~'s `cf` / `bw`, tempo~'s lists, get~'s, mtx.mc~'s "
                  "and op~'s creation arguments), refused by name with 6 rows and their one-atom shapes exact with 6, "
-                 "and a probe of every class for the shapes a float's value makes multichannel", 1.0))
+                 "and a probe of every class for the shapes a float's value makes multichannel", 0.6))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
