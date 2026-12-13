@@ -529,6 +529,27 @@ pel_l_vosim_gendyn-libpd pel_l_vosim_gendyn-pdlang: golden/libpd-c/pel_l_vosim_g
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_m_ffdelay_freeze_clear := descriptors
+ORACLE_C.pel_m_ffdelay_freeze_clear := ffdelay_tilde_setup=src/audio/ffdelay~.c
+ORACLE_SHARED.pel_m_ffdelay_freeze_clear := src/shared/buffer.c src/shared/magic.c
+pel_m_ffdelay_freeze_clear-libpd pel_m_ffdelay_freeze_clear-pdlang: golden/libpd-c/pel_m_ffdelay_freeze_clear.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_m_ffdelay_size_time := descriptors
+ORACLE_C.pel_m_ffdelay_size_time := ffdelay_tilde_setup=src/audio/ffdelay~.c
+ORACLE_SHARED.pel_m_ffdelay_size_time := src/shared/buffer.c src/shared/magic.c
+pel_m_ffdelay_size_time-libpd pel_m_ffdelay_size_time-pdlang: golden/libpd-c/pel_m_ffdelay_size_time.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_m_ffdelay_time_metro := descriptors
+ORACLE_C.pel_m_ffdelay_time_metro := ffdelay_tilde_setup=src/audio/ffdelay~.c
+ORACLE_SHARED.pel_m_ffdelay_time_metro := src/shared/buffer.c src/shared/magic.c
+pel_m_ffdelay_time_metro-libpd pel_m_ffdelay_time_metro-pdlang: golden/libpd-c/pel_m_ffdelay_time_metro.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_m_follow_reset_loadbang := descriptors
 ORACLE_C.pel_m_follow_reset_loadbang := follow_tilde_setup=src/audio/follow~.c
 pel_m_follow_reset_loadbang-libpd pel_m_follow_reset_loadbang-pdlang: golden/libpd-c/pel_m_follow_reset_loadbang.out
@@ -1124,6 +1145,13 @@ EXT_PATH.pel_s_fbsine2 := descriptors
 ORACLE_C.pel_s_fbsine2 := fbsine2_tilde_setup=src/audio/fbsine2~.c
 ORACLE_SHARED.pel_s_fbsine2 := src/shared/magic.c
 pel_s_fbsine2-libpd pel_s_fbsine2-pdlang: golden/libpd-c/pel_s_fbsine2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s_ffdelay := descriptors
+ORACLE_C.pel_s_ffdelay := ffdelay_tilde_setup=src/audio/ffdelay~.c
+ORACLE_SHARED.pel_s_ffdelay := src/shared/buffer.c src/shared/magic.c
+pel_s_ffdelay-libpd pel_s_ffdelay-pdlang: golden/libpd-c/pel_s_ffdelay.out
 	exact $@ $^
 	trace $@ $^
 

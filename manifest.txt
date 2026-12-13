@@ -215,7 +215,7 @@ dust~                | dust_tilde_setup               | src/audio/dust~.c       
 eq~                  | eq_tilde_setup                 | src/audio/eq~.c                    | Source/Audio/eq~.c                     | WTFPL | signal    | 0 | -
 fbsine2~             | fbsine2_tilde_setup            | src/audio/fbsine2~.c               | Source/Audio/fbsine2~.c                | WTFPL | signal    | 0 | -
 fbsine~              | fbsine_tilde_setup             | src/audio/fbsine~.c                | Source/Audio/fbsine~.c                 | WTFPL | signal    | 0 | -
-ffdelay~             | ffdelay_tilde_setup            | src/audio/ffdelay~.c               | Source/Audio/ffdelay~.c                | WTFPL | described   | 0 | -
+ffdelay~             | ffdelay_tilde_setup            | src/audio/ffdelay~.c               | Source/Audio/ffdelay~.c                | WTFPL | signal    | 0 | -
 formant~             | formant_tilde_setup            | src/audio/formant~.c               | Source/Audio/formant~.c                | WTFPL | signal    | 0 | -
 formlet~             | formlet_tilde_setup            | src/audio/formlet~.c               | Source/Audio/formlet~.c                | WTFPL | signal    | 0 | -
 gaussian~            | gaussian_tilde_setup           | src/audio/gaussian~.c              | Source/Audio/gaussian~.c               | WTFPL | signal    | 0 | -

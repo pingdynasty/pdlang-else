@@ -4,8 +4,8 @@
 them out (OUT/tests/signal/<row>.pd, OUT/tests/pd/<row>/<row>.pd); copy them into tests/ and run
 scripts/gen_suite.py. With --kinds it writes nothing and prints `<class> <kind>` for each class that has a row, its
 kind derived from its descriptor as pdlang derives it (pdlang's docs/DESIGN-externals.md 2.10): `signal` a class with
-a signal let, `mixed` one of those with a clock or with every outlet a message one, `control` a class with no signal
-let.
+a signal let, `mixed` one of those with no signal outlet (a clock or a message outlet then sends what reaches the
+patch), `control` a class with no signal let.
 
 A class's lets are read from its descriptor (descriptors/<class>.desc, `inlets` / `outlets`); the patch drives each
 of them with an ordinary source:
@@ -49,7 +49,7 @@ NO_ROW = {
     "adsr~": PERFORM_SENDS,
     "asr~": PERFORM_SENDS,
     "susloop~": PERFORM_SENDS,
-    "ramp~": "has a clock and a signal outlet, which is not lowered",
+    "ramp~": "has a clock, a signal outlet and a message outlet, which is not lowered",
     "robin": ANYTHING_IN + " (its only methods are `anything` and `set`: a float reaches it as `anything`)",
     "router": ANYTHING_IN + " (its only method is `anything`: a float reaches it as `anything`)",
     "factor": ANYTHING_OUT + " (its only outlet sends `anything`)",
@@ -57,7 +57,6 @@ NO_ROW = {
     "symbol2any": ANYTHING_OUT + " (its only outlet sends `anything`)",
     "listspread": ANYTHING_OUT + " (its outlets send `anything`)",
     "envgen~": PERFORM_SENDS,
-    "ffdelay~": "has a clock and a signal outlet, which is not lowered",
     "changed": ANYTHING_IN + " (its methods are `bang` and `anything`, its proxy inlet's only `anything`: a float "
                "reaches either as `anything`; `tests/pd/pel_v_refused_changed`)",
     "selector": ANYTHING_IN + " (its main inlet's only method is `anything`; `tests/pd/pel_v_selector` drives its "
@@ -141,10 +140,10 @@ def takes_float(cls):
 
 
 def kind(cls):
-    ins, outs, clocks = desc(cls)
+    ins, outs, _ = desc(cls)
     if "s" not in ins + outs:
         return "control"
-    if clocks or all(o != "s" for o in outs):
+    if all(o != "s" for o in outs):
         return "mixed"
     return "signal"
 
@@ -332,10 +331,28 @@ METHOD_ROWS = {
     # pm4~ and pm2~ the same with their signal inlets unconnected, each reading the constructor's 1 (`<k>=const:1`)
     "pel_m_pm4_free": ("pm4~", 220, lambda p, o: message(p, p.box("loadbang"), PM4_METHODS, o, 0)),
     "pel_m_pm2_free": ("pm2~", 220, lambda p, o: message(p, p.box("loadbang"), PM2_METHODS, o, 0)),
+    # ffdelay~'s delay time from floats into its unconnected right inlet (the metro's counter, 0 to 9 ms); its one-time
+    # list stays one entry long, so its clock (which only re-sorts the DSP graph) is never set
+    "pel_m_ffdelay_time_metro": ("ffdelay~ 10", 220, lambda p, o: scaled(p, counter(p), "* 1.5", o, 1)),
+    # its `freeze` toggled and `clear` sent from the metro's counter, and its `size` / `time` from a loadbang
+    "pel_m_ffdelay_freeze_clear": ("ffdelay~ 10", 220, lambda p, o: freeze_clear(p, o)),
+    "pel_m_ffdelay_size_time": ("ffdelay~ 10", 220,
+                                lambda p, o: message(p, p.box("loadbang"), "size 20 \\, time 15", o, 0)),
 }
 PM6_METHODS = "1to2 0.5 \\, ratio2 2 \\, vol 1 0.5 0.5 0.5 0.5 0.5"
 PM4_METHODS = "1to2 0.5 \\, ratio2 2 \\, vol 1 0.5 0.5 0.5"
 PM2_METHODS = "1to2 0.5 \\, ratio2 2 \\, vol 1 0.5"
+
+
+def freeze_clear(p, obj):
+    """The counter's parity as [freeze $1( into the box, and a [clear( each time the counter reaches 4."""
+    c = counter(p)
+    par = p.box("mod 2")
+    p.wire(c, 0, par, 0)
+    message(p, par, "freeze \\$1", obj, 0)
+    sel = p.box("sel 4")
+    p.wire(c, 0, sel, 0)
+    message(p, sel, "clear", obj, 0)
 
 
 def wired(p, cls, obj, text):
