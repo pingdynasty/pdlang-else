@@ -814,6 +814,13 @@ pel_r_two-libpd pel_r_two-pdlang: golden/libpd-c/pel_r_two.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_rh_zero_sum := descriptors
+ORACLE_C.pel_rh_zero_sum := setup_rand0x2ehist=src/control/rand.hist.c
+ORACLE_SHARED.pel_rh_zero_sum := src/shared/random.c
+pel_rh_zero_sum-libpd pel_rh_zero_sum-pdlang: golden/libpd-c/pel_rh_zero_sum.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_s_above := descriptors
 ORACLE_C.pel_s_above := above_tilde_setup=src/audio/above~.c
 pel_s_above-libpd pel_s_above-pdlang: golden/libpd-c/pel_s_above.out

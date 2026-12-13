@@ -576,7 +576,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "a creation value or the argument count sets, the 18 and 6 classes it found refused by name at "
                  "those shapes with 22 rows", 0.6),
                 ("the `letvalues` ranges: each atom measured on a grid of values, the 18 lines written as ranges, "
-                 "`xfade~ 0`, `xfade~ 1.5` and `rotate~ -1` exact and `xfade~ 2.5` refused with 4 rows", 1.1))
+                 "`xfade~ 0`, `xfade~ 1.5` and `rotate~ -1` exact and `xfade~ 2.5` refused with 4 rows", 1.1),
+                ("rand.hist's negative weights measured in vanilla Pd (its crashes and their rule), `rand.hist 1 -1` "
+                 "exact with 1 row, and the creation-value lets survey kept as the generator's `--survey`", 1.0))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -857,8 +859,20 @@ def tests_section():
         w("| %s | %s |" % (form, cell(what)))
     w("")
     w("A probe of every described class with the runtime, at 0 to 5 float creation atoms and at each value 1 to 4, 0,")
-    w("-1, 0.5, 1.5 and 2.5 of its first five, found no other shape whose lets pdlang neither builds nor refuses; one")
-    w("class's constructor, `rand.hist`'s, crashes at a negative weight from its third atom on, whatever its lets.")
+    w("-1, 0.5, 1.5 and 2.5 of its first five (pdlang's `harness/ext_descgen.py --survey --manifest manifest.txt")
+    w("--desc-dir descriptors`), found no other shape whose lets pdlang neither builds nor refuses; one class's")
+    w("constructor, `rand.hist`'s, crashes at a negative weight from its third atom on, whatever its lets.")
+    w("")
+    w("Vanilla Pd running ELSE's C crashes there too. `rand.hist`'s constructor keeps each float creation atom, truncated")
+    w("to an integer, as a weight with no clamp, then fills an array of the weights' sum, one entry per unit of weight.")
+    w("So a weight of -1 or below crashes it whenever the weights do not sum to 0: with a positive sum the fill counts")
+    w("that weight down from below 0 and writes on past the array (`rand.hist 1 1 -1`), and with a negative sum the")
+    w("array's allocation fails and the fill writes through a null pointer (`rand.hist -1`); pdlang's build crashes at")
+    w("`rand.hist 1 1 -1` as Pd does and runs silently at `rand.hist -1`. Weights summing to 0 (`rand.hist 1 -1`) make")
+    w("no array, and each bang posts `[rand.hist]: probabilities are null`, in pdlang's build as in Pd's (`pel_rh_zero_sum`,")
+    w("exact). With `-u` the constructor leaves the fill to the first bang, which crashes the same way")
+    w("(`rand.hist -u 1 1 -1`; pdlang refuses the box for its symbol creation argument). A `list` clamps each negative")
+    w("weight to 0 (`pel_rh_zero_sum`'s `1 -1` then draws 0), so no message crashes it this way.")
     w("")
     w("Every class a probe of every class with the runtime showed multichannel for two or more float atoms (creation")
     w("arguments or a method's message), or for one atom of a value above one (a creation atom, a method's first atom,")
