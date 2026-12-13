@@ -262,6 +262,40 @@ REFUSED_OWN = {
         "a `cf` message of 2 atoms into `paf~ 220`: Pd's `dsp` makes the output of `paf~` multichannel",
         "a loadbang'd `cf 500 1000` into a `paf~`: Pd's output then has one channel per centre frequency, and pdlang's "
         "signals have one (the descriptor's `multiout` line)"),
+    "pel_x_white_refused_ch": (
+        "a `ch` message of first atom 2 into `white~`: Pd's `dsp` makes the output of `white~` multichannel after one "
+        "whose first atom is above 1",
+        "a loadbang'd `ch 2` into a `white~`: Pd's output then has two channels, as for every noise whose `ch` sets its "
+        "channel count, and pdlang's signals have one (the descriptor's `multiout` line, its `v:ch` entry)"),
+    "pel_x_white_refused_rtch": (
+        "a `ch` message whose first atom is a run-time value pdlang does not bound into `white~`",
+        "a run-time `ch $1` from the metro's counter into a `white~`: Pd's output has as many channels as the value, and "
+        "pdlang does not bound a run-time value (the descriptor's `multiout` line, its `v:ch` entry)"),
+    "pel_x_group_refused_n": (
+        "a `n` message of first atom 2 into `group~`: Pd's `dsp` makes the output of `group~` multichannel after one "
+        "whose first atom is above 1",
+        "a loadbang'd `n 2` into a `group~`: Pd's output then has two channels, as for `xgate.mc~` and `xselect.mc~`, "
+        "and pdlang's signals have one (the descriptor's `multiout` line, its `v:n` entry)"),
+    "pel_x_mtx_refused_outs": (
+        "a `outs` message of first atom 2 into `mtx.mc~`: Pd's `dsp` makes the output of `mtx.mc~` multichannel after "
+        "one whose first atom is above 1",
+        "a loadbang'd `outs 2` into an `mtx.mc~`: Pd's output then has two channels, and pdlang's signals have one (the "
+        "descriptor's `multiout` line, its `v:outs` entry)"),
+    "pel_x_repeat_refused_arg": (
+        "`repeat~ 4` has creation argument 0 of 4: Pd's `dsp` makes the output of `repeat~` multichannel for a value "
+        "above 1",
+        "a `repeat~ 4`: Pd's output has four copies of its input's channel, as `group~ 2` and `xgate.mc~ 2` have two "
+        "channels, and pdlang's signals have one (the descriptor's `multiout` line, its `arg0` entry)"),
+    "pel_x_repeat_refused_float": (
+        "the float method of a C external is not lowered yet",
+        "a loadbang'd float 2 into a `repeat~`: its float method sets the copies Pd's output has (the descriptor's "
+        "`multiout` line, its `v:float` entry), and pdlang does not lower the float method of a C external's main "
+        "signal inlet"),
+    "pel_x_xselect_refused_n": (
+        "the symbol argument `-n` is not lowered for a C external yet",
+        "an `xselect.mc~ -n 2`: its `-n` flag sets the channels of Pd's output, and pdlang does not lower a C "
+        "external's symbol creation arguments (its `n` method's value is refused by the descriptor's `multiout` line, "
+        "its `v:n` entry)"),
 }
 # TRACE_EXCEPT: row -> (the text of the Pd posts its trace check leaves out, why), for a row whose audio is exact but
 # whose trace holds posts pdlang does not make; judged `exact` and `trace-except`, with a deviations line.

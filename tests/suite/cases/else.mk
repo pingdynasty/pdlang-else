@@ -2397,3 +2397,50 @@ ORACLE_SHARED.pel_w_tempo_tempo1 := src/shared/random.c src/shared/magic.c
 pel_w_tempo_tempo1-libpd pel_w_tempo_tempo1-pdlang: golden/libpd-c/pel_w_tempo_tempo1.out
 	exact $@ $^
 	trace $@ $^
+
+EXT_PATH.pel_x_group_n1 := descriptors
+ORACLE_C.pel_x_group_n1 := group_tilde_setup=src/audio/group~.c
+pel_x_group_n1-libpd pel_x_group_n1-pdlang: golden/libpd-c/pel_x_group_n1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_x_group_refused_n := descriptors
+pel_x_group_refused_n-libpd pel_x_group_refused_n-pdlang:
+	refused $@ $^ 'a `n` message of first atom 2 into `group~`: Pd'\''s `dsp` makes the output of `group~` multichannel after one whose first atom is above 1'
+
+EXT_PATH.pel_x_mtx_outs1 := descriptors
+ORACLE_C.pel_x_mtx_outs1 := setup_mtx0x2emc_tilde=src/audio/mtx.mc~.c
+pel_x_mtx_outs1-libpd pel_x_mtx_outs1-pdlang: golden/libpd-c/pel_x_mtx_outs1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_x_mtx_refused_outs := descriptors
+pel_x_mtx_refused_outs-libpd pel_x_mtx_refused_outs-pdlang:
+	refused $@ $^ 'a `outs` message of first atom 2 into `mtx.mc~`: Pd'\''s `dsp` makes the output of `mtx.mc~` multichannel after one whose first atom is above 1'
+
+EXT_PATH.pel_x_repeat_refused_arg := descriptors
+pel_x_repeat_refused_arg-libpd pel_x_repeat_refused_arg-pdlang:
+	refused $@ $^ '`repeat~ 4` has creation argument 0 of 4: Pd'\''s `dsp` makes the output of `repeat~` multichannel for a value above 1'
+
+EXT_PATH.pel_x_repeat_refused_float := descriptors
+pel_x_repeat_refused_float-libpd pel_x_repeat_refused_float-pdlang:
+	refused $@ $^ 'the float method of a C external is not lowered yet'
+
+EXT_PATH.pel_x_white_ch1 := descriptors
+ORACLE_C.pel_x_white_ch1 := white_tilde_setup=src/audio/white~.c
+ORACLE_SHARED.pel_x_white_ch1 := src/shared/random.c
+pel_x_white_ch1-libpd pel_x_white_ch1-pdlang: golden/libpd-c/pel_x_white_ch1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_x_white_refused_ch := descriptors
+pel_x_white_refused_ch-libpd pel_x_white_refused_ch-pdlang:
+	refused $@ $^ 'a `ch` message of first atom 2 into `white~`: Pd'\''s `dsp` makes the output of `white~` multichannel after one whose first atom is above 1'
+
+EXT_PATH.pel_x_white_refused_rtch := descriptors
+pel_x_white_refused_rtch-libpd pel_x_white_refused_rtch-pdlang:
+	refused $@ $^ 'a `ch` message whose first atom is a run-time value pdlang does not bound into `white~`'
+
+EXT_PATH.pel_x_xselect_refused_n := descriptors
+pel_x_xselect_refused_n-libpd pel_x_xselect_refused_n-pdlang:
+	refused $@ $^ 'the symbol argument `-n` is not lowered for a C external yet'
