@@ -236,6 +236,32 @@ REFUSED_OWN = {
         "a `time` message of 2 atoms into `ffdelay~ 10`: Pd's `dsp` makes the output of `ffdelay~` multichannel",
         "a run-time `time $1 5` from the metro's counter into an `ffdelay~` with no signal into its right inlet: Pd's "
         "output then has two channels, and pdlang's signals have one (the descriptor's `multiout` line)"),
+    "pel_w_saw_refused_list": (
+        "a `list` message of 2 atoms into `saw~`: Pd's `dsp` makes the output of `saw~` multichannel",
+        "a loadbang'd list of two frequencies into a `saw~` with no signal into its left inlet: Pd's output then has "
+        "one channel per frequency, as for every oscillator and noise whose `list` sets its frequencies, and pdlang's "
+        "signals have one (the descriptor's `multiout` line)"),
+    "pel_w_bandpass_refused_freq": (
+        "a `freq` message of 2 atoms into `bandpass~ 1000 1`: Pd's `dsp` makes the output of `bandpass~` multichannel",
+        "a loadbang'd `freq 1000 2000` into a `bandpass~`: Pd's output then has two channels, as for every filter whose "
+        "`freq`, `reson`, `slope` or `db` list sets a coefficient per channel, and pdlang's signals have one (the "
+        "descriptor's `multiout` line)"),
+    "pel_w_get_refused_args": (
+        "`get~ 1 2` has 2 float creation arguments: Pd's `dsp` makes the output of `get~` multichannel",
+        "a `get~` of two channel numbers: Pd's output has one channel per number, and pdlang's signals have one (the "
+        "descriptor's `multiout` line)"),
+    "pel_w_tempo_refused_tempo": (
+        "a `tempo` message of 2 atoms into `tempo~`: Pd's `dsp` makes the output of `tempo~` multichannel",
+        "a loadbang'd `tempo 1200 2400` into a `tempo~`: Pd's output then has one channel per tempo, and pdlang's "
+        "signals have one (the descriptor's `multiout` line)"),
+    "pel_w_formant_refused_cf": (
+        "a `cf` message of 2 atoms into `formant~ 220`: Pd's `dsp` makes the output of `formant~` multichannel",
+        "a loadbang'd `cf 500 1000` into a `formant~`: Pd's output then has one channel per centre frequency, and "
+        "pdlang's signals have one (the descriptor's `multiout` line)"),
+    "pel_w_paf_refused_cf": (
+        "a `cf` message of 2 atoms into `paf~ 220`: Pd's `dsp` makes the output of `paf~` multichannel",
+        "a loadbang'd `cf 500 1000` into a `paf~`: Pd's output then has one channel per centre frequency, and pdlang's "
+        "signals have one (the descriptor's `multiout` line)"),
 }
 # TRACE_EXCEPT: row -> (the text of the Pd posts its trace check leaves out, why), for a row whose audio is exact but
 # whose trace holds posts pdlang does not make; judged `exact` and `trace-except`, with a deviations line.

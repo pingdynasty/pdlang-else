@@ -11,7 +11,9 @@
 #   lib           the static library `make lib` writes, lib<lib>.a
 #   multiout      a class whose multichannel shapes the generator probes (repeatable): the creation atoms and method
 #                 messages for which Pd's `dsp` gives its outlets more than one channel, which pdlang refuses by name
-#                 (the descriptor's `multiout` line; docs/DESIGN-externals.md 2.3 in pdlang)
+#                 (the descriptor's `multiout` line; docs/DESIGN-externals.md 2.3 in pdlang). It counts float atoms:
+#                 a shape whose channel count is a float's value (`white~`'s `ch 2`) stays one channel in pdlang
+#                 (docs/INVENTORY.md, "The tests")
 #
 # A class row: the class name; its setup function; its source; the source's path upstream; its licence (the word the
 # descriptor records); the kind (`signal` a unit of pdlang's signal seam, `control` a call target of its run-time queue,
@@ -27,6 +29,65 @@ shared        src/shared/buffer.c
 shared        src/shared/magic.c
 lib           pdlang_else
 multiout      ffdelay~
+multiout      get~
+multiout      mtx.mc~
+multiout      allpass.2nd~
+multiout      allpass.filt~
+multiout      bandpass~
+multiout      bandstop~
+multiout      cosine~
+multiout      cusp~
+multiout      dust~
+multiout      eq~
+multiout      fbsine2~
+multiout      formant~
+multiout      formlet~
+multiout      gaussian~
+multiout      gbman~
+multiout      henon~
+multiout      highpass~
+multiout      highshelf~
+multiout      ikeda~
+multiout      impulse2~
+multiout      impulse~
+multiout      latoocarfian~
+multiout      lfnoise~
+multiout      lincong~
+multiout      logistic~
+multiout      lorenz~
+multiout      lowpass~
+multiout      lowshelf~
+multiout      moog~
+multiout      op~
+multiout      paf~
+multiout      parabolic~
+multiout      pimp~
+multiout      pulse~
+multiout      quad~
+multiout      rampnoise~
+multiout      randpulse2~
+multiout      randpulse~
+multiout      resonant~
+multiout      saw2~
+multiout      saw~
+multiout      sine~
+multiout      square~
+multiout      standard~
+multiout      stepnoise~
+multiout      tempo~
+multiout      tri~
+multiout      vsaw~
+multiout      bl.imp2~
+multiout      bl.imp~
+multiout      bl.saw2~
+multiout      bl.saw~
+multiout      bl.square~
+multiout      bl.tri~
+multiout      bl.vsaw~
+multiout      gendyn~
+multiout      vosim~
+multiout      imp2~
+multiout      imp~
 
 add~                 | add_tilde_setup                | src/audio/add~.c                   | Source/Audio/add~.c                    | WTFPL | signal    | 0 | -
 adsr~                | adsr_tilde_setup               | src/audio/adsr~.c                  | Source/Audio/adsr~.c                   | WTFPL | described | 0 | -
