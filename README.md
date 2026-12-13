@@ -13,7 +13,7 @@ pdlang writes, which carries pdlang's externals runtime, is linked with this lib
 
 | Path | What it is |
 |---|---|
-| `manifest.txt` | The library manifest: one row per described class (setup function, source, upstream path, licence, kind, heap cap, the creation-argument vectors the generator probes) and the library-wide values (include directory, the library's name). Everything specific to this library is here and in this README. |
+| `manifest.txt` | The library manifest: one row per described class (setup function, source, upstream path, licence, kind, heap cap, the creation-argument vectors the generator probes) and the library-wide values (include directory, the library's name, the classes whose multichannel shapes the generator probes). Everything specific to this library is here and in this README. |
 | `src/` | The vendored C, laid out as ELSE's `Source/`: `src/audio/` (`Source/Audio`), `src/control/` (`Source/Control`), `src/aliases/` (`Source/Extra/Aliases`), `src/shared/` (the `Source/Shared` headers the sources include). Verbatim copies; never edit them. |
 | `descriptors/` | `<class>.desc` for each class of the manifest: what pdlang knows of a class (its lets, methods, sizes, heap). Written by `make descriptors`, committed. |
 | `PROVENANCE`, `licenses/` | One line per vendored file (path, upstream path, commit, sha256, licence), and ELSE's licence. |
@@ -51,7 +51,9 @@ object compiled with `-fextrt=external` imports the runtime instead and also lin
 ("C externals") describes the host side, and `-emit-header` names the setup symbols the object needs.
 
 The manifest's kind column says what the tests show of each class (pdlang's `docs/DESIGN-externals.md` 2.10): `signal`
-(a unit of pdlang's signal seam: a class with a signal let; `ffdelay~` too, whose clock only re-sorts the DSP graph),
+(a unit of pdlang's signal seam: a class with a signal let; `ffdelay~` too, whose clock only re-sorts the DSP graph;
+its shapes that Pd makes multichannel, two or more delay times as creation arguments or in a `time` message with no
+signal into its right inlet, stay refused by name: docs/INVENTORY.md, "The tests"),
 `mixed` (one of those with no signal outlet, a clock or a message outlet sending what reaches the patch: `peak~`,
 `rms~`, `vu~`), `control` (no signal let: a call target of pdlang's run-time queue) for a class whose
 row of `tests/` is exact against vanilla Pd running the class's C, and `described` for the others: pdlang has the

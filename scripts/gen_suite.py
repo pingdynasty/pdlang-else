@@ -224,6 +224,18 @@ REFUSED_OWN = {
         "its `name`, `depth` and `mode` methods re-bind the canvas name while the patch runs",
         "a `depth` into a `canvas.setname`: it re-binds the name to another canvas while the patch runs, which "
         "pdlang does not model"),
+    "pel_w_ffdelay_refused_args": (
+        "`ffdelay~ 10 20` has 2 float creation arguments: Pd's `dsp` makes the output of `ffdelay~` multichannel",
+        "an `ffdelay~` of two delay times with no signal into its right inlet: Pd's output has one channel per time, "
+        "and pdlang's signals have one (the descriptor's `multiout` line)"),
+    "pel_w_ffdelay_refused_time": (
+        "a `time` message of 2 atoms into `ffdelay~ 10`: Pd's `dsp` makes the output of `ffdelay~` multichannel",
+        "a loadbang'd `time 10 20` into an `ffdelay~` with no signal into its right inlet: Pd's output then has two "
+        "channels, and pdlang's signals have one (the descriptor's `multiout` line)"),
+    "pel_w_ffdelay_refused_rtime": (
+        "a `time` message of 2 atoms into `ffdelay~ 10`: Pd's `dsp` makes the output of `ffdelay~` multichannel",
+        "a run-time `time $1 5` from the metro's counter into an `ffdelay~` with no signal into its right inlet: Pd's "
+        "output then has two channels, and pdlang's signals have one (the descriptor's `multiout` line)"),
 }
 # TRACE_EXCEPT: row -> (the text of the Pd posts its trace check leaves out, why), for a row whose audio is exact but
 # whose trace holds posts pdlang does not make; judged `exact` and `trace-except`, with a deviations line.
