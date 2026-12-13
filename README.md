@@ -157,6 +157,12 @@ its left inlet: unseeded, it reads the wall clock (vanilla Pd's; the externals r
 `seed` method (`moog~`) cannot be seeded: its row's `ORACLE_SHARED` also names `tests/suite/clock0.c`, a `time` that
 reads 0, so the oracle and pdlang's build of the row draw the same numbers.
 
+A manifest vector may hold symbol atoms (`pluck~ -in`, `lb -init 2`, `initmess -2.5 foo`): pdlang's generator gives a
+symbol position no `argI` rule. `pluck~ -in`'s fifth inlet is a row of its descriptor's `variadic` table other than its
+`inlets` / `outlets` lines, which pdlang does not lower (`pel_s_pluck_refused_in`); `lb` / `loadbanger`, whose outlets
+follow argument 0's value, are lowered by the desugaring, not by their table. docs/INVENTORY.md ("The tests") lists
+those vectors and the ones left out (`initmess`'s messages whose first atom is a symbol, `order 3`), with the reasons.
+
 ## The inventory
 
 `census/inventory.tsv` lists every class ELSE's C makes at the manifest's commit: each `class_new` with a name and each

@@ -1574,7 +1574,7 @@ pel_s_pluck-libpd pel_s_pluck-pdlang: golden/libpd-c/pel_s_pluck.out
 
 EXT_PATH.pel_s_pluck_refused_in := descriptors
 pel_s_pluck_refused_in-libpd pel_s_pluck_refused_in-pdlang:
-	refused $@ $^ 'the symbol argument `-in` is not lowered for a C external yet'
+	refused $@ $^ 'give `pluck~ -in` the lets `in s s s s s out s` (a row of its descriptor'\''s `variadic` table): a C external with lets other than its `inlets` / `outlets` lines'
 
 EXT_PATH.pel_s_pluck_trig := descriptors
 ORACLE_C.pel_s_pluck_trig := pluck_tilde_setup=src/audio/pluck~.c

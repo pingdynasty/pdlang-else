@@ -555,7 +555,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "`c:anything`, and its refused row", 0.5),
                 ("moog~'s row measured: the class has no `seed` method, so `get_seed` seeds its noise from the wall "
                  "clock and vanilla Pd's renders differ from each other second to second, and the suite's clock0.c "
-                 "(a `time` reading 0, as pdlang's runtime's) linked into both builds makes pel_s_moog exact", 0.5))
+                 "(a `time` reading 0, as pdlang's runtime's) linked into both builds makes pel_s_moog exact", 0.5),
+                ("the generator's vectors with symbol atoms: pluck~'s `-in`, lb's and loadbanger's `-init` / `-fin` "
+                 "and initmess's `-2.5 foo` probed, pel_s_pluck_refused_in pinned to the variadic table's other lets", 1.0))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -610,6 +612,25 @@ INIT_FORMS = (
      "stays and never fires)"),
     ("`click` in a patch with a send to a canvas name (`[s pd-...]`, a `; pd-...` part)",
      "refused: a `click` message to a canvas bangs its `click` boxes"),
+)
+# The creation-argument vectors of manifest.txt holding a symbol atom, and the vectors left out (docs/INVENTORY.md,
+# "The tests"): (class and vectors, what the descriptor and the rows say).
+SYMBOL_VECTORS = (
+    ("`pluck~`: `-in`",
+     "its descriptor's `variadic` table has the row `[-in] in s s s s s out s` (a fifth signal inlet, the noise that "
+     "excites the string) beside `[-]` and `[0 400 3000]`, the `inlets` / `outlets` lines' lets; refused: an instance "
+     "whose lets are a row other than those lines is not lowered (`pel_s_pluck_refused_in`)"),
+    ("`lb`: `2`, `-init`, `-init 2`; `loadbanger`: `2`, `-init`, `-fin 2`",
+     "a `variadic` table of rows of distinct kinds; the desugaring replaces each box (the forms above), so the table "
+     "changes no build. Their outlets follow argument 0's value (`lb 3` has three, the `[2]` row two), which a row "
+     "of the table cannot say: pdlang lowers them by the desugaring, never by their descriptor"),
+    ("`initmess`: `-2.5 foo`",
+     "a float before a symbol keeps the heap rule of the float vectors (`count * 16`). The messages whose first atom "
+     "is a symbol measured beside them (`bar`, `foo 1 2`, `symbol x`: 16, 32 and 16 bytes for 1, 3 and 2 atoms) fit "
+     "no heap rule with them, so those vectors stay out; the desugaring does not call its C"),
+    ("`order`: `3`, left out",
+     "its lets do not change, but its list outlet's length follows the argument (2 atoms with none, 4 with `3`): "
+     "the generator refuses the class with that vector (a list outlet of one constant length only)"),
 )
 # The signal-inlet "magic" (Source/Shared/magic.c) hosted by the runtime, a scope of its own, its worker hours (wall time) counted apart: the runtime's m_imp.h and g_canvas.h, the connection traverser and the
 # classes it describes, with their rows, and the inventory of the classes both headers held back.
@@ -678,6 +699,14 @@ def tests_section():
     w("| Form | Outcome |")
     w("|---|---|")
     for form, what in INIT_FORMS:
+        w("| %s | %s |" % (form, cell(what)))
+    w("")
+    w("The creation-argument vectors of `manifest.txt` that hold a symbol atom (pdlang's generator takes them: a symbol")
+    w("position gives no `argI` rule), and the vectors left out, with what they give:")
+    w("")
+    w("| Class: vectors | Outcome |")
+    w("|---|---|")
+    for form, what in SYMBOL_VECTORS:
         w("| %s | %s |" % (form, cell(what)))
     w("")
     if gen_suite.HELD_OUT:
