@@ -12,5 +12,5 @@ heap_msg           0
 clocks             0
 alloc_in_perform   no
 emits_from_perform no
-variadic           none
-sends              list=1:1 anything=1:1
+variadic           table [-] in c c:float out c:anything c:list1 ; [1] in c c:float out c:anything c:list1 ; [1 2] in c c:float out c:anything c:anything c:anything ; [1 2 3] in c c:float out c:anything c:anything c:anything c:anything
+sends              list=0:1,1:1 anything=0:1,1:1
