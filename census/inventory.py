@@ -576,7 +576,7 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "a creation value or the argument count sets, the 18 and 6 classes it found refused by name at "
                  "those shapes with 22 rows", 0.6),
                 ("the `letvalues` ranges: each atom measured on a grid of values, the 18 lines written as ranges, "
-                 "`xfade~ 0`, `xfade~ 1.5` and `rotate~ -1` exact and `xfade~ 2.5` refused with 4 rows", 1.5))
+                 "`xfade~ 0`, `xfade~ 1.5` and `rotate~ -1` exact and `xfade~ 2.5` refused with 4 rows", 1.1))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
