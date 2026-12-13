@@ -192,7 +192,7 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 them the `else` family of pdlang's compliance suite (`tests/suite/`; README.md, "The tests"): each row's `-libpd` and
 `-pdlang` builds are judged exact, audio and trace, against vanilla Pd running the class's C.
 
-Of the 253 described classes, 240 have a row; the family has 371 rows (with `tests/lib`'s). The manifest's kind of a
+Of the 253 described classes, 240 have a row; the family has 375 rows (with `tests/lib`'s). The manifest's kind of a
 class whose row is in the family is the one pdlang derives from its descriptor: 188 `signal`, 5 `mixed`, 44 `control`; the class of a row held out
 and a class with no row are `described`.
 
@@ -251,6 +251,22 @@ position gives no `argI` rule), and the vectors left out, with what they give:
 | `lb`: `2`, `-init`, `-init 2`; `loadbanger`: `2`, `-init`, `-fin 2` | a `variadic` table of rows of distinct kinds; the desugaring replaces each box (the forms above), so the table changes no build. Their outlets follow argument 0's value (`lb 3` has three, the `[2]` row two), which a row of the table cannot say: pdlang lowers them by the desugaring, never by their descriptor |
 | `initmess`: `-2.5 foo` | a float before a symbol keeps the heap rule of the float vectors (`count * 16`). The messages whose first atom is a symbol measured beside them (`bar`, `foo 1 2`, `symbol x`: 16, 32 and 16 bytes for 1, 3 and 2 atoms) fit no heap rule with them, so those vectors stay out; the desugaring does not call its C |
 | `order`: `3`, left out | its lets do not change, but its list outlet's length follows the argument (2 atoms with none, 4 with `3`): the generator refuses the class with that vector (a list outlet of one constant length only) |
+
+The shapes for which Pd's `dsp` gives a class's output more than one channel (`signal_setmultiout`), which pdlang's
+one-channel signals do not have: the generator probes them for the classes `manifest.txt` lists under `multiout`
+(the descriptor's `multiout` line; pdlang docs/DESIGN-externals.md 2.3), and pdlang refuses each by name:
+
+| Form | Outcome |
+|---|---|
+| `ffdelay~` with no or one float creation argument, a one-atom `time`, `set`, `size`, `freeze`, `clear`, a float into its right inlet | exact: `pel_s_ffdelay`, `pel_m_ffdelay_time_metro`, `pel_m_ffdelay_freeze_clear`, `pel_m_ffdelay_size_time` |
+| `ffdelay~` with two or more float creation arguments and a signal into its right inlet | exact: `pel_w_ffdelay_sig2` (Pd's channel count is then that signal's, one) |
+| `ffdelay~` with two or more float creation arguments (`-samps` and `-size`'s value among them) and no signal into its right inlet | refused: Pd's output has one channel per delay time, pdlang's signals one (the descriptor's `multiout` line `args=1`; `pel_w_ffdelay_refused_args`). `-size <f>`'s value counts, so `ffdelay~ -size 100 10` is refused though Pd's has one channel |
+| a `time` message of two or more atoms that reaches `ffdelay~` with no signal into its right inlet, from a message box or at run time | refused: Pd's output then has one channel per atom (`m:time=1`; `pel_w_ffdelay_refused_time`, `pel_w_ffdelay_refused_rtime`), even where a float into the right inlet or a one-atom `time` would bring it back to one |
+
+59 more described classes give their output more than one channel for a list of two or more floats into a method
+(`bandpass~`'s `freq 1 2`, `cosine~`'s `list 1 2`) or for creation arguments (`get~`, `mtx.mc~`, `op~`), measured
+by the same probe run over every class; the manifest does not list them under `multiout` yet, so pdlang does not
+refuse those shapes, and none of their rows sends one.
 
 No row is held out of the family (`scripts/gen_suite.py` `HELD_OUT` is empty).
 

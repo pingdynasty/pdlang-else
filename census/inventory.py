@@ -635,6 +635,26 @@ SYMBOL_VECTORS = (
      "its lets do not change, but its list outlet's length follows the argument (2 atoms with none, 4 with `3`): "
      "the generator refuses the class with that vector (a list outlet of one constant length only)"),
 )
+# The shapes of ffdelay~, the class manifest.txt lists under `multiout` (docs/INVENTORY.md, "The tests"): (form, its
+# rows or why pdlang refuses it).
+MULTIOUT_FORMS = (
+    ("`ffdelay~` with no or one float creation argument, a one-atom `time`, `set`, `size`, `freeze`, `clear`, a float "
+     "into its right inlet", "exact: `pel_s_ffdelay`, `pel_m_ffdelay_time_metro`, `pel_m_ffdelay_freeze_clear`, "
+     "`pel_m_ffdelay_size_time`"),
+    ("`ffdelay~` with two or more float creation arguments and a signal into its right inlet",
+     "exact: `pel_w_ffdelay_sig2` (Pd's channel count is then that signal's, one)"),
+    ("`ffdelay~` with two or more float creation arguments (`-samps` and `-size`'s value among them) and no signal "
+     "into its right inlet", "refused: Pd's output has one channel per delay time, pdlang's signals one (the "
+     "descriptor's `multiout` line `args=1`; `pel_w_ffdelay_refused_args`). `-size <f>`'s value counts, so "
+     "`ffdelay~ -size 100 10` is refused though Pd's has one channel"),
+    ("a `time` message of two or more atoms that reaches `ffdelay~` with no signal into its right inlet, from a "
+     "message box or at run time", "refused: Pd's output then has one channel per atom (`m:time=1`; "
+     "`pel_w_ffdelay_refused_time`, `pel_w_ffdelay_refused_rtime`), even where a float into the right inlet or a "
+     "one-atom `time` would bring it back to one"),
+)
+# The classes besides those of MULTIOUT_FORMS whose output a probe of every class with the runtime showed multichannel (a
+# list of two or more floats into a method, or creation arguments), which the manifest does not list under `multiout`.
+MULTIOUT_UNLISTED = 59
 # The signal-inlet "magic" (Source/Shared/magic.c) hosted by the runtime, a scope of its own, its worker hours (wall time) counted apart: the runtime's m_imp.h and g_canvas.h, the connection traverser and the
 # classes it describes, with their rows, and the inventory of the classes both headers held back.
 MAGIC_HOURS = 1.1
@@ -711,6 +731,21 @@ def tests_section():
     w("|---|---|")
     for form, what in SYMBOL_VECTORS:
         w("| %s | %s |" % (form, cell(what)))
+    w("")
+    w("The shapes for which Pd's `dsp` gives a class's output more than one channel (`signal_setmultiout`), which pdlang's")
+    w("one-channel signals do not have: the generator probes them for the classes `manifest.txt` lists under `multiout`")
+    w("(the descriptor's `multiout` line; pdlang docs/DESIGN-externals.md 2.3), and pdlang refuses each by name:")
+    w("")
+    w("| Form | Outcome |")
+    w("|---|---|")
+    for form, what in MULTIOUT_FORMS:
+        w("| %s | %s |" % (form, cell(what)))
+    w("")
+    w("%d more described classes give their output more than one channel for a list of two or more floats into a method"
+      % MULTIOUT_UNLISTED)
+    w("(`bandpass~`'s `freq 1 2`, `cosine~`'s `list 1 2`) or for creation arguments (`get~`, `mtx.mc~`, `op~`), measured")
+    w("by the same probe run over every class; the manifest does not list them under `multiout` yet, so pdlang does not")
+    w("refuse those shapes, and none of their rows sends one.")
     w("")
     if gen_suite.HELD_OUT:
         w("Rows held out of the family (`scripts/gen_suite.py` `HELD_OUT`):")

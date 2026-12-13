@@ -2313,3 +2313,22 @@ ORACLE_C.pel_v_selector := selector_setup=src/control/selector.c
 pel_v_selector-libpd pel_v_selector-pdlang: golden/libpd-c/pel_v_selector.out
 	exact $@ $^
 	trace $@ $^
+
+EXT_PATH.pel_w_ffdelay_refused_args := descriptors
+pel_w_ffdelay_refused_args-libpd pel_w_ffdelay_refused_args-pdlang:
+	refused $@ $^ '`ffdelay~ 10 20` has 2 float creation arguments: Pd'\''s `dsp` makes the output of `ffdelay~` multichannel'
+
+EXT_PATH.pel_w_ffdelay_refused_rtime := descriptors
+pel_w_ffdelay_refused_rtime-libpd pel_w_ffdelay_refused_rtime-pdlang:
+	refused $@ $^ 'a `time` message of 2 atoms into `ffdelay~ 10`: Pd'\''s `dsp` makes the output of `ffdelay~` multichannel'
+
+EXT_PATH.pel_w_ffdelay_refused_time := descriptors
+pel_w_ffdelay_refused_time-libpd pel_w_ffdelay_refused_time-pdlang:
+	refused $@ $^ 'a `time` message of 2 atoms into `ffdelay~ 10`: Pd'\''s `dsp` makes the output of `ffdelay~` multichannel'
+
+EXT_PATH.pel_w_ffdelay_sig2 := descriptors
+ORACLE_C.pel_w_ffdelay_sig2 := ffdelay_tilde_setup=src/audio/ffdelay~.c
+ORACLE_SHARED.pel_w_ffdelay_sig2 := src/shared/buffer.c src/shared/magic.c
+pel_w_ffdelay_sig2-libpd pel_w_ffdelay_sig2-pdlang: golden/libpd-c/pel_w_ffdelay_sig2.out
+	exact $@ $^
+	trace $@ $^
