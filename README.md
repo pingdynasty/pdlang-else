@@ -13,7 +13,7 @@ pdlang writes, which carries pdlang's externals runtime, is linked with this lib
 
 | Path | What it is |
 |---|---|
-| `manifest.txt` | The library manifest: one row per described class (setup function, source, upstream path, licence, kind, heap cap, the creation-argument vectors the generator probes) and the library-wide values (include directory, the library's name, the classes whose multichannel shapes the generator probes). Everything specific to this library is here and in this README. |
+| `manifest.txt` | The library manifest: one row per described class (setup function, source, upstream path, licence, kind, heap cap, the creation-argument vectors the generator probes) and the library-wide values (include directory, the library's name, the classes whose multichannel shapes the generator probes, the classes whose lets a creation value sets). Everything specific to this library is here and in this README. |
 | `src/` | The vendored C, laid out as ELSE's `Source/`: `src/audio/` (`Source/Audio`), `src/control/` (`Source/Control`), `src/aliases/` (`Source/Extra/Aliases`), `src/shared/` (the `Source/Shared` headers the sources include). Verbatim copies; never edit them. |
 | `descriptors/` | `<class>.desc` for each class of the manifest: what pdlang knows of a class (its lets, methods, sizes, heap). Written by `make descriptors`, committed. |
 | `PROVENANCE`, `licenses/` | One line per vendored file (path, upstream path, commit, sha256, licence), and ELSE's licence. |
@@ -57,7 +57,10 @@ signal into its right inlet, stay refused by name, as do the other 59 classes' s
 makes multichannel (an oscillator's or noise's `list` of frequencies, a filter's `freq` list, `get~ 1 2`), and so do
 the 19 classes' shapes whose channel count is one atom's value above 1 or one only the running patch knows
 (`white~`'s `ch 2`, `group~`'s `n 2`, `mtx.mc~`'s `outs 2`, `repeat~ 4`), while a value of 1 builds:
-docs/INVENTORY.md, "The tests"),
+docs/INVENTORY.md, "The tests"; the 18 classes whose inlets and outlets a creation value sets, the manifest's
+`letvalues` (`xfade~ 2`, `rotate~ 3`, `spread~ 3 2`, `select~ 3`, `autofade~ 10 2`), and the 6 whose argument count
+sets them, a `variadic table` (`chance~ 50 50`, `match~ 1 2`, `pack2 5`), build only at the shapes that give the
+descriptor's `inlets` / `outlets` lines' lets and stay refused by name at the others),
 `mixed` (one of those with no signal outlet, a clock or a message outlet sending what reaches the patch: `peak~`,
 `rms~`, `vu~`), `control` (no signal let: a call target of pdlang's run-time queue) for a class whose
 row of `tests/` is exact against vanilla Pd running the class's C, and `described` for the others: pdlang has the

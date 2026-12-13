@@ -2444,3 +2444,91 @@ pel_x_white_refused_rtch-libpd pel_x_white_refused_rtch-pdlang:
 EXT_PATH.pel_x_xselect_refused_n := descriptors
 pel_x_xselect_refused_n-libpd pel_x_xselect_refused_n-pdlang:
 	refused $@ $^ 'the symbol argument `-n` is not lowered for a C external yet'
+
+EXT_PATH.pel_y_autofade2_refused_ch2 := descriptors
+pel_y_autofade2_refused_ch2-libpd pel_y_autofade2_refused_ch2-pdlang:
+	refused $@ $^ '`autofade2~ 10 10 2` has creation argument 2 of 2: the constructor of `autofade2~` makes other lets for it'
+
+EXT_PATH.pel_y_autofade_refused_ch2 := descriptors
+pel_y_autofade_refused_ch2-libpd pel_y_autofade_refused_ch2-pdlang:
+	refused $@ $^ '`autofade~ 10 2` has creation argument 1 of 2: the constructor of `autofade~` makes other lets for it'
+
+EXT_PATH.pel_y_chance_refused_2 := descriptors
+pel_y_chance_refused_2-libpd pel_y_chance_refused_2-pdlang:
+	refused $@ $^ 'creation arguments (2) give `chance 50 50` the lets'
+
+EXT_PATH.pel_y_chance_t_refused_2 := descriptors
+pel_y_chance_t_refused_2-libpd pel_y_chance_t_refused_2-pdlang:
+	refused $@ $^ 'creation arguments (2) give `chance~ 50 50` the lets'
+
+EXT_PATH.pel_y_delace_refused_3 := descriptors
+pel_y_delace_refused_3-libpd pel_y_delace_refused_3-pdlang:
+	refused $@ $^ '`delace 3` has creation argument 0 of 3: the constructor of `delace` makes other lets for it'
+
+EXT_PATH.pel_y_limit_refused_2 := descriptors
+pel_y_limit_refused_2-libpd pel_y_limit_refused_2-pdlang:
+	refused $@ $^ 'creation arguments (2) give `limit 100 1` the lets'
+
+EXT_PATH.pel_y_match_refused_2 := descriptors
+pel_y_match_refused_2-libpd pel_y_match_refused_2-pdlang:
+	refused $@ $^ 'creation arguments (2) give `match~ 1 2` the lets'
+
+EXT_PATH.pel_y_mtx_refused_2 := descriptors
+pel_y_mtx_refused_2-libpd pel_y_mtx_refused_2-pdlang:
+	refused $@ $^ '`mtx~ 2` has creation argument 0 of 2: the constructor of `mtx~` makes other lets for it'
+
+EXT_PATH.pel_y_pack2_refused_1 := descriptors
+pel_y_pack2_refused_1-libpd pel_y_pack2_refused_1-pdlang:
+	refused $@ $^ 'creation arguments (1) give `pack2 5` the lets'
+
+EXT_PATH.pel_y_pan_refused_3 := descriptors
+pel_y_pan_refused_3-libpd pel_y_pan_refused_3-pdlang:
+	refused $@ $^ '`pan~ 3` has creation argument 0 of 3: the constructor of `pan~` makes other lets for it'
+
+EXT_PATH.pel_y_rotate_refused_3 := descriptors
+pel_y_rotate_refused_3-libpd pel_y_rotate_refused_3-pdlang:
+	refused $@ $^ '`rotate~ 3` has creation argument 0 of 3: the constructor of `rotate~` makes other lets for it'
+
+EXT_PATH.pel_y_routeall_refused_2 := descriptors
+pel_y_routeall_refused_2-libpd pel_y_routeall_refused_2-pdlang:
+	refused $@ $^ 'creation arguments (2) give `routeall 1 2` the lets'
+
+EXT_PATH.pel_y_select_refused_3_2 := descriptors
+pel_y_select_refused_3_2-libpd pel_y_select_refused_3_2-pdlang:
+	refused $@ $^ '`select~ 3 2` has creation argument 0 of 3: the constructor of `select~` makes other lets for it'
+
+EXT_PATH.pel_y_selector_refused_3 := descriptors
+pel_y_selector_refused_3-libpd pel_y_selector_refused_3-pdlang:
+	refused $@ $^ '`selector 3` has creation argument 0 of 3: the constructor of `selector` makes other lets for it'
+
+EXT_PATH.pel_y_shift_refused_2 := descriptors
+pel_y_shift_refused_2-libpd pel_y_shift_refused_2-pdlang:
+	refused $@ $^ '`shift 2` has creation argument 0 of 2: the constructor of `shift` makes other lets for it'
+
+EXT_PATH.pel_y_spread_refused_2_3 := descriptors
+pel_y_spread_refused_2_3-libpd pel_y_spread_refused_2_3-pdlang:
+	refused $@ $^ '`spread~ 2 3` has creation argument 1 of 3: the constructor of `spread~` makes other lets for it'
+
+EXT_PATH.pel_y_spread_refused_3_2 := descriptors
+pel_y_spread_refused_3_2-libpd pel_y_spread_refused_3_2-pdlang:
+	refused $@ $^ '`spread~ 3 2` has creation argument 0 of 3: the constructor of `spread~` makes other lets for it'
+
+EXT_PATH.pel_y_unmerge_refused_3 := descriptors
+pel_y_unmerge_refused_3-libpd pel_y_unmerge_refused_3-pdlang:
+	refused $@ $^ '`unmerge 3` has creation argument 0 of 3: the constructor of `unmerge` makes other lets for it'
+
+EXT_PATH.pel_y_unmergesig_refused_3 := descriptors
+pel_y_unmergesig_refused_3-libpd pel_y_unmergesig_refused_3-pdlang:
+	refused $@ $^ '`unmerge~ 3` has creation argument 0 of 3: the constructor of `unmerge~` makes other lets for it'
+
+EXT_PATH.pel_y_xfade_refused_2 := descriptors
+pel_y_xfade_refused_2-libpd pel_y_xfade_refused_2-pdlang:
+	refused $@ $^ '`xfade~ 2` has creation argument 0 of 2: the constructor of `xfade~` makes other lets for it'
+
+EXT_PATH.pel_y_xgate2_refused_3 := descriptors
+pel_y_xgate2_refused_3-libpd pel_y_xgate2_refused_3-pdlang:
+	refused $@ $^ '`xgate2~ 3` has creation argument 0 of 3: the constructor of `xgate2~` makes other lets for it'
+
+EXT_PATH.pel_y_xselect2_refused_3 := descriptors
+pel_y_xselect2_refused_3-libpd pel_y_xselect2_refused_3-pdlang:
+	refused $@ $^ '`xselect2~ 3` has creation argument 0 of 3: the constructor of `xselect2~` makes other lets for it'

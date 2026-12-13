@@ -297,6 +297,47 @@ REFUSED_OWN = {
         "external's symbol creation arguments (its `n` method's value is refused by the descriptor's `multiout` line, "
         "its `v:n` entry)"),
 }
+# The rows of a class whose inlets and outlets a creation value sets (the descriptor's `letvalues` line) or the number
+# of its creation arguments (a `variadic table` row of other lets): pdlang builds only the lets of the descriptor's
+# `inlets` / `outlets` lines, and Pd's box of that shape has others. Row -> (box, the atom and value named or None for
+# an argument-count row, what Pd's box has).
+LETS_REFUSED = {
+    "pel_y_xfade_refused_2": ("xfade~ 2", (0, 2), "five signal inlets and two outlets, a pair of inputs per channel"),
+    "pel_y_rotate_refused_3": ("rotate~ 3", (0, 3), "four inlets and three outlets"),
+    "pel_y_spread_refused_3_2": ("spread~ 3 2", (0, 3), "four inlets, three inputs and the spread"),
+    "pel_y_spread_refused_2_3": ("spread~ 2 3", (1, 3), "three outlets"),
+    "pel_y_select_refused_3_2": ("select~ 3 2", (0, 3), "three signal inlets to choose from"),
+    "pel_y_mtx_refused_2": ("mtx~ 2", (0, 2), "two signal inlets"),
+    "pel_y_unmergesig_refused_3": ("unmerge~ 3", (0, 3), "four outlets"),
+    "pel_y_autofade_refused_ch2": ("autofade~ 10 2", (1, 2), "two channels, three inlets and two outlets"),
+    "pel_y_autofade2_refused_ch2": ("autofade2~ 10 10 2", (2, 2), "two channels, three inlets and two outlets"),
+    "pel_y_xgate2_refused_3": ("xgate2~ 3", (0, 3), "three outlets"),
+    "pel_y_xselect2_refused_3": ("xselect2~ 3", (0, 3), "five inlets, three inputs to choose from"),
+    "pel_y_pan_refused_3": ("pan~ 3", (0, 3), "three outlets"),
+    "pel_y_delace_refused_3": ("delace 3", (0, 3), "three outlets"),
+    "pel_y_shift_refused_2": ("shift 2", (0, 2), "two outlets"),
+    "pel_y_unmerge_refused_3": ("unmerge 3", (0, 3), "four outlets"),
+    "pel_y_selector_refused_3": ("selector 3", (0, 3), "four inlets, three inputs to choose from"),
+    "pel_y_match_refused_2": ("match~ 1 2", None, "an outlet per value and one more"),
+    "pel_y_chance_t_refused_2": ("chance~ 50 50", None, "an outlet per probability and no float inlet"),
+    "pel_y_routeall_refused_2": ("routeall 1 2", None, "an outlet per value and one more"),
+    "pel_y_limit_refused_2": ("limit 100 1", None, "two outlets"),
+    "pel_y_chance_refused_2": ("chance 50 50", None, "an outlet per probability and no float inlet"),
+    "pel_y_pack2_refused_1": ("pack2 5", None, "one inlet"),
+}
+for _row, (_box, _at, _pd) in LETS_REFUSED.items():
+    if _at is None:
+        REFUSED_OWN[_row] = (
+            f"creation arguments ({len(_box.split()) - 1}) give `{_box}` the lets",
+            f"a `{_box}`: its number of creation arguments sets its lets (Pd's box has {_pd}), and pdlang builds only "
+            "the lets of the descriptor's `inlets` / `outlets` lines (its `variadic table` row of these arguments has "
+            "others)")
+    else:
+        _cls = _box.split()[0]
+        REFUSED_OWN[_row] = (
+            f"`{_box}` has creation argument {_at[0]} of {_at[1]}: the constructor of `{_cls}` makes other lets for it",
+            f"a `{_box}`: its creation argument {_at[0]} sets its lets (Pd's box has {_pd}), and pdlang builds only the "
+            "lets of the descriptor's `inlets` / `outlets` lines (its `letvalues` line lists the values that give them)")
 # TRACE_EXCEPT: row -> (the text of the Pd posts its trace check leaves out, why), for a row whose audio is exact but
 # whose trace holds posts pdlang does not make; judged `exact` and `trace-except`, with a deviations line.
 # HELD_OUT: row -> why, for a row that is not exact against its golden, left out of the family (named in its row
