@@ -2239,6 +2239,10 @@ pel_u_pluck_midi-libpd pel_u_pluck_midi-pdlang: golden/libpd-c/pel_u_pluck_midi.
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_v_chg_refused_out1 := descriptors
+pel_v_chg_refused_out1-libpd pel_v_chg_refused_out1-pdlang:
+	refused $@ $^ 'a connection from an outlet of a C external that sends neither a float, a bang nor a list of floats'
+
 EXT_PATH.pel_v_op := descriptors
 ORACLE_C.pel_v_op := op_setup=src/control/op.c
 pel_v_op-libpd pel_v_op-pdlang: golden/libpd-c/pel_v_op.out
