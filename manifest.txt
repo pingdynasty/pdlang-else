@@ -242,7 +242,7 @@ pan2~                | pan2_tilde_setup               | src/audio/pan2~.c       
 pan~                 | pan_tilde_setup                | src/audio/pan~.c                   | Source/Audio/pan~.c                    | WTFPL | signal    | 0 | -
 parabolic~           | parabolic_tilde_setup          | src/audio/parabolic~.c             | Source/Audio/parabolic~.c              | WTFPL | signal    | 0 | -
 pimp~                | pimp_tilde_setup               | src/audio/pimp~.c                  | Source/Audio/pimp~.c                   | WTFPL | signal    | 0 | -
-pluck~               | pluck_tilde_setup              | src/audio/pluck~.c                 | Source/Audio/pluck~.c                  | WTFPL | signal    | 0 | -;0 400 3000
+pluck~               | pluck_tilde_setup              | src/audio/pluck~.c                 | Source/Audio/pluck~.c                  | WTFPL | signal    | 0 | -;0 400 3000;-in
 pulse~               | pulse_tilde_setup              | src/audio/pulse~.c                 | Source/Audio/pulse~.c                  | WTFPL | signal    | 0 | -;220
 quad~                | quad_tilde_setup               | src/audio/quad~.c                  | Source/Audio/quad~.c                   | WTFPL | signal    | 0 | -
 rampnoise~           | rampnoise_tilde_setup          | src/audio/rampnoise~.c             | Source/Audio/rampnoise~.c              | WTFPL | signal    | 0 | -
@@ -270,9 +270,9 @@ gendyn~              | gendyn_tilde_setup             | src/audio/gendyn~.c     
 vosim~               | vosim_tilde_setup              | src/audio/vosim~.c                 | Source/Audio/vosim~.c                  | WTFPL | signal    | 0 | -
 imp2~                | imp2_tilde_setup               | src/aliases/imp2~.c                | Source/Extra/Aliases/imp2~.c           | WTFPL | signal    | 0 | -
 imp~                 | imp_tilde_setup                | src/aliases/imp~.c                 | Source/Extra/Aliases/imp~.c            | WTFPL | signal    | 0 | -
-lb                   | lb_setup                       | src/aliases/lb.c                   | Source/Extra/Aliases/lb.c              | WTFPL | control   | 0 | -
-loadbanger           | loadbanger_setup               | src/control/loadbanger.c           | Source/Control/loadbanger.c            | WTFPL | control   | 0 | -
-initmess             | initmess_setup                 | src/control/initmess.c             | Source/Control/initmess.c              | WTFPL | control   | 1040 | -;5;1 2;1 2 3
+lb                   | lb_setup                       | src/aliases/lb.c                   | Source/Extra/Aliases/lb.c              | WTFPL | control   | 0 | -;2;-init;-init 2
+loadbanger           | loadbanger_setup               | src/control/loadbanger.c           | Source/Control/loadbanger.c            | WTFPL | control   | 0 | -;2;-init;-fin 2
+initmess             | initmess_setup                 | src/control/initmess.c             | Source/Control/initmess.c              | WTFPL | control   | 1040 | -;5;1 2;1 2 3;-2.5 foo
 changed              | changed_setup                  | src/control/changed.c              | Source/Control/changed.c               | WTFPL | described | 0 | -
 op                   | op_setup                       | src/control/op.c                   | Source/Control/op.c                    | WTFPL | control   | 0 | -;5
 pack2                | pack2_setup                    | src/control/pack2.c                | Source/Control/pack2.c                 | WTFPL | control   | 0 | -;1 2

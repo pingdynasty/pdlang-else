@@ -125,9 +125,11 @@ REFUSED_OWN = {
         "a float into `selector`'s main inlet: its only method is `anything`, which pdlang does not lower (its proxy "
         "inlets' floats are lowered: `pel_v_selector`)"),
     "pel_s_pluck_refused_in": (
-        "the symbol argument `-in` is not lowered for a C external yet",
-        "pluck~'s `-in` flag (a fifth signal inlet, the noise it excites the string with): pdlang refuses a symbol "
-        "creation argument of a C external, and the inlet count it changes is not one descriptor's shape"),
+        "give `pluck~ -in` the lets `in s s s s s out s` (a row of its descriptor's `variadic` table): a C external "
+        "with lets other than its `inlets` / `outlets` lines",
+        "pluck~'s `-in` flag (a fifth signal inlet, the noise it excites the string with): the instance's lets are a "
+        "row of its descriptor's variadic table other than the descriptor's `inlets` / `outlets` lines, which pdlang "
+        "does not lower"),
     "pel_i_refused_init_out": (
         "box inside an abstraction bangs when Pd has read the abstraction's file",
         "an `lb -init` inside an abstraction whose bang reaches its outlet into the parent and a send to receivers "
