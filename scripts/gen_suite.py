@@ -23,10 +23,12 @@ What it writes:
   manifest's include folders. A row whose classes call a function of a manifest `shared` source (one its header,
   `<stem>.h` beside it, declares: random.c's `get_seed`, buffer.c's `read_sintab`, ...) has the argument
   `ORACLE_SHARED.<row>` naming those sources, linked beside the classes in the oracle and in pdlang's build. A row
-  creating a class that seeds its generator with `get_seed` and has no `seed` method (moog~) also names
-  tests/suite/clock0.c (written here, `CLOCK_SOURCE`): `get_seed` then reads the wall clock, `time(NULL)`, which
-  pdlang's externals runtime reads as 0 and vanilla Pd as the second the render runs in, so each render would draw
-  other numbers; clock0.c's `time` reads 0 for both builds of the row. A row that creates no manifest class has neither argument and is judged against
+  creating a class that seeds its generator with `get_seed` and has no `seed` method (moog~) also has the argument
+  `ORACLE_ONLY.<row>` naming tests/suite/clock0.c (written here, `CLOCK_SOURCE`), the oracle's alone: `get_seed`
+  then reads the wall clock, `time(NULL)`, which pdlang's builds of a class read as its externals runtime's clock
+  (`-Dtime=pdlang_ext_time`, reading 0) and vanilla Pd as the second the render runs in, so each render would draw
+  other numbers; clock0.c's `time` reads 0 in the oracle, as the runtime's in pdlang's build (in which clock0.c would
+  be a second `pdlang_ext_time`). A row that creates no manifest class has neither argument and is judged against
   libpd's own golden, golden/libpd/<row>.out. A box written with the manifest's library prefix, `else/<class>`, is the
   class `<class>`, as pdlang and Pd read it; the row's `ORACLE_C` argument then also names tests/suite/prefix.c (written
   here, `prefix_source`), whose setup gives the oracle the creators `else/<class>` of those classes. A `_refused_` row has `EXT_PATH` only and the check `refused` with the refusal's text, no golden (that text, and a
@@ -68,13 +70,15 @@ DESCRIPTORS = "descriptors"
 # the oracle's creators of the prefixed boxes (prefix_source), linked into the golden of each row that has one
 PREFIX_C = os.path.join(SUITE, "prefix.c")
 PREFIX_SETUP = "pel_prefix_setup"
-# the clock of the rows whose class seeds its generator from it (generate): a `time` that reads 0, linked into both
-# builds of such a row, where it takes the place of the C library's
+# the oracle's clock of the rows whose class seeds its generator from it (generate): a `time` that reads 0, linked
+# into the oracle of such a row, where it takes the place of the C library's, as pdlang's runtime's clock does in
+# pdlang's build
 CLOCK_C = os.path.join(SUITE, "clock0.c")
-CLOCK_SOURCE = (f"/* {CLOCK_C}: written by scripts/gen_suite.py (do not edit; run the script again). The clock of a row\n"
-                " * whose class seeds its generator with random.c's `get_seed` and has no `seed` method: `get_seed` then\n"
-                " * reads `time(NULL)`, which pdlang's externals runtime reads as 0 and vanilla Pd as the wall clock. Linked\n"
-                " * into the oracle and into pdlang's build of the row, this `time` reads 0 in both. */\n"
+CLOCK_SOURCE = (f"/* {CLOCK_C}: written by scripts/gen_suite.py (do not edit; run the script again). The oracle's\n"
+                " * clock of a row whose class seeds its generator with random.c's `get_seed` and has no `seed` method:\n"
+                " * `get_seed` then reads `time(NULL)`, which pdlang's externals runtime reads as 0 and vanilla Pd as the\n"
+                " * wall clock. Linked into the oracle alone (the row's ORACLE_ONLY argument), this `time` reads 0 there,\n"
+                " * as the runtime's does in pdlang's build. */\n"
                 "#include <time.h>\n\n"
                 "time_t time(time_t *t) {\n"
                 "    if (t) *t = 0;\n"
@@ -531,12 +535,8 @@ def generate():
             items.append(f"{PREFIX_SETUP}={PREFIX_C}")
         srcs = [open(os.path.join(HERE, src)).read() for name, _, src, _ in classes if name in used]
         needs = [s for s in shared if any(calls[s].search(t) for t in srcs)]
-        if any("get_seed(" in t and SEED_METHOD not in t for t in srcs):
-            if kind == "lib":
-                sys.exit(f"gen_suite: {row}: a library row cannot link {CLOCK_C} (its library build already reads "
-                         "pdlang's clock)")
-            needs.append(CLOCK_C)
-            clocked = True
+        clock = any("get_seed(" in t and SEED_METHOD not in t for t in srcs)
+        clocked = clocked or clock
         mk.append("")
         if REFUSED in row:
             mk.append(f"EXT_PATH.{row} := {DESCRIPTORS}")
@@ -552,6 +552,8 @@ def generate():
                 mk.append(f"ORACLE_C.{row} := {' '.join(items)}")
             if needs:
                 mk.append(f"ORACLE_SHARED.{row} := {' '.join(needs)}")
+            if clock:
+                mk.append(f"ORACLE_ONLY.{row} := {CLOCK_C}")
             if kind == "lib":
                 mk.append(f"EXT_LIB.{row} := 1")
             mk.append(f"{row}-libpd {row}-pdlang: golden/libpd{'-c' if items else ''}/{row}.out")

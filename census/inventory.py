@@ -578,7 +578,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("the `letvalues` ranges: each atom measured on a grid of values, the 18 lines written as ranges, "
                  "`xfade~ 0`, `xfade~ 1.5` and `rotate~ -1` exact and `xfade~ 2.5` refused with 4 rows", 1.1),
                 ("rand.hist's negative weights measured in vanilla Pd (its crashes and their rule), `rand.hist 1 -1` "
-                 "exact with 1 row, and the creation-value lets survey kept as the generator's `--survey`", 1.0))
+                 "exact with 1 row, and the creation-value lets survey kept as the generator's `--survey`", 1.0),
+                ("pdlang's suite building a row's classes with the runtime's clock (`-Dtime=pdlang_ext_time`), "
+                 "clock0.c linked into the oracle alone (`ORACLE_ONLY`), the header check taking `setup_<class>`, and "
+                 "2 rows: moog~ unseeded beside a seeded white~, and a tests/lib row of comb.filt~", 1.0))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
