@@ -71,9 +71,11 @@ descriptor itself; the generator does not read the column. pdlang embeds no ELSE
 GUI value box (pdlang's `docs/VANILLA-SCOPE.md`), and `args`, `default`, `var`, `canvas.edit`, `receiver` and `sender`,
 which its loader replaces with vanilla boxes sending the abstraction's arguments or the stored message, reading and
 setting the named `[value]`s, sending 0 at load and on a bang, or receiving from and sending to the names given as
-creation arguments (`[r]` / `[s]`; a `receiver` fed one constant `symbol` once at load receives from that name, bound
-after the patch's boxes; a `receiver` with another box wired into it, a `sender` with one wired into a name inlet
-is refused), and `dollsym`, which its loader rewrites into a box holding the canvas environment its depth walks to
+creation arguments (`[r]` / `[s]`; a `sender` with a box wired into a name inlet is refused), `receiver` with a box
+wired into it, which its loader keeps with its canvas environment and its control layer lowers when its inlet gets
+one symbol once at load (a constant, or a name the run-time queue computes at load): it receives from its creation
+names until then and from that name after, bound at that load point first in its bus (a second symbol, one while
+the patch runs, or another message into it is refused), and `dollsym`, which its loader rewrites into a box holding the canvas environment its depth walks to
 and its control layer realises symbols against (a constant at compile time, a finite set of run-time ids through a
 table; an open set, or a symbol that does not realise to one plain symbol, is refused), and `format`, whose slots
 its control layer formats as ELSE's C does (a constant input at compile time, a run-time float into an integer slot
