@@ -186,10 +186,22 @@ REFUSED_OWN = {
         "posts `[receiver]: invalid symbol name`",
         "a list of the empty symbol and a name into a `receiver`, for which ELSE posts an error "
         "(`receiver_proxy_list`): pdlang builds no patch that makes ELSE post one"),
-    "pel_r_refused_learn": (
-        "(ELSE's receiver.c `receiver_proxy_*`)",
-        "a `learn` into a `receiver`: it binds its root's link name for the senders' pings (`receiver_proxy_learn`), "
-        "which pdlang does not model"),
+    "pel_lr_refused_two": (
+        "as another `receiver` of the patch does",
+        "`learn` into two `receiver`s: both bind the link name, and a ping that makes the first leave learn mode "
+        "unbinds it while Pd's bind list delivers to it, which is undefined; pdlang lowers one learner per patch"),
+    "pel_lr_refused_knob": (
+        "in a patch holding a `knob`",
+        "a learning `receiver` beside an ELSE `knob`, which pings the link name when banged (`knob_ping`): pdlang's "
+        "lowering of the knob does not ping"),
+    "pel_lr_refused_ping": (
+        "while a ping to the link name is delivered",
+        "a `learn` sent from a `receiver`'s learn outlet back into it: ELSE leaves learn mode after that outlet fires, "
+        "so the box would stay bound to the link name, which pdlang does not model"),
+    "pel_lr_refused_relearn": (
+        "does not show it out of learn mode",
+        "a `learn` at each `metro` tick: a `learn` in learn mode binds the link name twice, and the next ping unbinds "
+        "one binding while Pd's bind list delivers to it, which is undefined"),
     "pel_n_refused_sin1": (
         "only with nothing wired into its name inlets",
         "a symbol into a `sender`'s inlet 1 sets its first name, which pdlang's lowering of creation names does not "
