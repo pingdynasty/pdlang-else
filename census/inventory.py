@@ -88,9 +88,10 @@ LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOP
                              "(pdlang docs/DESIGN-else-canvas.md); its rows link canvas.setname.c into the oracle",
            "receiver": "pdlang's loader replaces a box whose names are creation arguments, with nothing wired into "
                        "it, with a vanilla [r] per name it binds (realised against the canvas its depth walks to, "
-                       "-local per canvas) into a route giving a list of one atom as its atom, and a box fed one "
-                       "constant `symbol` once at load with the plain [r] of that name, bound after the patch's "
-                       "boxes (pdlang docs/DESIGN-else-canvas.md); its rows link receiver.c into the oracle",
+                       "-local per canvas) into a route giving a list of one atom as its atom, and a box fed "
+                       "`symbol` messages, at load or while the patch runs, with the plain [r] of each name they may "
+                       "bind, bound after the patch's boxes and passing on while the box holds that name (pdlang "
+                       "docs/DESIGN-else-canvas.md); its rows link receiver.c into the oracle",
            "sender": "pdlang's loader replaces a box whose names are creation arguments, with nothing wired into its "
                      "name inlets, with a vanilla [s] per name, the first name sent first (pdlang "
                      "docs/DESIGN-else-canvas.md); its rows link sender.c into the oracle",
@@ -590,7 +591,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "name a send reaches before the bind), a second refused by name, with 4 rows", 0.9),
                 ("a `receiver` named at load in two instances of one module through a shared `value`'s count: "
                  "pdlang's walk of the load takes only the arm of a test the load's own values decide, with 1 row",
-                 1.0))
+                 1.0),
+                ("a `receiver` re-bound by `symbol` messages at load or while the patch runs, over the names the "
+                 "run-time queue bounds, first in the new name's bus: 3 refused rows built and 6 new ones, 2 of them "
+                 "refused by name (an open set, a shared name)", 0.5))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",

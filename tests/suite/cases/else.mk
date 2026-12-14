@@ -373,15 +373,43 @@ pel_f_fmt-libpd pel_f_fmt-pdlang: golden/libpd-c/pel_f_fmt.out
 	exact $@ $^
 	trace $@ $^
 
-EXT_PATH.pel_f_refused_twice := descriptors
-pel_f_refused_twice-libpd pel_f_refused_twice-pdlang:
-	refused $@ $^ 'which is not its one input firing once at load'
-
 EXT_PATH.pel_f_symobj := descriptors
 ORACLE_C.pel_f_symobj := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
 pel_f_symobj-libpd pel_f_symobj-pdlang: golden/libpd-c/pel_f_symobj.out
 	exact $@ $^
 	trace $@ $^
+
+EXT_PATH.pel_f_twice := descriptors
+ORACLE_C.pel_f_twice := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_f_twice-libpd pel_f_twice-pdlang: golden/libpd-c/pel_f_twice.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_g_empty := descriptors
+ORACLE_C.pel_g_empty := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_g_empty-libpd pel_g_empty-pdlang: golden/libpd-c/pel_g_empty.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_g_head := descriptors
+ORACLE_C.pel_g_head := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_g_head-libpd pel_g_head-pdlang: golden/libpd-c/pel_g_head.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_g_m13 := descriptors
+ORACLE_C.pel_g_m13 := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_g_m13-libpd pel_g_m13-pdlang: golden/libpd-c/pel_g_m13.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_g_refused_open := descriptors
+pel_g_refused_open-libpd pel_g_refused_open-pdlang:
+	refused $@ $^ 'whose ids the run-time queue'\''s interval analysis does not bound'
+
+EXT_PATH.pel_g_refused_shared := descriptors
+pel_g_refused_shared-libpd pel_g_refused_shared-pdlang:
+	refused $@ $^ 'to a name that another binding made after the patch'\''s creation'
 
 EXT_PATH.pel_h_lb_order := descriptors
 ORACLE_C.pel_h_lb_order := lb_setup=src/aliases/lb.c
@@ -849,17 +877,21 @@ EXT_PATH.pel_r_refused_list := descriptors
 pel_r_refused_list-libpd pel_r_refused_list-pdlang:
 	refused $@ $^ '(ELSE'\''s receiver.c `receiver_proxy_*`)'
 
-EXT_PATH.pel_r_refused_rt := descriptors
-pel_r_refused_rt-libpd pel_r_refused_rt-pdlang:
-	refused $@ $^ 'which is not its one input firing once at load'
-
-EXT_PATH.pel_r_refused_twice := descriptors
-pel_r_refused_twice-libpd pel_r_refused_twice-pdlang:
-	refused $@ $^ 'which is not its one input firing once at load'
+EXT_PATH.pel_r_rt := descriptors
+ORACLE_C.pel_r_rt := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_r_rt-libpd pel_r_rt-pdlang: golden/libpd-c/pel_r_rt.out
+	exact $@ $^
+	trace $@ $^
 
 EXT_PATH.pel_r_sym := descriptors
 ORACLE_C.pel_r_sym := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
 pel_r_sym-libpd pel_r_sym-pdlang: golden/libpd-c/pel_r_sym.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_r_twice := descriptors
+ORACLE_C.pel_r_twice := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_r_twice-libpd pel_r_twice-pdlang: golden/libpd-c/pel_r_twice.out
 	exact $@ $^
 	trace $@ $^
 
