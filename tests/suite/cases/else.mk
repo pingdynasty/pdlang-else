@@ -34,6 +34,21 @@ pel_a_args_sig-libpd pel_a_args_sig-pdlang: golden/libpd-c/pel_a_args_sig.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_b_lib_comb_filt := descriptors
+ORACLE_C.pel_b_lib_comb_filt := setup_comb0x2efilt_tilde=src/audio/comb.filt~.c
+EXT_LIB.pel_b_lib_comb_filt := 1
+pel_b_lib_comb_filt-libpd pel_b_lib_comb_filt-pdlang: golden/libpd-c/pel_b_lib_comb_filt.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_b_moog_white := descriptors
+ORACLE_C.pel_b_moog_white := white_tilde_setup=src/audio/white~.c moog_tilde_setup=src/audio/moog~.c
+ORACLE_SHARED.pel_b_moog_white := src/shared/random.c src/shared/magic.c
+ORACLE_ONLY.pel_b_moog_white := tests/suite/clock0.c
+pel_b_moog_white-libpd pel_b_moog_white-pdlang: golden/libpd-c/pel_b_moog_white.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_c_bicoeff2 := descriptors
 ORACLE_C.pel_c_bicoeff2 := bicoeff2_setup=src/control/bicoeff2.c
 pel_c_bicoeff2-libpd pel_c_bicoeff2-pdlang: golden/libpd-c/pel_c_bicoeff2.out
@@ -1484,7 +1499,8 @@ pel_s_mix-libpd pel_s_mix-pdlang: golden/libpd-c/pel_s_mix.out
 
 EXT_PATH.pel_s_moog := descriptors
 ORACLE_C.pel_s_moog := moog_tilde_setup=src/audio/moog~.c
-ORACLE_SHARED.pel_s_moog := src/shared/random.c src/shared/magic.c tests/suite/clock0.c
+ORACLE_SHARED.pel_s_moog := src/shared/random.c src/shared/magic.c
+ORACLE_ONLY.pel_s_moog := tests/suite/clock0.c
 pel_s_moog-libpd pel_s_moog-pdlang: golden/libpd-c/pel_s_moog.out
 	exact $@ $^
 	trace $@ $^
