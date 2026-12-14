@@ -855,26 +855,32 @@ pel_q_sel-libpd pel_q_sel-pdlang: golden/libpd-c/pel_q_sel.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_r_bang := descriptors
+ORACLE_C.pel_r_bang := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_r_bang-libpd pel_r_bang-pdlang: golden/libpd-c/pel_r_bang.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_r_clear := descriptors
+ORACLE_C.pel_r_clear := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_r_clear-libpd pel_r_clear-pdlang: golden/libpd-c/pel_r_clear.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_r_list := descriptors
+ORACLE_C.pel_r_list := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_r_list-libpd pel_r_list-pdlang: golden/libpd-c/pel_r_list.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_r_local := descriptors
 ORACLE_C.pel_r_local := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
 pel_r_local-libpd pel_r_local-pdlang: golden/libpd-c/pel_r_local.out
 	exact $@ $^
 	trace $@ $^
 
-EXT_PATH.pel_r_refused_bang := descriptors
-pel_r_refused_bang-libpd pel_r_refused_bang-pdlang:
-	refused $@ $^ '(ELSE'\''s receiver.c `receiver_proxy_*`)'
-
-EXT_PATH.pel_r_refused_clear := descriptors
-pel_r_refused_clear-libpd pel_r_refused_clear-pdlang:
-	refused $@ $^ '(ELSE'\''s receiver.c `receiver_proxy_*`)'
-
 EXT_PATH.pel_r_refused_learn := descriptors
 pel_r_refused_learn-libpd pel_r_refused_learn-pdlang:
-	refused $@ $^ '(ELSE'\''s receiver.c `receiver_proxy_*`)'
-
-EXT_PATH.pel_r_refused_list := descriptors
-pel_r_refused_list-libpd pel_r_refused_list-pdlang:
 	refused $@ $^ '(ELSE'\''s receiver.c `receiver_proxy_*`)'
 
 EXT_PATH.pel_r_rt := descriptors
@@ -905,6 +911,48 @@ EXT_PATH.pel_rh_zero_sum := descriptors
 ORACLE_C.pel_rh_zero_sum := setup_rand0x2ehist=src/control/rand.hist.c
 ORACLE_SHARED.pel_rh_zero_sum := src/shared/random.c
 pel_rh_zero_sum-libpd pel_rh_zero_sum-pdlang: golden/libpd-c/pel_rh_zero_sum.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rl_bang := descriptors
+ORACLE_C.pel_rl_bang := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_rl_bang-libpd pel_rl_bang-pdlang: golden/libpd-c/pel_rl_bang.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rl_clear := descriptors
+ORACLE_C.pel_rl_clear := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_rl_clear-libpd pel_rl_clear-pdlang: golden/libpd-c/pel_rl_clear.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rl_list1 := descriptors
+ORACLE_C.pel_rl_list1 := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_rl_list1-libpd pel_rl_list1-pdlang: golden/libpd-c/pel_rl_list1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rl_list2 := descriptors
+ORACLE_C.pel_rl_list2 := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_rl_list2-libpd pel_rl_list2-pdlang: golden/libpd-c/pel_rl_list2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rl_refused_empty := descriptors
+pel_rl_refused_empty-libpd pel_rl_refused_empty-pdlang:
+	refused $@ $^ 'posts `[receiver]: invalid symbol name`'
+
+EXT_PATH.pel_rl_refused_float := descriptors
+pel_rl_refused_float-libpd pel_rl_refused_float-pdlang:
+	refused $@ $^ 'posts `[receiver]: can'\''t take float as a name argument`'
+
+EXT_PATH.pel_rl_refused_long := descriptors
+pel_rl_refused_long-libpd pel_rl_refused_long-pdlang:
+	refused $@ $^ 'posts `[receiver]: too many name arguments`'
+
+EXT_PATH.pel_rl_twice := descriptors
+ORACLE_C.pel_rl_twice := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_rl_twice-libpd pel_rl_twice-pdlang: golden/libpd-c/pel_rl_twice.out
 	exact $@ $^
 	trace $@ $^
 
