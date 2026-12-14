@@ -162,18 +162,14 @@ REFUSED_OWN = {
         "symbol foo",
         "a symbol into a `var`: Pd gives it to `var_list` as a list of one symbol, which sets the first value to 0; "
         "pdlang's lowering does not model it"),
-    "pel_r_refused_twice": (
-        "which is not its one input firing once at load",
-        "a `symbol` into a `receiver` twice at load: the second re-binds it, which pdlang's load-time bind does not "
-        "model"),
-    "pel_f_refused_twice": (
-        "which is not its one input firing once at load",
-        "a computed symbol into a `receiver` twice at load (a `makefilename` banged twice): the second re-binds it, "
-        "which pdlang's load-time bind does not model"),
-    "pel_r_refused_rt": (
-        "which is not its one input firing once at load",
-        "a `symbol` into a `receiver` from a receive: a re-bind while the patch runs, which pdlang's load-time bind "
-        "does not model"),
+    "pel_g_refused_open": (
+        "whose ids the run-time queue's interval analysis does not bound",
+        "a `receiver` re-bound while the patch runs by a symbol of more than 4096 possible names (a `makefilename` "
+        "of a counter): pdlang lowers a re-bind only over the names of a bounded set"),
+    "pel_g_refused_shared": (
+        "to a name that another binding made after the patch's creation",
+        "two `receiver`s re-bound to one name while the patch runs: the order of their bindings in the name's bind "
+        "list, which pdlang does not model"),
     "pel_r_refused_list": (
         "(ELSE's receiver.c `receiver_proxy_*`)",
         "a list into a `receiver`: its proxy inlet binds the list's names (`receiver_proxy_list`), which pdlang does "
