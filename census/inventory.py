@@ -599,7 +599,7 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "refused by name (an open set, a shared name)", 0.5),
                 ("a `receiver` re-bound by lists of one or two names, emptied by `clear` and asked for its names by "
                  "`bang`, at load or while the patch runs, in two name slots: 3 refused rows built and 8 new ones, "
-                 "3 of them refused by name (each list ELSE posts an error for)", 1.5))
+                 "3 of them refused by name (each list ELSE posts an error for)", 1.0))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
