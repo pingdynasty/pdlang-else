@@ -343,6 +343,18 @@ pel_d_default_sig-libpd pel_d_default_sig-pdlang: golden/libpd-c/pel_d_default_s
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_e_dsymc := descriptors
+ORACLE_C.pel_e_dsymc := loadbanger_setup=src/control/loadbanger.c dollsym_setup=src/control/dollsym.c pel_prefix_setup=tests/suite/prefix.c
+pel_e_dsymc-libpd pel_e_dsymc-pdlang: golden/libpd-c/pel_e_dsymc.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_e_fmt := descriptors
+ORACLE_C.pel_e_fmt := loadbanger_setup=src/control/loadbanger.c format_setup=src/control/format.c receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_e_fmt-libpd pel_e_fmt-pdlang: golden/libpd-c/pel_e_fmt.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_h_lb_order := descriptors
 ORACLE_C.pel_h_lb_order := lb_setup=src/aliases/lb.c
 pel_h_lb_order-libpd pel_h_lb_order-pdlang: golden/libpd-c/pel_h_lb_order.out
