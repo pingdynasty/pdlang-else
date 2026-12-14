@@ -614,6 +614,64 @@ pel_l_vosim_gendyn-libpd pel_l_vosim_gendyn-pdlang: golden/libpd-c/pel_l_vosim_g
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_lr_deact := descriptors
+ORACLE_C.pel_lr_deact := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_lr_deact-libpd pel_lr_deact-pdlang: golden/libpd-c/pel_lr_deact.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lr_empty := descriptors
+ORACLE_C.pel_lr_empty := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_lr_empty-libpd pel_lr_empty-pdlang: golden/libpd-c/pel_lr_empty.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lr_forget := descriptors
+ORACLE_C.pel_lr_forget := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_lr_forget-libpd pel_lr_forget-pdlang: golden/libpd-c/pel_lr_forget.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lr_learn := descriptors
+ORACLE_C.pel_lr_learn := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_lr_learn-libpd pel_lr_learn-pdlang: golden/libpd-c/pel_lr_learn.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lr_local := descriptors
+ORACLE_C.pel_lr_local := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_lr_local-libpd pel_lr_local-pdlang: golden/libpd-c/pel_lr_local.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lr_nameless := descriptors
+ORACLE_C.pel_lr_nameless := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_lr_nameless-libpd pel_lr_nameless-pdlang: golden/libpd-c/pel_lr_nameless.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lr_nosender := descriptors
+ORACLE_C.pel_lr_nosender := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_lr_nosender-libpd pel_lr_nosender-pdlang: golden/libpd-c/pel_lr_nosender.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lr_refused_knob := descriptors
+pel_lr_refused_knob-libpd pel_lr_refused_knob-pdlang:
+	refused $@ $^ 'in a patch holding a `knob`'
+
+EXT_PATH.pel_lr_refused_ping := descriptors
+pel_lr_refused_ping-libpd pel_lr_refused_ping-pdlang:
+	refused $@ $^ 'while a ping to the link name is delivered'
+
+EXT_PATH.pel_lr_refused_relearn := descriptors
+pel_lr_refused_relearn-libpd pel_lr_refused_relearn-pdlang:
+	refused $@ $^ 'does not show it out of learn mode'
+
+EXT_PATH.pel_lr_refused_two := descriptors
+pel_lr_refused_two-libpd pel_lr_refused_two-pdlang:
+	refused $@ $^ 'as another `receiver` of the patch does'
+
 EXT_PATH.pel_m_ffdelay_freeze_clear := descriptors
 ORACLE_C.pel_m_ffdelay_freeze_clear := ffdelay_tilde_setup=src/audio/ffdelay~.c
 ORACLE_SHARED.pel_m_ffdelay_freeze_clear := src/shared/buffer.c src/shared/magic.c
@@ -880,10 +938,6 @@ ORACLE_C.pel_r_local := receiver_setup=src/control/receiver.c sender_setup=src/c
 pel_r_local-libpd pel_r_local-pdlang: golden/libpd-c/pel_r_local.out
 	exact $@ $^
 	trace $@ $^
-
-EXT_PATH.pel_r_refused_learn := descriptors
-pel_r_refused_learn-libpd pel_r_refused_learn-pdlang:
-	refused $@ $^ '(ELSE'\''s receiver.c `receiver_proxy_*`)'
 
 EXT_PATH.pel_r_rt := descriptors
 ORACLE_C.pel_r_rt := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c

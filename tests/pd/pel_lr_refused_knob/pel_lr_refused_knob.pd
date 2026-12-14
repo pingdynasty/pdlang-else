@@ -1,0 +1,15 @@
+#N canvas 0 0 900 700 10;
+#X obj 20 20 loadbang;
+#X msg 20 50 learn;
+#X obj 20 80 else/receiver;
+#X obj 20 110 print learned;
+#X obj 300 20 else/knob 50 0 127 0 0 ks kr 0 0 0 0 0 0 0 0 0 0;
+#X obj 300 80 r ks;
+#X obj 300 110 print k;
+#X obj 20 400 osc~ 440;
+#X obj 20 430 dac~;
+#X connect 0 0 1 0;
+#X connect 1 0 2 0;
+#X connect 2 1 3 0;
+#X connect 5 0 6 0;
+#X connect 7 0 8 0;
