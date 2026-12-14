@@ -587,7 +587,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "named by `format` through a `-local` `sender` / `receiver` pair, with 2 rows", 0.7),
                 ("a `receiver` with a box wired into it lowered by pdlang's control layer: one symbol once at load "
                  "binds its name at that load point (a `format`'s, a `symbol` box's, a constant beside a creation "
-                 "name a send reaches before the bind), a second refused by name, with 4 rows", 0.9))
+                 "name a send reaches before the bind), a second refused by name, with 4 rows", 0.9),
+                ("a `receiver` named at load in two instances of one module through a shared `value`'s count: "
+                 "pdlang's walk of the load takes only the arm of a test the load's own values decide, with 1 row",
+                 1.0))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
