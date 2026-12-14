@@ -355,6 +355,28 @@ pel_e_fmt-libpd pel_e_fmt-pdlang: golden/libpd-c/pel_e_fmt.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_f_before := descriptors
+ORACLE_C.pel_f_before := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_f_before-libpd pel_f_before-pdlang: golden/libpd-c/pel_f_before.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_f_fmt := descriptors
+ORACLE_C.pel_f_fmt := loadbanger_setup=src/control/loadbanger.c format_setup=src/control/format.c receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_f_fmt-libpd pel_f_fmt-pdlang: golden/libpd-c/pel_f_fmt.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_f_refused_twice := descriptors
+pel_f_refused_twice-libpd pel_f_refused_twice-pdlang:
+	refused $@ $^ 'which is not its one input firing once at load'
+
+EXT_PATH.pel_f_symobj := descriptors
+ORACLE_C.pel_f_symobj := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_f_symobj-libpd pel_f_symobj-pdlang: golden/libpd-c/pel_f_symobj.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_h_lb_order := descriptors
 ORACLE_C.pel_h_lb_order := lb_setup=src/aliases/lb.c
 pel_h_lb_order-libpd pel_h_lb_order-pdlang: golden/libpd-c/pel_h_lb_order.out

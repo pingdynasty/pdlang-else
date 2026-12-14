@@ -90,9 +90,10 @@ OBJ = re.compile(r"^#X obj -?[0-9]+ -?[0-9]+ ([^ ;]+)", re.M)
 LOWERED = ("signal", "mixed", "control")
 # The classes pdlang lowers itself, with no descriptor (no manifest row: their C does not build against pdlang's externals runtime),
 # whose C the linked-C oracle runs: class -> (setup, source). pdlang's loader replaces an `args`, `default`, `var`,
-# `canvas.edit`, `receiver` or `sender` box by vanilla boxes (its crates/pdlang-front/src/pdtree/elseargs.rs,
-# elsedefault.rs, elsevar.rs, elsenames.rs), rewrites a `dollsym` box with its canvas environment, which its control
-# layer lowers (elsedollsym.rs, crates/pdlang-control/src/control/dollsym.rs), its control layer a `format` box
+# `canvas.edit`, `sender` or unfed `receiver` box by vanilla boxes (its crates/pdlang-front/src/pdtree/elseargs.rs,
+# elsedefault.rs, elsevar.rs, elsenames.rs), rewrites a `dollsym` box, and a `receiver` with a box wired into it,
+# with its canvas environment, which its control layer lowers (elsedollsym.rs, elsenames.rs,
+# crates/pdlang-control/src/control/dollsym.rs, elsereceiver.rs), its control layer a `format` box
 # (crates/pdlang-control/src/control/elseformat.rs) and reads a `canvas.setname` box's name as a canvas's, removing
 # the box (crates/pdlang-control/src/control/desugar/canvasmeth.rs), and its desugaring an `sr~`, `nyquist~`
 # or `message` box, and drops a `click` box (crates/pdlang-control/src/control/desugar/extload/elseinit.rs); the golden
@@ -165,6 +166,10 @@ REFUSED_OWN = {
         "which is not its one input firing once at load",
         "a `symbol` into a `receiver` twice at load: the second re-binds it, which pdlang's load-time bind does not "
         "model"),
+    "pel_f_refused_twice": (
+        "which is not its one input firing once at load",
+        "a computed symbol into a `receiver` twice at load (a `makefilename` banged twice): the second re-binds it, "
+        "which pdlang's load-time bind does not model"),
     "pel_r_refused_rt": (
         "which is not its one input firing once at load",
         "a `symbol` into a `receiver` from a receive: a re-bind while the patch runs, which pdlang's load-time bind "

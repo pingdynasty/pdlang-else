@@ -584,7 +584,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "2 rows: moog~ unseeded beside a seeded white~, and a tests/lib row of comb.filt~", 1.0),
                 ("names computed once at load folded by pdlang's control layer: a nameless `value` named by `dollsym` "
                  "and its count named into a nameless `s` through `makefilename` and `dollsym`, and a nameless `s` "
-                 "named by `format` through a `-local` `sender` / `receiver` pair, with 2 rows", 0.7))
+                 "named by `format` through a `-local` `sender` / `receiver` pair, with 2 rows", 0.7),
+                ("a `receiver` with a box wired into it lowered by pdlang's control layer: one symbol once at load "
+                 "binds its name at that load point (a `format`'s, a `symbol` box's, a constant beside a creation "
+                 "name a send reaches before the bind), a second refused by name, with 4 rows", 0.9))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
