@@ -91,7 +91,8 @@ LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOP
                        "-local per canvas) into a route giving a list of one atom as its atom, and a box fed "
                        "`symbol` messages or lists of one or two names, at load or while the patch runs, with the "
                        "plain [r] of each name they may bind into either of its two name slots, bound after the "
-                       "patch's boxes and passing on while that slot holds that name; `clear` empties both slots and "
+                       "patch's boxes and passing on while that slot holds that name, the boxes bound to one name "
+                       "newest bind first; `clear` empties both slots and "
                        "`bang` sends them out (pdlang docs/DESIGN-else-canvas.md); its rows link receiver.c into the "
                        "oracle",
            "sender": "pdlang's loader replaces a box whose names are creation arguments, with nothing wired into its "
@@ -599,7 +600,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "refused by name (an open set, a shared name)", 0.5),
                 ("a `receiver` re-bound by lists of one or two names, emptied by `clear` and asked for its names by "
                  "`bang`, at load or while the patch runs, in two name slots: 3 refused rows built and 8 new ones, "
-                 "3 of them refused by name (each list ELSE posts an error for)", 1.0))
+                 "3 of them refused by name (each list ELSE posts an error for)", 1.0),
+                ("two or more `receiver`s bound to one name after creation, ordered by their binds while the patch "
+                 "runs: 1 refused row built and 5 new ones, 2 of them refused by name (a nameless `value`'s name, "
+                 "more than 8 slots)", 1.5))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",

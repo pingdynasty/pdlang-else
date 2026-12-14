@@ -407,9 +407,11 @@ EXT_PATH.pel_g_refused_open := descriptors
 pel_g_refused_open-libpd pel_g_refused_open-pdlang:
 	refused $@ $^ 'whose ids the run-time queue'\''s interval analysis does not bound'
 
-EXT_PATH.pel_g_refused_shared := descriptors
-pel_g_refused_shared-libpd pel_g_refused_shared-pdlang:
-	refused $@ $^ 'to a name that another binding made after the patch'\''s creation'
+EXT_PATH.pel_g_shared := descriptors
+ORACLE_C.pel_g_shared := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_g_shared-libpd pel_g_shared-pdlang: golden/libpd-c/pel_g_shared.out
+	exact $@ $^
+	trace $@ $^
 
 EXT_PATH.pel_h_lb_order := descriptors
 ORACLE_C.pel_h_lb_order := lb_setup=src/aliases/lb.c
@@ -953,6 +955,32 @@ pel_rl_refused_long-libpd pel_rl_refused_long-pdlang:
 EXT_PATH.pel_rl_twice := descriptors
 ORACLE_C.pel_rl_twice := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
 pel_rl_twice-libpd pel_rl_twice-pdlang: golden/libpd-c/pel_rl_twice.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rs_load := descriptors
+ORACLE_C.pel_rs_load := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_rs_load-libpd pel_rs_load-pdlang: golden/libpd-c/pel_rs_load.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rs_loadfirst := descriptors
+ORACLE_C.pel_rs_loadfirst := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_rs_loadfirst-libpd pel_rs_loadfirst-pdlang: golden/libpd-c/pel_rs_loadfirst.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rs_refused_cap := descriptors
+pel_rs_refused_cap-libpd pel_rs_refused_cap-pdlang:
+	refused $@ $^ 'is one of more than 8 `receiver` name slots linked through names'
+
+EXT_PATH.pel_rs_refused_value := descriptors
+pel_rs_refused_value-libpd pel_rs_refused_value-pdlang:
+	refused $@ $^ 'to a name that a nameless `value` takes at load'
+
+EXT_PATH.pel_rs_two := descriptors
+ORACLE_C.pel_rs_two := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_rs_two-libpd pel_rs_two-pdlang: golden/libpd-c/pel_rs_two.out
 	exact $@ $^
 	trace $@ $^
 

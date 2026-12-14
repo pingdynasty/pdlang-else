@@ -166,10 +166,14 @@ REFUSED_OWN = {
         "whose ids the run-time queue's interval analysis does not bound",
         "a `receiver` re-bound while the patch runs by a symbol of more than 4096 possible names (a `makefilename` "
         "of a counter): pdlang lowers a re-bind only over the names of a bounded set"),
-    "pel_g_refused_shared": (
-        "to a name that another binding made after the patch's creation",
-        "two `receiver`s re-bound to one name while the patch runs: the order of their bindings in the name's bind "
-        "list, which pdlang does not model"),
+    "pel_rs_refused_cap": (
+        "is one of more than 8 `receiver` name slots linked through names",
+        "nine `receiver`s re-bound to one name while the patch runs: pdlang orders a name's bindings at run time with "
+        "code that grows with the square of their count, and lowers at most 8"),
+    "pel_rs_refused_value": (
+        "to a name that a nameless `value` takes at load",
+        "a `receiver` re-bound while the patch runs to the name a nameless `value` takes at load: the value's place "
+        "among the name's bindings, seen only by a read of the value, which pdlang does not model"),
     "pel_rl_refused_long": (
         "posts `[receiver]: too many name arguments`",
         "a list of three names into a `receiver`, for which ELSE posts an error (`receiver_proxy_list`): pdlang "
