@@ -73,10 +73,11 @@ which its loader replaces with vanilla boxes sending the abstraction's arguments
 setting the named `[value]`s, sending 0 at load and on a bang, or receiving from and sending to the names given as
 creation arguments (`[r]` / `[s]`; a `sender` with a box wired into a name inlet is refused), `receiver` with a box
 wired into it, which its loader keeps with its canvas environment and its control layer lowers when its inlet gets
-symbols, at load or while the patch runs (constants, or names the run-time queue computes, from a finite set): it
-receives from its creation names until the first and from the last one's name after, bound at that point first in
-its bus (the empty symbol is ignored; an open set of names, a name another receiver or nameless `[value]` named after creation may take, or another
-message into it is refused), and `dollsym`, which its loader rewrites into a box holding the canvas environment its depth walks to
+symbols or lists of one or two names, at load or while the patch runs (constants, or names the run-time queue
+computes, from a finite set): it receives from its creation names until the first and from the last one's names
+after, bound at that point first in their buses, `clear` unbinds them and `bang` sends them out (the empty symbol is
+ignored; an open set of names, a name another receiver or nameless `[value]` named after creation may take, a list
+ELSE posts an error for, learn mode or another message into it is refused), and `dollsym`, which its loader rewrites into a box holding the canvas environment its depth walks to
 and its control layer realises symbols against (a constant at compile time, a finite set of run-time ids through a
 table; an open set, or a symbol that does not realise to one plain symbol, is refused), and `format`, whose slots
 its control layer formats as ELSE's C does (a constant input at compile time, a run-time float into an integer slot

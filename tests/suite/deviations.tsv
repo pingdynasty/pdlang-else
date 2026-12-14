@@ -33,14 +33,14 @@ pel_q_refused_sym-libpd	refused	a symbol into a `format` `%d` slot: ELSE posts "
 pel_q_refused_sym-pdlang	refused	a symbol into a `format` `%d` slot: ELSE posts "[format]: can't convert symbol" and outputs nothing	pdlang docs/DESIGN-externals.md
 pel_q_refused_type-libpd	refused	a `format` `%c` slot: pdlang does not format a character slot	pdlang docs/DESIGN-externals.md
 pel_q_refused_type-pdlang	refused	a `format` `%c` slot: pdlang does not format a character slot	pdlang docs/DESIGN-externals.md
-pel_r_refused_bang-libpd	refused	a bang into a `receiver`: it sends its names out (`receiver_proxy_bang`), which pdlang does not model	pdlang docs/DESIGN-externals.md
-pel_r_refused_bang-pdlang	refused	a bang into a `receiver`: it sends its names out (`receiver_proxy_bang`), which pdlang does not model	pdlang docs/DESIGN-externals.md
-pel_r_refused_clear-libpd	refused	a `clear` into a `receiver`: it unbinds its names (`receiver_proxy_clear`), which pdlang does not model	pdlang docs/DESIGN-externals.md
-pel_r_refused_clear-pdlang	refused	a `clear` into a `receiver`: it unbinds its names (`receiver_proxy_clear`), which pdlang does not model	pdlang docs/DESIGN-externals.md
 pel_r_refused_learn-libpd	refused	a `learn` into a `receiver`: it binds its root's link name for the senders' pings (`receiver_proxy_learn`), which pdlang does not model	pdlang docs/DESIGN-externals.md
 pel_r_refused_learn-pdlang	refused	a `learn` into a `receiver`: it binds its root's link name for the senders' pings (`receiver_proxy_learn`), which pdlang does not model	pdlang docs/DESIGN-externals.md
-pel_r_refused_list-libpd	refused	a list into a `receiver`: its proxy inlet binds the list's names (`receiver_proxy_list`), which pdlang does not model	pdlang docs/DESIGN-externals.md
-pel_r_refused_list-pdlang	refused	a list into a `receiver`: its proxy inlet binds the list's names (`receiver_proxy_list`), which pdlang does not model	pdlang docs/DESIGN-externals.md
+pel_rl_refused_empty-libpd	refused	a list of the empty symbol and a name into a `receiver`, for which ELSE posts an error (`receiver_proxy_list`): pdlang builds no patch that makes ELSE post one	pdlang docs/DESIGN-externals.md
+pel_rl_refused_empty-pdlang	refused	a list of the empty symbol and a name into a `receiver`, for which ELSE posts an error (`receiver_proxy_list`): pdlang builds no patch that makes ELSE post one	pdlang docs/DESIGN-externals.md
+pel_rl_refused_float-libpd	refused	a list of a name and a float into a `receiver`, for which ELSE posts an error (`receiver_proxy_list`): pdlang builds no patch that makes ELSE post one	pdlang docs/DESIGN-externals.md
+pel_rl_refused_float-pdlang	refused	a list of a name and a float into a `receiver`, for which ELSE posts an error (`receiver_proxy_list`): pdlang builds no patch that makes ELSE post one	pdlang docs/DESIGN-externals.md
+pel_rl_refused_long-libpd	refused	a list of three names into a `receiver`, for which ELSE posts an error (`receiver_proxy_list`): pdlang builds no patch that makes ELSE post one	pdlang docs/DESIGN-externals.md
+pel_rl_refused_long-pdlang	refused	a list of three names into a `receiver`, for which ELSE posts an error (`receiver_proxy_list`): pdlang builds no patch that makes ELSE post one	pdlang docs/DESIGN-externals.md
 pel_s_pluck_refused_in-libpd	refused	pluck~'s `-in` flag (a fifth signal inlet, the noise it excites the string with): the instance's lets are a row of its descriptor's variadic table other than the descriptor's `inlets` / `outlets` lines, which pdlang does not lower	pdlang docs/DESIGN-externals.md
 pel_s_pluck_refused_in-pdlang	refused	pluck~'s `-in` flag (a fifth signal inlet, the noise it excites the string with): the instance's lets are a row of its descriptor's variadic table other than the descriptor's `inlets` / `outlets` lines, which pdlang does not lower	pdlang docs/DESIGN-externals.md
 pel_s_trig_delay2-libpd	trace-except	Pd posts trig.delay2~'s creation-time `error: [trig.delay2]: is deprecated, use just [trig.delay~] now`; pdlang's build of the class posts nothing (the same audio)	scripts/gen_suite.py TRACE_EXCEPT

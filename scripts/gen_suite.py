@@ -170,16 +170,18 @@ REFUSED_OWN = {
         "to a name that another binding made after the patch's creation",
         "two `receiver`s re-bound to one name while the patch runs: the order of their bindings in the name's bind "
         "list, which pdlang does not model"),
-    "pel_r_refused_list": (
-        "(ELSE's receiver.c `receiver_proxy_*`)",
-        "a list into a `receiver`: its proxy inlet binds the list's names (`receiver_proxy_list`), which pdlang does "
-        "not model"),
-    "pel_r_refused_clear": (
-        "(ELSE's receiver.c `receiver_proxy_*`)",
-        "a `clear` into a `receiver`: it unbinds its names (`receiver_proxy_clear`), which pdlang does not model"),
-    "pel_r_refused_bang": (
-        "(ELSE's receiver.c `receiver_proxy_*`)",
-        "a bang into a `receiver`: it sends its names out (`receiver_proxy_bang`), which pdlang does not model"),
+    "pel_rl_refused_long": (
+        "posts `[receiver]: too many name arguments`",
+        "a list of three names into a `receiver`, for which ELSE posts an error (`receiver_proxy_list`): pdlang "
+        "builds no patch that makes ELSE post one"),
+    "pel_rl_refused_float": (
+        "posts `[receiver]: can't take float as a name argument`",
+        "a list of a name and a float into a `receiver`, for which ELSE posts an error (`receiver_proxy_list`): "
+        "pdlang builds no patch that makes ELSE post one"),
+    "pel_rl_refused_empty": (
+        "posts `[receiver]: invalid symbol name`",
+        "a list of the empty symbol and a name into a `receiver`, for which ELSE posts an error "
+        "(`receiver_proxy_list`): pdlang builds no patch that makes ELSE post one"),
     "pel_r_refused_learn": (
         "(ELSE's receiver.c `receiver_proxy_*`)",
         "a `learn` into a `receiver`: it binds its root's link name for the senders' pings (`receiver_proxy_learn`), "
