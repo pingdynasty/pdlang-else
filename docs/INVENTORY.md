@@ -192,7 +192,7 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 them the `else` family of pdlang's compliance suite (`tests/suite/`; README.md, "The tests"): each row's `-libpd` and
 `-pdlang` builds are judged exact, audio and trace, against vanilla Pd running the class's C.
 
-Of the 253 described classes, 240 have a row; the family has 432 rows (with `tests/lib`'s). The manifest's kind of a
+Of the 253 described classes, 240 have a row; the family has 433 rows (with `tests/lib`'s). The manifest's kind of a
 class whose row is in the family is the one pdlang derives from its descriptor: 188 `signal`, 5 `mixed`, 44 `control`; the class of a row held out
 and a class with no row are `described`.
 
@@ -204,7 +204,7 @@ constructor's own (`<inlet>=ctor`: a value the generator cannot compute from the
 runtime supplies to the inlet when nothing reaches it) creation arguments that set it, and leave that inlet unconnected: `pel_s_rand_f_ctor` (`rand.f~ -3.7 5.5`), `pel_s_rand_i_ctor` (`rand.i~ -3.7 5.5`), `pel_s_fold_ctor` (`fold~ -0.3 0.4`), `pel_s_wrap2_ctor` (`wrap2~ -0.3 0.4`), `pel_s_rotate_ctor` (`rotate~ 2 0.3`), `pel_s_spread_ctor` (`spread~ 2 2 0.4`), `pel_s_xfade_ctor` (`xfade~ 1 0.3`), `pel_s_xselect2_ctor` (`xselect2~ 2 0.6`), `pel_s_sine_ctor` (`sine~ 440 0.25`), `pel_s_saw_ctor` (`saw~ 330`), `pel_s_tri_ctor` (`tri~ 220`), `pel_s_square_ctor` (`square~ 220`), `pel_s_pulse_ctor` (`pulse~ 220`), `pel_s_impulse_ctor` (`impulse~ 110`).
 
 The rows of the classes pdlang lowers itself with no descriptor (`scripts/gen_suite.py` `LOWERED_BY_PDLANG`, their
-C linked into the oracle), each patch with its abstractions beside it: `pel_a_args_bare`, `pel_a_args_break`, `pel_a_args_print`, `pel_a_args_route`, `pel_a_args_sig`, `pel_d_default_args`, `pel_d_default_pass`, `pel_d_default_print`, `pel_d_default_sig`, `pel_i_args_lb2`, `pel_j_ny`, `pel_j_refused_sr_out`, `pel_j_sr`, `pel_j_sr_abs`, `pel_k_msg_abs`, `pel_l_ce_bang`, `pel_n_depth`, `pel_n_local`, `pel_o_abs`, `pel_o_sel`, `pel_o_static`, `pel_q_abs`, `pel_r_local`, `pel_t_d1`, `pel_t_d2`.
+C linked into the oracle), each patch with its abstractions beside it: `pel_a_args_bare`, `pel_a_args_break`, `pel_a_args_print`, `pel_a_args_route`, `pel_a_args_sig`, `pel_d_default_args`, `pel_d_default_pass`, `pel_d_default_print`, `pel_d_default_sig`, `pel_f_dsym`, `pel_i_args_lb2`, `pel_j_ny`, `pel_j_refused_sr_out`, `pel_j_sr`, `pel_j_sr_abs`, `pel_k_msg_abs`, `pel_l_ce_bang`, `pel_n_depth`, `pel_n_local`, `pel_o_abs`, `pel_o_sel`, `pel_o_static`, `pel_q_abs`, `pel_r_local`, `pel_t_d1`, `pel_t_d2`.
 
 The forms of `lb` / `loadbanger`, which pdlang's desugaring lowers to vanilla boxes (its C not called; pdlang
 docs/DESIGN-externals.md, "ELSE's `lb` / `loadbanger`"), with their rows or the reason pdlang refuses them:

@@ -361,6 +361,12 @@ pel_f_before-libpd pel_f_before-pdlang: golden/libpd-c/pel_f_before.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_f_dsym := descriptors
+ORACLE_C.pel_f_dsym := loadbanger_setup=src/control/loadbanger.c dollsym_setup=src/control/dollsym.c receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_f_dsym-libpd pel_f_dsym-pdlang: golden/libpd-c/pel_f_dsym.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_f_fmt := descriptors
 ORACLE_C.pel_f_fmt := loadbanger_setup=src/control/loadbanger.c format_setup=src/control/format.c receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
 pel_f_fmt-libpd pel_f_fmt-pdlang: golden/libpd-c/pel_f_fmt.out
