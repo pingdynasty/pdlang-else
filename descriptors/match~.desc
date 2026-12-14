@@ -12,4 +12,4 @@ heap_msg           0
 clocks             0
 alloc_in_perform   no
 emits_from_perform no
-variadic           none
+variadic           table [-] in s out s s ; [1] in s out s s ; [1 2] in s out s s s ; [1 2 3] in s out s s s s

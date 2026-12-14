@@ -14,3 +14,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 sends              list=0:1,1:1
+letvalues          arg0=<1,2..<3

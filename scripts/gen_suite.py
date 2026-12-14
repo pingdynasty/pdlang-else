@@ -23,10 +23,12 @@ What it writes:
   manifest's include folders. A row whose classes call a function of a manifest `shared` source (one its header,
   `<stem>.h` beside it, declares: random.c's `get_seed`, buffer.c's `read_sintab`, ...) has the argument
   `ORACLE_SHARED.<row>` naming those sources, linked beside the classes in the oracle and in pdlang's build. A row
-  creating a class that seeds its generator with `get_seed` and has no `seed` method (moog~) also names
-  tests/suite/clock0.c (written here, `CLOCK_SOURCE`): `get_seed` then reads the wall clock, `time(NULL)`, which
-  pdlang's externals runtime reads as 0 and vanilla Pd as the second the render runs in, so each render would draw
-  other numbers; clock0.c's `time` reads 0 for both builds of the row. A row that creates no manifest class has neither argument and is judged against
+  creating a class that seeds its generator with `get_seed` and has no `seed` method (moog~) also has the argument
+  `ORACLE_ONLY.<row>` naming tests/suite/clock0.c (written here, `CLOCK_SOURCE`), the oracle's alone: `get_seed`
+  then reads the wall clock, `time(NULL)`, which pdlang's builds of a class read as its externals runtime's clock
+  (`-Dtime=pdlang_ext_time`, reading 0) and vanilla Pd as the second the render runs in, so each render would draw
+  other numbers; clock0.c's `time` reads 0 in the oracle, as the runtime's in pdlang's build (in which clock0.c would
+  be a second `pdlang_ext_time`). A row that creates no manifest class has neither argument and is judged against
   libpd's own golden, golden/libpd/<row>.out. A box written with the manifest's library prefix, `else/<class>`, is the
   class `<class>`, as pdlang and Pd read it; the row's `ORACLE_C` argument then also names tests/suite/prefix.c (written
   here, `prefix_source`), whose setup gives the oracle the creators `else/<class>` of those classes. A `_refused_` row has `EXT_PATH` only and the check `refused` with the refusal's text, no golden (that text, and a
@@ -68,13 +70,15 @@ DESCRIPTORS = "descriptors"
 # the oracle's creators of the prefixed boxes (prefix_source), linked into the golden of each row that has one
 PREFIX_C = os.path.join(SUITE, "prefix.c")
 PREFIX_SETUP = "pel_prefix_setup"
-# the clock of the rows whose class seeds its generator from it (generate): a `time` that reads 0, linked into both
-# builds of such a row, where it takes the place of the C library's
+# the oracle's clock of the rows whose class seeds its generator from it (generate): a `time` that reads 0, linked
+# into the oracle of such a row, where it takes the place of the C library's, as pdlang's runtime's clock does in
+# pdlang's build
 CLOCK_C = os.path.join(SUITE, "clock0.c")
-CLOCK_SOURCE = (f"/* {CLOCK_C}: written by scripts/gen_suite.py (do not edit; run the script again). The clock of a row\n"
-                " * whose class seeds its generator with random.c's `get_seed` and has no `seed` method: `get_seed` then\n"
-                " * reads `time(NULL)`, which pdlang's externals runtime reads as 0 and vanilla Pd as the wall clock. Linked\n"
-                " * into the oracle and into pdlang's build of the row, this `time` reads 0 in both. */\n"
+CLOCK_SOURCE = (f"/* {CLOCK_C}: written by scripts/gen_suite.py (do not edit; run the script again). The oracle's\n"
+                " * clock of a row whose class seeds its generator with random.c's `get_seed` and has no `seed` method:\n"
+                " * `get_seed` then reads `time(NULL)`, which pdlang's externals runtime reads as 0 and vanilla Pd as the\n"
+                " * wall clock. Linked into the oracle alone (the row's ORACLE_ONLY argument), this `time` reads 0 there,\n"
+                " * as the runtime's does in pdlang's build. */\n"
                 "#include <time.h>\n\n"
                 "time_t time(time_t *t) {\n"
                 "    if (t) *t = 0;\n"
@@ -86,9 +90,10 @@ OBJ = re.compile(r"^#X obj -?[0-9]+ -?[0-9]+ ([^ ;]+)", re.M)
 LOWERED = ("signal", "mixed", "control")
 # The classes pdlang lowers itself, with no descriptor (no manifest row: their C does not build against pdlang's externals runtime),
 # whose C the linked-C oracle runs: class -> (setup, source). pdlang's loader replaces an `args`, `default`, `var`,
-# `canvas.edit`, `receiver` or `sender` box by vanilla boxes (its crates/pdlang-front/src/pdtree/elseargs.rs,
-# elsedefault.rs, elsevar.rs, elsenames.rs), rewrites a `dollsym` box with its canvas environment, which its control
-# layer lowers (elsedollsym.rs, crates/pdlang-control/src/control/dollsym.rs), its control layer a `format` box
+# `canvas.edit`, `sender` or unfed `receiver` box by vanilla boxes (its crates/pdlang-front/src/pdtree/elseargs.rs,
+# elsedefault.rs, elsevar.rs, elsenames.rs), rewrites a `dollsym` box, and a `receiver` with a box wired into it,
+# with its canvas environment, which its control layer lowers (elsedollsym.rs, elsenames.rs,
+# crates/pdlang-control/src/control/dollsym.rs, elsereceiver.rs), its control layer a `format` box
 # (crates/pdlang-control/src/control/elseformat.rs) and reads a `canvas.setname` box's name as a canvas's, removing
 # the box (crates/pdlang-control/src/control/desugar/canvasmeth.rs), and its desugaring an `sr~`, `nyquist~`
 # or `message` box, and drops a `click` box (crates/pdlang-control/src/control/desugar/extload/elseinit.rs); the golden
@@ -125,9 +130,11 @@ REFUSED_OWN = {
         "a float into `selector`'s main inlet: its only method is `anything`, which pdlang does not lower (its proxy "
         "inlets' floats are lowered: `pel_v_selector`)"),
     "pel_s_pluck_refused_in": (
-        "the symbol argument `-in` is not lowered for a C external yet",
-        "pluck~'s `-in` flag (a fifth signal inlet, the noise it excites the string with): pdlang refuses a symbol "
-        "creation argument of a C external, and the inlet count it changes is not one descriptor's shape"),
+        "give `pluck~ -in` the lets `in s s s s s out s` (a row of its descriptor's `variadic` table): a C external "
+        "with lets other than its `inlets` / `outlets` lines",
+        "pluck~'s `-in` flag (a fifth signal inlet, the noise it excites the string with): the instance's lets are a "
+        "row of its descriptor's variadic table other than the descriptor's `inlets` / `outlets` lines, which pdlang "
+        "does not lower"),
     "pel_i_refused_init_out": (
         "box inside an abstraction bangs when Pd has read the abstraction's file",
         "an `lb -init` inside an abstraction whose bang reaches its outlet into the parent and a send to receivers "
@@ -159,6 +166,10 @@ REFUSED_OWN = {
         "which is not its one input firing once at load",
         "a `symbol` into a `receiver` twice at load: the second re-binds it, which pdlang's load-time bind does not "
         "model"),
+    "pel_f_refused_twice": (
+        "which is not its one input firing once at load",
+        "a computed symbol into a `receiver` twice at load (a `makefilename` banged twice): the second re-binds it, "
+        "which pdlang's load-time bind does not model"),
     "pel_r_refused_rt": (
         "which is not its one input firing once at load",
         "a `symbol` into a `receiver` from a receive: a re-bind while the patch runs, which pdlang's load-time bind "
@@ -222,7 +233,129 @@ REFUSED_OWN = {
         "its `name`, `depth` and `mode` methods re-bind the canvas name while the patch runs",
         "a `depth` into a `canvas.setname`: it re-binds the name to another canvas while the patch runs, which "
         "pdlang does not model"),
+    "pel_w_ffdelay_refused_args": (
+        "`ffdelay~ 10 20` has 2 float creation arguments: Pd's `dsp` makes the output of `ffdelay~` multichannel",
+        "an `ffdelay~` of two delay times with no signal into its right inlet: Pd's output has one channel per time, "
+        "and pdlang's signals have one (the descriptor's `multiout` line)"),
+    "pel_w_ffdelay_refused_time": (
+        "a `time` message of 2 atoms into `ffdelay~ 10`: Pd's `dsp` makes the output of `ffdelay~` multichannel",
+        "a loadbang'd `time 10 20` into an `ffdelay~` with no signal into its right inlet: Pd's output then has two "
+        "channels, and pdlang's signals have one (the descriptor's `multiout` line)"),
+    "pel_w_ffdelay_refused_rtime": (
+        "a `time` message of 2 atoms into `ffdelay~ 10`: Pd's `dsp` makes the output of `ffdelay~` multichannel",
+        "a run-time `time $1 5` from the metro's counter into an `ffdelay~` with no signal into its right inlet: Pd's "
+        "output then has two channels, and pdlang's signals have one (the descriptor's `multiout` line)"),
+    "pel_w_saw_refused_list": (
+        "a `list` message of 2 atoms into `saw~`: Pd's `dsp` makes the output of `saw~` multichannel",
+        "a loadbang'd list of two frequencies into a `saw~` with no signal into its left inlet: Pd's output then has "
+        "one channel per frequency, as for every oscillator and noise whose `list` sets its frequencies, and pdlang's "
+        "signals have one (the descriptor's `multiout` line)"),
+    "pel_w_bandpass_refused_freq": (
+        "a `freq` message of 2 atoms into `bandpass~ 1000 1`: Pd's `dsp` makes the output of `bandpass~` multichannel",
+        "a loadbang'd `freq 1000 2000` into a `bandpass~`: Pd's output then has two channels, as for every filter whose "
+        "`freq`, `reson`, `slope` or `db` list sets a coefficient per channel, and pdlang's signals have one (the "
+        "descriptor's `multiout` line)"),
+    "pel_w_get_refused_args": (
+        "`get~ 1 2` has 2 float creation arguments: Pd's `dsp` makes the output of `get~` multichannel",
+        "a `get~` of two channel numbers: Pd's output has one channel per number, and pdlang's signals have one (the "
+        "descriptor's `multiout` line)"),
+    "pel_w_tempo_refused_tempo": (
+        "a `tempo` message of 2 atoms into `tempo~`: Pd's `dsp` makes the output of `tempo~` multichannel",
+        "a loadbang'd `tempo 1200 2400` into a `tempo~`: Pd's output then has one channel per tempo, and pdlang's "
+        "signals have one (the descriptor's `multiout` line)"),
+    "pel_w_formant_refused_cf": (
+        "a `cf` message of 2 atoms into `formant~ 220`: Pd's `dsp` makes the output of `formant~` multichannel",
+        "a loadbang'd `cf 500 1000` into a `formant~`: Pd's output then has one channel per centre frequency, and "
+        "pdlang's signals have one (the descriptor's `multiout` line)"),
+    "pel_w_paf_refused_cf": (
+        "a `cf` message of 2 atoms into `paf~ 220`: Pd's `dsp` makes the output of `paf~` multichannel",
+        "a loadbang'd `cf 500 1000` into a `paf~`: Pd's output then has one channel per centre frequency, and pdlang's "
+        "signals have one (the descriptor's `multiout` line)"),
+    "pel_x_white_refused_ch": (
+        "a `ch` message of first atom 2 into `white~`: Pd's `dsp` makes the output of `white~` multichannel after one "
+        "whose first atom is above 1",
+        "a loadbang'd `ch 2` into a `white~`: Pd's output then has two channels, as for every noise whose `ch` sets its "
+        "channel count, and pdlang's signals have one (the descriptor's `multiout` line, its `v:ch` entry)"),
+    "pel_x_white_refused_rtch": (
+        "a `ch` message whose first atom is a run-time value pdlang does not bound into `white~`",
+        "a run-time `ch $1` from the metro's counter into a `white~`: Pd's output has as many channels as the value, and "
+        "pdlang does not bound a run-time value (the descriptor's `multiout` line, its `v:ch` entry)"),
+    "pel_x_group_refused_n": (
+        "a `n` message of first atom 2 into `group~`: Pd's `dsp` makes the output of `group~` multichannel after one "
+        "whose first atom is above 1",
+        "a loadbang'd `n 2` into a `group~`: Pd's output then has two channels, as for `xgate.mc~` and `xselect.mc~`, "
+        "and pdlang's signals have one (the descriptor's `multiout` line, its `v:n` entry)"),
+    "pel_x_mtx_refused_outs": (
+        "a `outs` message of first atom 2 into `mtx.mc~`: Pd's `dsp` makes the output of `mtx.mc~` multichannel after "
+        "one whose first atom is above 1",
+        "a loadbang'd `outs 2` into an `mtx.mc~`: Pd's output then has two channels, and pdlang's signals have one (the "
+        "descriptor's `multiout` line, its `v:outs` entry)"),
+    "pel_x_repeat_refused_arg": (
+        "`repeat~ 4` has creation argument 0 of 4: Pd's `dsp` makes the output of `repeat~` multichannel for a value "
+        "above 1",
+        "a `repeat~ 4`: Pd's output has four copies of its input's channel, as `group~ 2` and `xgate.mc~ 2` have two "
+        "channels, and pdlang's signals have one (the descriptor's `multiout` line, its `arg0` entry)"),
+    "pel_x_repeat_refused_float": (
+        "the float method of a C external is not lowered yet",
+        "a loadbang'd float 2 into a `repeat~`: its float method sets the copies Pd's output has (the descriptor's "
+        "`multiout` line, its `v:float` entry), and pdlang does not lower the float method of a C external's main "
+        "signal inlet"),
+    "pel_x_xselect_refused_n": (
+        "the symbol argument `-n` is not lowered for a C external yet",
+        "an `xselect.mc~ -n 2`: its `-n` flag sets the channels of Pd's output, and pdlang does not lower a C "
+        "external's symbol creation arguments (its `n` method's value is refused by the descriptor's `multiout` line, "
+        "its `v:n` entry)"),
 }
+# The rows of a class whose inlets and outlets a creation value sets (the descriptor's `letvalues` line) or the number
+# of its creation arguments (a `variadic table` row of other lets): pdlang builds only the lets of the descriptor's
+# `inlets` / `outlets` lines, and Pd's box of that shape has others. Row -> (box, the atom and value named or None for
+# an argument-count row, what Pd's box has).
+LETS_REFUSED = {
+    "pel_y_xfade_refused_2": ("xfade~ 2", (0, 2), "five signal inlets and two outlets, a pair of inputs per channel"),
+    "pel_y_rotate_refused_3": ("rotate~ 3", (0, 3), "four inlets and three outlets"),
+    "pel_y_spread_refused_3_2": ("spread~ 3 2", (0, 3), "four inlets, three inputs and the spread"),
+    "pel_y_spread_refused_2_3": ("spread~ 2 3", (1, 3), "three outlets"),
+    "pel_y_select_refused_3_2": ("select~ 3 2", (0, 3), "three signal inlets to choose from"),
+    "pel_y_mtx_refused_2": ("mtx~ 2", (0, 2), "two signal inlets"),
+    "pel_y_unmergesig_refused_3": ("unmerge~ 3", (0, 3), "four outlets"),
+    "pel_y_autofade_refused_ch2": ("autofade~ 10 2", (1, 2), "two channels, three inlets and two outlets"),
+    "pel_y_autofade2_refused_ch2": ("autofade2~ 10 10 2", (2, 2), "two channels, three inlets and two outlets"),
+    "pel_y_xgate2_refused_3": ("xgate2~ 3", (0, 3), "three outlets"),
+    "pel_y_xselect2_refused_3": ("xselect2~ 3", (0, 3), "five inlets, three inputs to choose from"),
+    "pel_y_pan_refused_3": ("pan~ 3", (0, 3), "three outlets"),
+    "pel_y_delace_refused_3": ("delace 3", (0, 3), "three outlets"),
+    "pel_y_shift_refused_2": ("shift 2", (0, 2), "two outlets"),
+    "pel_y_unmerge_refused_3": ("unmerge 3", (0, 3), "four outlets"),
+    "pel_y_selector_refused_3": ("selector 3", (0, 3), "four inlets, three inputs to choose from"),
+    "pel_y_match_refused_2": ("match~ 1 2", None, "an outlet per value and one more"),
+    "pel_y_chance_t_refused_2": ("chance~ 50 50", None, "an outlet per probability and no float inlet"),
+    "pel_y_routeall_refused_2": ("routeall 1 2", None, "an outlet per value and one more"),
+    "pel_y_limit_refused_2": ("limit 100 1", None, "two outlets"),
+    "pel_y_chance_refused_2": ("chance 50 50", None, "an outlet per probability and no float inlet"),
+    "pel_y_pack2_refused_1": ("pack2 5", None, "one inlet"),
+}
+for _row, (_box, _at, _pd) in LETS_REFUSED.items():
+    if _at is None:
+        REFUSED_OWN[_row] = (
+            f"creation arguments ({len(_box.split()) - 1}) give `{_box}` the lets",
+            f"a `{_box}`: its number of creation arguments sets its lets (Pd's box has {_pd}), and pdlang builds only "
+            "the lets of the descriptor's `inlets` / `outlets` lines (its `variadic table` row of these arguments has "
+            "others)")
+    else:
+        _cls = _box.split()[0]
+        REFUSED_OWN[_row] = (
+            f"`{_box}` has creation argument {_at[0]} of {_at[1]}: the constructor of `{_cls}` makes other lets for it",
+            f"a `{_box}`: its creation argument {_at[0]} sets its lets (Pd's box has {_pd}), and pdlang builds only the "
+            "lets of the descriptor's `inlets` / `outlets` lines (its `letvalues` line lists the ranges of values that "
+            "give them)")
+# A value between two of a range's integers that Pd truncates out of it: the row pins the range the refusal names.
+REFUSED_OWN["pel_z_xfade_refused_2p5"] = (
+    "`xfade~ 2.5` has creation argument 0 of 2.5: the constructor of `xfade~` makes other lets for it than its "
+    "`inlets` / `outlets` lines (`in s s s out s`), and its descriptor's `letvalues` line (`arg0=<2`) lists only "
+    "values below 2 there",
+    "a `xfade~ 2.5`: Pd truncates its creation argument 0 to two channels (five signal inlets and two outlets), and "
+    "pdlang builds only the lets of the descriptor's `inlets` / `outlets` lines, which its `letvalues` line gives "
+    "values below 2 (`xfade~ 0` and `xfade~ 1.5` build)")
 # TRACE_EXCEPT: row -> (the text of the Pd posts its trace check leaves out, why), for a row whose audio is exact but
 # whose trace holds posts pdlang does not make; judged `exact` and `trace-except`, with a deviations line.
 # HELD_OUT: row -> why, for a row that is not exact against its golden, left out of the family (named in its row
@@ -407,12 +540,8 @@ def generate():
             items.append(f"{PREFIX_SETUP}={PREFIX_C}")
         srcs = [open(os.path.join(HERE, src)).read() for name, _, src, _ in classes if name in used]
         needs = [s for s in shared if any(calls[s].search(t) for t in srcs)]
-        if any("get_seed(" in t and SEED_METHOD not in t for t in srcs):
-            if kind == "lib":
-                sys.exit(f"gen_suite: {row}: a library row cannot link {CLOCK_C} (its library build already reads "
-                         "pdlang's clock)")
-            needs.append(CLOCK_C)
-            clocked = True
+        clock = any("get_seed(" in t and SEED_METHOD not in t for t in srcs)
+        clocked = clocked or clock
         mk.append("")
         if REFUSED in row:
             mk.append(f"EXT_PATH.{row} := {DESCRIPTORS}")
@@ -428,6 +557,8 @@ def generate():
                 mk.append(f"ORACLE_C.{row} := {' '.join(items)}")
             if needs:
                 mk.append(f"ORACLE_SHARED.{row} := {' '.join(needs)}")
+            if clock:
+                mk.append(f"ORACLE_ONLY.{row} := {CLOCK_C}")
             if kind == "lib":
                 mk.append(f"EXT_LIB.{row} := 1")
             mk.append(f"{row}-libpd {row}-pdlang: golden/libpd{'-c' if items else ''}/{row}.out")

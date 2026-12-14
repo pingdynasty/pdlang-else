@@ -13,12 +13,12 @@ pdlang writes, which carries pdlang's externals runtime, is linked with this lib
 
 | Path | What it is |
 |---|---|
-| `manifest.txt` | The library manifest: one row per described class (setup function, source, upstream path, licence, kind, heap cap, the creation-argument vectors the generator probes) and the library-wide values (include directory, the library's name). Everything specific to this library is here and in this README. |
+| `manifest.txt` | The library manifest: one row per described class (setup function, source, upstream path, licence, kind, heap cap, the creation-argument vectors the generator probes) and the library-wide values (include directory, the library's name, the classes whose multichannel shapes the generator probes, the classes whose lets a creation value sets). Everything specific to this library is here and in this README. |
 | `src/` | The vendored C, laid out as ELSE's `Source/`: `src/audio/` (`Source/Audio`), `src/control/` (`Source/Control`), `src/aliases/` (`Source/Extra/Aliases`), `src/shared/` (the `Source/Shared` headers the sources include). Verbatim copies; never edit them. |
 | `descriptors/` | `<class>.desc` for each class of the manifest: what pdlang knows of a class (its lets, methods, sizes, heap). Written by `make descriptors`, committed. |
 | `PROVENANCE`, `licenses/` | One line per vendored file (path, upstream path, commit, sha256, licence), and ELSE's licence. |
 | `census/inventory.py`, `census/inventory-inputs.tsv`, `census/inventory.tsv`, `docs/INVENTORY.md` | The inventory: what an ELSE checkout and the descriptor generator's run over every class said (the inputs), one row per class ELSE's C makes (its source, setup function, role, and its outcome: described, refused with the generator's reason, lowered by pdlang itself, or not tried and why), and its summary. "The inventory" below. |
-| `tests/signal/`, `tests/pd/<row>/`, `tests/lib/` | The test patches: one per class pdlang builds (`pel_s_<name>.pd` for a class with a signal let, `pel_c_<name>/pel_c_<name>.pd` for one without, written by `scripts/gen_probes.py`, with its method rows `pel_m_<row>/pel_m_<row>.pd`), and the patches the suite also links with the library alone (`tests/lib/pel_l_dcblock_phasor.pd`; `tests/lib/pel_l_sin_white.pd`, whose classes call the shared sources; `tests/lib/pel_l_vosim_gendyn.pd`, whose classes call `fmin` and `remainder`). "The tests" below. |
+| `tests/signal/`, `tests/pd/<row>/`, `tests/lib/` | The test patches: one per class pdlang builds (`pel_s_<name>.pd` for a class with a signal let, `pel_c_<name>/pel_c_<name>.pd` for one without, written by `scripts/gen_probes.py`, with its method rows `pel_m_<row>/pel_m_<row>.pd`), and the patches the suite also links with the library alone (`tests/lib/pel_l_dcblock_phasor.pd`; `tests/lib/pel_l_sin_white.pd`, whose classes call the shared sources; `tests/lib/pel_l_vosim_gendyn.pd`, whose classes call `fmin` and `remainder`; `tests/lib/pel_b_lib_comb_filt.pd`, a class whose setup symbol is Pd's hex-escaped `setup_comb0x2efilt_tilde`). "The tests" below. |
 | `tests/suite/` | Those patches as the `else` family of pdlang's compliance suite (`cases/else.mk`, `patches/else/` links to them, `deviations.tsv`), written by `scripts/gen_suite.py`; `make suite` runs them. |
 | `tests/arm-pools-known.txt` | The pools of pdlang's arm runtime the classes are known to outgrow, with their measured use and why (read by pdlang's `externals/ext_pool_check.sh --known`). |
 | `Makefile`, `scripts/check-provenance.sh` | The targets below, from the pdlang-cyclone repository's Makefile; a target that reads a script of one library only runs where that script is (`check-census`, `check-inventory`, `check-classes`); `scripts/check-provenance.sh` is `make check-provenance`. |
@@ -58,17 +58,31 @@ magic NaN as its value: `moog~` outputs NaN or silence, in the unchanged double 
 address (a `const t_float *`) instead of a `t_float` value holds under `-ffast-math` too.
 
 The manifest's kind column says what the tests show of each class (pdlang's `docs/DESIGN-externals.md` 2.10): `signal`
-(a unit of pdlang's signal seam: a class with a signal let), `mixed` (one of those with a clock or with only message
-outlets: `peak~`, `rms~`, `vu~`), `control` (no signal let: a call target of pdlang's run-time queue) for a class whose
+(a unit of pdlang's signal seam: a class with a signal let; `ffdelay~` too, whose clock only re-sorts the DSP graph;
+its shapes that Pd makes multichannel, two or more delay times as creation arguments or in a `time` message with no
+signal into its right inlet, stay refused by name, as do the other 59 classes' shapes of two or more floats that Pd
+makes multichannel (an oscillator's or noise's `list` of frequencies, a filter's `freq` list, `get~ 1 2`), and so do
+the 19 classes' shapes whose channel count is one atom's value above 1 or one only the running patch knows
+(`white~`'s `ch 2`, `group~`'s `n 2`, `mtx.mc~`'s `outs 2`, `repeat~ 4`), while a value of 1 builds:
+docs/INVENTORY.md, "The tests"; the 18 classes whose inlets and outlets a creation value sets, the manifest's
+`letvalues` (`xfade~ 2`, `rotate~ 3`, `spread~ 3 2`, `select~ 3`, `autofade~ 10 2`; each descriptor's `letvalues`
+line lists the ranges of values that give its lets, `xfade~`'s `arg0=<2`, so `xfade~ 0` and `xfade~ 1.5` build
+and `xfade~ 2.5` is refused), and the 6 whose argument count
+sets them, a `variadic table` (`chance~ 50 50`, `match~ 1 2`, `pack2 5`), build only at the shapes that give the
+descriptor's `inlets` / `outlets` lines' lets and stay refused by name at the others),
+`mixed` (one of those with no signal outlet, a clock or a message outlet sending what reaches the patch: `peak~`,
+`rms~`, `vu~`), `control` (no signal let: a call target of pdlang's run-time queue) for a class whose
 row of `tests/` is exact against vanilla Pd running the class's C, and `described` for the others: pdlang has the
 descriptor, and the class either does not build or its row is held out ("The tests"). pdlang derives the kind from the
 descriptor itself; the generator does not read the column. pdlang embeds no ELSE class except `knob`, which it lowers itself as a
 GUI value box (pdlang's `docs/VANILLA-SCOPE.md`), and `args`, `default`, `var`, `canvas.edit`, `receiver` and `sender`,
 which its loader replaces with vanilla boxes sending the abstraction's arguments or the stored message, reading and
 setting the named `[value]`s, sending 0 at load and on a bang, or receiving from and sending to the names given as
-creation arguments (`[r]` / `[s]`; a `receiver` fed one constant `symbol` once at load receives from that name, bound
-after the patch's boxes; a `receiver` with another box wired into it, a `sender` with one wired into a name inlet
-is refused), and `dollsym`, which its loader rewrites into a box holding the canvas environment its depth walks to
+creation arguments (`[r]` / `[s]`; a `sender` with a box wired into a name inlet is refused), `receiver` with a box
+wired into it, which its loader keeps with its canvas environment and its control layer lowers when its inlet gets
+one symbol once at load (a constant, or a name the run-time queue computes at load): it receives from its creation
+names until then and from that name after, bound at that load point first in its bus (a second symbol, one while
+the patch runs, or another message into it is refused), and `dollsym`, which its loader rewrites into a box holding the canvas environment its depth walks to
 and its control layer realises symbols against (a constant at compile time, a finite set of run-time ids through a
 table; an open set, or a symbol that does not realise to one plain symbol, is refused), and `format`, whose slots
 its control layer formats as ELSE's C does (a constant input at compile time, a run-time float into an integer slot
@@ -124,6 +138,16 @@ cp -r ../pdlang-else "$SCRATCH_DIR/else" && ci/container.sh run sh -c \
 To change a descriptor, edit the manifest (or update a source with its `PROVENANCE` line), run `make descriptors`,
 read the difference, and copy `$(O)/descriptors/*.desc` over `descriptors/`.
 
+The creation-value lets survey (no target: the Makefile is the pdlang-cyclone repository's) creates each described
+class under pdlang's externals runtime at 0 to 5 float creation atoms and at a set of values in each atom, and prints
+one line per class whose lets at a shape pdlang does not refuse are not those its descriptor's lines give, a crash
+named as such, then a summary line (docs/INVENTORY.md, "The tests", has its result):
+
+```sh
+ci/container.sh run python3 -I harness/ext_descgen.py --survey --manifest "$SCRATCH_DIR/else/manifest.txt" \
+  --desc-dir "$SCRATCH_DIR/else/descriptors"
+```
+
 ## The tests
 
 `scripts/gen_probes.py OUT` writes one patch per class from its descriptor's lets (its docstring has the forms): a
@@ -161,8 +185,16 @@ row's `ORACLE_SHARED` argument naming them (`scripts/gen_suite.py`), so pdlang's
 the oracle and in pdlang's build. A class that seeds a generator through `get_seed` gets a loadbang'd `seed 1` into
 its left inlet: unseeded, it reads the wall clock (vanilla Pd's; the externals runtime's reads 0), and pdlang refuses the
 `-seed 1` creation arguments (a symbol creation argument of a C external). A class that calls `get_seed` and has no
-`seed` method (`moog~`) cannot be seeded: its row's `ORACLE_SHARED` also names `tests/suite/clock0.c`, a `time` that
-reads 0, so the oracle and pdlang's build of the row draw the same numbers.
+`seed` method (`moog~`) cannot be seeded: its row's `ORACLE_ONLY` argument names `tests/suite/clock0.c`, a `time` that
+reads 0, linked into the oracle alone. pdlang's suite builds a class with its `time` the externals runtime's, which reads
+0 (as the library build does), so the oracle and pdlang's build of the row draw the same numbers; clock0.c in pdlang's
+build would define that clock a second time.
+
+A manifest vector may hold symbol atoms (`pluck~ -in`, `lb -init 2`, `initmess -2.5 foo`): pdlang's generator gives a
+symbol position no `argI` rule. `pluck~ -in`'s fifth inlet is a row of its descriptor's `variadic` table other than its
+`inlets` / `outlets` lines, which pdlang does not lower (`pel_s_pluck_refused_in`); `lb` / `loadbanger`, whose outlets
+follow argument 0's value, are lowered by the desugaring, not by their table. docs/INVENTORY.md ("The tests") lists
+those vectors and the ones left out (`initmess`'s messages whose first atom is a symbol, `order 3`), with the reasons.
 
 ## The inventory
 

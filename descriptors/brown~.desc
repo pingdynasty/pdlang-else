@@ -14,3 +14,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 inlet_scalars      0=ctor
+multiout           vunconnected=0 v:ch=1

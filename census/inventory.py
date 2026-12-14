@@ -555,7 +555,42 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "`c:anything`, and its refused row", 0.5),
                 ("moog~'s row measured: the class has no `seed` method, so `get_seed` seeds its noise from the wall "
                  "clock and vanilla Pd's renders differ from each other second to second, and the suite's clock0.c "
-                 "(a `time` reading 0, as pdlang's runtime's) linked into both builds makes pel_s_moog exact", 0.5))
+                 "(a `time` reading 0, as pdlang's runtime's) linked into both builds makes pel_s_moog exact", 0.5),
+                ("the generator's vectors with symbol atoms: pluck~'s `-in`, lb's and loadbanger's `-init` / `-fin` "
+                 "and initmess's `-2.5 foo` probed, pel_s_pluck_refused_in pinned to the variadic table's other lets", 1.0),
+                ("pdlang's unit with a clock and only signal outlets: ffdelay~ described with its 4 rows, its clock "
+                 "firing measured (Pd's DSP re-sort makes its output two channels, which the runtime has not), and "
+                 "ramp~ kept refused for its message outlet beside them", 1.0),
+                ("pdlang's `multiout` descriptor line (the shapes Pd makes multichannel, probed for a class the "
+                 "manifest lists): ffdelay~'s two-time creation and `time` lists refused by name with 3 rows, its "
+                 "two-time box with a signal into its right inlet exact, and a probe of every class for those shapes", 0.75),
+                ("the 59 other classes of that probe listed under `multiout` (oscillators' and noises' lists, filters' "
+                 "coefficient lists, formant~'s, paf~'s and vosim~'s `cf` / `bw`, tempo~'s lists, get~'s, mtx.mc~'s "
+                 "and op~'s creation arguments), refused by name with 6 rows and their one-atom shapes exact with 6, "
+                 "and a probe of every class for the shapes a float's value makes multichannel", 0.6),
+                ("the `multiout` line's value entries (a creation atom's `arg<i>`, a method's first atom's `v:`, their "
+                 "own `vunconnected` condition): the 19 classes whose `ch`, `n`, `outs` or float sets their channels "
+                 "listed, repeat~'s, group~'s, xgate.mc~'s and mtx.mc~'s creation values with them, refused by name "
+                 "with 7 rows and their value-1 shapes exact with 3", 1.4),
+                ("the `letvalues` line and the argument-count vectors: a probe of every described class for the lets "
+                 "a creation value or the argument count sets, the 18 and 6 classes it found refused by name at "
+                 "those shapes with 22 rows", 0.6),
+                ("the `letvalues` ranges: each atom measured on a grid of values, the 18 lines written as ranges, "
+                 "`xfade~ 0`, `xfade~ 1.5` and `rotate~ -1` exact and `xfade~ 2.5` refused with 4 rows", 1.1),
+                ("rand.hist's negative weights measured in vanilla Pd (its crashes and their rule), `rand.hist 1 -1` "
+                 "exact with 1 row, and the creation-value lets survey kept as the generator's `--survey`", 1.0),
+                ("pdlang's suite building a row's classes with the runtime's clock (`-Dtime=pdlang_ext_time`), "
+                 "clock0.c linked into the oracle alone (`ORACLE_ONLY`), the header check taking `setup_<class>`, and "
+                 "2 rows: moog~ unseeded beside a seeded white~, and a tests/lib row of comb.filt~", 1.0),
+                ("names computed once at load folded by pdlang's control layer: a nameless `value` named by `dollsym` "
+                 "and its count named into a nameless `s` through `makefilename` and `dollsym`, and a nameless `s` "
+                 "named by `format` through a `-local` `sender` / `receiver` pair, with 2 rows", 0.7),
+                ("a `receiver` with a box wired into it lowered by pdlang's control layer: one symbol once at load "
+                 "binds its name at that load point (a `format`'s, a `symbol` box's, a constant beside a creation "
+                 "name a send reaches before the bind), a second refused by name, with 4 rows", 0.9),
+                ("a `receiver` named at load in two instances of one module through a shared `value`'s count: "
+                 "pdlang's walk of the load takes only the arm of a test the load's own values decide, with 1 row",
+                 1.0))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -611,6 +646,132 @@ INIT_FORMS = (
     ("`click` in a patch with a send to a canvas name (`[s pd-...]`, a `; pd-...` part)",
      "refused: a `click` message to a canvas bangs its `click` boxes"),
 )
+# The creation-argument vectors of manifest.txt holding a symbol atom, and the vectors left out (docs/INVENTORY.md,
+# "The tests"): (class and vectors, what the descriptor and the rows say).
+SYMBOL_VECTORS = (
+    ("`pluck~`: `-in`",
+     "its descriptor's `variadic` table has the row `[-in] in s s s s s out s` (a fifth signal inlet, the noise that "
+     "excites the string) beside `[-]` and `[0 400 3000]`, the `inlets` / `outlets` lines' lets; refused: an instance "
+     "whose lets are a row other than those lines is not lowered (`pel_s_pluck_refused_in`)"),
+    ("`lb`: `2`, `-init`, `-init 2`; `loadbanger`: `2`, `-init`, `-fin 2`",
+     "a `variadic` table of rows of distinct kinds; the desugaring replaces each box (the forms above), so the table "
+     "changes no build. Their outlets follow argument 0's value (`lb 3` has three, the `[2]` row two), which a row "
+     "of the table cannot say: pdlang lowers them by the desugaring, never by their descriptor"),
+    ("`initmess`: `-2.5 foo`",
+     "a float before a symbol keeps the heap rule of the float vectors (`count * 16`). The messages whose first atom "
+     "is a symbol measured beside them (`bar`, `foo 1 2`, `symbol x`: 16, 32 and 16 bytes for 1, 3 and 2 atoms) fit "
+     "no heap rule with them, so those vectors stay out; the desugaring does not call its C"),
+    ("`order`: `3`, left out",
+     "its lets do not change, but its list outlet's length follows the argument (2 atoms with none, 4 with `3`): "
+     "the generator refuses the class with that vector (a list outlet of one constant length only)"),
+)
+# The shapes of ffdelay~, the class manifest.txt lists under `multiout` (docs/INVENTORY.md, "The tests"): (form, its
+# rows or why pdlang refuses it).
+MULTIOUT_FORMS = (
+    ("`ffdelay~` with no or one float creation argument, a one-atom `time`, `set`, `size`, `freeze`, `clear`, a float "
+     "into its right inlet", "exact: `pel_s_ffdelay`, `pel_m_ffdelay_time_metro`, `pel_m_ffdelay_freeze_clear`, "
+     "`pel_m_ffdelay_size_time`"),
+    ("`ffdelay~` with two or more float creation arguments and a signal into its right inlet",
+     "exact: `pel_w_ffdelay_sig2` (Pd's channel count is then that signal's, one)"),
+    ("`ffdelay~` with two or more float creation arguments (`-samps` and `-size`'s value among them) and no signal "
+     "into its right inlet", "refused: Pd's output has one channel per delay time, pdlang's signals one (the "
+     "descriptor's `multiout` line `args=1`; `pel_w_ffdelay_refused_args`). `-size <f>`'s value counts, so "
+     "`ffdelay~ -size 100 10` is refused though Pd's has one channel"),
+    ("a `time` message of two or more atoms that reaches `ffdelay~` with no signal into its right inlet, from a "
+     "message box or at run time", "refused: Pd's output then has one channel per atom (`m:time=1`; "
+     "`pel_w_ffdelay_refused_time`, `pel_w_ffdelay_refused_rtime`), even where a float into the right inlet or a "
+     "one-atom `time` would bring it back to one"),
+    ("a one-atom `list` into an oscillator or noise whose `list` sets its frequencies (`cosine~`, `cusp~`, `dust~`, "
+     "`fbsine2~`, `gaussian~`, `gbman~`, `henon~`, `ikeda~`, `impulse~`, `impulse2~`, `latoocarfian~`, `lfnoise~`, "
+     "`lincong~`, `logistic~`, `lorenz~`, `parabolic~`, `pimp~`, `pulse~`, `quad~`, `rampnoise~`, `randpulse~`, "
+     "`randpulse2~`, `saw~`, `saw2~`, `sine~`, `square~`, `standard~`, `stepnoise~`, `tri~`, `vsaw~`, `imp~`, `imp2~`, "
+     "the seven `bl.*`, `gendyn~`; `formant~`, `paf~`, `vosim~` too)", "exact: `pel_w_saw_list1`"),
+    ("a `list` of two or more floats into one of those with no signal into its left inlet, from a message box or at "
+     "run time", "refused: Pd's output then has one channel per frequency (`unconnected=0 m:list=1`; "
+     "`pel_w_saw_refused_list`); with a signal into the left inlet Pd's channel count is that signal's, one. "
+     "`formant~`'s, `paf~`'s and `vosim~`'s `m:list=1` is refused whatever reaches their signal inlets"),
+    ("a one-atom `freq`, `reson`, `slope`, `db`, `attack` or `decay` into a filter (`allpass.2nd~`, `allpass.filt~`, "
+     "`bandpass~`, `bandstop~`, `eq~`, `formlet~`, `highpass~`, `highshelf~`, `lowpass~`, `lowshelf~`, `moog~`, "
+     "`resonant~`)", "exact: `pel_w_bandpass_freq1`"),
+    ("one of those messages of two or more atoms into the filter", "refused: Pd's output then has one channel per "
+     "atom, whatever reaches its signal inlets (`m:freq=1` ...; `pel_w_bandpass_refused_freq`)"),
+    ("a one-atom `cf` or `bw` into `formant~` or `paf~` (`cf` into `vosim~`)", "exact: `pel_w_formant_cf1`, "
+     "`pel_w_paf_cf1`"),
+    ("a `cf` or `bw` of two or more atoms into one of them", "refused: one channel per atom (`m:cf=1`, `m:bw=1`; "
+     "`pel_w_formant_refused_cf`, `pel_w_paf_refused_cf`)"),
+    ("a one-atom `tempo`, `set` or `swing` into `tempo~`", "exact: `pel_w_tempo_tempo1`"),
+    ("one of those of two or more atoms", "refused: one channel per atom (`m:tempo=1 m:set=1 m:swing=1`; "
+     "`pel_w_tempo_refused_tempo`)"),
+    ("`get~` with no or one creation argument", "exact: `pel_s_get`, `pel_w_get_arg1`"),
+    ("`get~` with two or more float creation arguments or a `list` of two or more", "refused: one channel per "
+     "channel number (`args=1 m:list=1`; `pel_w_get_refused_args`)"),
+    ("`mtx.mc~` with two or more float creation arguments; `op~` with two or more and no signal into its right inlet",
+     "refused (`args=1`; `op~`'s `unconnected=1 args=1`): `mtx.mc~ 1 2`'s output has two channels. Every float counts, "
+     "so `mtx.mc~ 2 1` and a ramp time as third argument are refused though Pd's has one channel"),
+    ("a `ch 1` into a noise whose `ch` sets its channel count (`brown~`, `dust~`, `dust2~`, `gray~`, `lfnoise~`, "
+     "`pink~`, `rampnoise~`, `rand.f~`, `rand.i~`, `randpulse~`, `randpulse2~`, `stepnoise~`, `velvet~`, `white~`), an "
+     "`n 1` into `group~`, `xgate.mc~` or `xselect.mc~`, an `outs 1` into `mtx.mc~`",
+     "exact: `pel_x_white_ch1`, `pel_x_group_n1`, `pel_x_mtx_outs1`"),
+    ("one of those messages whose first atom is above 1, or one only the running patch knows (a counter's `ch $1`)",
+     "refused: Pd's output then has as many channels as the value, truncated (`v:ch=1`, `v:n=1`, `v:outs=1`; "
+     "`pel_x_white_refused_ch`, `pel_x_white_refused_rtch`, `pel_x_group_refused_n`, `pel_x_mtx_refused_outs`). The "
+     "value is compared before Pd truncates it, so `ch 1.5` is refused though Pd's has one channel; `brown~`'s `ch` "
+     "only while no signal reaches its inlet (`vunconnected=0`), the others' whatever reaches theirs"),
+    ("`repeat~`, `group~` or `xgate.mc~` with a first creation argument above 1, `mtx.mc~` with a second one",
+     "refused: Pd's output has that many channels, `repeat~`'s that many copies of its input (`arg0=1`, `mtx.mc~`'s "
+     "`arg1=1` beside its `args=1`; `pel_x_repeat_refused_arg`); with none they build (`pel_s_repeat`, `pel_s_group`, "
+     "`pel_s_xgate_mc`)"),
+    ("a float into `repeat~`", "refused: pdlang does not lower the float method of a C external's main signal inlet "
+     "(`v:float=1` names the shape it would make; `pel_x_repeat_refused_float`)"),
+    ("`xselect.mc~ -n <n>`, a noise's `-ch <n>`", "refused: pdlang does not lower a C external's symbol creation "
+     "arguments (`pel_x_xselect_refused_n`)"),
+)
+# The shapes of the classes whose inlets and outlets a creation value sets (manifest.txt's `letvalues`) or the number
+# of their creation arguments (vectors of 0..3 atoms: a `variadic table`), (form, its rows or why pdlang refuses it),
+# and the channel count of each one's output (none of them is multichannel in pdlang's one-channel build).
+LETVALUES_FORMS = (
+    ("`xfade~`, `rotate~`, `spread~`, `mtx~`, `select~`, `unmerge~`, `xgate2~`, `xselect2~`, `pan~`, `autofade~`, "
+     "`autofade2~` with no creation argument, or with the one that sets their lets at a value that gives the "
+     "descriptor's lets (`xfade~ 1 0.3`, `rotate~ 2 0.3`, `spread~ 2 2 0.4`, `xselect2~ 2 0.6`, `select~ 2`), "
+     "including a value Pd clips or truncates to those lets (`xfade~ 0`, `xfade~ 1.5`, `rotate~ -1`)",
+     "exact: `pel_s_xfade`, `pel_s_xfade_ctor`, `pel_s_rotate`, `pel_s_rotate_ctor`, `pel_s_spread`, "
+     "`pel_s_spread_ctor`, `pel_s_mtx`, `pel_s_select`, `pel_s_unmerge`, `pel_s_xgate2`, `pel_s_xselect2`, "
+     "`pel_s_xselect2_ctor`, `pel_s_pan`, `pel_s_autofade`, `pel_s_autofade2`, `pel_z_xfade_0`, "
+     "`pel_z_xfade_1p5`, `pel_z_rotate_m1`"),
+    ("`xfade~ <n>` (`arg0=<2`: 2n signal inlets and the mix, n outlets, n truncated), `rotate~ <n>` (`arg0=<3`: "
+     "values below 2 are 2), `spread~ <ins> <outs>` (`arg0=<3 arg1=<3`), `mtx~ <ins> <outs>` (`arg0=<2 arg1=<2`), "
+     "`select~ <n>` (`arg0=2..<3`: n signal inlets, below 1 one), `unmerge~ <n>`, `xselect2~ <n>` (`arg0=<3`), "
+     "`xgate2~ <n>`, `pan~ <n>` (`arg0=<=2`: the float itself counts the outlets, so 2.5 makes three), "
+     "`autofade~ <ms> <ch>` (`arg1=<2`), `autofade2~ <in> <out> <ch>` (`arg2=<2`), with a value outside the ranges",
+     "refused: Pd's box has other inlets and outlets than the descriptor's, which pdlang builds (the descriptor's "
+     "`letvalues` line; `pel_y_xfade_refused_2`, `pel_z_xfade_refused_2p5`, `pel_y_rotate_refused_3`, "
+     "`pel_y_spread_refused_3_2`, `pel_y_spread_refused_2_3`, `pel_y_mtx_refused_2`, `pel_y_select_refused_3_2`, "
+     "`pel_y_unmergesig_refused_3`, `pel_y_xgate2_refused_3`, `pel_y_xselect2_refused_3`, `pel_y_pan_refused_3`, "
+     "`pel_y_autofade_refused_ch2`, `pel_y_autofade2_refused_ch2`). The ranges were measured on a grid, the "
+     "integers -2 to 8, each +- 2^-8, and -100; a range ends at 8, past which nothing was measured"),
+    ("`delace`, `shift`, `unmerge`, `selector` with no creation argument or one that gives the descriptor's lets "
+     "(`delace 2`, `selector 2`)", "exact: `pel_c_delace`, `pel_c_shift`, `pel_c_unmerge`, `pel_v_selector`"),
+    ("`delace <n>`, `unmerge <n>`, `selector <n>` (`arg0=<3`), `shift <n>` (`arg0=<2`) with another value; "
+     "`router <n>` (`arg0=<3`), `robin <n>` (`arg0=<2`), `listspread <n>` (`arg0=<1,2..<3`: 1 makes one outlet), "
+     "classes pdlang only describes",
+     "refused (`letvalues`; `pel_y_delace_refused_3`, `pel_y_shift_refused_2`, `pel_y_unmerge_refused_3`, "
+     "`pel_y_selector_refused_3`)"),
+    ("`chance~`, `match~`, `chance`, `routeall`, `limit` with no or one creation argument, `pack2` with none or two",
+     "exact: `pel_s_chance`, `pel_s_match`, `pel_c_chance`, `pel_c_routeall`, `pel_c_limit`, `pel_c_pack2`, "
+     "`pel_v_pack2`"),
+    ("`chance~ <p> <p>...`, `match~ <v> <v>...`, `chance`, `routeall` with two or more creation arguments, `limit` "
+     "with two, `pack2` with one or three or more",
+     "refused: the number of arguments sets their lets (their descriptor's `variadic table`, from vectors of 0..3 "
+     "atoms: a row of other lets, or no row for four or more; `pel_y_chance_t_refused_2`, `pel_y_match_refused_2`, "
+     "`pel_y_chance_refused_2`, `pel_y_routeall_refused_2`, `pel_y_limit_refused_2`, `pel_y_pack2_refused_1`)"),
+    ("the channels of their output", "one: of these classes only `select~` calls `signal_setmultiout`, giving its "
+     "outlet the channels of the selected input, which in pdlang's build is one signal of one channel; "
+     "`xfade~`, `rotate~`, `spread~`, `mtx~`, `autofade~`, `autofade2~` and `chance~` never make a multichannel "
+     "outlet (their sources hold no `signal_setmultiout`, `s_nchans` or `CLASS_MULTICHANNEL`)"),
+)
+# The classes whose output Pd makes multichannel for one float of a value above one that pdlang compiles with one
+# channel: (message, classes). The `multiout` line's value entries refuse each such shape the probe found.
+MULTIOUT_BY_VALUE = ()
 # The signal-inlet "magic" (Source/Shared/magic.c) hosted by the runtime, a scope of its own, its worker hours (wall time) counted apart: the runtime's m_imp.h and g_canvas.h, the connection traverser and the
 # classes it describes, with their rows, and the inventory of the classes both headers held back.
 MAGIC_HOURS = 1.1
@@ -679,6 +840,65 @@ def tests_section():
     w("|---|---|")
     for form, what in INIT_FORMS:
         w("| %s | %s |" % (form, cell(what)))
+    w("")
+    w("The creation-argument vectors of `manifest.txt` that hold a symbol atom (pdlang's generator takes them: a symbol")
+    w("position gives no `argI` rule), and the vectors left out, with what they give:")
+    w("")
+    w("| Class: vectors | Outcome |")
+    w("|---|---|")
+    for form, what in SYMBOL_VECTORS:
+        w("| %s | %s |" % (form, cell(what)))
+    w("")
+    w("The shapes for which Pd's `dsp` gives a class's output more than one channel (`signal_setmultiout`), which pdlang's")
+    w("one-channel signals do not have: the generator probes them for the classes `manifest.txt` lists under `multiout`")
+    w("(the descriptor's `multiout` line; pdlang docs/DESIGN-externals.md 2.3), and pdlang refuses each by name:")
+    w("")
+    w("| Form | Outcome |")
+    w("|---|---|")
+    for form, what in MULTIOUT_FORMS:
+        w("| %s | %s |" % (form, cell(what)))
+    w("")
+    w("The classes whose inlets and outlets a creation value or the number of creation arguments sets: pdlang builds")
+    w("only the lets of a descriptor's `inlets` / `outlets` lines, so the generator probes the first three float creation")
+    w("atoms of the classes `manifest.txt` lists under `letvalues` at a grid of values, and the descriptor's `letvalues`")
+    w("line lists the ranges of values that give those lets (`arg0=<2`, `arg0=<=2`, `arg0=<1,2..<3`); it probes the")
+    w("vectors of 0 to 3 atoms of those whose argument count sets them (a `variadic table`); pdlang refuses each other")
+    w("shape by name (pdlang docs/DESIGN-externals.md 2.3):")
+    w("")
+    w("| Form | Outcome |")
+    w("|---|---|")
+    for form, what in LETVALUES_FORMS:
+        w("| %s | %s |" % (form, cell(what)))
+    w("")
+    w("A probe of every described class with the runtime, at 0 to 5 float creation atoms and at each value 1 to 4, 0,")
+    w("-1, 0.5, 1.5 and 2.5 of its first five (pdlang's `harness/ext_descgen.py --survey --manifest manifest.txt")
+    w("--desc-dir descriptors`), found no other shape whose lets pdlang neither builds nor refuses; one class's")
+    w("constructor, `rand.hist`'s, crashes at a negative weight from its third atom on, whatever its lets.")
+    w("")
+    w("Vanilla Pd running ELSE's C crashes there too. `rand.hist`'s constructor keeps each float creation atom, truncated")
+    w("to an integer, as a weight with no clamp, then fills an array of the weights' sum, one entry per unit of weight.")
+    w("So a weight of -1 or below crashes it whenever the weights do not sum to 0: with a positive sum the fill counts")
+    w("that weight down from below 0 and writes on past the array (`rand.hist 1 1 -1`), and with a negative sum the")
+    w("array's allocation fails and the fill writes through a null pointer (`rand.hist -1`); pdlang's build crashes at")
+    w("`rand.hist 1 1 -1` as Pd does and runs silently at `rand.hist -1`. Weights summing to 0 (`rand.hist 1 -1`) make")
+    w("no array, and each bang posts `[rand.hist]: probabilities are null`, in pdlang's build as in Pd's (`pel_rh_zero_sum`,")
+    w("exact). With `-u` the constructor leaves the fill to the first bang, which crashes the same way")
+    w("(`rand.hist -u 1 1 -1`; pdlang refuses the box for its symbol creation argument). A `list` clamps each negative")
+    w("weight to 0 (`pel_rh_zero_sum`'s `1 -1` then draws 0), so no message crashes it this way.")
+    w("")
+    w("Every class a probe of every class with the runtime showed multichannel for two or more float atoms (creation")
+    w("arguments or a method's message), or for one atom of a value above one (a creation atom, a method's first atom,")
+    w("each given 1 to 4), is listed.")
+    if MULTIOUT_BY_VALUE:
+        w("These classes give their output more than one channel for one float above one, a shape pdlang compiles with")
+        w("one channel:")
+        w("")
+        w("| Message | Classes |")
+        w("|---|---|")
+        for form, what in MULTIOUT_BY_VALUE:
+            w("| %s | %s |" % (form, cell(what)))
+    else:
+        w("No such shape is left that pdlang compiles with one channel where Pd has more.")
     w("")
     if gen_suite.HELD_OUT:
         w("Rows held out of the family (`scripts/gen_suite.py` `HELD_OUT`):")

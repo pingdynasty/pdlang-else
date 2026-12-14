@@ -15,3 +15,4 @@ emits_from_perform no
 variadic           none
 proxy_inlets       1=_selector_proxy:float,anything 2=_selector_proxy:float,anything
 sends              anything=0:1 1:float=0:1 1:anything=0:1 2:float=none 2:anything=none
+letvalues          arg0=<3

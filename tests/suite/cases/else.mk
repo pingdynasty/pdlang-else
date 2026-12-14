@@ -34,6 +34,21 @@ pel_a_args_sig-libpd pel_a_args_sig-pdlang: golden/libpd-c/pel_a_args_sig.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_b_lib_comb_filt := descriptors
+ORACLE_C.pel_b_lib_comb_filt := setup_comb0x2efilt_tilde=src/audio/comb.filt~.c
+EXT_LIB.pel_b_lib_comb_filt := 1
+pel_b_lib_comb_filt-libpd pel_b_lib_comb_filt-pdlang: golden/libpd-c/pel_b_lib_comb_filt.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_b_moog_white := descriptors
+ORACLE_C.pel_b_moog_white := white_tilde_setup=src/audio/white~.c moog_tilde_setup=src/audio/moog~.c
+ORACLE_SHARED.pel_b_moog_white := src/shared/random.c src/shared/magic.c
+ORACLE_ONLY.pel_b_moog_white := tests/suite/clock0.c
+pel_b_moog_white-libpd pel_b_moog_white-pdlang: golden/libpd-c/pel_b_moog_white.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_c_bicoeff2 := descriptors
 ORACLE_C.pel_c_bicoeff2 := bicoeff2_setup=src/control/bicoeff2.c
 pel_c_bicoeff2-libpd pel_c_bicoeff2-pdlang: golden/libpd-c/pel_c_bicoeff2.out
@@ -328,6 +343,46 @@ pel_d_default_sig-libpd pel_d_default_sig-pdlang: golden/libpd-c/pel_d_default_s
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_e_dsymc := descriptors
+ORACLE_C.pel_e_dsymc := loadbanger_setup=src/control/loadbanger.c dollsym_setup=src/control/dollsym.c pel_prefix_setup=tests/suite/prefix.c
+pel_e_dsymc-libpd pel_e_dsymc-pdlang: golden/libpd-c/pel_e_dsymc.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_e_fmt := descriptors
+ORACLE_C.pel_e_fmt := loadbanger_setup=src/control/loadbanger.c format_setup=src/control/format.c receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_e_fmt-libpd pel_e_fmt-pdlang: golden/libpd-c/pel_e_fmt.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_f_before := descriptors
+ORACLE_C.pel_f_before := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_f_before-libpd pel_f_before-pdlang: golden/libpd-c/pel_f_before.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_f_dsym := descriptors
+ORACLE_C.pel_f_dsym := loadbanger_setup=src/control/loadbanger.c dollsym_setup=src/control/dollsym.c receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_f_dsym-libpd pel_f_dsym-pdlang: golden/libpd-c/pel_f_dsym.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_f_fmt := descriptors
+ORACLE_C.pel_f_fmt := loadbanger_setup=src/control/loadbanger.c format_setup=src/control/format.c receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_f_fmt-libpd pel_f_fmt-pdlang: golden/libpd-c/pel_f_fmt.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_f_refused_twice := descriptors
+pel_f_refused_twice-libpd pel_f_refused_twice-pdlang:
+	refused $@ $^ 'which is not its one input firing once at load'
+
+EXT_PATH.pel_f_symobj := descriptors
+ORACLE_C.pel_f_symobj := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_f_symobj-libpd pel_f_symobj-pdlang: golden/libpd-c/pel_f_symobj.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_h_lb_order := descriptors
 ORACLE_C.pel_h_lb_order := lb_setup=src/aliases/lb.c
 pel_h_lb_order-libpd pel_h_lb_order-pdlang: golden/libpd-c/pel_h_lb_order.out
@@ -526,6 +581,27 @@ ORACLE_C.pel_l_vosim_gendyn := gendyn_tilde_setup=src/audio/gendyn~.c vosim_tild
 ORACLE_SHARED.pel_l_vosim_gendyn := src/shared/random.c src/shared/buffer.c src/shared/magic.c
 EXT_LIB.pel_l_vosim_gendyn := 1
 pel_l_vosim_gendyn-libpd pel_l_vosim_gendyn-pdlang: golden/libpd-c/pel_l_vosim_gendyn.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_m_ffdelay_freeze_clear := descriptors
+ORACLE_C.pel_m_ffdelay_freeze_clear := ffdelay_tilde_setup=src/audio/ffdelay~.c
+ORACLE_SHARED.pel_m_ffdelay_freeze_clear := src/shared/buffer.c src/shared/magic.c
+pel_m_ffdelay_freeze_clear-libpd pel_m_ffdelay_freeze_clear-pdlang: golden/libpd-c/pel_m_ffdelay_freeze_clear.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_m_ffdelay_size_time := descriptors
+ORACLE_C.pel_m_ffdelay_size_time := ffdelay_tilde_setup=src/audio/ffdelay~.c
+ORACLE_SHARED.pel_m_ffdelay_size_time := src/shared/buffer.c src/shared/magic.c
+pel_m_ffdelay_size_time-libpd pel_m_ffdelay_size_time-pdlang: golden/libpd-c/pel_m_ffdelay_size_time.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_m_ffdelay_time_metro := descriptors
+ORACLE_C.pel_m_ffdelay_time_metro := ffdelay_tilde_setup=src/audio/ffdelay~.c
+ORACLE_SHARED.pel_m_ffdelay_time_metro := src/shared/buffer.c src/shared/magic.c
+pel_m_ffdelay_time_metro-libpd pel_m_ffdelay_time_metro-pdlang: golden/libpd-c/pel_m_ffdelay_time_metro.out
 	exact $@ $^
 	trace $@ $^
 
@@ -790,6 +866,13 @@ pel_r_sym-libpd pel_r_sym-pdlang: golden/libpd-c/pel_r_sym.out
 EXT_PATH.pel_r_two := descriptors
 ORACLE_C.pel_r_two := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
 pel_r_two-libpd pel_r_two-pdlang: golden/libpd-c/pel_r_two.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rh_zero_sum := descriptors
+ORACLE_C.pel_rh_zero_sum := setup_rand0x2ehist=src/control/rand.hist.c
+ORACLE_SHARED.pel_rh_zero_sum := src/shared/random.c
+pel_rh_zero_sum-libpd pel_rh_zero_sum-pdlang: golden/libpd-c/pel_rh_zero_sum.out
 	exact $@ $^
 	trace $@ $^
 
@@ -1127,6 +1210,13 @@ pel_s_fbsine2-libpd pel_s_fbsine2-pdlang: golden/libpd-c/pel_s_fbsine2.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_s_ffdelay := descriptors
+ORACLE_C.pel_s_ffdelay := ffdelay_tilde_setup=src/audio/ffdelay~.c
+ORACLE_SHARED.pel_s_ffdelay := src/shared/buffer.c src/shared/magic.c
+pel_s_ffdelay-libpd pel_s_ffdelay-pdlang: golden/libpd-c/pel_s_ffdelay.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_s_filterdelay := descriptors
 ORACLE_C.pel_s_filterdelay := filterdelay_tilde_setup=src/audio/filterdelay~.c
 ORACLE_SHARED.pel_s_filterdelay := src/shared/buffer.c
@@ -1449,7 +1539,8 @@ pel_s_mix-libpd pel_s_mix-pdlang: golden/libpd-c/pel_s_mix.out
 
 EXT_PATH.pel_s_moog := descriptors
 ORACLE_C.pel_s_moog := moog_tilde_setup=src/audio/moog~.c
-ORACLE_SHARED.pel_s_moog := src/shared/random.c src/shared/magic.c tests/suite/clock0.c
+ORACLE_SHARED.pel_s_moog := src/shared/random.c src/shared/magic.c
+ORACLE_ONLY.pel_s_moog := tests/suite/clock0.c
 pel_s_moog-libpd pel_s_moog-pdlang: golden/libpd-c/pel_s_moog.out
 	exact $@ $^
 	trace $@ $^
@@ -1574,7 +1665,7 @@ pel_s_pluck-libpd pel_s_pluck-pdlang: golden/libpd-c/pel_s_pluck.out
 
 EXT_PATH.pel_s_pluck_refused_in := descriptors
 pel_s_pluck_refused_in-libpd pel_s_pluck_refused_in-pdlang:
-	refused $@ $^ 'the symbol argument `-in` is not lowered for a C external yet'
+	refused $@ $^ 'give `pluck~ -in` the lets `in s s s s s out s` (a row of its descriptor'\''s `variadic` table): a C external with lets other than its `inlets` / `outlets` lines'
 
 EXT_PATH.pel_s_pluck_trig := descriptors
 ORACLE_C.pel_s_pluck_trig := pluck_tilde_setup=src/audio/pluck~.c
@@ -2285,3 +2376,247 @@ ORACLE_C.pel_v_selector := selector_setup=src/control/selector.c
 pel_v_selector-libpd pel_v_selector-pdlang: golden/libpd-c/pel_v_selector.out
 	exact $@ $^
 	trace $@ $^
+
+EXT_PATH.pel_w_bandpass_freq1 := descriptors
+ORACLE_C.pel_w_bandpass_freq1 := bandpass_tilde_setup=src/audio/bandpass~.c
+ORACLE_SHARED.pel_w_bandpass_freq1 := src/shared/magic.c
+pel_w_bandpass_freq1-libpd pel_w_bandpass_freq1-pdlang: golden/libpd-c/pel_w_bandpass_freq1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w_bandpass_refused_freq := descriptors
+pel_w_bandpass_refused_freq-libpd pel_w_bandpass_refused_freq-pdlang:
+	refused $@ $^ 'a `freq` message of 2 atoms into `bandpass~ 1000 1`: Pd'\''s `dsp` makes the output of `bandpass~` multichannel'
+
+EXT_PATH.pel_w_ffdelay_refused_args := descriptors
+pel_w_ffdelay_refused_args-libpd pel_w_ffdelay_refused_args-pdlang:
+	refused $@ $^ '`ffdelay~ 10 20` has 2 float creation arguments: Pd'\''s `dsp` makes the output of `ffdelay~` multichannel'
+
+EXT_PATH.pel_w_ffdelay_refused_rtime := descriptors
+pel_w_ffdelay_refused_rtime-libpd pel_w_ffdelay_refused_rtime-pdlang:
+	refused $@ $^ 'a `time` message of 2 atoms into `ffdelay~ 10`: Pd'\''s `dsp` makes the output of `ffdelay~` multichannel'
+
+EXT_PATH.pel_w_ffdelay_refused_time := descriptors
+pel_w_ffdelay_refused_time-libpd pel_w_ffdelay_refused_time-pdlang:
+	refused $@ $^ 'a `time` message of 2 atoms into `ffdelay~ 10`: Pd'\''s `dsp` makes the output of `ffdelay~` multichannel'
+
+EXT_PATH.pel_w_ffdelay_sig2 := descriptors
+ORACLE_C.pel_w_ffdelay_sig2 := ffdelay_tilde_setup=src/audio/ffdelay~.c
+ORACLE_SHARED.pel_w_ffdelay_sig2 := src/shared/buffer.c src/shared/magic.c
+pel_w_ffdelay_sig2-libpd pel_w_ffdelay_sig2-pdlang: golden/libpd-c/pel_w_ffdelay_sig2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w_formant_cf1 := descriptors
+ORACLE_C.pel_w_formant_cf1 := formant_tilde_setup=src/audio/formant~.c
+ORACLE_SHARED.pel_w_formant_cf1 := src/shared/buffer.c src/shared/magic.c
+pel_w_formant_cf1-libpd pel_w_formant_cf1-pdlang: golden/libpd-c/pel_w_formant_cf1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w_formant_refused_cf := descriptors
+pel_w_formant_refused_cf-libpd pel_w_formant_refused_cf-pdlang:
+	refused $@ $^ 'a `cf` message of 2 atoms into `formant~ 220`: Pd'\''s `dsp` makes the output of `formant~` multichannel'
+
+EXT_PATH.pel_w_get_arg1 := descriptors
+ORACLE_C.pel_w_get_arg1 := get_tilde_setup=src/audio/get~.c
+pel_w_get_arg1-libpd pel_w_get_arg1-pdlang: golden/libpd-c/pel_w_get_arg1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w_get_refused_args := descriptors
+pel_w_get_refused_args-libpd pel_w_get_refused_args-pdlang:
+	refused $@ $^ '`get~ 1 2` has 2 float creation arguments: Pd'\''s `dsp` makes the output of `get~` multichannel'
+
+EXT_PATH.pel_w_paf_cf1 := descriptors
+ORACLE_C.pel_w_paf_cf1 := paf_tilde_setup=src/audio/paf~.c
+ORACLE_SHARED.pel_w_paf_cf1 := src/shared/buffer.c src/shared/magic.c
+pel_w_paf_cf1-libpd pel_w_paf_cf1-pdlang: golden/libpd-c/pel_w_paf_cf1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w_paf_refused_cf := descriptors
+pel_w_paf_refused_cf-libpd pel_w_paf_refused_cf-pdlang:
+	refused $@ $^ 'a `cf` message of 2 atoms into `paf~ 220`: Pd'\''s `dsp` makes the output of `paf~` multichannel'
+
+EXT_PATH.pel_w_saw_list1 := descriptors
+ORACLE_C.pel_w_saw_list1 := saw_tilde_setup=src/audio/saw~.c
+ORACLE_SHARED.pel_w_saw_list1 := src/shared/magic.c
+pel_w_saw_list1-libpd pel_w_saw_list1-pdlang: golden/libpd-c/pel_w_saw_list1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w_saw_refused_list := descriptors
+pel_w_saw_refused_list-libpd pel_w_saw_refused_list-pdlang:
+	refused $@ $^ 'a `list` message of 2 atoms into `saw~`: Pd'\''s `dsp` makes the output of `saw~` multichannel'
+
+EXT_PATH.pel_w_tempo_refused_tempo := descriptors
+pel_w_tempo_refused_tempo-libpd pel_w_tempo_refused_tempo-pdlang:
+	refused $@ $^ 'a `tempo` message of 2 atoms into `tempo~`: Pd'\''s `dsp` makes the output of `tempo~` multichannel'
+
+EXT_PATH.pel_w_tempo_tempo1 := descriptors
+ORACLE_C.pel_w_tempo_tempo1 := tempo_tilde_setup=src/audio/tempo~.c
+ORACLE_SHARED.pel_w_tempo_tempo1 := src/shared/random.c src/shared/magic.c
+pel_w_tempo_tempo1-libpd pel_w_tempo_tempo1-pdlang: golden/libpd-c/pel_w_tempo_tempo1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_x_group_n1 := descriptors
+ORACLE_C.pel_x_group_n1 := group_tilde_setup=src/audio/group~.c
+pel_x_group_n1-libpd pel_x_group_n1-pdlang: golden/libpd-c/pel_x_group_n1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_x_group_refused_n := descriptors
+pel_x_group_refused_n-libpd pel_x_group_refused_n-pdlang:
+	refused $@ $^ 'a `n` message of first atom 2 into `group~`: Pd'\''s `dsp` makes the output of `group~` multichannel after one whose first atom is above 1'
+
+EXT_PATH.pel_x_mtx_outs1 := descriptors
+ORACLE_C.pel_x_mtx_outs1 := setup_mtx0x2emc_tilde=src/audio/mtx.mc~.c
+pel_x_mtx_outs1-libpd pel_x_mtx_outs1-pdlang: golden/libpd-c/pel_x_mtx_outs1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_x_mtx_refused_outs := descriptors
+pel_x_mtx_refused_outs-libpd pel_x_mtx_refused_outs-pdlang:
+	refused $@ $^ 'a `outs` message of first atom 2 into `mtx.mc~`: Pd'\''s `dsp` makes the output of `mtx.mc~` multichannel after one whose first atom is above 1'
+
+EXT_PATH.pel_x_repeat_refused_arg := descriptors
+pel_x_repeat_refused_arg-libpd pel_x_repeat_refused_arg-pdlang:
+	refused $@ $^ '`repeat~ 4` has creation argument 0 of 4: Pd'\''s `dsp` makes the output of `repeat~` multichannel for a value above 1'
+
+EXT_PATH.pel_x_repeat_refused_float := descriptors
+pel_x_repeat_refused_float-libpd pel_x_repeat_refused_float-pdlang:
+	refused $@ $^ 'the float method of a C external is not lowered yet'
+
+EXT_PATH.pel_x_white_ch1 := descriptors
+ORACLE_C.pel_x_white_ch1 := white_tilde_setup=src/audio/white~.c
+ORACLE_SHARED.pel_x_white_ch1 := src/shared/random.c
+pel_x_white_ch1-libpd pel_x_white_ch1-pdlang: golden/libpd-c/pel_x_white_ch1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_x_white_refused_ch := descriptors
+pel_x_white_refused_ch-libpd pel_x_white_refused_ch-pdlang:
+	refused $@ $^ 'a `ch` message of first atom 2 into `white~`: Pd'\''s `dsp` makes the output of `white~` multichannel after one whose first atom is above 1'
+
+EXT_PATH.pel_x_white_refused_rtch := descriptors
+pel_x_white_refused_rtch-libpd pel_x_white_refused_rtch-pdlang:
+	refused $@ $^ 'a `ch` message whose first atom is a run-time value pdlang does not bound into `white~`'
+
+EXT_PATH.pel_x_xselect_refused_n := descriptors
+pel_x_xselect_refused_n-libpd pel_x_xselect_refused_n-pdlang:
+	refused $@ $^ 'the symbol argument `-n` is not lowered for a C external yet'
+
+EXT_PATH.pel_y_autofade2_refused_ch2 := descriptors
+pel_y_autofade2_refused_ch2-libpd pel_y_autofade2_refused_ch2-pdlang:
+	refused $@ $^ '`autofade2~ 10 10 2` has creation argument 2 of 2: the constructor of `autofade2~` makes other lets for it'
+
+EXT_PATH.pel_y_autofade_refused_ch2 := descriptors
+pel_y_autofade_refused_ch2-libpd pel_y_autofade_refused_ch2-pdlang:
+	refused $@ $^ '`autofade~ 10 2` has creation argument 1 of 2: the constructor of `autofade~` makes other lets for it'
+
+EXT_PATH.pel_y_chance_refused_2 := descriptors
+pel_y_chance_refused_2-libpd pel_y_chance_refused_2-pdlang:
+	refused $@ $^ 'creation arguments (2) give `chance 50 50` the lets'
+
+EXT_PATH.pel_y_chance_t_refused_2 := descriptors
+pel_y_chance_t_refused_2-libpd pel_y_chance_t_refused_2-pdlang:
+	refused $@ $^ 'creation arguments (2) give `chance~ 50 50` the lets'
+
+EXT_PATH.pel_y_delace_refused_3 := descriptors
+pel_y_delace_refused_3-libpd pel_y_delace_refused_3-pdlang:
+	refused $@ $^ '`delace 3` has creation argument 0 of 3: the constructor of `delace` makes other lets for it'
+
+EXT_PATH.pel_y_limit_refused_2 := descriptors
+pel_y_limit_refused_2-libpd pel_y_limit_refused_2-pdlang:
+	refused $@ $^ 'creation arguments (2) give `limit 100 1` the lets'
+
+EXT_PATH.pel_y_match_refused_2 := descriptors
+pel_y_match_refused_2-libpd pel_y_match_refused_2-pdlang:
+	refused $@ $^ 'creation arguments (2) give `match~ 1 2` the lets'
+
+EXT_PATH.pel_y_mtx_refused_2 := descriptors
+pel_y_mtx_refused_2-libpd pel_y_mtx_refused_2-pdlang:
+	refused $@ $^ '`mtx~ 2` has creation argument 0 of 2: the constructor of `mtx~` makes other lets for it'
+
+EXT_PATH.pel_y_pack2_refused_1 := descriptors
+pel_y_pack2_refused_1-libpd pel_y_pack2_refused_1-pdlang:
+	refused $@ $^ 'creation arguments (1) give `pack2 5` the lets'
+
+EXT_PATH.pel_y_pan_refused_3 := descriptors
+pel_y_pan_refused_3-libpd pel_y_pan_refused_3-pdlang:
+	refused $@ $^ '`pan~ 3` has creation argument 0 of 3: the constructor of `pan~` makes other lets for it'
+
+EXT_PATH.pel_y_rotate_refused_3 := descriptors
+pel_y_rotate_refused_3-libpd pel_y_rotate_refused_3-pdlang:
+	refused $@ $^ '`rotate~ 3` has creation argument 0 of 3: the constructor of `rotate~` makes other lets for it'
+
+EXT_PATH.pel_y_routeall_refused_2 := descriptors
+pel_y_routeall_refused_2-libpd pel_y_routeall_refused_2-pdlang:
+	refused $@ $^ 'creation arguments (2) give `routeall 1 2` the lets'
+
+EXT_PATH.pel_y_select_refused_3_2 := descriptors
+pel_y_select_refused_3_2-libpd pel_y_select_refused_3_2-pdlang:
+	refused $@ $^ '`select~ 3 2` has creation argument 0 of 3: the constructor of `select~` makes other lets for it'
+
+EXT_PATH.pel_y_selector_refused_3 := descriptors
+pel_y_selector_refused_3-libpd pel_y_selector_refused_3-pdlang:
+	refused $@ $^ '`selector 3` has creation argument 0 of 3: the constructor of `selector` makes other lets for it'
+
+EXT_PATH.pel_y_shift_refused_2 := descriptors
+pel_y_shift_refused_2-libpd pel_y_shift_refused_2-pdlang:
+	refused $@ $^ '`shift 2` has creation argument 0 of 2: the constructor of `shift` makes other lets for it'
+
+EXT_PATH.pel_y_spread_refused_2_3 := descriptors
+pel_y_spread_refused_2_3-libpd pel_y_spread_refused_2_3-pdlang:
+	refused $@ $^ '`spread~ 2 3` has creation argument 1 of 3: the constructor of `spread~` makes other lets for it'
+
+EXT_PATH.pel_y_spread_refused_3_2 := descriptors
+pel_y_spread_refused_3_2-libpd pel_y_spread_refused_3_2-pdlang:
+	refused $@ $^ '`spread~ 3 2` has creation argument 0 of 3: the constructor of `spread~` makes other lets for it'
+
+EXT_PATH.pel_y_unmerge_refused_3 := descriptors
+pel_y_unmerge_refused_3-libpd pel_y_unmerge_refused_3-pdlang:
+	refused $@ $^ '`unmerge 3` has creation argument 0 of 3: the constructor of `unmerge` makes other lets for it'
+
+EXT_PATH.pel_y_unmergesig_refused_3 := descriptors
+pel_y_unmergesig_refused_3-libpd pel_y_unmergesig_refused_3-pdlang:
+	refused $@ $^ '`unmerge~ 3` has creation argument 0 of 3: the constructor of `unmerge~` makes other lets for it'
+
+EXT_PATH.pel_y_xfade_refused_2 := descriptors
+pel_y_xfade_refused_2-libpd pel_y_xfade_refused_2-pdlang:
+	refused $@ $^ '`xfade~ 2` has creation argument 0 of 2: the constructor of `xfade~` makes other lets for it'
+
+EXT_PATH.pel_y_xgate2_refused_3 := descriptors
+pel_y_xgate2_refused_3-libpd pel_y_xgate2_refused_3-pdlang:
+	refused $@ $^ '`xgate2~ 3` has creation argument 0 of 3: the constructor of `xgate2~` makes other lets for it'
+
+EXT_PATH.pel_y_xselect2_refused_3 := descriptors
+pel_y_xselect2_refused_3-libpd pel_y_xselect2_refused_3-pdlang:
+	refused $@ $^ '`xselect2~ 3` has creation argument 0 of 3: the constructor of `xselect2~` makes other lets for it'
+
+EXT_PATH.pel_z_rotate_m1 := descriptors
+ORACLE_C.pel_z_rotate_m1 := rotate_tilde_setup=src/audio/rotate~.c
+ORACLE_SHARED.pel_z_rotate_m1 := src/shared/buffer.c
+pel_z_rotate_m1-libpd pel_z_rotate_m1-pdlang: golden/libpd-c/pel_z_rotate_m1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_z_xfade_0 := descriptors
+ORACLE_C.pel_z_xfade_0 := xfade_tilde_setup=src/audio/xfade~.c
+ORACLE_SHARED.pel_z_xfade_0 := src/shared/buffer.c
+pel_z_xfade_0-libpd pel_z_xfade_0-pdlang: golden/libpd-c/pel_z_xfade_0.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_z_xfade_1p5 := descriptors
+ORACLE_C.pel_z_xfade_1p5 := xfade_tilde_setup=src/audio/xfade~.c
+ORACLE_SHARED.pel_z_xfade_1p5 := src/shared/buffer.c
+pel_z_xfade_1p5-libpd pel_z_xfade_1p5-pdlang: golden/libpd-c/pel_z_xfade_1p5.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_z_xfade_refused_2p5 := descriptors
+pel_z_xfade_refused_2p5-libpd pel_z_xfade_refused_2p5-pdlang:
+	refused $@ $^ '`xfade~ 2.5` has creation argument 0 of 2.5: the constructor of `xfade~` makes other lets for it than its `inlets` / `outlets` lines (`in s s s out s`), and its descriptor'\''s `letvalues` line (`arg0=<2`) lists only values below 2 there'
