@@ -425,6 +425,20 @@ pel_h_loadbanger-libpd pel_h_loadbanger-pdlang: golden/libpd-c/pel_h_loadbanger.
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_hp_apr_size := descriptors
+ORACLE_C.pel_hp_apr_size := setup_allpass0x2erev_tilde=src/audio/allpass.rev~.c
+EXT_LIB.pel_hp_apr_size := 1
+pel_hp_apr_size-libpd pel_hp_apr_size-pdlang: golden/libpd-c/pel_hp_apr_size.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hp_avg_grow := descriptors
+ORACLE_C.pel_hp_avg_grow := setup_mov0x2eavg_tilde=src/audio/mov.avg~.c
+EXT_LIB.pel_hp_avg_grow := 1
+pel_hp_avg_grow-libpd pel_hp_avg_grow-pdlang: golden/libpd-c/pel_hp_avg_grow.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_hp_avg_shrink := descriptors
 ORACLE_C.pel_hp_avg_shrink := setup_mov0x2eavg_tilde=src/audio/mov.avg~.c
 EXT_LIB.pel_hp_avg_shrink := 1
@@ -436,6 +450,13 @@ EXT_PATH.pel_hp_limit_quiet := descriptors
 ORACLE_C.pel_hp_limit_quiet := limit_setup=src/control/limit.c
 EXT_LIB.pel_hp_limit_quiet := 1
 pel_hp_limit_quiet-libpd pel_hp_limit_quiet-pdlang: golden/libpd-c/pel_hp_limit_quiet.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hp_seq_set := descriptors
+ORACLE_C.pel_hp_seq_set := sequencer_tilde_setup=src/audio/sequencer~.c
+EXT_LIB.pel_hp_seq_set := 1
+pel_hp_seq_set-libpd pel_hp_seq_set-pdlang: golden/libpd-c/pel_hp_seq_set.out
 	exact $@ $^
 	trace $@ $^
 
