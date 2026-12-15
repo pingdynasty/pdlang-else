@@ -425,6 +425,13 @@ pel_h_loadbanger-libpd pel_h_loadbanger-pdlang: golden/libpd-c/pel_h_loadbanger.
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_hp_avg_shrink := descriptors
+ORACLE_C.pel_hp_avg_shrink := setup_mov0x2eavg_tilde=src/audio/mov.avg~.c
+EXT_LIB.pel_hp_avg_shrink := 1
+pel_hp_avg_shrink-libpd pel_hp_avg_shrink-pdlang: golden/libpd-c/pel_hp_avg_shrink.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_i_args_lb2 := descriptors
 ORACLE_C.pel_i_args_lb2 := lb_setup=src/aliases/lb.c args_setup=src/control/args.c pel_prefix_setup=tests/suite/prefix.c
 pel_i_args_lb2-libpd pel_i_args_lb2-pdlang: golden/libpd-c/pel_i_args_lb2.out

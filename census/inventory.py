@@ -603,7 +603,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "3 of them refused by name (each list ELSE posts an error for)", 1.0),
                 ("two or more `receiver`s bound to one name after creation, ordered by their binds while the patch "
                  "runs: 1 refused row built and 5 new ones, 2 of them refused by name (a nameless `value`'s name, "
-                 "more than 8 slots)", 1.5))
+                 "more than 8 slots)", 1.5),
+                ("the externals runtime's in-place shrink and its undone method calls, with mov.avg~'s shrinking "
+                 "`size`: 1 new row and its -extlib rows", 0.8))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
