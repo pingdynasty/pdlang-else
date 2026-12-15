@@ -13,7 +13,7 @@ pdlang writes, which carries pdlang's externals runtime, is linked with this lib
 
 | Path | What it is |
 |---|---|
-| `manifest.txt` | The library manifest: one row per described class (setup function, source, upstream path, licence, kind, heap cap, the creation-argument vectors the generator probes) and the library-wide values (include directory, the library's name, the classes whose multichannel shapes the generator probes, the classes whose lets a creation value sets). Everything specific to this library is here and in this README. |
+| `manifest.txt` | The library manifest: one row per described class (setup function, source, upstream path, licence, kind, heap cap, the creation-argument vectors the generator probes) and the library-wide values (include directory, the library's name, the classes whose multichannel shapes the generator probes, the classes whose lets a creation value sets, the message methods whose heap it measures). Everything specific to this library is here and in this README. |
 | `src/` | The vendored C, laid out as ELSE's `Source/`: `src/audio/` (`Source/Audio`), `src/control/` (`Source/Control`), `src/aliases/` (`Source/Extra/Aliases`), `src/shared/` (the `Source/Shared` headers the sources include). Verbatim copies; never edit them. |
 | `descriptors/` | `<class>.desc` for each class of the manifest: what pdlang knows of a class (its lets, methods, sizes, heap). Written by `make descriptors`, committed. |
 | `PROVENANCE`, `licenses/` | One line per vendored file (path, upstream path, commit, sha256, licence), and ELSE's licence. |
@@ -188,6 +188,16 @@ suite build `limit` with the runtime's `getbytes` that writes `malloc`'s header,
 block (and the suite's `-libpd` and `-pdlang` rows build `limit` with the runtime's allocator too, never libc's
 `realloc` on a block of the runtime's heap); its `heap_msg` of 1,024 bytes is room right after that block, which the
 `realloc` grows into in place, so a closed `limit` stores lists of up to 96 atoms.
+
+The manifest's `msgheap` lines name the six classes whose message methods allocate past their constructor, each with
+the messages the generator sends the method (`msgheap-state limit 10 , bang` makes the `limit` it measures, closed by a
+first message). Each descriptor's `msgheap` line is the measured heap as a rule over the message's atoms (pdlang's
+`docs/DESIGN-externals.md` 2.3): `mov.avg~` and `mov.rms~` `size arg0 * 8 + 64 peak` (8 bytes a sample, the instance's
+whole heap after a `size`), `allpass.rev~` `size arg0 * 768 + 1136 peak sr` (its two buffers of 8 bytes a sample at
+48 kHz, the old ones held while they are reallocated, growing with the sample rate), `sequencer~` and `impseq~`
+`set const 4112 each` (a 4 KiB block never freed at each `set`), `limit` `list count * 16 + 16 peak ; anything count *
+16 + 16 peak` (16 bytes an atom and `malloc`'s header). pdlang reads the line and does not size a box's heap by it
+yet: the heap is still `heap_ctor` and `heap_msg`.
 
 A class that calls a helper of the manifest's `shared` sources (`src/shared/random.c`, `src/shared/buffer.c`) has its
 row's `ORACLE_SHARED` argument naming them (`scripts/gen_suite.py`), so pdlang's suite links them beside the class in
