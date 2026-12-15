@@ -187,7 +187,12 @@ constructor took with `getbytes`. The manifest's `getbytes-header limit` line ha
 suite build `limit` with the runtime's `getbytes` that writes `malloc`'s header, so the runtime's `realloc` takes that
 block (and the suite's `-libpd` and `-pdlang` rows build `limit` with the runtime's allocator too, never libc's
 `realloc` on a block of the runtime's heap); its `heap_msg` of 1,024 bytes is room right after that block, which the
-`realloc` grows into in place, so a closed `limit` stores lists of up to 96 atoms.
+`realloc` grows into in place, so a closed `limit` stores lists of up to 96 atoms. Three rows send a class a message
+that grows its heap past its constructor's, from a loadbang, so pdlang sizes the box's heap for it from the
+descriptor's `msgheap` line (below): `pel_hp_avg_grow` sends `mov.avg~` `size 400` (a heap of 3,264 bytes against its
+constructor's 864), `pel_hp_apr_size` sends `allpass.rev~` `size 30` (two buffers of 30 ms at the build's maximum
+sample rate), and `pel_hp_seq_set` sends `sequencer~` one `set 5 6 7` (4,112 bytes more), which a metro then steps
+through.
 
 The manifest's `msgheap` lines name the six classes whose message methods allocate past their constructor, each with
 the messages the generator sends the method (`msgheap-state limit 10 , bang` makes the `limit` it measures, closed by a
@@ -196,8 +201,11 @@ first message). Each descriptor's `msgheap` line is the measured heap as a rule 
 whole heap after a `size`), `allpass.rev~` `size arg0 * 768 + 1136 peak sr` (its two buffers of 8 bytes a sample at
 48 kHz, the old ones held while they are reallocated, growing with the sample rate), `sequencer~` and `impseq~`
 `set const 4112 each` (a 4 KiB block never freed at each `set`), `limit` `list count * 16 + 16 peak ; anything count *
-16 + 16 peak` (16 bytes an atom and `malloc`'s header). pdlang reads the line and does not size a box's heap by it
-yet: the heap is still `heap_ctor` and `heap_msg`.
+16 + 16 peak` (16 bytes an atom and `malloc`'s header). pdlang sizes a box's heap by the line over the constant
+messages the patch sends the method (pdlang's `docs/DESIGN-externals.md` 1.1b): the larger of `heap_ctor` and each
+`peak` rule's size, plus each `each` rule once for every call the loadbang makes, plus `heap_msg`; a message of a
+run-time value adds nothing. So `pel_hp_limit_quiet`'s `limit`, whose 40-atom list takes 656 bytes past its
+constructor's 528, has a heap of 1,680 bytes.
 
 A class that calls a helper of the manifest's `shared` sources (`src/shared/random.c`, `src/shared/buffer.c`) has its
 row's `ORACLE_SHARED` argument naming them (`scripts/gen_suite.py`), so pdlang's suite links them beside the class in
