@@ -181,7 +181,13 @@ The heap rows (`tests/pd/pel_hp_*`) send a class a message that resizes the heap
 builds a row's `-libpd` and `-pdlang` rows with the C library's `malloc` and `realloc`; only the library build gives a
 class the externals runtime's, sized by its descriptor as on a target, so `scripts/gen_suite.py` gives these rows
 their `-extlib` rows. `pel_hp_avg_shrink` sends `mov.avg~` a smaller `size` from a loadbang, whose buffer, the last
-block of a heap its constructor filled, shrinks in place.
+block of a heap its constructor filled, shrinks in place. `pel_hp_limit_quiet` sends an unconnected `limit` a 40-atom
+list twice from a loadbang: the second arrives while it is closed, and `limit` `realloc`s the 32-atom block its
+constructor took with `getbytes`. The manifest's `getbytes-header limit` line has the generator, `make lib` and pdlang's
+suite build `limit` with the runtime's `getbytes` that writes `malloc`'s header, so the runtime's `realloc` takes that
+block (and the suite's `-libpd` and `-pdlang` rows build `limit` with the runtime's allocator too, never libc's
+`realloc` on a block of the runtime's heap); its `heap_msg` of 1,024 bytes is room right after that block, which the
+`realloc` grows into in place, so a closed `limit` stores lists of up to 96 atoms.
 
 A class that calls a helper of the manifest's `shared` sources (`src/shared/random.c`, `src/shared/buffer.c`) has its
 row's `ORACLE_SHARED` argument naming them (`scripts/gen_suite.py`), so pdlang's suite links them beside the class in

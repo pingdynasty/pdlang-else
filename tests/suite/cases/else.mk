@@ -432,6 +432,13 @@ pel_hp_avg_shrink-libpd pel_hp_avg_shrink-pdlang: golden/libpd-c/pel_hp_avg_shri
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_hp_limit_quiet := descriptors
+ORACLE_C.pel_hp_limit_quiet := limit_setup=src/control/limit.c
+EXT_LIB.pel_hp_limit_quiet := 1
+pel_hp_limit_quiet-libpd pel_hp_limit_quiet-pdlang: golden/libpd-c/pel_hp_limit_quiet.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_i_args_lb2 := descriptors
 ORACLE_C.pel_i_args_lb2 := lb_setup=src/aliases/lb.c args_setup=src/control/args.c pel_prefix_setup=tests/suite/prefix.c
 pel_i_args_lb2-libpd pel_i_args_lb2-pdlang: golden/libpd-c/pel_i_args_lb2.out
