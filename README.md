@@ -21,7 +21,7 @@ pdlang writes, which carries pdlang's externals runtime, is linked with this lib
 | `tests/signal/`, `tests/pd/<row>/`, `tests/lib/` | The test patches: one per class pdlang builds (`pel_s_<name>.pd` for a class with a signal let, `pel_c_<name>/pel_c_<name>.pd` for one without, written by `scripts/gen_probes.py`, with its method rows `pel_m_<row>/pel_m_<row>.pd`), and the patches the suite also links with the library alone (`tests/lib/pel_l_dcblock_phasor.pd`; `tests/lib/pel_l_sin_white.pd`, whose classes call the shared sources; `tests/lib/pel_l_vosim_gendyn.pd`, whose classes call `fmin` and `remainder`; `tests/lib/pel_b_lib_comb_filt.pd`, a class whose setup symbol is Pd's hex-escaped `setup_comb0x2efilt_tilde`), and the heap rows, linked with the library alone too (`tests/pd/pel_hp_<row>/`: a message that resizes a class's heap). "The tests" below. |
 | `tests/suite/` | Those patches as the `else` family of pdlang's compliance suite (`cases/else.mk`, `patches/else/` links to them, `deviations.tsv`), written by `scripts/gen_suite.py`; `make suite` runs them. |
 | `tests/arm-pools-known.txt` | The pools of pdlang's arm runtime the classes are known to outgrow, with their measured use and why (read by pdlang's `externals/ext_pool_check.sh --known`). |
-| `Makefile`, `scripts/check-provenance.sh` | The targets below, from the pdlang-cyclone repository's Makefile; a target that reads a script of one library only runs where that script is (`check-census`, `check-inventory`, `check-classes`); `scripts/check-provenance.sh` is `make check-provenance`. |
+| `Makefile`, `scripts/check-provenance.sh`, `scripts/check-parse.sh` | The targets below, from the pdlang-cyclone repository's Makefile; a target that reads a script of one library only runs where that script is (`check-census`, `check-inventory`, `check-classes`); `scripts/check-provenance.sh` is `make check-provenance`, `scripts/check-parse.sh` `make check-parse`. |
 | `LICENSE` | GPL-3.0-or-later, the licence of this repository's own files (the Makefile, the scripts, the manifest, the inventory, this README). |
 
 ## Licences
@@ -113,11 +113,12 @@ may be mounted read-only:
 | `make descriptors` | Regenerates the descriptor of every manifest class into `$(O)/descriptors` (`ext_descgen.py --manifest`, the bring-your-own path of pdlang's generator). |
 | `make check-descriptors` | The same, then `descriptors/` against it byte for byte. |
 | `make check-lets` | Creates each class in the image's libpd and compares its inlets and outlets with its descriptor's (`ext_descgen.py --check --manifest`). |
+| `make check-parse BIN=<pdlang compiler>` | Each descriptor read by the pdlang compiler `BIN` (`scripts/check-parse.sh`): a one-box patch of its class compiled in libpd mode with `--ext-path=descriptors`; FAIL naming each class whose descriptor pdlang refuses as malformed (an `[ext-descriptor]` error), which `check-descriptors` alone passes when the generator writes it. Needs no `PDLANG`. |
 | `make lib TARGET=native\|wasm32\|arm` | `$(O)/lib/$(TARGET)/libpdlang_else.a`: every manifest class, no runtime (`externals/build.sh --classes`); `$(O)/lib/$(TARGET)/classes.txt` has one `ok` or `fail` line per class. |
 | `make check-provenance` | Every file of `src/` and `licenses/` has its `PROVENANCE` line, sha256 and licence. Needs no `PDLANG`. |
 | `make check-suite` | `tests/suite/` is what `scripts/gen_suite.py` writes, every class of kind `signal`, `mixed` or `control` is created by a row, and the script's self-test of that rule. Needs no `PDLANG`. |
 | `make check-inventory` | `census/inventory.tsv` is what `census/inventory.py table` writes from `census/inventory-inputs.tsv` and `manifest.txt`, `docs/INVENTORY.md` is what `census/inventory.py doc` writes from those, and every described row of the table has its manifest row and descriptor. Needs no `PDLANG` and no ELSE checkout. |
-| `make check` | All of the above, `lib` for the three targets; prints `check: PASS`. |
+| `make check BIN=<pdlang compiler>` | All of the above, `lib` for the three targets; prints `check: PASS`. |
 | `make suite BIN=<pdlang compiler> [GOLDEN_CACHE=<dir>] [ROWS=<patterns>] [-j N]` | The rows of `tests/suite/` through pdlang's compliance suite (pdlang's `tests/README.md`, "Running another repository's rows"): each row's `-libpd` and `-pdlang` build `exact` and `trace` against the golden vanilla Pd renders with the classes' C linked (`golden/libpd-c/`), and the `-extlib` rows of the `tests/lib` and `tests/pd/pel_hp_*` rows (native, wasm32 bit for bit, thumbv7em link). |
 
 The Makefile's `check-census` and `check-classes` (the census of pdlang-cyclone's classes through pdlang's externals runtime) read
@@ -129,7 +130,7 @@ checkout with `SCRATCH_DIR` set:
 
 ```sh
 cp -r ../pdlang-else "$SCRATCH_DIR/else" && ci/container.sh run sh -c \
-  'make -C "$SCRATCH_DIR/else" check-descriptors check-lets PDLANG="$PWD" O="$SCRATCH_DIR/else-o"'
+  'make -C "$SCRATCH_DIR/else" check-descriptors check-lets check-parse PDLANG="$PWD" BIN=<pdlang> O="$SCRATCH_DIR/else-o"'
 ```
 
 To change a descriptor, edit the manifest (or update a source with its `PROVENANCE` line), run `make descriptors`,
