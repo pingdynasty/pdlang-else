@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2024
 
 #include <m_pd.h>
@@ -36,7 +37,7 @@ t_float velvet_random(t_velvet *x){
     uint32_t *s1 = &x->x_rstate.s1;
     uint32_t *s2 = &x->x_rstate.s2;
     uint32_t *s3 = &x->x_rstate.s3;
-    return((t_float)(random_frand(s1, s2, s3)) * 0.5 + 0.5);
+    return((t_float)(random_frand(s1, s2, s3)) * 0.5f + 0.5f);
 }
 
 static void velvet_seed(t_velvet *x, t_symbol *s, int ac, t_atom *av){
@@ -59,7 +60,7 @@ static t_int *velvet_perform(t_int *w){
     double *lastphase = x->x_lastphase;
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0, n = x->x_n; i < n; i++){
-            double hz = chs == 1 ? in1[i] : in1[j*x->x_n + i];
+            float hz = chs == 1 ? in1[i] : in1[j*x->x_n + i];
             double step = hz * x->x_sr_rec; // phase step
             step = step > 1 ? 1 : step < 0 ? 0 : step; // clip step
             t_float bias = x->x_ch2 == 1 ? in2[i] : in2[j*n + i];
@@ -78,10 +79,10 @@ static t_int *velvet_perform(t_int *w){
             }
             out[j*n + i] = imp;
             x->x_1st[j] = 0;
-            if(phase[j] >= 1.){
+            if(phase[j] >= 1.f){
                 x->x_1st[j] = 1;
                 x->x_rand[j] = velvet_random(x) * (1 - reg);
-                while(phase[j] >= 1.)
+                while(phase[j] >= 1.f)
                     phase[j] -= 1; // wrap phase
             }
             lastphase[j] = phase[j];

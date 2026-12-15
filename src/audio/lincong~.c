@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2017-2025
 
 #include <m_pd.h>
@@ -12,10 +13,10 @@ typedef struct _lincong{
     double     *x_phase;
     double     *x_ynm1;
     double     *x_scaled;
-    double      x_init_ynm1;
+    float      x_init_ynm1;
     double      x_a;
     double      x_c;
-    double      x_m;
+    float      x_m;
     int         x_nchans;
     int         x_ch;
     t_int       x_n;
@@ -24,7 +25,7 @@ typedef struct _lincong{
     t_int       x_list_size;
     t_symbol   *x_ignore;
     t_outlet   *x_outlet;
-    double      x_sr_rec;
+    float      x_sr_rec;
     t_glist    *x_glist;
 }t_lincong;
 
@@ -70,7 +71,7 @@ static t_int *lincong_perform(t_int *w){
     t_float *out = (t_float *)(w[4]);
     double a = x->x_a;
     double c = x->x_c;
-    double m = x->x_m;
+    float m = x->x_m;
     double *phase = x->x_phase;
     double *ynm1 = x->x_ynm1;
     double *scaled = x->x_scaled;
@@ -85,18 +86,18 @@ static t_int *lincong_perform(t_int *w){
                 else
                     hz = x->x_freq_list[j];
             }
-            double step = hz * x->x_sr_rec; // phase step
+            float step = hz * x->x_sr_rec; // phase step
             step = step > 1 ? 1 : step < -1 ? -1 : step; // clipped phase_step
             int trig;
             if(hz >= 0){
-                trig = phase[j] >= 1.;
+                trig = phase[j] >= 1.f;
                 if(trig)
                     phase[j] -= 1;
             }
             else{
-                trig = (phase[j] <= 0.);
+                trig = (phase[j] <= 0.f);
                 if(trig)
-                    phase[j] += 1.;
+                    phase[j] += 1.f;
             }
             if(trig){ // update
                 ynm1[j] = fmod((ynm1[j] * a) + c, m);

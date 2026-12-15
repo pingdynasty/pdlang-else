@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2017-2025
 
 #include <m_pd.h>
@@ -14,9 +15,9 @@ typedef struct _ikeda{
     double     *x_ynm1;
     double     *x_y1;
     double     *x_y2;
-    double      x_init_y1;
-    double      x_init_y2;
-    double      x_u;
+    float      x_init_y1;
+    float      x_init_y2;
+    float      x_u;
     int         x_nchans;
     int         x_ch;
     t_int       x_n;
@@ -24,7 +25,7 @@ typedef struct _ikeda{
     float      *x_freq_list;
     t_int       x_list_size;
     t_symbol   *x_ignore;
-    double      x_sr_rec;
+    float      x_sr_rec;
     t_glist    *x_glist;
 }t_ikeda;
 
@@ -67,7 +68,7 @@ static t_int *ikeda_perform(t_int *w){
     int chs = (t_int)(w[2]); // number of channels in main input signal (density)
     t_float *freq = (t_float *)(w[3]);
     t_float *out = (t_float *)(w[4]);
-    double u = x->x_u;
+    float u = x->x_u;
     double *phase = x->x_phase;
     double *xnm1 = x->x_xnm1;
     double *ynm1 = x->x_ynm1;
@@ -84,7 +85,7 @@ static t_int *ikeda_perform(t_int *w){
                 else
                     hz = x->x_freq_list[j];
             }
-            double step = hz * x->x_sr_rec; // phase step
+            float step = hz * x->x_sr_rec; // phase step
             step = step > 1 ? 1 : step < -1 ? -1 : step; // clipped phase_step
             int trig;
             if(hz >= 0){

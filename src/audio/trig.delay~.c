@@ -1,5 +1,8 @@
 // Porres 2017
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 
 static t_class *trig_delay_class;
@@ -68,7 +71,7 @@ static void trig_delay_ignore(t_trig_delay *x, t_floatarg f){
 }
 
 static void trig_delay_dsp(t_trig_delay *x, t_signal **sp){
-    x->x_sr_khz = sp[0]->s_sr * 0.001;
+    x->x_sr_khz = sp[0]->s_sr * 0.001f;
     x->x_n = sp[0]->s_n;
     int chs = sp[0]->s_nchans;
     signal_setmultiout(&sp[2], chs);
@@ -109,8 +112,8 @@ static void *trig_delay_new(t_floatarg f1, t_floatarg f2){
     x->x_value = (t_float *)getbytes(sizeof(*x->x_value));
     x->x_last_in = (t_float *)getbytes(sizeof(*x->x_last_in));
     x->x_count[0] = x->x_on[0] = 0;
-    x->x_value[0] = x->x_last_in[0] = 0.;
-    x->x_sr_khz = sys_getsr() * 0.001;
+    x->x_value[0] = x->x_last_in[0] = 0.f;
+    x->x_sr_khz = sys_getsr() * 0.001f;
     x->x_del_let = inlet_new((t_object *)x, (t_pd *)x, &s_signal, &s_signal);
     pd_float((t_pd *)x->x_del_let, f1);
     outlet_new(&x->x_obj, &s_signal);

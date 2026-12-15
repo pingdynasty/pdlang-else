@@ -1,5 +1,8 @@
 // limit~ - lookahead limiter stolen and adapted from SuperCollider
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <math.h>
 #include <string.h>
@@ -127,7 +130,7 @@ static t_int *limit_perform(t_int *w){
 static void limit_dsp(t_limit *x, t_signal **sp){
     x->x_sr = sp[0]->s_sr;
     int chs = sp[0]->s_nchans, n = sp[0]->s_n;
-    long bufsize = (long)ceil(x->x_dur * x->x_sr/1000);
+    long bufsize = (long)ceilf(x->x_dur * x->x_sr/1000);
     if(bufsize < 1)
         bufsize = 1;
     if(chs != x->x_nchans || bufsize != x->x_bufsize)
@@ -137,10 +140,10 @@ static void limit_dsp(t_limit *x, t_signal **sp){
 }
 
 static void limit_dur(t_limit *x, t_floatarg f){
-    x->x_dur = f * 0.5;
-    if(x->x_dur < 0.1) // MINDUR
-        x->x_dur = 0.1;
-    long bufsize = (long)ceil(x->x_dur * x->x_sr/1000);
+    x->x_dur = f * 0.5f;
+    if(x->x_dur < 0.1f) // MINDUR
+        x->x_dur = 0.1f;
+    long bufsize = (long)ceilf(x->x_dur * x->x_sr/1000);
     if(bufsize < 1)
         bufsize = 1;
     if(bufsize != x->x_bufsize)
@@ -148,7 +151,7 @@ static void limit_dur(t_limit *x, t_floatarg f){
 }
 
 static void limit_amp(t_limit *x, t_floatarg f){
-    x->x_amp = x->x_db ? pow(10, f / 20) : f;
+    x->x_amp = x->x_db ? powf(10, f / 20) : f;
     
 }
 

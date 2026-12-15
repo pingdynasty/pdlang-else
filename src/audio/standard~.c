@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2017-2025
 
 #include <m_pd.h>
@@ -17,9 +18,9 @@ typedef struct _standard{
     double     *x_yn;
     double     *x_xn;
     double     *x_lastout;
-    double      x_init_yn;
-    double      x_init_xn;
-    double      x_k;
+    float      x_init_yn;
+    float      x_init_xn;
+    float      x_k;
     int         x_nchans;
     int         x_ch;
     t_int       x_n;
@@ -28,7 +29,7 @@ typedef struct _standard{
     t_int       x_list_size;
     t_symbol   *x_ignore;
     t_outlet   *x_outlet;
-    double      x_sr_rec;
+    float      x_sr_rec;
     t_glist    *x_glist;
 }t_standard;
 
@@ -72,7 +73,7 @@ static t_int *standard_perform(t_int *w){
     int chs = (t_int)(w[2]); // number of channels in main input signal (density)
     t_float *freq = (t_float *)(w[3]);
     t_float *out = (t_float *)(w[4]);
-    double k = x->x_k;
+    float k = x->x_k;
     double *phase = x->x_phase;
     double *yn = x->x_yn;
     double *xn = x->x_xn;
@@ -88,18 +89,18 @@ static t_int *standard_perform(t_int *w){
                 else
                     hz = x->x_freq_list[j];
             }
-            double step = hz * x->x_sr_rec; // phase step
+            float step = hz * x->x_sr_rec; // phase step
             step = step > 1 ? 1 : step < -1 ? -1 : step; // clipped phase_step
             int trig;
             if(hz >= 0){
-                trig = phase[j] >= 1.;
+                trig = phase[j] >= 1.f;
                 if(trig)
                     phase[j] -= 1;
             }
             else{
-                trig = (phase[j] <= 0.);
+                trig = (phase[j] <= 0.f);
                 if(trig)
-                    phase[j] += 1.;
+                    phase[j] += 1.f;
             }
             if(trig){ // update
                 yn[j] = fmod(yn[j] + k * sin(xn[j]), TWOPI);

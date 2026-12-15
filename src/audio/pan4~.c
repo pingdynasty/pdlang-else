@@ -1,5 +1,8 @@
 // Porres 2016
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <buffer.h>
 
@@ -25,20 +28,20 @@ static t_int *pan4_perform(t_int *w){
     int n = x->x_n;
     while(n--){
         float in = *in1++;
-        float xpan = (*in2++ + 1) * 0.125;
-        float ypan = (*in3++ + 1) * 0.125;
+        float xpan = (*in2++ + 1) * 0.125f;
+        float ypan = (*in3++ + 1) * 0.125f;
         if(xpan < 0)
             xpan = 0;
-        if(xpan > 0.25)
-            xpan = 0.25;
+        if(xpan > 0.25f)
+            xpan = 0.25f;
         if(ypan < 0)
             ypan = 0;
-        if(ypan > 0.25)
-            ypan = 0.25;
-        float back = in * read_sintab(ypan + 0.25);
+        if(ypan > 0.25f)
+            ypan = 0.25f;
+        float back = in * read_sintab(ypan + 0.25f);
         float front = in * read_sintab(ypan);
-        *out1++ = back * read_sintab(xpan + 0.25);  // Left Back
-        *out2++ = front * read_sintab(xpan + 0.25); // Left Front
+        *out1++ = back * read_sintab(xpan + 0.25f);  // Left Back
+        *out2++ = front * read_sintab(xpan + 0.25f); // Left Front
         *out3++ = front * read_sintab(xpan);        // Right Front
         *out4++ = back * read_sintab(xpan);         // Right Back
     }
@@ -53,24 +56,24 @@ static t_int *pan4_perform_mc(t_int *w){
     t_float *out = (t_float *)(w[5]);
     for(int i = 0; i < x->x_n; i++){
         float in = in1[i];
-        float xpan = (in2[i] + 1) * 0.125;
-        float ypan = (in3[i] + 1) * 0.125;
+        float xpan = (in2[i] + 1) * 0.125f;
+        float ypan = (in3[i] + 1) * 0.125f;
         if(xpan < 0)
             xpan = 0;
-        if(xpan > 0.25)
-            xpan = 0.25;
+        if(xpan > 0.25f)
+            xpan = 0.25f;
         if(ypan < 0)
             ypan = 0;
-        if(ypan > 0.25)
-            ypan = 0.25;
-        float back = in * read_sintab(ypan + 0.25);
+        if(ypan > 0.25f)
+            ypan = 0.25f;
+        float back = in * read_sintab(ypan + 0.25f);
         float front = in * read_sintab(ypan);
         for(int j = 0; j < 4; j++){
             float output = 0;
             if(j == 0)
-                output = back * read_sintab(xpan + 0.25);   // Left Back
+                output = back * read_sintab(xpan + 0.25f);   // Left Back
             else if(j == 1)
-                output = front * read_sintab(xpan + 0.25);  // Left Front
+                output = front * read_sintab(xpan + 0.25f);  // Left Front
             else if(j == 2)
                 output = front * read_sintab(ypan);         // Right Front
             else

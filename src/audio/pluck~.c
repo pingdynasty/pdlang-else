@@ -1,13 +1,16 @@
 // Porres 2017-2026
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <random.h>
 #include <magic.h>
 #include <math.h>
 #include <stdlib.h>
 
-#define TWO_PI      (3.14159265358979323846 * 2)
-#define DEF_RADIANS (0.31830989569 * 0.5)
+#define TWO_PI      (3.14159265358979323846f * 2)
+#define DEF_RADIANS (0.31830989569f * 0.5f)
 #define PLUCK_STACK 48000       // stack buf size
 #define PLUCK_MAXD  4294967294  // max delay = 2**32 - 2
 
@@ -32,8 +35,8 @@ typedef struct _pluck{
     int             x_sig_in;
 //    int             x_debug;
     // pointers to the delay buf
-    double         *x_ybuf;
-    double         *x_fbstack;
+    PL_REAL         *x_ybuf;
+    PL_REAL         *x_fbstack;
     int             x_alloc;                    // if we are using allocated buf
     unsigned int    x_sz;                       // actual per-channel size of the delay buffer
     unsigned int    x_heapcap;                  // total doubles currently malloc'd (0 if using stack buf)
@@ -41,20 +44,20 @@ typedef struct _pluck{
     unsigned int   *x_sum;
     float          *x_amp;
     float          *x_last_trig;
-    double         *x_xnm1;
-    double         *x_ynm1;
-    double         *x_fb;
-    double         *x_a0;
-    double         *x_a1;
-    double         *x_b1;
+    PL_REAL         *x_xnm1;
+    PL_REAL         *x_ynm1;
+    PL_REAL         *x_fb;
+    PL_REAL         *x_a0;
+    PL_REAL         *x_a1;
+    PL_REAL         *x_b1;
 
     // PER-CHANNEL state (previously single scalars shared across all
     // channels -- this was the actual bug causing parameters to update
     // incorrectly / inconsistently in multichannel mode)
     float          *x_hz;      // current freq per channel
     float          *x_ain;     // current decay input per channel
-    double         *x_f;       // current cutoff per channel
-    double         *x_delms;   // current delay time (ms) per channel
+    PL_REAL         *x_f;       // current cutoff per channel
+    PL_REAL         *x_delms;   // current delay time (ms) per channel
     int            *x_samps;   // current delay time (samples) per channel
 
     t_int           x_n;
@@ -74,9 +77,9 @@ void pluck_midi_active(t_pluck *x, t_floatarg f){
     post("[pluck~] debug %s", x->x_debug ? "on" : "off");
 }*/
 
-static void update_coeffs(t_pluck *x, double f, int j){
+static void update_coeffs(t_pluck *x, PL_REAL f, int j){
     x->x_f[j] = f;
-    double omega = f * TWO_PI/x->x_sr;
+    PL_REAL omega = f * TWO_PI/x->x_sr;
     if(omega < 0)
         omega = 0;
     if(omega > 2){
@@ -84,27 +87,27 @@ static void update_coeffs(t_pluck *x, double f, int j){
         x->x_a1[j] = x->x_b1[j] = 0;
     }
     else{
-        x->x_a0[j] = x->x_a1[j] = omega * 0.5;
+        x->x_a0[j] = x->x_a1[j] = omega * 0.5f;
         x->x_b1[j] = 1 - omega;
     }
 }
 
-static void update_fb(t_pluck *x, double fb, double delms, int j){
+static void update_fb(t_pluck *x, PL_REAL fb, PL_REAL delms, int j){
     x->x_ain[j] = (float)fb;
-    x->x_fb[j] = fb == 0 ? 0 : copysign(exp(log(0.001) * delms/fabs(fb)), fb);
+    x->x_fb[j] = fb == 0 ? 0 : copysignf(expf(logf(0.001f) * delms/fabsf(fb)), fb);
 }
 
 static void update_time(t_pluck *x, float hz, int j){
-    double period = 1./(double)hz;
+    PL_REAL period = 1.f/(PL_REAL)hz;
     x->x_delms[j] = period * 1000;
     x->x_samps[j] = (int)roundf(period * x->x_sr);
 }
 
 static void pluck_clear(t_pluck *x){
     for(unsigned int i = 0; i < x->x_sz * x->x_nchans; i++)
-        x->x_ybuf[i] = 0.;
+        x->x_ybuf[i] = 0.f;
     for(int j = 0; j < x->x_nchans; j++){
-        x->x_xnm1[j] = x->x_ynm1[j] = 0.;
+        x->x_xnm1[j] = x->x_ynm1[j] = 0.f;
         x->x_wh[j] = 0;
     }
 }
@@ -145,11 +148,11 @@ static void pluck_sz(t_pluck *x){
     unsigned int needed = newsz * (unsigned int)x->x_nchans;
     if(newsz > PLUCK_STACK){ // doesn't fit in the stack buffer -> need heap
         if(!x->x_alloc){
-            x->x_ybuf = (double *)malloc(sizeof(double) * needed);
+            x->x_ybuf = (PL_REAL *)malloc(sizeof(PL_REAL) * needed);
             x->x_alloc = 1;
         }
         else if(needed != x->x_heapcap){
-            x->x_ybuf = (double *)realloc(x->x_ybuf, sizeof(double) * needed);
+            x->x_ybuf = (PL_REAL *)realloc(x->x_ybuf, sizeof(PL_REAL) * needed);
         }
         x->x_heapcap = needed;
         x->x_sz = newsz;
@@ -166,29 +169,29 @@ static void pluck_sz(t_pluck *x){
     pluck_clear(x);
 }
 
-static double pluck_getlin(double tab[], unsigned int sz, double idx){
+static PL_REAL pluck_getlin(PL_REAL tab[], unsigned int sz, PL_REAL idx){
     // linear interpolated reader, copied from Derek Kwan's library
-    double output;
+    PL_REAL output;
     unsigned int tabphase1 = (unsigned int)idx;
     unsigned int tabphase2 = tabphase1 + 1;
-    double frac = idx - (double)tabphase1;
+    PL_REAL frac = idx - (PL_REAL)tabphase1;
     if(tabphase1 >= sz - 1){
         tabphase1 = sz - 1; // checking to see if index falls within bounds
         output = tab[tabphase1];
     }
     else{
-        double yb = tab[tabphase2]; // linear interp
-        double ya = tab[tabphase1];
+        PL_REAL yb = tab[tabphase2]; // linear interp
+        PL_REAL ya = tab[tabphase1];
         output = ya+((yb-ya)*frac);
     };
     return(output);
 }
 
-static double pluck_read_delay(t_pluck *x, double arr[], int in_samps, int j){
-    double rh = in_samps < 1 ? 1 : (double)in_samps; // read head size in samples
-    rh = (double)x->x_wh[j] + ((double)x->x_sz-rh);
+static PL_REAL pluck_read_delay(t_pluck *x, PL_REAL arr[], int in_samps, int j){
+    PL_REAL rh = in_samps < 1 ? 1 : (PL_REAL)in_samps; // read head size in samples
+    rh = (PL_REAL)x->x_wh[j] + ((PL_REAL)x->x_sz-rh);
     while(rh >= x->x_sz) // wrap to delay buffer length
-        rh -= (double)x->x_sz;
+        rh -= (PL_REAL)x->x_sz;
     return(pluck_getlin(arr, x->x_sz, rh)); // read from buffer
 }
 
@@ -203,12 +206,12 @@ static t_int *pluck_perform_noise_input(t_int *w){
     t_float *noise_in = (t_float *)(w[6]);
     t_float *out = (t_float *)(w[7]);
     t_float sr = x->x_sr;
-    t_float nyq = sr * 0.5;
+    t_float nyq = sr * 0.5f;
     t_float *last_trig = x->x_last_trig;
     unsigned int *sum = x->x_sum;
     t_float *amp = x->x_amp;
-    double *xnm1 = x->x_xnm1;
-    double *ynm1 = x->x_ynm1;
+    PL_REAL *xnm1 = x->x_xnm1;
+    PL_REAL *ynm1 = x->x_ynm1;
     int n = x->x_n, chs2 = x->x_ch2, chs3 = x->x_ch3, chs4 = x->x_ch4;
     int chs = x->x_nchans, chs5 = x->x_ch5;
     for(int j = 0; j < chs; j++){
@@ -228,7 +231,7 @@ static t_int *pluck_perform_noise_input(t_int *w){
                 if(x->x_midi){
                     if(hz > 127)
                         hz = 127;
-                    hz = hz <= 0 ? 0 : pow(2, (hz - 69)/12) * 440;
+                    hz = hz <= 0 ? 0 : powf(2, (hz - 69)/12) * 440;
                 }
                 if(hz != x->x_hz[j]){
                     x->x_hz[j] = hz;
@@ -240,18 +243,18 @@ static t_int *pluck_perform_noise_input(t_int *w){
                     update_fb(x, a_in, x->x_delms[j], j);
                 }
                 // get delayed vals
-                double fb_del = pluck_read_delay(x, x->x_ybuf + j * x->x_sz, x->x_samps[j], j);
+                PL_REAL fb_del = pluck_read_delay(x, x->x_ybuf + j * x->x_sz, x->x_samps[j], j);
                 if((trig != 0 && last_trig[j] == 0) || x->x_control_trig){ // trigger
                     amp[j] = x->x_control_trig ? x->x_float_trig : trig;
                     sum[j] = 0;
                     x->x_control_trig = 0;
                 }
     // Filter stuff
-                double cuttoff = chs4 == 1 ? cut_in[i] : cut_in[j*n + i];
-                if(cuttoff < 0.000001)
-                    cuttoff = 0.000001;
-                if(cuttoff > nyq - 0.000001)
-                    cuttoff = nyq - 0.000001;
+                PL_REAL cuttoff = chs4 == 1 ? cut_in[i] : cut_in[j*n + i];
+                if(cuttoff < 0.000001f)
+                    cuttoff = 0.000001f;
+                if(cuttoff > nyq - 0.000001f)
+                    cuttoff = nyq - 0.000001f;
                 if(x->x_f[j] != cuttoff)
                     update_coeffs(x, cuttoff, j);
                 // gate
@@ -260,10 +263,10 @@ static t_int *pluck_perform_noise_input(t_int *w){
                 t_float noise_input = chs5 == 1 ? noise_in[i] : noise_in[j*n + i];
                 t_float noise = gate ? noise_input * gate : 0;
                 // output
-                double output = (double)noise + x->x_fb[j] * fb_del;
+                PL_REAL output = (PL_REAL)noise + x->x_fb[j] * fb_del;
                 out[j*n + i] = output;
 
-                double yn = x->x_a0[j] * output + x->x_a1[j] * xnm1[j] + x->x_b1[j] * ynm1[j];
+                PL_REAL yn = x->x_a0[j] * output + x->x_a1[j] * xnm1[j] + x->x_b1[j] * ynm1[j];
 
                 // put into delay buffer
                 int wh = x->x_wh[j];
@@ -302,12 +305,12 @@ static t_int *pluck_perform(t_int *w){
     uint32_t *s1 = &rstate->s1;
     uint32_t *s2 = &rstate->s2;
     uint32_t *s3 = &rstate->s3;
-    t_float nyq = x->x_sr * 0.5;
+    t_float nyq = x->x_sr * 0.5f;
     t_float *last_trig = x->x_last_trig;
     unsigned int *sum = x->x_sum;
     t_float *amp = x->x_amp;
-    double *xnm1 = x->x_xnm1;
-    double *ynm1 = x->x_ynm1;
+    PL_REAL *xnm1 = x->x_xnm1;
+    PL_REAL *ynm1 = x->x_ynm1;
     int n = x->x_n, chs2 = x->x_ch2, chs3 = x->x_ch3, chs4 = x->x_ch4;
     int chs = x->x_nchans;
     for(int j = 0; j < chs; j++){
@@ -325,7 +328,7 @@ static t_int *pluck_perform(t_int *w){
             }
             else{
                 if(x->x_midi && hz < 256)
-                    hz = pow(2, (hz - 69)/12) * 440;
+                    hz = powf(2, (hz - 69)/12) * 440;
                 if(hz != x->x_hz[j]){
                     x->x_hz[j] = hz;
                     update_time(x, hz, j);
@@ -336,18 +339,18 @@ static t_int *pluck_perform(t_int *w){
                     update_fb(x, a_in, x->x_delms[j], j);
                 }
                 // get delayed vals
-                double fb_del = pluck_read_delay(x, x->x_ybuf + j * x->x_sz, x->x_samps[j], j);
+                PL_REAL fb_del = pluck_read_delay(x, x->x_ybuf + j * x->x_sz, x->x_samps[j], j);
                 if((trig != 0 && last_trig[j] == 0) || x->x_control_trig){ // trigger
                     amp[j] = x->x_control_trig ? x->x_float_trig : trig;
                     sum[j] = 0;
                     x->x_control_trig = 0;
                 }
                 // Filter stuff
-                double cuttoff = chs4 == 1 ? cut_in[i] : cut_in[j*n + i];
-                if(cuttoff < 0.000001)
-                    cuttoff = 0.000001;
-                if(cuttoff > nyq - 0.000001)
-                    cuttoff = nyq - 0.000001;
+                PL_REAL cuttoff = chs4 == 1 ? cut_in[i] : cut_in[j*n + i];
+                if(cuttoff < 0.000001f)
+                    cuttoff = 0.000001f;
+                if(cuttoff > nyq - 0.000001f)
+                    cuttoff = nyq - 0.000001f;
                 if(x->x_f[j] != cuttoff)
                     update_coeffs(x, cuttoff, j);
                 // gate
@@ -355,10 +358,10 @@ static t_int *pluck_perform(t_int *w){
                 // noise
                 t_float noise = (gate != 0) ? (t_float)(random_frand(s1, s2, s3)) * gate : 0;
                 // output
-                double output = (double)noise + x->x_fb[j] * fb_del;
+                PL_REAL output = (PL_REAL)noise + x->x_fb[j] * fb_del;
                 out[j*n + i] = output;
 
-                double yn = x->x_a0[j] * output + x->x_a1[j] * xnm1[j] + x->x_b1[j] * ynm1[j];
+                PL_REAL yn = x->x_a0[j] * output + x->x_a1[j] * xnm1[j] + x->x_b1[j] * ynm1[j];
 
                 // put into delay buffer
                 int wh = x->x_wh[j];
@@ -403,18 +406,18 @@ static void pluck_dsp(t_pluck *x, t_signal **sp){
             x->x_nchans * sizeof(float), chs * sizeof(float));
         x->x_last_trig = (float *)resizebytes(x->x_last_trig,
             x->x_nchans * sizeof(float), chs * sizeof(float));
-        x->x_xnm1 = (double *)resizebytes(x->x_xnm1,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_ynm1 = (double *)resizebytes(x->x_ynm1,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_fb = (double *)resizebytes(x->x_fb,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_a0 = (double *)resizebytes(x->x_a0,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_a1 = (double *)resizebytes(x->x_a1,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_b1 = (double *)resizebytes(x->x_b1,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
+        x->x_xnm1 = (PL_REAL *)resizebytes(x->x_xnm1,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_ynm1 = (PL_REAL *)resizebytes(x->x_ynm1,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_fb = (PL_REAL *)resizebytes(x->x_fb,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_a0 = (PL_REAL *)resizebytes(x->x_a0,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_a1 = (PL_REAL *)resizebytes(x->x_a1,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_b1 = (PL_REAL *)resizebytes(x->x_b1,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
         x->x_wh = (unsigned int *)resizebytes(x->x_wh,
             x->x_nchans * sizeof(unsigned int), chs * sizeof(unsigned int));
         // per-channel parameter state (the fix)
@@ -422,15 +425,15 @@ static void pluck_dsp(t_pluck *x, t_signal **sp){
             x->x_nchans * sizeof(float), chs * sizeof(float));
         x->x_ain = (float *)resizebytes(x->x_ain,
             x->x_nchans * sizeof(float), chs * sizeof(float));
-        x->x_f = (double *)resizebytes(x->x_f,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_delms = (double *)resizebytes(x->x_delms,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
+        x->x_f = (PL_REAL *)resizebytes(x->x_f,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_delms = (PL_REAL *)resizebytes(x->x_delms,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
         x->x_samps = (int *)resizebytes(x->x_samps,
             x->x_nchans * sizeof(int), chs * sizeof(int));
         // keep the stack delay buffer sized to PLUCK_STACK * nchans so it's
         // always valid to fall back to, regardless of current sr-driven alloc state
-        x->x_fbstack = (double *)resizebytes(x->x_fbstack,
+        x->x_fbstack = (PL_REAL *)resizebytes(x->x_fbstack,
             x->x_nchans * PLUCK_STACK * sizeof(*x->x_fbstack),
             chs * PLUCK_STACK * sizeof(*x->x_fbstack));
         if(!x->x_alloc)
@@ -519,23 +522,23 @@ static void *pluck_new(t_symbol *s, int ac, t_atom *av){
     x->x_sum = (unsigned int *)getbytes(sizeof(*x->x_sum));
     x->x_sum[0] = PLUCK_MAXD; // ???
     x->x_amp = (float *)getbytes(sizeof(*x->x_amp));
-    x->x_amp[0] = 0.;
+    x->x_amp[0] = 0.f;
     x->x_last_trig = (float *)getbytes(sizeof(*x->x_last_trig));
-    x->x_last_trig[0] = 0.;
-    x->x_xnm1 = (double *)getbytes(sizeof(*x->x_xnm1));
-    x->x_ynm1 = (double *)getbytes(sizeof(*x->x_ynm1));
-    x->x_xnm1[0] = x->x_ynm1[0] = 0.;
-    x->x_fb = (double *)getbytes(sizeof(*x->x_fb));
-    x->x_fb[0] = 0.;
-    x->x_a0 = (double *)getbytes(sizeof(*x->x_a0));
-    x->x_a1 = (double *)getbytes(sizeof(*x->x_a1));
-    x->x_b1 = (double *)getbytes(sizeof(*x->x_b1));
-    x->x_a0[0] = x->x_a1[0] = x->x_b1[0] = 0.;
+    x->x_last_trig[0] = 0.f;
+    x->x_xnm1 = (PL_REAL *)getbytes(sizeof(*x->x_xnm1));
+    x->x_ynm1 = (PL_REAL *)getbytes(sizeof(*x->x_ynm1));
+    x->x_xnm1[0] = x->x_ynm1[0] = 0.f;
+    x->x_fb = (PL_REAL *)getbytes(sizeof(*x->x_fb));
+    x->x_fb[0] = 0.f;
+    x->x_a0 = (PL_REAL *)getbytes(sizeof(*x->x_a0));
+    x->x_a1 = (PL_REAL *)getbytes(sizeof(*x->x_a1));
+    x->x_b1 = (PL_REAL *)getbytes(sizeof(*x->x_b1));
+    x->x_a0[0] = x->x_a1[0] = x->x_b1[0] = 0.f;
     // per-channel parameter state, nchans == 1 for now
     x->x_hz = (float *)getbytes(sizeof(*x->x_hz));
     x->x_ain = (float *)getbytes(sizeof(*x->x_ain));
-    x->x_f = (double *)getbytes(sizeof(*x->x_f));
-    x->x_delms = (double *)getbytes(sizeof(*x->x_delms));
+    x->x_f = (PL_REAL *)getbytes(sizeof(*x->x_f));
+    x->x_delms = (PL_REAL *)getbytes(sizeof(*x->x_delms));
     x->x_samps = (int *)getbytes(sizeof(*x->x_samps));
     x->x_hz[0] = 0;
     x->x_ain[0] = 0;
@@ -587,18 +590,18 @@ static void *pluck_new(t_symbol *s, int ac, t_atom *av){
     x->x_heapcap = 0;
     x->x_sz = PLUCK_STACK;
 // clear out stack buf, set pointer to stack
-    x->x_fbstack = (double *)getbytes(PLUCK_STACK * x->x_nchans * sizeof(*x->x_fbstack));
+    x->x_fbstack = (PL_REAL *)getbytes(PLUCK_STACK * x->x_nchans * sizeof(*x->x_fbstack));
     x->x_ybuf = x->x_fbstack;
     x->x_wh = (unsigned int *)getbytes(sizeof(*x->x_wh));
     x->x_wh[0] = 0;
     pluck_clear(x);
-    x->x_hz[0] = x->x_freq = (double)freq;
+    x->x_hz[0] = x->x_freq = (PL_REAL)freq;
 
     if(x->x_midi && x->x_hz[0] < 256)
-        x->x_hz[0]  = pow(2, (x->x_hz[0]  - 69)/12) * 440;
+        x->x_hz[0]  = powf(2, (x->x_hz[0]  - 69)/12) * 440;
 
     x->x_ain[0] = decay;
-    x->x_f[0] = (double)cut_freq;
+    x->x_f[0] = (PL_REAL)cut_freq;
 // ship off to the helper method to deal with allocation if necessary
     pluck_sz(x);
     if(x->x_hz[0] >= 1){

@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2017-2025
 
 #include <m_pd.h>
@@ -34,13 +35,13 @@ static t_int *blimp_perform(t_int *w){
     t_elliptic_blep *blep = x->x_elliptic_blep; // Now an array
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0, n = x->x_n; i < n; i++){
-            double hz = x->x_sig1 ? in1[j*n + i] : x->x_freq_list[j];
+            float hz = x->x_sig1 ? in1[j*n + i] : x->x_freq_list[j];
             if(x->x_midi){
                 if(hz > 127) hz = 127;
-                hz = hz <= 0 ? 0 : pow(2, (hz - 69)/12) * 440;
+                hz = hz <= 0 ? 0 : powf(2, (hz - 69)/12) * 440;
             }
             double step = hz * x->x_sr_rec;
-            step = step > 0.5 ? 0.5 : step < -0.5 ? -0.5 : step;
+            step = step > 0.5f ? 0.5f : step < -0.5f ? -0.5f : step;
                     
             *out++ = elliptic_blep_get(&blep[j]);
             

@@ -1,5 +1,8 @@
 // based on [bob~] and VCV's VCF
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include "m_pd.h"
 #include "random.h"
 #include "magic.h"
@@ -12,9 +15,9 @@
 #define MAXLEN 1024
 
 typedef struct _params{
-    double      p_input;
-    double      p_cutoff;
-    double      p_resonance;
+    PL_REAL      p_input;
+    PL_REAL      p_cutoff;
+    PL_REAL      p_resonance;
 }t_params;
 
 typedef struct _moog{
@@ -23,7 +26,7 @@ typedef struct _moog{
     t_inlet        *x_inlet_reson;
     t_inlet        *x_inlet_drive;
     t_params        x_params;
-    double          x_sr;
+    PL_REAL          x_sr;
     int             x_oversample;
     int             x_hip;
     float          *x_freq_list;
@@ -32,7 +35,7 @@ typedef struct _moog{
     t_int           x_f_list_size;
     t_int           x_reson_list_size;
     t_int           x_drive_list_size;
-    double         *x_state;
+    PL_REAL         *x_state;
     int             x_nchs;
     int             x_bypass;
     t_int           x_n;
@@ -53,40 +56,40 @@ typedef struct _moog{
 
 static t_class *moog_class;
 
-static double clip(double value){
-    double x = value > 3.0 ? 3.0 : (value < -3.0 ? -3.0 : value);
-    return x * (27.0 + x*x) / (27.0 + 9.0*x*x);
+static PL_REAL clip(PL_REAL value){
+    PL_REAL x = value > 3.0f ? 3.0f : (value < -3.0f ? -3.0f : value);
+    return x * (27.0f + x*x) / (27.0f + 9.0f*x*x);
 }
 
-static void calc_derivatives(double *dstate,
-double *state, t_params *params, int offset){
-    double k = 2.0 * M_PI * params->p_cutoff;
-    double x0 = clip(state[offset+0]);
-    double x1 = clip(state[offset+1]);
-    double x2 = clip(state[offset+2]);
-    double x3 = clip(state[offset+3]);
-    double inputc = clip(params->p_input - params->p_resonance * x3);
+static void calc_derivatives(PL_REAL *dstate,
+PL_REAL *state, t_params *params, int offset){
+    PL_REAL k = 2.0f * ((float)M_PI) * params->p_cutoff;
+    PL_REAL x0 = clip(state[offset+0]);
+    PL_REAL x1 = clip(state[offset+1]);
+    PL_REAL x2 = clip(state[offset+2]);
+    PL_REAL x3 = clip(state[offset+3]);
+    PL_REAL inputc = clip(params->p_input - params->p_resonance * x3);
     dstate[0] = k * (inputc - x0);
     dstate[1] = k * (x0 - x1);
     dstate[2] = k * (x1 - x2);
     dstate[3] = k * (x2 - x3);
 }
 
-static void solver_rungekutte(double *state, double stepsize, t_params *params, int offset){
+static void solver_rungekutte(PL_REAL *state, PL_REAL stepsize, t_params *params, int offset){
     int i;
-    double deriv1[POLES], deriv2[POLES], deriv3[POLES], deriv4[POLES], tempstate[POLES];
+    PL_REAL deriv1[POLES], deriv2[POLES], deriv3[POLES], deriv4[POLES], tempstate[POLES];
     calc_derivatives(deriv1, state, params, offset);
     for(i = 0; i < POLES; i++)
-        tempstate[i] = state[offset+i] + 0.5 * stepsize * deriv1[i];
+        tempstate[i] = state[offset+i] + 0.5f * stepsize * deriv1[i];
     calc_derivatives(deriv2, tempstate, params, 0);
     for(i = 0; i < POLES; i++)
-        tempstate[i] = state[offset+i] + 0.5 * stepsize * deriv2[i];
+        tempstate[i] = state[offset+i] + 0.5f * stepsize * deriv2[i];
     calc_derivatives(deriv3, tempstate, params, 0);
     for(i = 0; i < POLES; i++)
         tempstate[i] = state[offset+i] + stepsize * deriv3[i];
     calc_derivatives(deriv4, tempstate, params, 0);
     for(i = 0; i < POLES; i++)
-        state[offset+i] += (1./6.) * stepsize * (deriv1[i] + 2 * deriv2[i] + 2 * deriv3[i] + deriv4[i]);
+        state[offset+i] += (1.f/6.f) * stepsize * (deriv1[i] + 2 * deriv2[i] + 2 * deriv3[i] + deriv4[i]);
 }
 
 static void moog_freq(t_moog *x, t_symbol *s, int ac, t_atom *av){
@@ -161,7 +164,7 @@ static t_int *moog_perform(t_int *w){
     uint32_t *s1 = &x->x_rstate.s1;
     uint32_t *s2 = &x->x_rstate.s2;
     uint32_t *s3 = &x->x_rstate.s3;
-    double stepsize = 1./(x->x_oversample * x->x_sr);
+    PL_REAL stepsize = 1.f/(x->x_oversample * x->x_sr);
     if(!x->x_sig2){
         t_float *scalar = x->x_sigscalar1;
         if(!else_magic_isnan(*x->x_sigscalar1)){
@@ -192,7 +195,7 @@ static t_int *moog_perform(t_int *w){
     for(int j = 0; j < x->x_nchs; j++){
         int offset = j * POLES;
         for(int i = 0, n = x->x_n; i < n; i++){
-            double xn, yn, f, q, drive_gain;
+            PL_REAL xn, yn, f, q, drive_gain;
             if(x->x_ch1 == 1)
                 xn = in[i];
             else
@@ -220,11 +223,11 @@ static t_int *moog_perform(t_int *w){
                     drive_gain = -1;
                 if(drive_gain > 1)
                     drive_gain = 1;
-                drive_gain = pow(1. + drive_gain, 5);
-                t_float noise = (t_float)(random_frand(s1, s2, s3)) * 1e-06;
+                drive_gain = powf(1.f + drive_gain, 5);
+                t_float noise = (t_float)(random_frand(s1, s2, s3)) * 1e-06f;
                 x->x_params.p_input = (xn * drive_gain) + noise; // add noise for self osc
                 x->x_params.p_cutoff = f;
-                x->x_params.p_resonance = pow(q, 2) * 10.f;
+                x->x_params.p_resonance = powf(q, 2) * 10.f;
                 for(int o = 0; o < x->x_oversample; o++)
                     solver_rungekutte(x->x_state, stepsize, &x->x_params, offset);
                 if(x->x_hip){
@@ -256,8 +259,8 @@ static void moog_dsp(t_moog *x, t_signal **sp){
     if(x->x_ch3 > chs)
         chs = x->x_ch3;
     if(x->x_nchs != chs){
-        x->x_state = (double *)resizebytes(x->x_state,
-            x->x_nchs * POLES * sizeof(double), chs * POLES * sizeof(double));
+        x->x_state = (PL_REAL *)resizebytes(x->x_state,
+            x->x_nchs * POLES * sizeof(PL_REAL), chs * POLES * sizeof(PL_REAL));
         x->x_nchs = chs;
         moog_clear(x);
     }
@@ -340,7 +343,7 @@ static void *moog_new(t_symbol *s, int ac, t_atom *av){
     x->x_freq_list[0] = cutoff;
     x->x_reson_list[0] = reson;
     x->x_drive_list[0] = drive;
-    x->x_state = (double *)getbytes(POLES * sizeof(double));
+    x->x_state = (PL_REAL *)getbytes(POLES * sizeof(PL_REAL));
     x->x_inlet_hz = inlet_new((t_object *)x, (t_pd *)x, &s_signal, &s_signal);
         pd_float((t_pd *)x->x_inlet_hz, cutoff);
     x->x_inlet_reson = inlet_new((t_object *)x, (t_pd *)x, &s_signal, &s_signal);

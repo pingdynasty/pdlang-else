@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2017-2025
 
 #include <m_pd.h>
@@ -12,7 +13,7 @@ typedef struct _logistic{
     double     *x_phase;
     double     *x_ynm1;
     double      x_init_ynm1;
-    double      x_p;
+    float      x_p;
     int         x_nchans;
     int         x_ch;
     t_int       x_n;
@@ -21,7 +22,7 @@ typedef struct _logistic{
     t_int       x_list_size;
     t_symbol   *x_ignore;
     t_outlet   *x_outlet;
-    double      x_sr_rec;
+    float      x_sr_rec;
     t_glist    *x_glist;
 }t_logistic;
 
@@ -59,7 +60,7 @@ static t_int *logistic_perform(t_int *w){
     int chs = (t_int)(w[2]); // number of channels in main input signal (density)
     t_float *freq = (t_float *)(w[3]);
     t_float *out = (t_float *)(w[4]);
-    double p = x->x_p;
+    float p = x->x_p;
     if (p < 0) p = 0;
     if (p > 1) p = 1;
     p = p + 3;
@@ -76,18 +77,18 @@ static t_int *logistic_perform(t_int *w){
                 else
                     hz = x->x_freq_list[j];
             }
-            double step = hz * x->x_sr_rec; // phase step
+            float step = hz * x->x_sr_rec; // phase step
             step = step > 1 ? 1 : step < -1 ? -1 : step; // clipped phase_step
             int trig;
             if(hz >= 0){
-                trig = phase[j] >= 1.;
+                trig = phase[j] >= 1.f;
                 if(trig)
                     phase[j] -= 1;
             }
             else{
-                trig = (phase[j] <= 0.);
+                trig = (phase[j] <= 0.f);
                 if(trig)
-                    phase[j] += 1.;
+                    phase[j] += 1.f;
             }
             if(trig){ // update
                 ynm1[j] = p*ynm1[j] * (1 - ynm1[j]);

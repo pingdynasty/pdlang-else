@@ -1,5 +1,8 @@
 // Porres 2017-2025
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <math.h>
 #include <stdlib.h>
@@ -27,18 +30,18 @@ typedef struct _blsaw2{
     t_inlet    *x_inlet_phase;
     t_inlet    *x_inlet_sync;
     t_outlet   *x_outlet;
-    double      x_sr_rec;
+    PL_REAL      x_sr_rec;
 // MAGIC:
     t_glist    *x_glist; // object list
 }t_blsaw2;
 
 static t_class *blsaw2_class;
 
-double blsaw2_wrap_phase(double phase){
+PL_REAL blsaw2_wrap_phase(PL_REAL phase){
     while(phase >= 1)
-        phase -= 1.;
+        phase -= 1.f;
     while(phase < 0)
-        phase += 1.;
+        phase += 1.f;
     return(phase);
 }
 
@@ -53,18 +56,18 @@ static t_int *blsaw2_perform(t_int *w){
     t_float *phase = x->x_phase;
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0, n = x->x_n; i < n; i++){
-            double hz = x->x_sig1 ? in1[j*n + i] : x->x_freq_list[j];
+            PL_REAL hz = x->x_sig1 ? in1[j*n + i] : x->x_freq_list[j];
             if(x->x_midi){
                 if(hz > 127) hz = 127;
-                hz = hz <= 0 ? 0 : pow(2, (hz - 69)/12) * 440;
+                hz = hz <= 0 ? 0 : powf(2, (hz - 69)/12) * 440;
             }
             t_float trig = x->x_ch2 == 1 ? in2[i] : in2[j*n + i];
-            double phase_offset = (x->x_ch3 == 1 ? in3[i] : in3[j*n + i]) + 0.5;
-            double phase_dev = phase_offset - x->x_last_phase_offset[j];
+            PL_REAL phase_offset = (x->x_ch3 == 1 ? in3[i] : in3[j*n + i]) + 0.5f;
+            PL_REAL phase_dev = phase_offset - x->x_last_phase_offset[j];
             x->x_last_phase_offset[j] = phase_offset;
-            double last_phase = phase[j];
-            double step = hz * x->x_sr_rec;
-            step = step > 0.5 ? 0.5 : step < -0.5 ? -0.5 : step;
+            PL_REAL last_phase = phase[j];
+            PL_REAL step = hz * x->x_sr_rec;
+            step = step > 0.5f ? 0.5f : step < -0.5f ? -0.5f : step;
             if(dir[j] == 0) // initialize this just once
                 dir[j] = 1;
             if(trig > 0 && trig <= 1 && x->x_soft)
@@ -74,7 +77,7 @@ static t_int *blsaw2_perform(t_int *w){
             phase[j] += (step + phase_dev);
             elliptic_blep_step(&blep[j]);
             if(trig > 0 && trig <= 1 && !x->x_soft){
-                trig += 0.5;
+                trig += 0.5f;
                 if(trig > 1)
                     trig-=1;
                 phase[j] = trig;
@@ -84,7 +87,7 @@ static t_int *blsaw2_perform(t_int *w){
                 t_float amp_step = (blsaw2_wrap_phase(phase[j]) * 2.0f - 1.0f) - (blsaw2_wrap_phase(last_phase) * 2.0f - 1.0f);
                 phase[j] = blsaw2_wrap_phase(phase[j]);
                 t_float samples_in_past = phase[j] / phase_step;
-                elliptic_blep_add_in_past(&blep[j], amp_step, 1, samples_in_past < 1.0 ? samples_in_past : 0.999999);
+                elliptic_blep_add_in_past(&blep[j], amp_step, 1, samples_in_past < 1.0f ? samples_in_past : 0.999999f);
             }
         }
     }
@@ -92,7 +95,7 @@ static t_int *blsaw2_perform(t_int *w){
 }
 
 static void blsaw2_dsp(t_blsaw2 *x, t_signal **sp){
-    x->x_n = sp[0]->s_n, x->x_sr_rec = 1.0 / (double)sp[0]->s_sr;
+    x->x_n = sp[0]->s_n, x->x_sr_rec = 1.0f / (PL_REAL)sp[0]->s_sr;
     x->x_ch2 = sp[1]->s_nchans, x->x_ch3 = sp[2]->s_nchans;
     x->x_sig1 = else_magic_inlet_connection((t_object *)x, x->x_glist, 0, &s_signal);
     int chs = x->x_sig1 ? sp[0]->s_nchans : x->x_list_size;

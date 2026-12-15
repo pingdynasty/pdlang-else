@@ -1,9 +1,12 @@
 // Porres 2017
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <math.h>
 
-#define PI 3.14159265358979323846
+#define PI 3.14159265358979323846f
 
 typedef struct _resonator{
     t_object    x_obj;
@@ -17,56 +20,56 @@ typedef struct _resonator{
     t_float     x_nyq;
     t_float     x_freq;
     int         x_mode; // 0: bp / 1: lop / 2: hip
-    double     *x_xnm1;
-    double     *x_xnm2;
-    double     *x_ynm1;
-    double     *x_ynm2;
-    double      x_f;
-    double      x_reson;
-    double      x_a0;
-    double      x_a1;
-    double      x_a2;
-    double      x_b1;
-    double      x_b2;
+    PL_REAL     *x_xnm1;
+    PL_REAL     *x_xnm2;
+    PL_REAL     *x_ynm1;
+    PL_REAL     *x_ynm2;
+    PL_REAL      x_f;
+    PL_REAL      x_reson;
+    PL_REAL      x_a0;
+    PL_REAL      x_a1;
+    PL_REAL      x_a2;
+    PL_REAL      x_b1;
+    PL_REAL      x_b2;
 }t_resonator;
 
 static t_class *resonator_class;
 
-static void update_coeffs(t_resonator *x, double f, double reson){
+static void update_coeffs(t_resonator *x, PL_REAL f, PL_REAL reson){
     x->x_f = f;
     x->x_reson = reson;
-    double omega = f * PI/x->x_nyq;
-    double q = f * (PI * reson/1000) / log(1000);
-    double alphaQ, b0, cos_w;
-    if(q < 0.000001) // force bypass
+    PL_REAL omega = f * PI/x->x_nyq;
+    PL_REAL q = f * (PI * reson/1000) / logf(1000);
+    PL_REAL alphaQ, b0, cos_w;
+    if(q < 0.000001f) // force bypass
         x->x_a0 = 1, x->x_a2 = x->x_b1 = x->x_b2 = 0;
     else{
         switch(x->x_mode){
             case 0: // bandpass
-                alphaQ = sin(omega) / (2*q);
+                alphaQ = sinf(omega) / (2*q);
                 b0 = alphaQ + 1;
                 x->x_a0 = alphaQ*q / b0;
                 x->x_a1 = 0;
                 x->x_a2 = -x->x_a0;
-                x->x_b1 = 2*cos(omega) / b0;
+                x->x_b1 = 2*cosf(omega) / b0;
                 x->x_b2 = (alphaQ - 1) / b0;
                 break;
             case 1: // lowpass
-                alphaQ = sin(omega) / (2*q);
-                cos_w = cos(omega);
+                alphaQ = sinf(omega) / (2*q);
+                cos_w = cosf(omega);
                 b0 = alphaQ + 1;
                 x->x_a1 = (1 - cos_w) / b0;
-                x->x_a0 = x->x_a1 * 0.5;
+                x->x_a0 = x->x_a1 * 0.5f;
                 x->x_a2 = x->x_a0;
                 x->x_b1 = 2*cos_w / b0;
                 x->x_b2 = (alphaQ - 1) / b0;
                 break;
             case 2: // highpass
-                alphaQ = sin(omega) / (2*q);
-                cos_w = cos(omega);
+                alphaQ = sinf(omega) / (2*q);
+                cos_w = cosf(omega);
                 b0 = alphaQ + 1;
                 x->x_a1 = -(1 + cos_w) / b0;
-                x->x_a0 = x->x_a1 * -0.5;
+                x->x_a0 = x->x_a1 * -0.5f;
                 x->x_a2 = x->x_a0;
                 x->x_b1 = 2*cos_w / b0;
                 x->x_b2 = (alphaQ - 1) / b0;
@@ -83,24 +86,24 @@ static t_int *resonator_perform(t_int *w){
     t_float *in2 = (t_float *)(w[3]);
     t_float *in3 = (t_float *)(w[4]);
     t_float *out = (t_float *)(w[5]);
-    double *xnm1 = x->x_xnm1;
-    double *xnm2 = x->x_xnm2;
-    double *ynm1 = x->x_ynm1;
-    double *ynm2 = x->x_ynm2;
+    PL_REAL *xnm1 = x->x_xnm1;
+    PL_REAL *xnm2 = x->x_xnm2;
+    PL_REAL *ynm1 = x->x_ynm1;
+    PL_REAL *ynm2 = x->x_ynm2;
     t_float nyq = x->x_nyq;
     int n = x->x_n, ch2 = x->x_ch2, ch3 = x->x_ch3;
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0; i < n; i++){
-            double f = in1[j*n + i];
-            double xn = ch2 == 1 ? (double)in2[i] : (double)in2[j*n + i];
-            double reson = ch3 == 1 ? (double)in3[i] : (double)in3[j*n + i];
-            double yn;
-            if(f < 0.000001)
-                f = 0.000001;
-            if(f > nyq - 0.000001)
-                f = nyq - 0.000001;
+            PL_REAL f = in1[j*n + i];
+            PL_REAL xn = ch2 == 1 ? (PL_REAL)in2[i] : (PL_REAL)in2[j*n + i];
+            PL_REAL reson = ch3 == 1 ? (PL_REAL)in3[i] : (PL_REAL)in3[j*n + i];
+            PL_REAL yn;
+            if(f < 0.000001f)
+                f = 0.000001f;
+            if(f > nyq - 0.000001f)
+                f = nyq - 0.000001f;
             if(f != x->x_f || reson != x->x_reson)
-                update_coeffs(x, (double)f, (double)reson);
+                update_coeffs(x, (PL_REAL)f, (PL_REAL)reson);
             yn = x->x_a0 * xn + x->x_a1 * xnm1[j] + x->x_a2 * xnm2[j] + x->x_b1 * ynm1[j] + x->x_b2 * ynm2[j];
             out[j*n + i] = yn;
             xnm2[j] = xnm1[j];
@@ -122,16 +125,16 @@ static void resonator_dsp(t_resonator *x, t_signal **sp){
     int chs = sp[0]->s_nchans;
     int ch2 = sp[1]->s_nchans, ch3 = sp[2]->s_nchans;
     if(x->x_nchans != chs){
-        x->x_xnm1 = (double *)resizebytes(x->x_xnm1,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_xnm2 = (double *)resizebytes(x->x_xnm2,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_ynm1 = (double *)resizebytes(x->x_ynm1,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_ynm2 = (double *)resizebytes(x->x_ynm2,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
+        x->x_xnm1 = (PL_REAL *)resizebytes(x->x_xnm1,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_xnm2 = (PL_REAL *)resizebytes(x->x_xnm2,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_ynm1 = (PL_REAL *)resizebytes(x->x_ynm1,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_ynm2 = (PL_REAL *)resizebytes(x->x_ynm2,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
         for(int i = 0; i < chs; i++)
-            x->x_xnm1[i] = x->x_xnm2[i] = x->x_ynm1[i] = x->x_ynm2[i] = 0.0;
+            x->x_xnm1[i] = x->x_xnm2[i] = x->x_ynm1[i] = x->x_ynm2[i] = 0.0f;
         x->x_nchans = chs;
     }
     if(nyq != x->x_nyq){
@@ -165,21 +168,21 @@ static void resonator_hip(t_resonator *x){
 
 static void resonator_clear(t_resonator *x){
     for(int i = 0; i < x->x_nchans; i++)
-        x->x_xnm1[i] = x->x_xnm2[i] = x->x_ynm1[i] = x->x_ynm2[i] = 0.;
+        x->x_xnm1[i] = x->x_xnm2[i] = x->x_ynm1[i] = x->x_ynm2[i] = 0.f;
 }
 
 static void *resonator_new(t_symbol *s, int ac, t_atom *av){
     (void)s;
     t_resonator *x = (t_resonator *)pd_new(resonator_class);
-    x->x_freq = 0.000001;
+    x->x_freq = 0.000001f;
     float reson = 0;
     int argnum = 0;
     int mode = 0;
-    x->x_xnm1 = (double *)getbytes(sizeof(*x->x_xnm1));
-    x->x_xnm2 = (double *)getbytes(sizeof(*x->x_xnm2));
-    x->x_ynm1 = (double *)getbytes(sizeof(*x->x_ynm1));
-    x->x_ynm2 = (double *)getbytes(sizeof(*x->x_ynm2));
-    x->x_xnm1[0] = x->x_xnm2[0] = x->x_ynm1[0] = x->x_ynm2[0] = 0.0;
+    x->x_xnm1 = (PL_REAL *)getbytes(sizeof(*x->x_xnm1));
+    x->x_xnm2 = (PL_REAL *)getbytes(sizeof(*x->x_xnm2));
+    x->x_ynm1 = (PL_REAL *)getbytes(sizeof(*x->x_ynm1));
+    x->x_ynm2 = (PL_REAL *)getbytes(sizeof(*x->x_ynm2));
+    x->x_xnm1[0] = x->x_xnm2[0] = x->x_ynm1[0] = x->x_ynm2[0] = 0.0f;
     while(ac > 0){
         if(av->a_type == A_FLOAT){ //if current argument is a float
             t_float aval = atom_getfloat(av);
@@ -213,7 +216,7 @@ static void *resonator_new(t_symbol *s, int ac, t_atom *av){
     };
     x->x_mode = mode;
     x->x_nyq = sys_getsr()/2;
-    update_coeffs(x, (double)x->x_freq, (double)reson);
+    update_coeffs(x, (PL_REAL)x->x_freq, (PL_REAL)reson);
     x->x_inlet_excitation = inlet_new((t_object *)x, (t_pd *)x, &s_signal, &s_signal);
     x->x_inlet_t60 = inlet_new((t_object *)x, (t_pd *)x, &s_signal, &s_signal);
     pd_float((t_pd *)x->x_inlet_t60, reson);

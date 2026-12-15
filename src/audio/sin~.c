@@ -1,5 +1,8 @@
 // porres
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <buffer.h>
 
@@ -14,11 +17,11 @@ static t_int *sin_perform(t_int *w){
     t_float *in = (t_float *)(w[2]);
     t_float *out = (t_float *)(w[3]);
     while(n--){
-        double phase = *in++;
+        PL_REAL phase = *in++;
         while(phase >= 1)
-            phase -= 1.;
+            phase -= 1.f;
         while(phase < 0)
-            phase += 1.;
+            phase += 1.f;
         *out++ = read_sintab(phase);
     }
     return(w+4);

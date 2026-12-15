@@ -1,11 +1,14 @@
 // similar to rms~ but outputs peak amplitude
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <math.h>
 
 #define MAXOVERLAP 32
 #define INITVSTAKEN 64
-#define LOGTEN 2.302585092994
+#define LOGTEN 2.302585092994f
 
 typedef struct sigpeak{
     t_object x_obj;                 /* header */
@@ -30,7 +33,7 @@ static float amp2db(t_float f){
     else if(f == 1)
         return(0);
     else{
-        float val = log(f) * 20./LOGTEN ;
+        float val = logf(f) * 20.f/LOGTEN ;
         return(val < -999 ? -999 : val);
     }
 }
@@ -146,7 +149,7 @@ static void *peak_tilde_new(t_symbol *s, int argc, t_atom *argv){
     x = (t_sigpeak *)pd_new(peak_tilde_class);
     x->x_npoints = npoints;
     x->x_phase = 0;
-    x->x_value = 0.;
+    x->x_value = 0.f;
     x->x_period = period;
     x->x_block = 64;
     x->x_clock = clock_new(x, (t_method)peak_tilde_tick);

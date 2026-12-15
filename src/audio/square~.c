@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2017-2023
 
 #include <m_pd.h>
@@ -51,7 +52,7 @@ static t_int *square_perform(t_int *w){
     if(!x->x_sig2){
         t_float *scalar = x->x_signalscalar;
         if(!else_magic_isnan(*x->x_signalscalar)){
-            t_float input_phase = fmod(*scalar, 1);
+            t_float input_phase = fmodf(*scalar, 1);
             if(input_phase < 0)
                 input_phase += 1;
             for(int j = 0; j < x->x_nchans; j++)
@@ -62,19 +63,19 @@ static t_int *square_perform(t_int *w){
 // Magic End
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0, n = x->x_n; i < n; i++){
-            double hz = x->x_sig1 ? in1[j*n + i] : x->x_freq_list[j];
+            float hz = x->x_sig1 ? in1[j*n + i] : x->x_freq_list[j];
             if(x->x_midi){
                 if(hz > 127)
                     hz = 127;
-                hz = hz <= 0 ? 0 : pow(2, (hz - 69)/12) * 440;
+                hz = hz <= 0 ? 0 : powf(2, (hz - 69)/12) * 440;
             }
             double step = hz * x->x_sr_rec; // phase step
             step = step > 1 ? 1 : step < -1 ? -1 : step; // clipped phase_step
             double width = x->x_ch2 == 1 ? in2[i] : in2[j*n + i];
-            double phase_offset = x->x_ch4 == 1 ? in4[i] : in4[j*n + i];
-            double phase_dev = phase_offset - lastoffset[j];
+            float phase_offset = x->x_ch4 == 1 ? in4[i] : in4[j*n + i];
+            float phase_dev = phase_offset - lastoffset[j];
             if(phase_dev >= 1 || phase_dev <= -1)
-                phase_dev = fmod(phase_dev, 1); // fmod(phase_dev)
+                phase_dev = fmodf(phase_dev, 1); // fmodf(phase_dev)
             if(x->x_soft){
                 if(dir[j] == 0)
                     dir[j] = 1;
@@ -92,7 +93,7 @@ static t_int *square_perform(t_int *w){
             phase[j] += phase_dev;
             if(hz >= 0){ // POSITIVE freq
                 if(phase[j] < 0)
-                    phase[j] += 1.;
+                    phase[j] += 1.f;
                 if(phase[j] >= 1){ // 1st is always 1
                     out[j*n + i] = 1;
                     phase[j] -= 1;
@@ -104,7 +105,7 @@ static t_int *square_perform(t_int *w){
             }
             else{ // negative freq
                 if(phase[j] >= 1)
-                    phase[j] -= 1.;
+                    phase[j] -= 1.f;
                 if(phase[j] <= 0){
                     out[j*n + i] = -1; // 1st sample is always -1
                     phase[j] += 1;

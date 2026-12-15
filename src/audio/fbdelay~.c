@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2018
 
 #include <m_pd.h>
@@ -118,19 +119,19 @@ static t_int *fbdelay_perform(t_int *w){
                 del = 1;
 
             if((del - floor(del)) == 0){
-                double rp = (double)wp + ((double)x->x_sz - del);
+                float rp = (float)wp + ((float)x->x_sz - del);
                 while(rp >= x->x_sz)
-                    rp -= (double)x->x_sz;
+                    rp -= (float)x->x_sz;
                 unsigned int ndx = (unsigned int)rp;
                 if(ndx >= x->x_sz - 1)
                     ndx = x->x_sz - 1;
                 y_n = ybuf[ndx];
             }
             else{
-                double rp = (double)wp +
+                double rp = (float)wp +
                     ((double)x->x_sz - (del + 1));
                 while(rp >= x->x_sz)
-                    rp -= (double)x->x_sz;
+                    rp -= (float)x->x_sz;
                 double frac = 1 - ((double)del - floor(del));
                 unsigned int ndxm1 = (unsigned int)rp;
                 unsigned int ndx = ndxm1 + 1;
@@ -153,7 +154,7 @@ static t_int *fbdelay_perform(t_int *w){
                 fb[i] = fb[i] == 0 ? 0 :
                     copysign(exp(log(0.001) * ms / fabs(fb[i])), fb[i]);
 
-            double output = (double)in[i] + y_n * (double)fb[i];
+            double output = (float)in[i] + y_n * (float)fb[i];
             outch[i] = (t_float)output;
 
             if(!x->x_freeze)

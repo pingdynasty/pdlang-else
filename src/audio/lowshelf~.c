@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2017
 
 #include <m_pd.h>
@@ -35,7 +36,7 @@ typedef struct _lowshelf{
     t_outlet   *x_out;
     t_float     x_nyq;
     int         x_bypass;
-    double      x_radcoeff;
+    float      x_radcoeff;
     double      x_f;
     double      x_slope;
     double      x_db;
@@ -96,9 +97,9 @@ static void update_coeffs(t_lowshelf *x, double f, double slope, double db){
     x->x_f = f;
     x->x_slope = slope;
     x->x_db = db;
-    double amp = pow(10, db / 40);
-    double omega = f * x->x_radcoeff;
-    double alphaS = sin(omega) * sqrt((amp*amp + 1) * (1/slope - 1) + 2*amp);
+    float amp = pow(10, db / 40);
+    float omega = f * x->x_radcoeff;
+    float alphaS = sin(omega) * sqrt((amp*amp + 1) * (1/slope - 1) + 2*amp);
     double cos_w = cos(omega);
     double b0 = (amp+1) + (amp-1)*cos_w + alphaS;
     x->x_a0 = amp*(amp+1 - (amp-1)*cos_w + alphaS) / b0;
@@ -156,16 +157,16 @@ static t_int *lowshelf_perform(t_int *w){
                 f = x->x_sig2 ? in2[i] : x->x_freq_list[0];
             else
                 f = x->x_sig2 ? in2[j*n + i] : x->x_freq_list[j];
-            if(f < 0.000001)
-                f = 0.000001;
-            if(f > nyq - 0.000001)
-                f = nyq - 0.000001;
+            if(f < 0.000001f)
+                f = 0.000001f;
+            if(f > nyq - 0.000001f)
+                f = nyq - 0.000001f;
             if(x->x_ch3 == 1)
                 slope = x->x_sig3 ? in3[i] : x->x_slope_list[0];
             else
                 slope = x->x_sig3 ? in3[j*n + i] : x->x_slope_list[j];
-            if(slope < 0.000001)
-                slope = 0.000001;
+            if(slope < 0.000001f)
+                slope = 0.000001f;
             if(slope > 1)
                 slope = 1;
             if(x->x_ch4 == 1)

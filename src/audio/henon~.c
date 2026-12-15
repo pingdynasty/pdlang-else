@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2017-2025
 
 #include <m_pd.h>
@@ -12,8 +13,8 @@ typedef struct _henon{
     double     *x_phase;
     double     *x_ynm1;
     double     *x_ynm2;
-    double      x_init_ynm1;
-    double      x_init_ynm2;
+    float      x_init_ynm1;
+    float      x_init_ynm2;
     double      x_a;
     double      x_b;
     int         x_nchans;
@@ -24,7 +25,7 @@ typedef struct _henon{
     t_int       x_list_size;
     t_symbol   *x_ignore;
     t_outlet   *x_outlet;
-    double      x_sr_rec;
+    float      x_sr_rec;
     t_glist    *x_glist;
 }t_henon;
 
@@ -85,22 +86,22 @@ static t_int *henon_perform(t_int *w){
                 else
                     hz = x->x_freq_list[j];
             }
-            double step = hz * x->x_sr_rec; // phase step
+            float step = hz * x->x_sr_rec; // phase step
             step = step > 1 ? 1 : step < -1 ? -1 : step; // clipped phase_step
             int trig;
             if(hz >= 0){
-                trig = phase[j] >= 1.;
+                trig = phase[j] >= 1.f;
                 if(trig)
                     phase[j] -= 1;
             }
             else{
-                trig = (phase[j] <= 0.);
+                trig = (phase[j] <= 0.f);
                 if(trig)
-                    phase[j] += 1.;
+                    phase[j] += 1.f;
             }
             if(trig){ // update
                 output = 1 - (a * ynm1[j]*ynm1[j]) + (b * ynm2[j]);
-                if(fabs(output) > 1.5){
+                if(fabsf(output) > 1.5f){
                     output = 0;
                     ynm2[j] = ynm1[j] = 0;
                 }

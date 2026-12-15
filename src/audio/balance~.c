@@ -1,5 +1,8 @@
 // Porres 2016-2023
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <buffer.h>
 
@@ -23,12 +26,12 @@ static t_int *balance_perform(t_int *w){
     while(n--){
         float inL = *in1++;
         float inR = *in2++;
-        float bal = (*in3++ + 1) * 0.125;
+        float bal = (*in3++ + 1) * 0.125f;
         if(bal < 0)
             bal = 0;
-        if(bal > 0.25)
-            bal = 0.25;
-        *out1++ = inL * read_sintab(bal + 0.25);
+        if(bal > 0.25f)
+            bal = 0.25f;
+        *out1++ = inL * read_sintab(bal + 0.25f);
         *out2++ = inR * read_sintab(bal);
     }
     return(w+7);
@@ -40,7 +43,7 @@ static t_int *balance_perform_mc(t_int *w){
     t_float *in2 = (t_float *)(w[3]);   // bal
     t_float *out = (t_float *)(w[4]);   // out
     for(int i = 0; i < x->x_n; i++){
-        float bal = (in2[i] + 1) * 0.125;
+        float bal = (in2[i] + 1) * 0.125f;
         if(bal < 0)
             bal = 0;
         if(bal > 1)
@@ -49,7 +52,7 @@ static t_int *balance_perform_mc(t_int *w){
             float in = in1[j*x->x_n + i];
             float output;
             if(j == 0)
-                output = in * read_sintab(bal + 0.25);
+                output = in * read_sintab(bal + 0.25f);
             else
                 output = in * read_sintab(bal);
             out[j*x->x_n + i] = output;

@@ -1,0 +1,13 @@
+#N canvas 0 50 700 500 12;
+#X obj 300 200 biquads~;
+#X obj 20 0 noise~;
+#X obj 20 0 *~ 0.3;
+#X obj 500 20 loadbang;
+#X msg 500 60 list 0.0675 0.135 0.0675 -1.143 0.413;
+#X obj 300 400 dac~ 1 2;
+#X connect 1 0 2 0;
+#X connect 2 0 0 0;
+#X connect 3 0 4 0;
+#X connect 4 0 0 0;
+#X connect 0 0 5 0;
+#X connect 0 0 5 1;

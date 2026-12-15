@@ -1,5 +1,8 @@
 // Porres
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include "math.h"
 
@@ -43,7 +46,7 @@ static t_int *wrap2_perform(t_int *w){
                         output += range;
                 }
                 else
-                    output = fmod(input - low, range) + low;
+                    output = fmodf(input - low, range) + low;
             }
             out[j*n + i] = output;
         }
@@ -76,8 +79,8 @@ static void *wrap2_new(t_symbol *s, int ac, t_atom *av){
     s = NULL;
     t_wrap2 *x = (t_wrap2 *)pd_new(wrap2_class);
 ///////////////////////////
-    float min = -1.;
-    float max = 1.;
+    float min = -1.f;
+    float max = 1.f;
     if(ac == 1){
         if(av -> a_type == A_FLOAT){
             min = 0;

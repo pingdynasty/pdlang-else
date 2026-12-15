@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2017-2026
 
 #include <m_pd.h>
@@ -14,7 +15,7 @@ typedef struct _lfnoise{
     t_random_state  x_rstate;
     t_int           x_interp;
     t_inlet        *x_inlet_sync;
-    double          x_i_sr;
+    float          x_i_sr;
     int             x_id;
     double         *x_phase;
     t_float        *x_ynp1;
@@ -89,7 +90,7 @@ static t_int *lfnoise_perform(t_int *w){
     t_float *ynp1 = x->x_ynp1;
     t_float *yn = x->x_yn;
     t_int interp = x->x_interp;
-    double isr = x->x_i_sr;
+    float isr = x->x_i_sr;
     int n = x->x_n, ch2 = x->x_ch2;
     for(int i = 0; i < n; i++){
         for(int j = 0; j < x->x_nchans; j++){ // for 'n' out channels
@@ -103,14 +104,14 @@ static t_int *lfnoise_perform(t_int *w){
                     hz = x->x_freq_list[j];
             }
             float sync = ch2 == 1 ? in2[i] : in2[j*n + i];
-            double phase_step = hz * isr;
+            float phase_step = hz * isr;
     // clipped phase_step
-            phase_step = phase_step > 1 ? 1. : phase_step < -1 ? -1 : phase_step;
+            phase_step = phase_step > 1 ? 1.f : phase_step < -1 ? -1 : phase_step;
             t_float random;
             if(hz >= 0){
                 if(sync == 1)
                     phase[j] = 1;
-                if(phase[j] >= 1.){ // update
+                if(phase[j] >= 1.f){ // update
                     random = (t_float)(random_frand(s1, s2, s3));
                     phase[j] = phase[j] - 1;
                     yn[j] = ynp1[j];
@@ -120,7 +121,7 @@ static t_int *lfnoise_perform(t_int *w){
             else{
                 if(sync == 1)
                     phase[j] = 0;
-                if(phase[j] <= 0.){ // update
+                if(phase[j] <= 0.f){ // update
                     random = (t_float)(random_frand(s1, s2, s3));
                     phase[j] = phase[j] + 1;
                     yn[j] = ynp1[j];

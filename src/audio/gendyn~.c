@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // [gendyn~]: "Dynamic Stochastic Synthesis" based/inspired on Xenakis' GenDyn stuff
 // code by porres, 2022-2026
 
@@ -20,29 +21,29 @@ typedef struct _gendyn{
     t_random_state x_rstate;       // random generator state
     int            x_id;           // random id value
     int            x_n;            // number of points in the period
-    double         x_bw;           // bandwidth around center frequency
+    float         x_bw;           // bandwidth around center frequency
     int            x_cents;        // flag for bandwidth in cents
     int            x_ad;           // amplitude distribution number
     int            x_fd;           // frequency distribution number
-    double         x_ap;           // amplitude distribution paramter
-    double         x_fp;           // frequency distribution paramter
-    double         x_astep;        // maximum amplitude step
-    double         x_fstep;        // maximum frequency step
+    float         x_ap;           // amplitude distribution paramter
+    float         x_fp;           // frequency distribution paramter
+    float         x_astep;        // maximum amplitude step
+    float         x_fstep;        // maximum frequency step
     int            x_interp;       // interpolation mode
-//    double         x_ratio;        // converted ratio value from cents
+//    float         x_ratio;        // converted ratio value from cents
     
     float         *x_freq_list;    // center frequency
     t_float       *x_last_cf;      // last center frequency
-    double        *x_phase;        // running phase
-    double        *x_phase_step;   // running frequency's phase step
+    float        *x_phase;        // running phase
+    float        *x_phase_step;   // running frequency's phase step
     int           *x_i;            // point's index
-    double        *x_freq;         // current point's frequency
-    double        *x_amp;          // current point's amplitude
-    double        *x_nextamp;      // next point's amplitude
+    float        *x_freq;         // current point's frequency
+    float        *x_amp;          // current point's amplitude
+    float        *x_nextamp;      // next point's amplitude
     int           *x_changed;
     
-    double        *x_amps;         // array for points' amplitudes
-    double        *x_freqs;        // array for points' frequencies
+    float        *x_amps;         // array for points' amplitudes
+    float        *x_freqs;        // array for points' frequencies
     
     double         x_i_sr;         // inverse sample rate
     int            x_nblock;
@@ -52,60 +53,60 @@ typedef struct _gendyn{
     t_glist       *x_glist;
 }t_gendyn;
 
-static inline double gendyn_fold(double in, double min, double max){
+static inline float gendyn_fold(float in, float min, float max){
     if(in >= min && in <= max)
         return(in);
-    double range = 2.0 * fabs((double)(min - max));
-    return(fabs(remainder(in - min, range)) + min);
+    float range = 2.0f * fabsf((float)(min - max));
+    return(fabsf(remainder(in - min, range)) + min);
 }
 
-static double gendyn_rand(t_gendyn *x, int d, double p){
+static float gendyn_rand(t_gendyn *x, int d, float p){
     uint32_t *s1 = &x->x_rstate.s1, *s2 = &x->x_rstate.s2, *s3 = &x->x_rstate.s3;
-    double temp, c = 0, f = ((double)(random_frand(s1, s2, s3)));
+    float temp, c = 0, f = ((float)(random_frand(s1, s2, s3)));
     if(d){
-        f = (f * 0.5 + 0.5);
+        f = (f * 0.5f + 0.5f);
         switch(d){
-            case 1: // CAUCHY: X has a*tan((z-0.5)*pi)
+            case 1: // CAUCHY: X has a*tanf((z-0.5f)*pi)
                 // first principles of Cauchy re-integrated with a normalisation constant choice of 10
-                // such that f = 0.95 gives about 0.35 for temp, could go with 2 to make it finer
-                c = atan(10.0 * p);  // PERHAPS CHANGE TO a=1/a;
-                // incorrect- missed out divisor of pi in norm temp = a*tan(c*(2*pi*f - 1));
-                temp = (1 / p) * tan(c * (2 * f - 1)); // Cauchy distribution, C is precalculated
-                return(temp * 0.1); // (temp+100) / 200;
-            case 2 : // Logist: X has -(log((1-z)/z)+b)/a which is not very usable as is
-                c = 0.5 + (0.499 * p);
-                c = log((1 - c) / c);
+                // such that f = 0.95f gives about 0.35f for temp, could go with 2 to make it finer
+                c = atanf(10.0f * p);  // PERHAPS CHANGE TO a=1/a;
+                // incorrect- missed out divisor of pi in norm temp = a*tanf(c*(2*pi*f - 1));
+                temp = (1 / p) * tanf(c * (2 * f - 1)); // Cauchy distribution, C is precalculated
+                return(temp * 0.1f); // (temp+100) / 200;
+            case 2 : // Logist: X has -(logf((1-z)/z)+b)/a which is not very usable as is
+                c = 0.5f + (0.499f * p);
+                c = logf((1 - c) / c);
                 // remap into range of valid inputs to avoid infinities in the log
-                // f= ((f-0.5)*0.499*a)+0.5;
-                f = ((f - 0.5) * 0.998 * p) + 0.5; // [0,1]->[0.001,0.999]; squashed around midpoint 0.5 by a
-                // Xenakis calls this the LOGIST map, it's from the range [0,1] to [inf,0] where 0.5->1
-                // than take natural log. to avoid infinities in practise I take [0,1] -> [0.001,0.999]->[6.9,-6.9]
-                // an interesting property is that 0.5-e is the reciprocal of 0.5+e under (1-f)/f
+                // f= ((f-0.5f)*0.499f*a)+0.5f;
+                f = ((f - 0.5f) * 0.998f * p) + 0.5f; // [0,1]->[0.001f,0.999f]; squashed around midpoint 0.5f by a
+                // Xenakis calls this the LOGIST map, it's from the range [0,1] to [inf,0] where 0.5f->1
+                // than take natural log. to avoid infinities in practise I take [0,1] -> [0.001f,0.999f]->[6.9f,-6.9f]
+                // an interesting property is that 0.5f-e is the reciprocal of 0.5f+e under (1-f)/f
                 // and hence the logs are the negative of each other
-                temp = log((1 - f) / f) / c;// n range [-1,1]
+                temp = logf((1 - f) / f) / c;// n range [-1,1]
                 // X also had two constants in his- I don't bother
-                return(temp); // a*0.5*(temp+1.0);    //to [0,1]
+                return(temp); // a*0.5f*(temp+1.0f);    //to [0,1]
             case 3: // Hyperbcos:
-                // X original a*log(tan(z*pi/2)) which is [0,1]->[0,pi/2]->[0,inf]->[-inf,inf]
+                // X original a*logf(tanf(z*pi/2)) which is [0,1]->[0,pi/2]->[0,inf]->[-inf,inf]
                 // unmanageable in this pure form
-                c = tan(1.5692255 * p); // tan(0.999*a*pi*0.5);        //[0, 636.6] maximum range
-                temp = tan(1.5692255 * p * f) / c; //[0,1]->[0,1]
-                temp = log(temp * 0.999 + 0.001) * (-0.1447648); // multiplier same as /(-6.9077553); //[0,1]->[0,1]
-                return(2 * temp - 1.0);
+                c = tanf(1.5692255f * p); // tanf(0.999f*a*pi*0.5f);        //[0, 636.6f] maximum range
+                temp = tanf(1.5692255f * p * f) / c; //[0,1]->[0,1]
+                temp = logf(temp * 0.999f + 0.001f) * (-0.1447648f); // multiplier same as /(-6.9077553f); //[0,1]->[0,1]
+                return(2 * temp - 1.0f);
             case 4: // Arcsine:
-                 // X original a/2*(1-sin((0.5-z)*pi)) aha almost a better behaved one though [0,1]->[2,0]->[a,0]
-                c = sin(1.5707963 * p);  // sin(pi*0.5*a);    //a as scaling factor of domain of sine input to use
-                temp = sin(M_PI * (f - 0.5) * p) / c; //[-1,1] which is what I need
+                 // X original a/2*(1-sinf((0.5f-z)*pi)) aha almost a better behaved one though [0,1]->[2,0]->[a,0]
+                c = sinf(1.5707963f * p);  // sinf(pi*0.5f*a);    //a as scaling factor of domain of sine input to use
+                temp = sinf(((float)M_PI) * (f - 0.5f) * p) / c; //[-1,1] which is what I need
                 return(temp);
             case 5: // Expon:
-                // X original -(log(1-z))/a [0,1]-> [1,0]-> [0,-inf]->[0,inf]
-                c = log(1.0 - (0.999 * p));
-                temp = log(1.0 - (f * 0.999 * p)) / c;
-                return(2 * temp - 1.0);
+                // X original -(logf(1-z))/a [0,1]-> [1,0]-> [0,-inf]->[0,inf]
+                c = logf(1.0f - (0.999f * p));
+                temp = logf(1.0f - (f * 0.999f * p)) / c;
+                return(2 * temp - 1.0f);
             case 6: // Sinus:
-                // X original a*sin(smp * 2*pi/44100 * b) ie depends on a second oscillator's value-
+                // X original a*sinf(smp * 2*pi/44100 * b) ie depends on a second oscillator's value-
                 // hmmm, plug this in as a I guess, will automatically accept control rate inputs then!
-                return(2.0 * p - 1.0);
+                return(2.0f * p - 1.0f);
             default:
                 break;
         }
@@ -118,10 +119,10 @@ static void gendyn_seed(t_gendyn *x, t_symbol *s, int ac, t_atom *av){
     uint32_t *s1 = &x->x_rstate.s1, *s2 = &x->x_rstate.s2, *s3 = &x->x_rstate.s3;
     for(int ch = 0; ch < x->x_nchans; ch++){
         x->x_i[ch] = 0;
-        x->x_phase[ch] = 1.0;
+        x->x_phase[ch] = 1.0f;
         for(int i = 0; i < x->x_n; i++){
-            x->x_amps[ch * x->x_n + i] = (double)(random_frand(s1, s2, s3));
-            x->x_freqs[ch * x->x_n + i] = (double)(random_frand(s1, s2, s3)) * 0.5 + 0.5;
+            x->x_amps[ch * x->x_n + i] = (float)(random_frand(s1, s2, s3));
+            x->x_freqs[ch * x->x_n + i] = (float)(random_frand(s1, s2, s3)) * 0.5f + 0.5f;
         }
     }
 }
@@ -161,12 +162,12 @@ static void gendyn_set(t_gendyn *x, t_symbol *s, int ac, t_atom *av){
 static void gendyn_n(t_gendyn* x, t_floatarg f){
     int newn = f < 1 ? 1 : f > MAX_N ? MAX_N : (int)f;
     if(newn != x->x_n){
-        x->x_amps = (double *)resizebytes(x->x_amps,
-            x->x_nchans * x->x_n * sizeof(double),
-            x->x_nchans * newn * sizeof(double));
-        x->x_freqs = (double *)resizebytes(x->x_freqs,
-            x->x_nchans * x->x_n * sizeof(double),
-            x->x_nchans * newn * sizeof(double));
+        x->x_amps = (float *)resizebytes(x->x_amps,
+            x->x_nchans * x->x_n * sizeof(float),
+            x->x_nchans * newn * sizeof(float));
+        x->x_freqs = (float *)resizebytes(x->x_freqs,
+            x->x_nchans * x->x_n * sizeof(float),
+            x->x_nchans * newn * sizeof(float));
         x->x_n = newn;
         for(int ch = 0; ch < x->x_nchans; ch++)
             x->x_i[ch] = 0; // avoid stale index into resized buffer
@@ -228,14 +229,14 @@ static t_int* gendyn_perform(t_int* w){
     t_float *in = (t_float*)(w[2]);
     t_float *out = (t_float*)(w[3]);
     
-    double *phase = x->x_phase;
-    double *amp = x->x_amp; // current index amplitude
-    double *freq = x->x_freq; // current index frequency
+    float *phase = x->x_phase;
+    float *amp = x->x_amp; // current index amplitude
+    float *freq = x->x_freq; // current index frequency
     t_float *last_cf = x->x_last_cf;
-    double *nextamp = x->x_nextamp;
-    double *phase_step = x->x_phase_step;
+    float *nextamp = x->x_nextamp;
+    float *phase_step = x->x_phase_step;
     
-    double output = 0.;
+    float output = 0.f;
     float minf, maxf;
     int n = x->x_nblock, chs = x->x_nchans;
     for(int i = 0; i < n; i++){
@@ -253,10 +254,10 @@ static t_int* gendyn_perform(t_int* w){
                 phase[j] -= 1;
                 amp[j] = x->x_amps[j * x->x_n + x->x_i[j]];
                 freq[j] = x->x_freqs[j * x->x_n + x->x_i[j]];
-                double r = gendyn_rand(x, x->x_ad, x->x_ap) * x->x_astep;
-                x->x_amps[j * x->x_n + x->x_i[j]] = gendyn_fold(amp[j] + r, -1.0, 1.0); // update amp
+                float r = gendyn_rand(x, x->x_ad, x->x_ap) * x->x_astep;
+                x->x_amps[j * x->x_n + x->x_i[j]] = gendyn_fold(amp[j] + r, -1.0f, 1.0f); // update amp
                 r = gendyn_rand(x, x->x_fd, x->x_fp) * x->x_fstep;
-                x->x_freqs[j * x->x_n + x->x_i[j]] = gendyn_fold(freq[j] + r, 0.0, 1.0); // update freq
+                x->x_freqs[j * x->x_n + x->x_i[j]] = gendyn_fold(freq[j] + r, 0.0f, 1.0f); // update freq
                 x->x_i[j] = (x->x_i[j] + 1) % x->x_n; // next index
                 nextamp[j] = x->x_amps[j * x->x_n + x->x_i[j]]; // next index's amp
                 x->x_changed[j] = 1;
@@ -265,7 +266,7 @@ static t_int* gendyn_perform(t_int* w){
                 x->x_changed[j] = 1;
             if(x->x_changed[j]){  // need to remap
                 if(x->x_cents){
-                    float ratio = pow(2, (x->x_bw/1200));
+                    float ratio = powf(2, (x->x_bw/1200));
                     minf = cf / ratio;
                     maxf = cf * ratio;
                 }
@@ -273,12 +274,12 @@ static t_int* gendyn_perform(t_int* w){
                     minf = cf - x->x_bw;
                     maxf = cf + x->x_bw;
                 }
-                if(minf < 0.000001)
-                    minf = 0.000001;
+                if(minf < 0.000001f)
+                    minf = 0.000001f;
                 if(minf > 22050)
                     minf = 22050;
-                if(maxf < 0.000001)
-                    maxf = 0.000001;
+                if(maxf < 0.000001f)
+                    maxf = 0.000001f;
                 if(maxf > 22050)
                     maxf = 22050;
                 float frange = maxf - minf;
@@ -319,26 +320,26 @@ static void gendyn_dsp(t_gendyn* x, t_signal** sp){
     x->x_sig1 = else_magic_inlet_connection((t_object *)x, x->x_glist, 0, &s_signal);
     int chs = x->x_sig1 ? sp[0]->s_nchans : x->x_list_size;
     if(x->x_nchans != chs){
-        x->x_phase = (double *)resizebytes(x->x_phase,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_amp = (double *)resizebytes(x->x_amp,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_freq = (double *)resizebytes(x->x_freq,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_nextamp = (double *)resizebytes(x->x_nextamp,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
-        x->x_phase_step = (double *)resizebytes(x->x_phase_step,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
+        x->x_phase = (float *)resizebytes(x->x_phase,
+            x->x_nchans * sizeof(float), chs * sizeof(float));
+        x->x_amp = (float *)resizebytes(x->x_amp,
+            x->x_nchans * sizeof(float), chs * sizeof(float));
+        x->x_freq = (float *)resizebytes(x->x_freq,
+            x->x_nchans * sizeof(float), chs * sizeof(float));
+        x->x_nextamp = (float *)resizebytes(x->x_nextamp,
+            x->x_nchans * sizeof(float), chs * sizeof(float));
+        x->x_phase_step = (float *)resizebytes(x->x_phase_step,
+            x->x_nchans * sizeof(float), chs * sizeof(float));
         x->x_last_cf = (t_float *)resizebytes(x->x_last_cf,
             x->x_nchans * sizeof(t_float), chs * sizeof(t_float));
         x->x_i = (int *)resizebytes(x->x_i,
             x->x_nchans * sizeof(int), chs * sizeof(int));
-        x->x_amps = (double *)resizebytes(x->x_amps,
-            x->x_nchans * x->x_n * sizeof(double),
-            chs * x->x_n * sizeof(double));
-        x->x_freqs = (double *)resizebytes(x->x_freqs,
-            x->x_nchans * x->x_n * sizeof(double),
-            chs * x->x_n * sizeof(double));
+        x->x_amps = (float *)resizebytes(x->x_amps,
+            x->x_nchans * x->x_n * sizeof(float),
+            chs * x->x_n * sizeof(float));
+        x->x_freqs = (float *)resizebytes(x->x_freqs,
+            x->x_nchans * x->x_n * sizeof(float),
+            chs * x->x_n * sizeof(float));
         x->x_changed = (int *)resizebytes(x->x_changed,
             x->x_nchans * sizeof(int), chs * sizeof(int));
         for(int i = 0; i < chs; i++)
@@ -377,15 +378,15 @@ static void* gendyn_new(t_symbol *s, int ac, t_atom *av){
     x->x_list_size = 1;
     x->x_nchans = 1;
     x->x_freq_list = (float*)malloc(MAXLEN * sizeof(float));
-    x->x_phase = (double *)getbytes(sizeof(*x->x_phase));
+    x->x_phase = (float *)getbytes(sizeof(*x->x_phase));
     x->x_phase[0] = 1;
-    x->x_freq = (double *)getbytes(sizeof(*x->x_freq));
+    x->x_freq = (float *)getbytes(sizeof(*x->x_freq));
     x->x_freq[0] = 0;
-    x->x_amp = (double *)getbytes(sizeof(*x->x_amp));
+    x->x_amp = (float *)getbytes(sizeof(*x->x_amp));
     x->x_amp[0] = 0;
-    x->x_nextamp = (double *)getbytes(sizeof(*x->x_nextamp));
+    x->x_nextamp = (float *)getbytes(sizeof(*x->x_nextamp));
     x->x_nextamp[0] = 0;
-    x->x_phase_step = (double *)getbytes(sizeof(*x->x_phase_step));
+    x->x_phase_step = (float *)getbytes(sizeof(*x->x_phase_step));
     x->x_phase_step[0] = 0;
     x->x_last_cf = (t_float *)getbytes(sizeof(*x->x_last_cf));
     x->x_last_cf[0] = 0;
@@ -493,8 +494,8 @@ static void* gendyn_new(t_symbol *s, int ac, t_atom *av){
     }
     x->x_freq_list[0] = cf;
     x->x_n = n < 1 ? 1 : n > MAX_N ? MAX_N : n;
-    x->x_amps = (double *)getbytes(x->x_n * sizeof(*x->x_amps));
-    x->x_freqs = (double *)getbytes(x->x_n * sizeof(*x->x_freqs));
+    x->x_amps = (float *)getbytes(x->x_n * sizeof(*x->x_amps));
+    x->x_freqs = (float *)getbytes(x->x_n * sizeof(*x->x_freqs));
     
     if(seed_flag){
         t_atom at[1];

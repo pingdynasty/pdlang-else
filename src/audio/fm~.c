@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2017-2023
 
 #include <m_pd.h>
@@ -16,16 +17,16 @@ typedef struct _fm{
     int         x_n;
     int         x_ch2;
     int         x_ch3;
-    double      x_sr_rec;
+    float      x_sr_rec;
 }t_fm;
 
 static t_class *fm_class;
 
 double fm_wrap_phase(double phase){
     while(phase >= 1)
-        phase -= 1.;
+        phase -= 1.f;
     while(phase < 0)
-        phase += 1.;
+        phase += 1.f;
     return(phase);
 }
 
@@ -40,13 +41,13 @@ static t_int *fm_perform(t_int *w){
     double *phase2 = x->x_phase2;
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0; i < n; i++){
-            double carrier = in1[j*n + i];
-            double mod = ch2 == 1 ? in2[i] : in2[j*n + i];
+            float carrier = in1[j*n + i];
+            float mod = ch2 == 1 ? in2[i] : in2[j*n + i];
             mod *= carrier;
-            double index = ch3 == 1 ? in3[i] : in3[j*n + i];
+            float index = ch3 == 1 ? in3[i] : in3[j*n + i];
             index *= mod;
             
-            double modulator = read_sintab(fm_wrap_phase(phase2[j])) * index;
+            float modulator = read_sintab(fm_wrap_phase(phase2[j])) * index;
             out[j*n + i] = read_sintab(fm_wrap_phase(phase1[j]));
             
             phase1[j] = fm_wrap_phase(phase1[j] + (carrier + modulator) * x->x_sr_rec);

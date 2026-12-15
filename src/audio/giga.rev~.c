@@ -21,6 +21,9 @@
  Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
 */
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <math.h>
 #include <string.h>
@@ -70,7 +73,7 @@ typedef struct{
     float          *x_d;
     float          *x_u;
     float          *x_f;
-    double          x_alpha;
+    PL_REAL          x_alpha;
 }t_gverb;
 
 void *gverb_class;
@@ -86,13 +89,13 @@ void *gverb_class;
  * differencing Rocchesso's circulant matrix at max diffuse value and at low
  * diffuse value (approaching parallel combs).
  *
- * Example 1: Set a(k, k), for all k, equal to 0.
+ * Example 1: Set a(k, k), for all k, equal to 0.f
  *
- * Example 2: Set a(k, k), a(k, k-1) and a(k, k+1) equal to 0.
+ * Example 2: Set a(k, k), a(k, k-1) and a(k, k+1) equal to 0.f
  *
  * Example 3: The transition to zero gains could be smooth as well.
- * a(k, k-1) and a(k, k+1) could be 0.3, and a(k, k-2) and a(k, k+2) could
- * be 0.5, say.
+ * a(k, k-1) and a(k, k+1) could be 0.3f, and a(k, k-2) and a(k, k+2) could
+ * be 0.5f, say.
  */
 static inline void gverb_fdn_matrix(float *a, float *b){
     const float dl0 = a[0], dl1 = a[1], dl2 = a[2], dl3 = a[3];
@@ -127,7 +130,7 @@ static inline void damper_set(t_damper *d, float f){
 }
 
 static inline float damper_do(t_damper *d, float f){
-    d->delay = f*(1.0-d->damp) + d->delay*d->damp;
+    d->delay = f*(1.0f-d->damp) + d->delay*d->damp;
     return(d->delay);
 }
 
@@ -204,7 +207,7 @@ t_diffuser *diffuser_make(int size, float coeff){
     d->idx = 0;
     d->buf = (float *)t_getbytes((size+1)*sizeof(float));
     if(!d->buf) return (NULL);
-    for(int i = 0; i <= size; i++) d->buf[i] = 0.0;
+    for(int i = 0; i <= size; i++) d->buf[i] = 0.0f;
     return(d);
 }
 
@@ -221,7 +224,7 @@ t_damper *damper_make(float f){
     t_damper *d = (t_damper *)t_getbytes(sizeof(t_damper));
     if(!d) return (NULL);
     d->damp = f;
-    d->delay = 0.0;
+    d->delay = 0.0f;
     return(d);
 }
 
@@ -245,7 +248,7 @@ t_fixeddelay *fixeddelay_make(int size){
     d->buf = (float *)t_getbytes(size*sizeof(float));
     if(!d->buf) return (NULL);
     for(int i = 0; i < size; i++)
-        d->buf[i] = 0.0;
+        d->buf[i] = 0.0f;
     return(d);
 }
 
@@ -258,7 +261,7 @@ void fixeddelay_free(t_fixeddelay *d){
 
 static inline void gverb_spread(t_gverb *x, t_floatarg f){
     float spread1 = (f < 0 ? 0 : f > 1 ? 1 : f) * 100;
-    float spread2 = 3.0*spread1;
+    float spread2 = 3.0f*spread1;
     int a, b = 210, c, cc, d, dd, e;
 // Diffuser section
     float diffscale = (float)x->x_fdnlens[3]/(210+159+562+410);
@@ -270,10 +273,10 @@ static inline void gverb_spread(t_gverb *x, t_floatarg f){
     d = 159+562+a+b;
     dd = d-c;
     e = 1341-d;
-    x->x_ldifs[0] = diffuser_make((int)(diffscale*b), 0.75);
-    x->x_ldifs[1] = diffuser_make((int)(diffscale*cc), 0.75);
-    x->x_ldifs[2] = diffuser_make((int)(diffscale*dd), 0.625);
-    x->x_ldifs[3] = diffuser_make((int)(diffscale*e), 0.625);
+    x->x_ldifs[0] = diffuser_make((int)(diffscale*b), 0.75f);
+    x->x_ldifs[1] = diffuser_make((int)(diffscale*cc), 0.75f);
+    x->x_ldifs[2] = diffuser_make((int)(diffscale*dd), 0.625f);
+    x->x_ldifs[3] = diffuser_make((int)(diffscale*e), 0.625f);
     if(!x->x_ldifs[0] || !x->x_ldifs[1] || !x->x_ldifs[2] || !x->x_ldifs[3]){
         pd_error(x, "[giga.rev~]: out of memory");
         return;
@@ -286,10 +289,10 @@ static inline void gverb_spread(t_gverb *x, t_floatarg f){
     d = 159+562+a+b;
     dd = d-c;
     e = 1341-d;
-    x->x_rdifs[0] = diffuser_make((int)(diffscale*b), 0.75);
-    x->x_rdifs[1] = diffuser_make((int)(diffscale*cc), 0.75);
-    x->x_rdifs[2] = diffuser_make((int)(diffscale*dd), 0.625);
-    x->x_rdifs[3] = diffuser_make((int)(diffscale*e), 0.625);
+    x->x_rdifs[0] = diffuser_make((int)(diffscale*b), 0.75f);
+    x->x_rdifs[1] = diffuser_make((int)(diffscale*cc), 0.75f);
+    x->x_rdifs[2] = diffuser_make((int)(diffscale*dd), 0.625f);
+    x->x_rdifs[3] = diffuser_make((int)(diffscale*e), 0.625f);
     if(!x->x_rdifs[0] || !x->x_rdifs[1] || !x->x_rdifs[2] || !x->x_rdifs[3]){
         pd_error(x, "[giga.rev~]: out of memory");
         return;
@@ -317,7 +320,7 @@ static inline void gverb_size(t_gverb *x, t_floatarg f){
 
 static inline void gverb_decay(t_gverb *x, t_floatarg f){
     x->x_decay = f < 0.001f ? 0.001f : f > 3600.0f ? 3600.0f : f;
-    x->x_alpha = (double)powf(0.001f, 1.0f/(x->x_sr*x->x_decay));
+    x->x_alpha = (PL_REAL)powf(0.001f, 1.0f/(x->x_sr*x->x_decay));
     for(int i = 0; i < 4; i++){
         x->x_fdngains[i] = -powf((float)x->x_alpha, x->x_fdnlens[i]);
         x->x_tapgains[i] = powf((float)x->x_alpha, x->x_taps[i]);
@@ -519,13 +522,13 @@ t_gverb *gverb_new(t_symbol *s, short ac, t_atom *av){
     x->x_wet = wet;
     x->x_early = early;
     x->x_late = late;
-    x->x_maxdelay = x->x_sr*x->x_maxsize/340.0;
-    x->x_largestdelay = x->x_sr*x->x_size/340.0;
+    x->x_maxdelay = x->x_sr*x->x_maxsize/340.0f;
+    x->x_largestdelay = x->x_sr*x->x_size/340.0f;
     outlet_new(&x->x_obj, gensym("signal"));
     outlet_new(&x->x_obj, gensym("signal"));
 // Input damper
     x->x_in_bw = in_bw;
-    x->x_in_damper = damper_make(1.0 - x->x_in_bw);
+    x->x_in_damper = damper_make(1.0f - x->x_in_bw);
 // FDN section
     x->x_fdndels = (t_fixeddelay **)t_getbytes(4*sizeof(t_fixeddelay *));
     if(!x->x_fdndels){
@@ -557,17 +560,17 @@ t_gverb *gverb_new(t_symbol *s, short ac, t_atom *av){
             return (NULL);
         }
     }
-    ga = 60.0;
+    ga = 60.0f;
     gt = x->x_decay;
-    ga = pow(10.0,-ga/20.0);
+    ga = powf(10.0f,-ga/20.0f);
     n = x->x_sr*gt;
-    x->x_alpha = pow((double)ga,(double)1.0/(double)n);
-    gb = 0.0;
+    x->x_alpha = powf((PL_REAL)ga,(PL_REAL)1.0f/(PL_REAL)n);
+    gb = 0.0f;
     for(i = 0; i < 4; i++){
-        if(i == 0) gb = 1.000000*x->x_largestdelay;
-        if(i == 1) gb = 0.816490*x->x_largestdelay;
-        if(i == 2) gb = 0.707100*x->x_largestdelay;
-        if(i == 3) gb = 0.632450*x->x_largestdelay;
+        if(i == 0) gb = 1.000000f*x->x_largestdelay;
+        if(i == 1) gb = 0.816490f*x->x_largestdelay;
+        if(i == 2) gb = 0.707100f*x->x_largestdelay;
+        if(i == 3) gb = 0.632450f*x->x_largestdelay;
         x->x_fdnlens[i] = (int)gb;
         x->x_fdngains[i] = -powf((float)x->x_alpha, x->x_fdnlens[i]);
     }
@@ -581,7 +584,7 @@ t_gverb *gverb_new(t_symbol *s, short ac, t_atom *av){
 // Diffuser section
     diffscale = (float)x->x_fdnlens[3]/(210+159+562+410);
     spread1 = spread;
-    spread2 = 3.0*spread;
+    spread2 = 3.0f*spread;
     b = 210;
     r = 0.125541f;
     a = spread1*r;
@@ -597,10 +600,10 @@ t_gverb *gverb_new(t_symbol *s, short ac, t_atom *av){
         pd_error(x, "[giga.rev~]: out of memory");
         return (NULL);
     }
-    x->x_ldifs[0] = diffuser_make((int)(diffscale*b), 0.75);
-    x->x_ldifs[1] = diffuser_make((int)(diffscale*cc), 0.75);
-    x->x_ldifs[2] = diffuser_make((int)(diffscale*dd), 0.625);
-    x->x_ldifs[3] = diffuser_make((int)(diffscale*e), 0.625);
+    x->x_ldifs[0] = diffuser_make((int)(diffscale*b), 0.75f);
+    x->x_ldifs[1] = diffuser_make((int)(diffscale*cc), 0.75f);
+    x->x_ldifs[2] = diffuser_make((int)(diffscale*dd), 0.625f);
+    x->x_ldifs[3] = diffuser_make((int)(diffscale*e), 0.625f);
     if(!x->x_ldifs[0] || !x->x_ldifs[1] || !x->x_ldifs[2] || !x->x_ldifs[3]){
         pd_error(x, "[giga.rev~]: out of memory");
         return (NULL);
@@ -620,10 +623,10 @@ t_gverb *gverb_new(t_symbol *s, short ac, t_atom *av){
         pd_error(x, "[giga.rev~]: out of memory");
         return (NULL);
     }
-    x->x_rdifs[0] = diffuser_make((int)(diffscale*b), 0.75);
-    x->x_rdifs[1] = diffuser_make((int)(diffscale*cc), 0.75);
-    x->x_rdifs[2] = diffuser_make((int)(diffscale*dd), 0.625);
-    x->x_rdifs[3] = diffuser_make((int)(diffscale*e), 0.625);
+    x->x_rdifs[0] = diffuser_make((int)(diffscale*b), 0.75f);
+    x->x_rdifs[1] = diffuser_make((int)(diffscale*cc), 0.75f);
+    x->x_rdifs[2] = diffuser_make((int)(diffscale*dd), 0.625f);
+    x->x_rdifs[3] = diffuser_make((int)(diffscale*e), 0.625f);
     if(!x->x_rdifs[0] || !x->x_rdifs[1] || !x->x_rdifs[2] || !x->x_rdifs[3]){
         pd_error(x, "[giga.rev~]: out of memory");
         return (NULL);
@@ -636,12 +639,12 @@ t_gverb *gverb_new(t_symbol *s, short ac, t_atom *av){
         pd_error(x, "[giga.rev~]: out of memory");
         return (NULL);
     }
-    x->x_taps[0] = 5+0.410*x->x_largestdelay;
-    x->x_taps[1] = 5+0.300*x->x_largestdelay;
-    x->x_taps[2] = 5+0.155*x->x_largestdelay;
-    x->x_taps[3] = 5+0.000*x->x_largestdelay;
+    x->x_taps[0] = 5+0.410f*x->x_largestdelay;
+    x->x_taps[1] = 5+0.300f*x->x_largestdelay;
+    x->x_taps[2] = 5+0.155f*x->x_largestdelay;
+    x->x_taps[3] = 5+0.000f*x->x_largestdelay;
     for(i = 0; i < 4; i++)
-        x->x_tapgains[i] = pow(x->x_alpha, (double)x->x_taps[i]);
+        x->x_tapgains[i] = powf(x->x_alpha, (PL_REAL)x->x_taps[i]);
     return(x);
     errstate:
         pd_error(x, "[giga.rev~]: improper args");

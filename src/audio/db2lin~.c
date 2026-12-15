@@ -1,5 +1,8 @@
 // porres 2018
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include "math.h"
 
@@ -19,7 +22,7 @@ static t_int *db2lin_tilde_perform(t_int *w){
         if(in[i] <= x->x_min)
             out[i] = 0;
         else
-            out[i] = pow(10, in[i] * 0.05);
+            out[i] = powf(10, in[i] * 0.05f);
     }
     return(w+5);
 }

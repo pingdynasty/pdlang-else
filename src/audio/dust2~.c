@@ -1,5 +1,8 @@
 // Porres 2017
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <random.h>
 
@@ -37,8 +40,8 @@ static t_int *dust2_perform(t_int *w){
         for(int j = 0; j < x->x_nchans; j++){ // for 'n' out channels
             t_float density = chs == 1 ? in1[i] : in1[j*x->x_n + i];
             t_float thresh = density * x->x_sample_dur;
-            t_float scale = thresh > 0 ? 2./thresh : 0;
-            t_float random = (t_float)(random_frand(s1, s2, s3) * 0.5 + 0.5);
+            t_float scale = thresh > 0 ? 2.f/thresh : 0;
+            t_float random = (t_float)(random_frand(s1, s2, s3) * 0.5f + 0.5f);
             t_float output = random < thresh ? (random * scale) - 1 : 0;
             out[j*x->x_n + i] = output;
         }
@@ -47,7 +50,7 @@ static t_int *dust2_perform(t_int *w){
 }
 
 static void dust2_dsp(t_dust2 *x, t_signal **sp){
-    x->x_sample_dur = 1./sp[0]->s_sr;
+    x->x_sample_dur = 1.f/sp[0]->s_sr;
     x->x_n = sp[0]->s_n;
     int chs = sp[0]->s_nchans;
     if(chs == 1)

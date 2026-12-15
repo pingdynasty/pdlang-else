@@ -2,11 +2,14 @@
 
 #define _USE_MATH_DEFINES
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include "m_pd.h"
 #include <math.h>
 
-#define TWOPI (3.14159265358979323846 * 2.)
-#define SQRT_HALF sqrt(0.5)
+#define TWOPI (3.14159265358979323846f * 2.f)
+#define SQRT_HALF sqrtf(0.5f)
 
 typedef struct _cross{
     t_object    x_obj;
@@ -40,10 +43,10 @@ static t_class *cross_class;
 
 static void cross_clear(t_cross *x){
     for(int j = 0; j < x->x_nchans; j++){
-        x->x_L1x1[j] = x->x_L1x2[j] = x->x_L1y1[j] = x->x_L1y2[j] = 0.;
-        x->x_L2x1[j] = x->x_L2x2[j] = x->x_L2y1[j] = x->x_L2y2[j] = 0.;
-        x->x_H1x1[j] = x->x_H1x2[j] = x->x_H1y1[j] = x->x_H1y2[j] = 0.;
-        x->x_H2x1[j] = x->x_H2x2[j] = x->x_H2y1[j] = x->x_H2y2[j] = 0.;
+        x->x_L1x1[j] = x->x_L1x2[j] = x->x_L1y1[j] = x->x_L1y2[j] = 0.f;
+        x->x_L2x1[j] = x->x_L2x2[j] = x->x_L2y1[j] = x->x_L2y2[j] = 0.f;
+        x->x_H1x1[j] = x->x_H1x2[j] = x->x_H1y1[j] = x->x_H1y2[j] = 0.f;
+        x->x_H2x1[j] = x->x_H2x2[j] = x->x_H2y1[j] = x->x_H2y2[j] = 0.f;
     }
 }
 
@@ -79,8 +82,8 @@ static t_int *cross_perform(t_int *w){
             if(f > x->x_nyq - 1)
                 f = x->x_nyq - 1;
             float rad = f * x->x_coeff;
-            float cosF = cos(rad);
-            float sinF = sin(rad) * SQRT_HALF;
+            float cosF = cosf(rad);
+            float sinF = sinf(rad) * SQRT_HALF;
             float sinFp1 = sinF + 1;
             float sinFm1 = sinF - 1;
 // coefs LOWPASS:
@@ -145,7 +148,7 @@ static t_int *cross_perform(t_int *w){
 }
 
 static void cross_dsp(t_cross *x, t_signal **sp){
-    x->x_nyq = sp[0]->s_sr * 0.5;
+    x->x_nyq = sp[0]->s_sr * 0.5f;
     x->x_coeff = TWOPI / sp[0]->s_sr;
     x->x_n = sp[0]->s_n;
     int chs = sp[0]->s_nchans;
@@ -168,10 +171,10 @@ static void cross_dsp(t_cross *x, t_signal **sp){
         x->x_H2y1 = (t_float *)resizebytes(x->x_H2y1, x->x_nchans * sizeof(t_float), chs * sizeof(t_float));
         x->x_H2y2 = (t_float *)resizebytes(x->x_H2y2, x->x_nchans * sizeof(t_float), chs * sizeof(t_float));
         for(int j = x->x_nchans; j < chs; j++){
-            x->x_L1x1[j] = x->x_L1x2[j] = x->x_L1y1[j] = x->x_L1y2[j] = 0.;
-            x->x_L2x1[j] = x->x_L2x2[j] = x->x_L2y1[j] = x->x_L2y2[j] = 0.;
-            x->x_H1x1[j] = x->x_H1x2[j] = x->x_H1y1[j] = x->x_H1y2[j] = 0.;
-            x->x_H2x1[j] = x->x_H2x2[j] = x->x_H2y1[j] = x->x_H2y2[j] = 0.;
+            x->x_L1x1[j] = x->x_L1x2[j] = x->x_L1y1[j] = x->x_L1y2[j] = 0.f;
+            x->x_L2x1[j] = x->x_L2x2[j] = x->x_L2y1[j] = x->x_L2y2[j] = 0.f;
+            x->x_H1x1[j] = x->x_H1x2[j] = x->x_H1y1[j] = x->x_H1y2[j] = 0.f;
+            x->x_H2x1[j] = x->x_H2x2[j] = x->x_H2y1[j] = x->x_H2y2[j] = 0.f;
         }
         x->x_nchans = chs;
     }

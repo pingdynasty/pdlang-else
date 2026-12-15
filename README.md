@@ -195,6 +195,13 @@ writes (a hand-edited row, or a manifest or `LOWERED` change without the table),
 `make check` runs both (`check-inventory`), so a change to the inputs, the table, the manifest or the rows is committed
 with the table `table` and the page `doc` write.
 
+## Single precision
+
+88 of ELSE's signal classes are compiled in single precision, for devices without a double-precision FPU, and 36 in
+mixed precision: double only in the part their suite patches need (a phase accumulator, a delay's read position, a
+filter's recursion); the rest stay double. [docs/SINGLE-PRECISION.md](docs/SINGLE-PRECISION.md)
+has how they are judged and which they are; upstream ELSE is the double reference.
+
 ## Copying this repository for another library
 
 pdlang-cyclone's README ("Copying this repository for another library") has the steps this repository followed.

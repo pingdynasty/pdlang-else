@@ -1,5 +1,8 @@
 // porres 2017
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include "math.h"
 
@@ -64,7 +67,7 @@ static t_int *smooth2_perform(t_int *w){
             }
             else if(in != last_in[j]){ // input change, update
                 x->x_delta[j] = (in - last_out[j]);
-                x->x_b[j] = x->x_delta[j] / (1 - exp(x->x_curve));
+                x->x_b[j] = x->x_delta[j] / (1 - expf(x->x_curve));
                 x->x_a[j] = last_out[j] + x->x_b[j];
                 if(x->x_delta[j] > 0){ // ramp up
                     x->x_nleft_up[j] = x->x_n_up[j];
@@ -91,8 +94,8 @@ static t_int *smooth2_perform(t_int *w){
                 if(x->x_delta[j] > 0){
                     if(x->x_nleft_up[j] > 0){
                         x->x_nleft_up[j]--;
-                        if(fabs(x->x_curve) > 0.001){
-                            x->x_b[j] *= exp(x->x_curve / x->x_n_up[j]); // inc
+                        if(fabsf(x->x_curve) > 0.001f){
+                            x->x_b[j] *= expf(x->x_curve / x->x_n_up[j]); // inc
                             out[j*n + i] = last_out[j]  = x->x_a[j] - x->x_b[j];
                         }
                         else
@@ -105,8 +108,8 @@ static t_int *smooth2_perform(t_int *w){
                 else{
                     if(x->x_nleft_down[j] > 0){
                         x->x_nleft_down[j]--;
-                        if(fabs(x->x_curve) > 0.001){
-                            x->x_b[j] *= exp(x->x_curve / x->x_n_down[j]); // inc
+                        if(fabsf(x->x_curve) > 0.001f){
+                            x->x_b[j] *= expf(x->x_curve / x->x_n_down[j]); // inc
                             out[j*n + i]  = last_out[j]  = x->x_a[j] - x->x_b[j];
                         }
                         else
@@ -124,7 +127,7 @@ static t_int *smooth2_perform(t_int *w){
 }
 
 static void smooth2_dsp(t_smooth2 *x, t_signal **sp){
-    x->x_sr_khz = sp[0]->s_sr * 0.001;
+    x->x_sr_khz = sp[0]->s_sr * 0.001f;
     int chs = sp[0]->s_nchans, ch2 = sp[1]->s_nchans, ch3 = sp[2]->s_nchans, n = sp[0]->s_n;
     signal_setmultiout(&sp[3], chs);
     if(x->x_nchans != chs){
@@ -184,10 +187,10 @@ static void *smooth2_new(t_symbol *s, int ac, t_atom *av){
     x->x_last_in = (t_float *)getbytes(sizeof(*x->x_last_in));
     x->x_last_out = (t_float *)getbytes(sizeof(*x->x_last_out));
     x->x_delta = (t_float *)getbytes(sizeof(*x->x_delta));
-    x->x_sr_khz = sys_getsr() * 0.001;
+    x->x_sr_khz = sys_getsr() * 0.001f;
     x->x_reset = 0;
-    x->x_curve = 0.;
-    float ms_up = 0, ms_down = 0.;
+    x->x_curve = 0.f;
+    float ms_up = 0, ms_down = 0.f;
     int argnum = 0;
     while(ac > 0){
         if(av->a_type == A_FLOAT){

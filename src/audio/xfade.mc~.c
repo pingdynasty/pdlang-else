@@ -1,5 +1,8 @@
 // porres 2023
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <buffer.h>
 
@@ -31,14 +34,14 @@ static t_int *xfademc_perform(t_int *w){
                 pos = -1;
             pos += 1; // Mix from 0 to 2
             if(x->x_lin)
-                pos *= 0.5; // Mix from 0 to 1
+                pos *= 0.5f; // Mix from 0 to 1
             else
-                pos *= 0.125; // Mix from 0 to 0.25
+                pos *= 0.125f; // Mix from 0 to 0.25f
             if(x->x_lin)
                 out[j*n + i] = in1[j*n + i] * (1-pos) + in2[j*n + i] * pos;
             else{
-                double amp1 = (double)read_sintab(pos + 0.25);
-                double amp2 = (double)read_sintab(pos);
+                PL_REAL amp1 = (PL_REAL)read_sintab(pos + 0.25f);
+                PL_REAL amp2 = (PL_REAL)read_sintab(pos);
                 out[j*n + i] = (in1[j*n + i] * amp1) + (in2[j*n + i] * amp2);
             }
         }

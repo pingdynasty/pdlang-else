@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2017
 
 #include <m_pd.h>
@@ -38,7 +39,7 @@ static t_int *downsample_perform(t_int *w){
     t_float *yn = x->x_yn;
     t_float *ynm1 = x->x_ynm1;
     t_float interp = x->x_interp;
-    double sr = x->x_sr;
+    float sr = x->x_sr;
     for(int j = 0; j < x->x_nchs; j++){
         for(int i = 0, n = x->x_n; i < n; i++){
             float input;
@@ -51,9 +52,9 @@ static t_int *downsample_perform(t_int *w){
                 hz = in2[i];
             else
                 hz = in2[j*n + i];
-            double phase_step = hz / sr;
+            float phase_step = hz / sr;
     // clipped phase_step
-            phase_step = phase_step > 1 ? 1. : phase_step < -1 ? -1 : phase_step;
+            phase_step = phase_step > 1 ? 1.f : phase_step < -1 ? -1 : phase_step;
             if(hz >= 0){
                 if(x->x_bang){
                     phase[j] = 0;
@@ -61,7 +62,7 @@ static t_int *downsample_perform(t_int *w){
                     ynm1[j] = yn[j];
                     yn[j] = input;
                 }
-                else if(phase[j] >= 1.){ // update
+                else if(phase[j] >= 1.f){ // update
                     phase[j]--;
                     ynm1[j] = yn[j];
                     yn[j] = input;
@@ -74,7 +75,7 @@ static t_int *downsample_perform(t_int *w){
                     ynm1[j] = yn[j];
                     yn[j] = input;
                 }
-                else if(phase[j] <= 0.){
+                else if(phase[j] <= 0.f){
                     phase[j]++;
                     ynm1[j] = yn[j];
                     yn[j] = input;

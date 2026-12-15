@@ -1,5 +1,8 @@
 // porres 2024
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <buffer.h>
 
@@ -23,20 +26,20 @@ t_int *spread_perform(t_int *w){
     t_float *in = x->x_input;
 	for(n = 0; n < x->x_n; n++){ // block loop
         t_float spread = x->x_spread[n];
-        if(spread < 0.1)
-            spread = 0.1;
+        if(spread < 0.1f)
+            spread = 0.1f;
         float spread2 = spread*2;
         float range = n_outs / spread2;
         for(ch = 0; ch < n_ins; ch++) // copy input sample frames
             in[ch] = x->x_ins[ch][n];
         for(ch = 0; ch < n_outs; ch++) // zero outs
-            x->x_outs[ch][n] = 0.0;
+            x->x_outs[ch][n] = 0.0f;
         for(i = 0; i < n_ins; i++){ // in loop
             float pos = i * x->x_ratio + spread;
             for(o = 0; o < n_outs; o++){ // out loop
                 float chanpos = (pos - o) / spread2;
-                chanpos = chanpos - range * floor(chanpos/range);
-                float g = chanpos >= 1 ? 0 : read_sintab(chanpos*0.5);
+                chanpos = chanpos - range * floorf(chanpos/range);
+                float g = chanpos >= 1 ? 0 : read_sintab(chanpos*0.5f);
                 x->x_outs[o][n] += in[i] * g;
             }
         }

@@ -1,5 +1,8 @@
 // based on SC's Formant
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include "m_pd.h"
 #include "buffer.h"
 #include "magic.h"
@@ -26,9 +29,9 @@ typedef struct _formant {
     t_int       x_sig1;
     t_int       x_sig2;
     t_int       x_sig3;
-    double     *x_fund_phase;
-    double     *x_cf_phase;
-    double     *x_bw_phase;
+    PL_REAL     *x_fund_phase;
+    PL_REAL     *x_cf_phase;
+    PL_REAL     *x_bw_phase;
     float       x_sr_inv;
     t_glist    *x_glist;
     t_float    *x_sigscalar1;
@@ -82,8 +85,8 @@ static void formant_bw(t_formant *x, t_symbol *s, int ac, t_atom *av){
     else_magic_setnan(x->x_sigscalar3);
 }
 
-double wrap_phase(double phase){
-    return(phase -= floor(phase));
+PL_REAL wrap_phase(PL_REAL phase){
+    return(phase -= floorf(phase));
 }
 
 static t_int *formant_perform(t_int *w){
@@ -94,9 +97,9 @@ static t_int *formant_perform(t_int *w){
 	t_sample *out = (t_sample *)(w[5]);
     int n = x->x_n;
 	float sr_inv = x->x_sr_inv;
-    double *cf_phase = x->x_cf_phase;
-    double *fund_phase = x->x_fund_phase;
-    double *bw_phase = x->x_bw_phase;
+    PL_REAL *cf_phase = x->x_cf_phase;
+    PL_REAL *fund_phase = x->x_fund_phase;
+    PL_REAL *bw_phase = x->x_bw_phase;
     if(!x->x_sig1){
         t_float *scalar = x->x_sigscalar1;
         if(!else_magic_isnan(*x->x_sigscalar1)){
@@ -146,9 +149,9 @@ static t_int *formant_perform(t_int *w){
                 fund = 0;
             if(bw < fund)
                 bw = fund;
-            double fund_inc = fund*sr_inv;
-            double cf_inc = cf*sr_inv;
-            double bw_inc = bw*sr_inv;
+            PL_REAL fund_inc = fund*sr_inv;
+            PL_REAL cf_inc = cf*sr_inv;
+            PL_REAL bw_inc = bw*sr_inv;
             if(fund_inc > 1)
                 fund_inc = 1;
             if(cf_inc > 1)
@@ -156,14 +159,14 @@ static t_int *formant_perform(t_int *w){
             if(bw_inc > 1)
                 bw_inc = 1;
             if(cf_phase[j] > 1)
-                cf_phase[j] -= floor(cf_phase[j]);
+                cf_phase[j] -= floorf(cf_phase[j]);
             if(fund_phase[j] > 1){
-                fund_phase[j] -= floor(fund_phase[j]);
+                fund_phase[j] -= floorf(fund_phase[j]);
                 cf_phase[j] = fund_phase[j] * cf_inc / fund_inc;
                 bw_phase[j] = fund_phase[j] * bw_inc / fund_inc;
             }
             if(bw_phase[j] < 1){
-                float hann = read_sintab(wrap_phase(bw_phase[j] + 0.75)) + 1 * 0.5;
+                float hann = read_sintab(wrap_phase(bw_phase[j] + 0.75f)) + 1 * 0.5f;
                 output = read_sintab(cf_phase[j]) * hann;
                 bw_phase[j] += bw_inc;
             }
@@ -182,7 +185,7 @@ static t_int *formant_perform(t_int *w){
 
 static void formant_dsp(t_formant *x, t_signal **sp){
     x->x_n = sp[0]->s_n;
-    x->x_sr_inv = 1./sp[0]->s_sr;
+    x->x_sr_inv = 1.f/sp[0]->s_sr;
     x->x_sig1 = else_magic_inlet_connection((t_object *)x, x->x_glist, 0, &s_signal);
     x->x_sig2 = else_magic_inlet_connection((t_object *)x, x->x_glist, 1, &s_signal);
     x->x_sig3 = else_magic_inlet_connection((t_object *)x, x->x_glist, 2, &s_signal);
@@ -194,15 +197,15 @@ static void formant_dsp(t_formant *x, t_signal **sp){
     if(x->x_ch3 > chs)
         chs = x->x_ch3;
     if(x->x_nchs != chs){
-        x->x_fund_phase = (double *)resizebytes(x->x_fund_phase,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
-        x->x_cf_phase = (double *)resizebytes(x->x_cf_phase,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
-        x->x_bw_phase = (double *)resizebytes(x->x_bw_phase,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
+        x->x_fund_phase = (PL_REAL *)resizebytes(x->x_fund_phase,
+            x->x_nchs * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_cf_phase = (PL_REAL *)resizebytes(x->x_cf_phase,
+            x->x_nchs * sizeof(PL_REAL), chs * sizeof(PL_REAL));
+        x->x_bw_phase = (PL_REAL *)resizebytes(x->x_bw_phase,
+            x->x_nchs * sizeof(PL_REAL), chs * sizeof(PL_REAL));
         x->x_nchs = chs;
         for(int i = 0; i < x->x_nchs; i++)
-            x->x_fund_phase[i] = 1.0;
+            x->x_fund_phase[i] = 1.0f;
     }
     signal_setmultiout(&sp[3], x->x_nchs);
     if((x->x_ch1 > 1 && x->x_ch1 != x->x_nchs)
@@ -228,7 +231,7 @@ static void *formant_free(t_formant *x){
 static void *formant_new(t_symbol *s, int ac, t_atom *av){
 	t_formant *x = (t_formant *)pd_new(formant_class);
     x->x_ignore = s;
-    x->x_sr_inv = 0.0;
+    x->x_sr_inv = 0.0f;
     x->x_f0_list = (float*)malloc(MAXLEN * sizeof(float));
     x->x_cf_list = (float*)malloc(MAXLEN * sizeof(float));
     x->x_bw_list = (float*)malloc(MAXLEN * sizeof(float));
@@ -246,9 +249,9 @@ static void *formant_new(t_symbol *s, int ac, t_atom *av){
             }
         }
     }
-    x->x_fund_phase = (double *)getbytes(sizeof(*x->x_fund_phase));
-    x->x_cf_phase = (double *)getbytes(sizeof(*x->x_cf_phase));
-    x->x_bw_phase = (double *)getbytes(sizeof(*x->x_bw_phase));
+    x->x_fund_phase = (PL_REAL *)getbytes(sizeof(*x->x_fund_phase));
+    x->x_cf_phase = (PL_REAL *)getbytes(sizeof(*x->x_cf_phase));
+    x->x_bw_phase = (PL_REAL *)getbytes(sizeof(*x->x_bw_phase));
     inlet_new((t_object *)x, (t_pd *)x, &s_signal, &s_signal);
     inlet_new((t_object *)x, (t_pd *)x, &s_signal, &s_signal);
     outlet_new(&x->x_obj, gensym("signal"));

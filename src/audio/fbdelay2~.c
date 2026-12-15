@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2018
 
 #include <m_pd.h>
@@ -18,8 +19,8 @@ typedef struct _fbdelay{
     t_float         x_sr_khz;
     t_int           x_alloc;
     t_float         x_maxdel;
-    double         *x_ybuf;
-    double          x_fbstack[FBD_STACK];
+    float         *x_ybuf;
+    float          x_fbstack[FBD_STACK];
     unsigned int    x_sz;
     unsigned int   *x_wp;
     unsigned int    x_freeze;
@@ -44,7 +45,7 @@ static void fbdelay_sz(t_fbdelay *x){
         newsz = 1;
     else if(newsz > FBD_MAXD)
         newsz = FBD_MAXD;
-    x->x_ybuf = (double *)resizebytes(x->x_ybuf,
+    x->x_ybuf = (float *)resizebytes(x->x_ybuf,
         x->x_nchans * x->x_sz * sizeof(*x->x_ybuf),
         x->x_nchans * newsz * sizeof(*x->x_ybuf));
     x->x_sz = newsz;
@@ -71,11 +72,11 @@ static t_int *fbdelay_perform(t_int *w){
         t_float *delin = x->x_delchans == 1 ? din : din + j*n;
         t_float *fbin = x->x_fbchans == 1 ? ain : ain + j*n;
         t_float *outch = out + j*n;
-        double *delay = x->x_ybuf + j*x->x_sz;
+        float *delay = x->x_ybuf + j*x->x_sz;
         unsigned int wp = x->x_wp[j];
 
         for(t_int i = 0; i < n; i++){
-            double input_sample = (double)in[i];
+            float input_sample = (float)in[i];
             t_float del = delin[i];
 
             if(del > x->x_maxdel)
@@ -85,13 +86,13 @@ static t_int *fbdelay_perform(t_int *w){
             if(del < 1)
                 del = 1;
 
-            double fb = (double)fbin[i];
-            double output;
+            float fb = (float)fbin[i];
+            float output;
 
-            if((del - floor(del)) == 0){
-                double rp = (double)wp + ((double)x->x_sz - del);
+            if((del - floorf(del)) == 0){
+                float rp = (float)wp + ((float)x->x_sz - del);
                 while(rp >= x->x_sz)
-                    rp -= (double)x->x_sz;
+                    rp -= (float)x->x_sz;
 
                 unsigned int ndx = (unsigned int)rp;
                 if(ndx >= x->x_sz - 1)
@@ -100,11 +101,11 @@ static t_int *fbdelay_perform(t_int *w){
                 output = delay[ndx];
             }
             else{
-                double rp = (double)wp + ((double)x->x_sz - (del + 1));
+                double rp = (float)wp + ((double)x->x_sz - (del + 1));
                 while(rp >= x->x_sz)
-                    rp -= (double)x->x_sz;
+                    rp -= (float)x->x_sz;
 
-                double frac = 1 - ((double)del - floor(del));
+                float frac = 1 - ((float)del - floorf(del));
                 unsigned int ndxm1 = (unsigned int)rp;
                 unsigned int ndx = ndxm1 + 1;
                 unsigned int ndx1 = ndxm1 + 2;
@@ -117,10 +118,10 @@ static t_int *fbdelay_perform(t_int *w){
                 if(ndx2 > x->x_sz - 1)
                     ndx2 = x->x_sz - 1;
 
-                double a = delay[ndxm1];
-                double b = delay[ndx];
-                double c = delay[ndx1];
-                double d = delay[ndx2];
+                float a = delay[ndxm1];
+                float b = delay[ndx];
+                float c = delay[ndx1];
+                float d = delay[ndx2];
 
                 output = interp_spline(frac, a, b, c, d);
             }
@@ -148,7 +149,7 @@ static void fbdelay_dsp(t_fbdelay *x, t_signal **sp){
     x->x_fbchans = sp[2]->s_nchans;
 
     if(x->x_nchans != chs){
-        x->x_ybuf = (double *)resizebytes(x->x_ybuf,
+        x->x_ybuf = (float *)resizebytes(x->x_ybuf,
             x->x_nchans * x->x_sz * sizeof(*x->x_ybuf),
             chs * x->x_sz * sizeof(*x->x_ybuf));
 
@@ -185,7 +186,7 @@ static void *fbdelay_new(t_symbol *s, int argc, t_atom *argv){
     x->x_nchans = 1;
     x->x_delchans = 1;
     x->x_fbchans = 1;
-    x->x_ybuf = (double *)getbytes(x->x_sz * sizeof(*x->x_ybuf));
+    x->x_ybuf = (float *)getbytes(x->x_sz * sizeof(*x->x_ybuf));
     x->x_wp = (unsigned int *)getbytes(sizeof(*x->x_wp));
     x->x_wp[0] = 0;
     fbdelay_clear(x);

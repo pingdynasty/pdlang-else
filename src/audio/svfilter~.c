@@ -1,3 +1,6 @@
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 // based on cyclone's which is based on Chamberlin's prototype from "Musical Applications
 // of Microprocessors" (csound's svfilter).  Slightly distorted, no upsampling.
 
@@ -5,13 +8,13 @@
 #include <m_pd.h>
 
 #ifndef M_PI
-    #define M_PI 3.14159265358979323846
+    #define M_PI 3.14159265358979323846f
 #endif
 
-#define TWO_PI             (M_PI * 2.)
-#define SVFILTER_MAXOMEGA  (M_PI * .5)
-#define SVFILTER_DRIVE     .0001
-#define SVFILTER_QSTRETCH  1.2
+#define TWO_PI             (M_PI * 2.f)
+#define SVFILTER_MAXOMEGA  (M_PI * .5f)
+#define SVFILTER_DRIVE     .0001f
+#define SVFILTER_QSTRETCH  1.2f
 
 typedef struct _svfilter{
     t_object    x_obj;
@@ -34,7 +37,7 @@ static t_class *svfilter_class;
 
 static void svfilter_clear(t_svfilter *x){
     for(int j = 0; j < x->x_nchans; j++){
-        x->x_band[j] = x->x_low[j] = 0.;
+        x->x_band[j] = x->x_low[j] = 0.f;
         x->x_lastf[j] = x->x_lastq[j] = -1;
     }
 }
@@ -69,7 +72,7 @@ static t_int *svfilter_perform(t_int *w){
             if(q > 1)
                 q = 1;
             if(q != x->x_lastq[j]){
-                float r = (1. - q) * SVFILTER_QSTRETCH;
+                float r = (1.f - q) * SVFILTER_QSTRETCH;
                 x->x_c2[j] = r * r;
                 x->x_lastq[j] = q;
             }
@@ -80,8 +83,8 @@ static t_int *svfilter_perform(t_int *w){
             nout[j*x->x_n+i] = low + high;
             band -= band * band * band * SVFILTER_DRIVE;
         }
-        x->x_band[j] = PD_BIGORSMALL(band) ? 0. : band;
-        x->x_low[j] = PD_BIGORSMALL(low) ? 0. : low;
+        x->x_band[j] = PD_BIGORSMALL(band) ? 0.f : band;
+        x->x_low[j] = PD_BIGORSMALL(low) ? 0.f : low;
     }
     return(w+9);
 }
@@ -110,7 +113,7 @@ static void svfilter_dsp(t_svfilter *x, t_signal **sp){
         x->x_c2 = (float *)resizebytes(x->x_c2,
             x->x_nchans * sizeof(float), chs * sizeof(float));
         for(int j = x->x_nchans; j < chs; j++){
-            x->x_band[j] = x->x_low[j] = 0.;
+            x->x_band[j] = x->x_low[j] = 0.f;
             x->x_c1[j] = x->x_c2[j] = 0;
             x->x_lastf[j] = x->x_lastq[j] = -1;
         }
@@ -146,7 +149,7 @@ static void *svfilter_free(t_svfilter *x){
 static void *svfilter_new(t_symbol *s, int ac, t_atom *av){
     (void)s;
     t_svfilter *x = (t_svfilter *)pd_new(svfilter_class);
-    float freq = 0, qcoef = 0.01;
+    float freq = 0, qcoef = 0.01f;
     if(ac && av->a_type == A_FLOAT){
         freq = av->a_w.w_float;
         ac--; av++;

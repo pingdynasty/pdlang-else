@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2023
 
 #include <m_pd.h>
@@ -34,8 +35,8 @@ typedef struct _pm2{
     int         x_n;
     int         x_ch2;
     int         x_ch3;
-    double      x_sr_rec;
-    double      x_ramp;
+    float      x_sr_rec;
+    float      x_ramp;
 }t_pm2;
 
 static t_class *pm2_class;
@@ -61,12 +62,12 @@ static void pm2_vol(t_pm2 *x, t_symbol *s, int ac, t_atom *av){
 
 static void pm2_pan1(t_pm2 *x, t_floatarg f){
     f = f < -1 ? -1 : f > 1 ? 1 : f;
-    x->x_pan1 = (f * 0.5 + 0.5) * .25;
+    x->x_pan1 = (f * 0.5f + 0.5f) * .25f;
 }
 
 static void pm2_pan2(t_pm2 *x, t_floatarg f){
     f = f < -1 ? -1 : f > 1 ? 1 : f;
-    x->x_pan2 = (f * 0.5 + 0.5) * .25;
+    x->x_pan2 = (f * 0.5f + 0.5f) * .25f;
 }
 
 static void pm2_pan(t_pm2 *x, t_symbol *s, int ac, t_atom *av){
@@ -144,9 +145,9 @@ static void pm2_idx(t_pm2 *x, t_symbol *s, int ac, t_atom *av){
 
 double pm2_wrap_phase(double phase){
     while(phase >= 1)
-        phase -= 1.;
+        phase -= 1.f;
     while(phase < 0)
-        phase += 1.;
+        phase += 1.f;
     return(phase);
 }
 
@@ -164,38 +165,38 @@ static t_int *pm2_perform(t_int *w){
     float *y2n2 = x->x_y2n2;
     double *ph1 = x->x_phase_1;
     double *ph2 = x->x_phase_2;
-    double pan1 = x->x_fpan1, pan2 = x->x_fpan2;
-    double vol1 = x->x_fvol1, vol2 = x->x_fvol2;
-    double p1Inc = (x->x_pan1 - pan1) * x->x_ramp;
-    double p2Inc = (x->x_pan2 - pan2) * x->x_ramp;
-    double v1Inc = (x->x_vol1 - vol1) * x->x_ramp;
-    double v2Inc = (x->x_vol2 - vol2) * x->x_ramp;
+    float pan1 = x->x_fpan1, pan2 = x->x_fpan2;
+    float vol1 = x->x_fvol1, vol2 = x->x_fvol2;
+    float p1Inc = (x->x_pan1 - pan1) * x->x_ramp;
+    float p2Inc = (x->x_pan2 - pan2) * x->x_ramp;
+    float v1Inc = (x->x_vol1 - vol1) * x->x_ramp;
+    float v2Inc = (x->x_vol2 - vol2) * x->x_ramp;
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0; i < n; i++){
-            double hz = freq[j*n + i];
+            float hz = freq[j*n + i];
             float level1 = ch2 == 1 ? l1[i] : l1[j*n + i];
             float level2 = ch3 == 1 ? l2[i] : l2[j*n + i];
             
-            float mod1 = ((y1n1[j] + y1n2[j]) * 0.5); // fb bus1
+            float mod1 = ((y1n1[j] + y1n2[j]) * 0.5f); // fb bus1
             float op1 = read_sintab(pm2_wrap_phase(ph1[j] + mod1)) * level1;
             float bus1 = op1 * x->x_1to1;
             
-            float mod2 = ((y2n1[j] + y2n2[j]) * 0.5); // fb bus2
+            float mod2 = ((y2n1[j] + y2n2[j]) * 0.5f); // fb bus2
             mod2 += (op1 * x->x_1to2); // ff
             float op2 = read_sintab(pm2_wrap_phase(ph2[j] + mod2)) * level2;
             bus1 += (op2 * x->x_2to1);
             float bus2 = (op2 * x->x_2to2);
             
-            double inc1 = (x->x_detune1 + hz * x->x_ratio1) * x->x_sr_rec;
-            double inc2 = (x->x_detune2 + hz * x->x_ratio2) * x->x_sr_rec;
+            float inc1 = (x->x_detune1 + hz * x->x_ratio1) * x->x_sr_rec;
+            float inc2 = (x->x_detune2 + hz * x->x_ratio2) * x->x_sr_rec;
             ph1[j] = pm2_wrap_phase(ph1[j] + inc1); // phase inc
             ph2[j] = pm2_wrap_phase(ph2[j] + inc2); // phase inc
             
             float g1 = op1 * vol1;
             float g2 = op2 * vol2;
             float panL = 0;
-            panL += (g1 * read_sintab(pan1 + 0.25));
-            panL += (g2 * read_sintab(pan2 + 0.25));
+            panL += (g1 * read_sintab(pan1 + 0.25f));
+            panL += (g2 * read_sintab(pan2 + 0.25f));
             float panR = 0;
             panR += (g1 * read_sintab(pan1));
             panR += (g2 * read_sintab(pan2));

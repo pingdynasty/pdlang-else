@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2017-2025
 
 #include <m_pd.h>
@@ -28,7 +29,7 @@ typedef struct _vsaw{
     t_inlet    *x_inlet_phase;
     t_inlet    *x_inlet_sync;
     t_outlet   *x_outlet;
-    double      x_sr_rec;
+    float      x_sr_rec;
 // MAGIC:
     t_glist    *x_glist; // object list
     t_float    *x_signalscalar; // right inlet's float field
@@ -39,9 +40,9 @@ static t_class *vsaw_class;
 
 double vsaw_wrap_phase(double phase){
     while(phase >= 1)
-        phase -= 1.;
+        phase -= 1.f;
     while(phase < 0)
-        phase += 1.;
+        phase += 1.f;
     return(phase);
 }
 
@@ -58,7 +59,7 @@ static t_int *vsaw_perform(t_int *w){
     if(!x->x_sig2){
         t_float *scalar = x->x_signalscalar;
         if(!else_magic_isnan(*x->x_signalscalar)){
-            t_float input_phase = fmod(*scalar, 1);
+            t_float input_phase = fmodf(*scalar, 1);
             if(input_phase < 0)
                 input_phase += 1;
             for(int j = 0; j < x->x_nchans; j++)
@@ -69,7 +70,7 @@ static t_int *vsaw_perform(t_int *w){
 // Magic End
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0, n = x->x_n; i < n; i++){
-            double hz;
+            float hz;
             if(x->x_ch1 == 1)
                 hz = x->x_sig1 ? in1[i] : x->x_freq_list[0];
             else
@@ -77,11 +78,11 @@ static t_int *vsaw_perform(t_int *w){
             if(x->x_midi){
                 if(hz > 127)
                     hz = 127;
-                hz = hz <= 0 ? 0 : pow(2, (hz - 69)/12) * 440;
+                hz = hz <= 0 ? 0 : powf(2, (hz - 69)/12) * 440;
             }
-            double step = hz * x->x_sr_rec; // phase step
-            step = step > 0.5 ? 0.5 : step < -0.5 ? -0.5 : step;
-            double width = x->x_ch2 == 1 ? in2[i] : in2[j*n + i];
+            float step = hz * x->x_sr_rec; // phase step
+            step = step > 0.5f ? 0.5f : step < -0.5f ? -0.5f : step;
+            float width = x->x_ch2 == 1 ? in2[i] : in2[j*n + i];
             if(width > 1)
                 width = 1;
             else if(width < 0)
@@ -100,7 +101,7 @@ static t_int *vsaw_perform(t_int *w){
                         phase[j] = trig;
                 }
             }
-            double phase_offset = x->x_ch4 == 1 ? in4[i] : in4[j*n + i];
+            float phase_offset = x->x_ch4 == 1 ? in4[i] : in4[j*n + i];
             t_float wraped_phase = vsaw_wrap_phase(phase[j] + phase_offset);
             t_float output;
             if(width == 0)

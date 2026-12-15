@@ -1,5 +1,8 @@
 // porres 2017
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include "math.h"
 
@@ -31,18 +34,18 @@ static void glide_reset(t_glide *x){
 
 static float glide_get_step(t_glide *x, int j){
     float step = (float)(x->x_n[j] - x->x_nleft[j]) / (float)x->x_n[j];
-    if(fabs(x->x_exp) != 1){ // EXPONENTIAL
+    if(fabsf(x->x_exp) != 1){ // EXPONENTIAL
         if(x->x_exp >= 0){ // positive exponential
             if(x->x_delta[j] > 0)
-                step = pow(step, x->x_exp);
+                step = powf(step, x->x_exp);
             else
-                step = 1-pow(1-step, x->x_exp);
+                step = 1-powf(1-step, x->x_exp);
         }
         else{ // negative exponential
             if(x->x_delta[j] > 0)
-                step = 1-pow(1-step, -x->x_exp);
+                step = 1-powf(1-step, -x->x_exp);
             else
-                step = pow(step, -x->x_exp);
+                step = powf(step, -x->x_exp);
         }
     }
     return(step * x->x_delta[j]);
@@ -103,7 +106,7 @@ static t_int *glide_perform(t_int *w){
 }
 
 static void glide_dsp(t_glide *x, t_signal **sp){
-    x->x_sr_khz = sp[0]->s_sr * 0.001;
+    x->x_sr_khz = sp[0]->s_sr * 0.001f;
     int chs = sp[0]->s_nchans, ch2 = sp[1]->s_nchans, n = sp[0]->s_n;
     signal_setmultiout(&sp[2], chs);
     if(x->x_nchans != chs){
@@ -150,11 +153,11 @@ static void *glide_new(t_symbol *s, int ac, t_atom *av){
     x->x_start = (t_float *)getbytes(sizeof(*x->x_start));
     x->x_delta = (t_float *)getbytes(sizeof(*x->x_delta));
     float ms = 0;
-    x->x_sr_khz = sys_getsr() * 0.001;
-    x->x_last_in[0] = x->x_last_out[0] = x->x_start[0] = x->x_delta[0] = 0.;
+    x->x_sr_khz = sys_getsr() * 0.001f;
+    x->x_last_in[0] = x->x_last_out[0] = x->x_start[0] = x->x_delta[0] = 0.f;
     x->x_n[0] = x->x_nleft[0] = 0;
     x->x_reset = 0;
-    x->x_exp = 1.;
+    x->x_exp = 1.f;
     x->x_nchans = 1;
     int arg = 0;
     while(ac > 0){

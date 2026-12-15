@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // porres basically stole this from shadylib
 // this is still experimental, I changed a lot of things, added some others, and will still check out other algorithms and the theory
 
@@ -23,10 +24,10 @@ typedef struct _vosim{
     float      *x_cf_list;
     t_int       x_f0_list_size;
     t_int       x_cf_list_size;
-    double     *x_fund_phase;
-    double     *x_cf_phase;
-    double     *x_res;
-    double     *x_curdec;        // current decay coefficient
+    float     *x_fund_phase;
+    float     *x_cf_phase;
+    float     *x_res;
+    float     *x_curdec;        // current decay coefficient
     float       x_duty;          // duty cycle
     float       x_decay;         // decay coefficient
     float       x_sr_inv;
@@ -88,10 +89,10 @@ static t_int *vosim_perform(t_int *w){
 	t_sample *out = (t_sample *)(w[4]);
 	float decay = x->x_decay, duty = x->x_duty;
 	float sr_inv = x->x_sr_inv;
-    double *fund_phase = x->x_fund_phase;
-    double *cf_phase = x->x_cf_phase;
-    double *curdec = x->x_curdec;
-    double *res = x->x_res;
+    float *fund_phase = x->x_fund_phase;
+    float *cf_phase = x->x_cf_phase;
+    float *curdec = x->x_curdec;
+    float *res = x->x_res;
     if(!x->x_sig1){
         t_float *scalar = x->x_sigscalar1;
         if(!else_magic_isnan(*x->x_sigscalar1)){
@@ -145,13 +146,13 @@ static t_int *vosim_perform(t_int *w){
                     cf_phase[j] -= 1;
                     // rfund_phase is now the limit
                     float ratio = cf_inc <= 0 ? 0 : fund_inc/cf_inc;
-                    double rfund_phase = fmin(1 - ratio, duty);
+                    float rfund_phase = fmin(1 - ratio, duty);
                     rfund_phase = rfund_phase - fund_phase[j] + res[j];
                     if(rfund_phase <= 0)
                         curdec[j] = 0;
                     else{ // a little fading
                         curdec[j] *= decay;
-                        curdec[j] *= fmin(rfund_phase/ratio, 1.);
+                        curdec[j] *= fmin(rfund_phase/ratio, 1.f);
                     }
                 }
             }
@@ -181,14 +182,14 @@ static void vosim_dsp(t_vosim *x, t_signal **sp){
     if(x->x_ch2 > chs)
         chs = x->x_ch2;
     if(x->x_nchs != chs){
-        x->x_fund_phase = (double *)resizebytes(x->x_fund_phase,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
-        x->x_cf_phase = (double *)resizebytes(x->x_cf_phase,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
-        x->x_res = (double *)resizebytes(x->x_res,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
-        x->x_curdec = (double *)resizebytes(x->x_curdec,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
+        x->x_fund_phase = (float *)resizebytes(x->x_fund_phase,
+            x->x_nchs * sizeof(float), chs * sizeof(float));
+        x->x_cf_phase = (float *)resizebytes(x->x_cf_phase,
+            x->x_nchs * sizeof(float), chs * sizeof(float));
+        x->x_res = (float *)resizebytes(x->x_res,
+            x->x_nchs * sizeof(float), chs * sizeof(float));
+        x->x_curdec = (float *)resizebytes(x->x_curdec,
+            x->x_nchs * sizeof(float), chs * sizeof(float));
         x->x_nchs = chs;
     }
     signal_setmultiout(&sp[2], x->x_nchs);
@@ -222,10 +223,10 @@ static void *vosim_new(t_symbol *s, int ac, t_atom *av){
     x->x_f0_list_size = x->x_cf_list_size = x->x_nchs = 1;
     x->x_f0_list = (float*)malloc(MAXLEN * sizeof(float));
     x->x_cf_list = (float*)malloc(MAXLEN * sizeof(float));
-    x->x_fund_phase = (double *)getbytes(sizeof(*x->x_fund_phase));
-    x->x_cf_phase = (double *)getbytes(sizeof(*x->x_cf_phase));
-    x->x_res = (double *)getbytes(sizeof(*x->x_res));
-    x->x_curdec = (double *)getbytes(sizeof(*x->x_curdec));
+    x->x_fund_phase = (float *)getbytes(sizeof(*x->x_fund_phase));
+    x->x_cf_phase = (float *)getbytes(sizeof(*x->x_cf_phase));
+    x->x_res = (float *)getbytes(sizeof(*x->x_res));
+    x->x_curdec = (float *)getbytes(sizeof(*x->x_curdec));
     x->x_fund_phase[0] = x->x_cf_phase[0] = x->x_res[0] = x->x_curdec[0] = 0.0f;
     x->x_f0_list[0] = x->x_cf_list[0] = 0;
     if(ac){

@@ -1,5 +1,8 @@
 // porres 2025
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include "math.h"
 
@@ -24,7 +27,7 @@ static t_int *dbgain_tilde_perform(t_int *w){
             if(db <= -100)
                 out[j*n + i] = 0;
             else
-                out[j*n + i] = in1[j*n + i] * pow(10, db * 0.05);
+                out[j*n + i] = in1[j*n + i] * powf(10, db * 0.05f);
         }
     }
     return(w+5);

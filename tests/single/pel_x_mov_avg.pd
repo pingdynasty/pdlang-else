@@ -1,0 +1,9 @@
+#N canvas 0 50 700 500 12;
+#X obj 300 200 mov.avg~ 100;
+#X obj 20 0 noise~;
+#X obj 20 0 *~ 0.5;
+#X obj 300 400 dac~ 1 2;
+#X connect 1 0 2 0;
+#X connect 2 0 0 0;
+#X connect 0 0 3 0;
+#X connect 0 0 3 1;

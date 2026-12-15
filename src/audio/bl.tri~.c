@@ -1,6 +1,9 @@
 // Created by Timothy Schoen and Porres
 // Based on Elliptic BLEP by signalsmith-audio: https://github.com/Signalsmith-Audio/elliptic-blep
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <math.h>
 #include <stdlib.h>
@@ -28,18 +31,18 @@ typedef struct _bltri{
     t_inlet    *x_inlet_phase;
     t_inlet    *x_inlet_sync;
     t_outlet   *x_outlet;
-    double      x_sr_rec;
+    PL_REAL      x_sr_rec;
 // MAGIC:
     t_glist    *x_glist; // object list
 }t_bltri;
 
 static t_class *bltri_class;
 
-double bltri_wrap_phase(double phase){
+PL_REAL bltri_wrap_phase(PL_REAL phase){
     while(phase >= 1)
-        phase -= 1.;
+        phase -= 1.f;
     while(phase < 0)
-        phase += 1.;
+        phase += 1.f;
     return(phase);
 }
 
@@ -54,19 +57,19 @@ static t_int *bltri_perform(t_int *w){
     t_float *phase = x->x_phase;
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0, n = x->x_n; i < n; i++){
-            double hz = x->x_sig1 ? in1[j*n + i] : x->x_freq_list[j];
+            PL_REAL hz = x->x_sig1 ? in1[j*n + i] : x->x_freq_list[j];
             if(x->x_midi){
                 if(hz > 127) hz = 127;
-                hz = hz <= 0 ? 0 : pow(2, (hz - 69)/12) * 440;
+                hz = hz <= 0 ? 0 : powf(2, (hz - 69)/12) * 440;
             }
 
             t_float trig = x->x_ch2 == 1 ? in2[i] : in2[j*n + i];
-            double phase_offset = x->x_ch3 == 1 ? in3[i] : in3[j*n + i];
-            double phase_dev = phase_offset - x->x_last_phase_offset[j];
+            PL_REAL phase_offset = x->x_ch3 == 1 ? in3[i] : in3[j*n + i];
+            PL_REAL phase_dev = phase_offset - x->x_last_phase_offset[j];
             x->x_last_phase_offset[j] = phase_offset;
-            double last_phase = phase[j];
-            double step = hz * x->x_sr_rec;
-            step = step > 0.5 ? 0.5 : step < -0.5 ? -0.5 : step;
+            PL_REAL last_phase = phase[j];
+            PL_REAL step = hz * x->x_sr_rec;
+            step = step > 0.5f ? 0.5f : step < -0.5f ? -0.5f : step;
             
             if(dir[j] == 0) // initialize this just once
                 dir[j] = 1;
@@ -75,7 +78,7 @@ static t_int *bltri_perform(t_int *w){
             }
             step *= dir[j];
             
-            t_float triangle = 2.0f * fabs(2.0f * ((bltri_wrap_phase(x->x_phase[j]) + 0.25f) - floor(bltri_wrap_phase(x->x_phase[j]) + 0.75f))) - 1.0f;
+            t_float triangle = 2.0f * fabsf(2.0f * ((bltri_wrap_phase(x->x_phase[j]) + 0.25f) - floorf(bltri_wrap_phase(x->x_phase[j]) + 0.75f))) - 1.0f;
             out[j*n + i] = triangle + elliptic_blep_get(&blep[j]);
             
             phase[j] += (step + phase_dev);
@@ -100,7 +103,7 @@ static t_int *bltri_perform(t_int *w){
 }
 
 static void bltri_dsp(t_bltri *x, t_signal **sp){
-    x->x_n = sp[0]->s_n, x->x_sr_rec = 1.0 / (double)sp[0]->s_sr;
+    x->x_n = sp[0]->s_n, x->x_sr_rec = 1.0f / (PL_REAL)sp[0]->s_sr;
     x->x_ch2 = sp[1]->s_nchans, x->x_ch3 = sp[2]->s_nchans;
     x->x_sig1 = else_magic_inlet_connection((t_object *)x, x->x_glist, 0, &s_signal);
     int chs = x->x_sig1 ? sp[0]->s_nchans : x->x_list_size;

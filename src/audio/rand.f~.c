@@ -1,5 +1,8 @@
 // Porres 2017
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <random.h>
 #include <stdlib.h>
@@ -67,7 +70,7 @@ static t_int *randf_perform(t_int *w){
                     uint32_t *s1 = &x->x_rstate.s1;
                     uint32_t *s2 = &x->x_rstate.s2;
                     uint32_t *s3 = &x->x_rstate.s3;
-                    t_float noise = (t_float)(random_frand(s1, s2, s3)) * 0.5 + 0.5;
+                    t_float noise = (t_float)(random_frand(s1, s2, s3)) * 0.5f + 0.5f;
                     x->x_randf[j] = noise * range + out_low;
                 }
             }

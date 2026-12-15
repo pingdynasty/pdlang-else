@@ -1,9 +1,12 @@
 // Porres 2016
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include "math.h"
 
-#define TWO_PI (3.14159265358979323846 * 2.)
+#define TWO_PI (3.14159265358979323846f * 2.f)
 
 typedef struct _freqshift{
     t_object    x_obj;
@@ -33,10 +36,10 @@ typedef struct _freqshift{
 static t_class *freqshift_class;
 
 void freqshift_clear(t_freqshift *x){
-    x->x_r1x1 = x->x_r1x2 = x->x_r1y1 = x->x_r1y2 = 0.;
-    x->x_r2x1 = x->x_r2x2 = x->x_r2y1 = x->x_r2y2 = 0.;
-    x->x_i1x1 = x->x_i1x2 = x->x_i1y1 = x->x_i1y2 = 0.;
-    x->x_i2x1 = x->x_i2x2 = x->x_i2y1 = x->x_i2y2 = 0.;
+    x->x_r1x1 = x->x_r1x2 = x->x_r1y1 = x->x_r1y2 = 0.f;
+    x->x_r2x1 = x->x_r2x2 = x->x_r2y1 = x->x_r2y2 = 0.f;
+    x->x_i1x1 = x->x_i1x2 = x->x_i1y1 = x->x_i1y2 = 0.f;
+    x->x_i2x1 = x->x_i2x2 = x->x_i2y1 = x->x_i2y2 = 0.f;
 }
 
 static t_int *freqshift_perform(t_int *w){
@@ -67,25 +70,25 @@ static t_int *freqshift_perform(t_int *w){
     while (nblock--){
         float r1xn, r1yn, r2xn, r2yn, i1xn, i1yn, i2xn, i2yn;
         r1xn = i1xn = *in1++;
-        r1yn = -0.260502*r1xn + 0.02569*r1x1 + r1x2 - 0.02569*r1y1 + 0.260502*r1y2;
+        r1yn = -0.260502f*r1xn + 0.02569f*r1x1 + r1x2 - 0.02569f*r1y1 + 0.260502f*r1y2;
         r1x2 = r1x1;
         r1x1 = r1xn;
         r1y2 = r1y1;
         r1y1 = r1yn;
         r2xn = r1yn;
-        r2yn = 0.870686*r2xn - 1.8685*r2x1 + r2x2 + 1.8685*r2y1 - 0.870686*r2y2;
+        r2yn = 0.870686f*r2xn - 1.8685f*r2x1 + r2x2 + 1.8685f*r2y1 - 0.870686f*r2y2;
         r2x2 = r2x1;
         r2x1 = r2xn;
         r2y2 = r2y1;
         r2y1 = r2yn;
         float re = r2yn;
-       i1yn = 0.94657*i1xn - 1.94632*i1x1 + i1x2 + 1.94632*i1y1 - 0.94657*i1y2;
+       i1yn = 0.94657f*i1xn - 1.94632f*i1x1 + i1x2 + 1.94632f*i1y1 - 0.94657f*i1y2;
         i1x2 = i1x1;
         i1x1 = i1xn;
         i1y2 = i1y1;
         i1y1 = i1yn;
         i2xn = i1yn;
-        i2yn = 0.06338*i2xn - 0.83774*i2x1 + i2x2 + 0.83774*i2y1 - 0.06338*i2y2;
+        i2yn = 0.06338f*i2xn - 0.83774f*i2x1 + i2x2 + 0.83774f*i2y1 - 0.06338f*i2y2;
         i2x2 = i2x1;
         i2x1 = i2xn;
         i2y2 = i2y1;
@@ -136,11 +139,11 @@ static void *freqshift_new(t_floatarg f){
     pd_float((t_pd *)x->x_inlet_freq, f);
     x->x_out1 = outlet_new((t_object *)x, &s_signal);
     x->x_out2 = outlet_new((t_object *)x, &s_signal);
-    x->x_r1x1 = x->x_r1x2 = x->x_r1y1 = x->x_r1y2 = 0.;
-    x->x_r2x1 = x->x_r2x2 = x->x_r2y1 = x->x_r2y2 = 0.;
-    x->x_i1x1 = x->x_i1x2 = x->x_i1y1 = x->x_i1y2 = 0.;
-    x->x_i2x1 = x->x_i2x2 = x->x_i2y1 = x->x_i2y2 = 0.;
-    x->x_phase = 0.;
+    x->x_r1x1 = x->x_r1x2 = x->x_r1y1 = x->x_r1y2 = 0.f;
+    x->x_r2x1 = x->x_r2x2 = x->x_r2y1 = x->x_r2y2 = 0.f;
+    x->x_i1x1 = x->x_i1x2 = x->x_i1y1 = x->x_i1y2 = 0.f;
+    x->x_i2x1 = x->x_i2x2 = x->x_i2y1 = x->x_i2y2 = 0.f;
+    x->x_phase = 0.f;
     return (x);
 }
 

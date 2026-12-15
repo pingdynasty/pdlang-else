@@ -1,5 +1,8 @@
 // Porres 2016-2026
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include "math.h"
 
@@ -31,7 +34,7 @@ static t_int *toggleff_perform(t_int *w){
             else{
                 t_int cond = x0 > 0 && xm1[j] <= 0;
                 if(x0 > 0 && xm1[j] <= 0)
-                    ym1[j] = fmod(ym1[j] + 1, 2);
+                    ym1[j] = fmodf(ym1[j] + 1, 2);
                 out[j*n + i] = ym1[j];
             }
             xm1[j] = x0;

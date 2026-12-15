@@ -1,19 +1,22 @@
 // porres
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <stdlib.h>
 #include <math.h>
 
 #define MRMS_MAXBUF         192000000   // max buffer size - undocumented
 #define MRMS_DEF_BUFSIZE    1024        // default size
-#define LOGTEN              2.302585092994
+#define LOGTEN              2.302585092994f
 
 typedef struct _mrms{
     t_object        x_obj;
     unsigned int    x_size;
-    double         *x_buf;          // buffer pointer
+    PL_REAL         *x_buf;          // buffer pointer
     unsigned int   *x_count;        // for 1st round of accumulation
-    double         *x_accum;        // accumulation
+    PL_REAL         *x_accum;        // accumulation
     unsigned int   *x_bufrd;        // buffer readhead
     unsigned int    x_n_samps;      // number of samples to average
     unsigned int    x_n;
@@ -27,10 +30,10 @@ static void mrms_clear(t_mrms * x){ // clear buffer and reset things to 0
     unsigned int i;
     for(i = 0; i < x->x_nchans; i++){
         x->x_count[i] = x->x_bufrd[i] = 0;
-        x->x_accum[i] = 0.0;
+        x->x_accum[i] = 0.0f;
     }
     for(unsigned int i = 0; i < x->x_size; i++)
-        x->x_buf[i] = 0.;
+        x->x_buf[i] = 0.f;
 };
 
 // set size and deal with allocation if needed
@@ -38,7 +41,7 @@ static void mrms_size(t_mrms *x, t_float f){
     unsigned int newsz = f < 1 ? 1 : (unsigned int)f;   // new requested size
     if(newsz > MRMS_MAXBUF)
         newsz = MRMS_MAXBUF;
-    double *buf = (double *)realloc(x->x_buf, sizeof(double) * newsz * x->x_nchans);
+    PL_REAL *buf = (PL_REAL *)realloc(x->x_buf, sizeof(PL_REAL) * newsz * x->x_nchans);
     if(!buf)
         return; // keep the old buffer rather than nulling it
     x->x_buf = buf;
@@ -68,8 +71,8 @@ static t_int *mrms_perform(t_int *w){
     unsigned int n = x->x_n;
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0; i < n; i++){
-            double input = (double)in[i+j*n], result;
-            double squared = input * input;
+            PL_REAL input = (PL_REAL)in[i+j*n], result;
+            PL_REAL squared = input * input;
             if(nsamps == 1)  // passes through
                 result = input;
             else{
@@ -81,18 +84,18 @@ static t_int *mrms_perform(t_int *w){
                 x->x_buf[j * x->x_size + x->x_bufrd[j]++] = squared;
                 if(x->x_bufrd[j] >= nsamps){  // wrap readhead and correct drift each cycle
                     x->x_bufrd[j] = 0;
-                    double resum = 0.0;
+                    PL_REAL resum = 0.0f;
                     for(unsigned int idx = 0; idx < nsamps; idx++)
                         resum += x->x_buf[j * x->x_size + idx];
                     x->x_accum[j] = resum;
                 }
-                result = x->x_accum[j] / (double)x->x_count[j];
+                result = x->x_accum[j] / (PL_REAL)x->x_count[j];
                 if(result < 0)
                     result = 0;
                 else
-                    result = sqrt(result);  // get rms
+                    result = sqrtf(result);  // get rms
                 if(x->x_db){ // convert to db
-                    result = 20. * log(result)/LOGTEN;
+                    result = 20.f * logf(result)/LOGTEN;
                     if(result < -999)
                         result = -999;
                 }
@@ -111,8 +114,8 @@ static void mrms_dsp(t_mrms *x, t_signal **sp){
             x->x_nchans * sizeof(unsigned int), chs * sizeof(unsigned int));
         x->x_bufrd = (unsigned int *)resizebytes(x->x_bufrd,
             x->x_nchans * sizeof(unsigned int), chs * sizeof(unsigned int));
-        x->x_accum = (double *)resizebytes(x->x_accum,
-            x->x_nchans * sizeof(double), chs * sizeof(double));
+        x->x_accum = (PL_REAL *)resizebytes(x->x_accum,
+            x->x_nchans * sizeof(PL_REAL), chs * sizeof(PL_REAL));
         x->x_n = n;
         x->x_nchans = chs;
         mrms_size(x, (float)x->x_size);
@@ -140,7 +143,7 @@ static void *mrms_new(t_symbol *s, int ac, t_atom * av){
     x->x_n_samps = 1;
     x->x_count = (unsigned int*)getbytes(sizeof(*x->x_count));
     x->x_bufrd = (unsigned int*)getbytes(sizeof(*x->x_bufrd));
-    x->x_accum = (double*)getbytes(sizeof(*x->x_accum));
+    x->x_accum = (PL_REAL*)getbytes(sizeof(*x->x_accum));
 /////////////////////////////////////////////////////////////////////////////////
     int argn = 0;
     int flag = 0;

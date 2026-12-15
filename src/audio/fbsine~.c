@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2017-2023
 
 #include <m_pd.h>
@@ -32,9 +33,9 @@ static void fbsine_filter(t_fbsine *x, t_floatarg f){
 
 double fbsine_wrap_phase(double phase){
     while(phase >= 1)
-        phase -= 1.;
+        phase -= 1.f;
     while(phase < 0)
-        phase += 1.;
+        phase += 1.f;
     return(phase);
 }
 
@@ -50,7 +51,7 @@ static t_int *fbsine_perform(t_int *w){
 // Magic Start
     t_float *scalar = x->x_signalscalar;
     if(!else_magic_isnan(*x->x_signalscalar)){
-        t_float input_phase = fmod(*scalar, 1);
+        t_float input_phase = fmodf(*scalar, 1);
         if(input_phase < 0)
             input_phase += 1;
         for(int j = 0; j < x->x_nchans; j++)
@@ -63,13 +64,13 @@ static t_int *fbsine_perform(t_int *w){
     double *phase = x->x_phase;
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0; i < n; i++){
-            double hz = in1[j*n + i];
+            float hz = in1[j*n + i];
             double phase_step = hz * x->x_sr_rec; // phase_step
             t_float index = ch2 == 1 ? in2[i] : in2[j*n + i];
             t_float phase_offset = ch4 == 1 ? in4[i] : in4[j*n + i];
             float fback;
             if(x->x_filter)
-                fback = ((yn_m1[j] + yn_m2[j]) * 0.5) * index;
+                fback = ((yn_m1[j] + yn_m2[j]) * 0.5f) * index;
             else
                 fback = yn_m1[j] * index;
             float output = read_sintab(fbsine_wrap_phase(phase[j] + fback + phase_offset));
@@ -101,19 +102,19 @@ static t_int *fbsine_perform_sig(t_int *w){
     float *yn_m2 = x->x_yn_m2;
     for(int j = 0; j < x->x_nchans; j++){
         for(int i = 0; i < n; i++){
-            double hz = in1[j*n + i];
+            float hz = in1[j*n + i];
             double phase_step = hz * x->x_sr_rec; // phase_step
             t_float index = ch2 == 1 ? in2[i] : in2[j*n + i];
             t_float trig = ch3 == 1 ? in3[i] : in3[j*n + i];
             t_float phase_offset = ch4 == 1 ? in4[i] : in4[j*n + i];
             float fback;
             if(x->x_filter)
-                fback = ((yn_m1[j] + yn_m2[j]) * 0.5) * index;
+                fback = ((yn_m1[j] + yn_m2[j]) * 0.5f) * index;
             else
                 fback = yn_m1[j] * index;
             double ph = phase[j] + fback + phase_offset;
             if(trig > 0 && trig <= 1)
-                ph = phase[j] = (double)trig;
+                ph = phase[j] = (float)trig;
             float output = read_sintab(fbsine_wrap_phase(ph));
             out[j*n + i] = output;
             phase[j] = fbsine_wrap_phase(phase[j]+ phase_step);

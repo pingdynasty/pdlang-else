@@ -1,5 +1,8 @@
 // porres 2017-2024
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <buffer.h>
 
@@ -30,7 +33,7 @@ static void autofade_float(t_autofade *x, t_floatarg f){
 
 static void autofade_fade(t_autofade *x, t_floatarg f){
     x->x_fade_ms = f < 0 ? 0 : f;
-    x->x_fade = (int)((x->x_fade_ms * x->x_ksr) + 0.5);
+    x->x_fade = (int)((x->x_fade_ms * x->x_ksr) + 0.5f);
 }
 
 static void autofade_quartic(t_autofade *x){
@@ -81,18 +84,18 @@ static t_int *autofade_perform(t_int *w){
            || (x->x_control_gate == 1 && lastkgate == 0)
            ){
             x->x_nleft = x->x_fade;
-            float inc = x->x_nleft > 0 ? 1./x->x_fade : 0;
+            float inc = x->x_nleft > 0 ? 1.f/x->x_fade : 0;
             x->x_start = lastfade;
             x->x_end = x->x_control_gate ? x->x_control_gate : gate[n];
             x->x_delta = x->x_end - x->x_start;
             x->x_gate_on = gate[n] > 0 || x->x_control_gate;
 //            x->x_gate_on = gate[n] > 0;
             if(x->x_gate_on){ // gate on
-                phase = 0.;
+                phase = 0.f;
                 x->x_inc = inc;
             }
             else{ // gate off
-                phase = 1.;
+                phase = 1.f;
                 x->x_inc = -inc;
             }
         }
@@ -131,7 +134,7 @@ static void autofade_dsp(t_autofade *x, t_signal **sp){
     x->x_gate = (*sigp++)->s_vec;           // gate inlet
     for(i = 0; i < x->x_n_chans; i++)       // 'n' outlets
         *(x->x_outs+i) = (*sigp++)->s_vec;
-    float ksr = sp[0]->s_sr * .001;
+    float ksr = sp[0]->s_sr * .001f;
     if(ksr != x->x_ksr){
         x->x_ksr = ksr;
         autofade_fade(x, x->x_fade_ms);
@@ -154,9 +157,9 @@ static void *autofade_free(t_autofade *x){
 static void *autofade_new(t_symbol *s, int ac, t_atom *av){
     s = NULL;
     t_autofade *x = (t_autofade *)pd_new(autofade_class);
-    t_float fadems = 10.;
+    t_float fadems = 10.f;
     x->x_n_chans = 1;
-    x->x_ksr = sys_getsr() * .001;
+    x->x_ksr = sys_getsr() * .001f;
     x->x_n = sys_getblksize();
     x->x_table = 0; // quartic
     if(ac && av->a_type == A_SYMBOL){ // optional 1st symbol arg
@@ -189,7 +192,7 @@ static void *autofade_new(t_symbol *s, int ac, t_atom *av){
     x->x_ins = getbytes(x->x_n_chans * sizeof(*x->x_ins));
     x->x_outs = getbytes(x->x_n_chans * sizeof(*x->x_outs));
     x->x_inputs = (t_float *)getbytes(x->x_n*x->x_n_chans*sizeof(*x->x_inputs));
-    x->x_end = x->x_nleft = x->x_inc = x->x_lastgate = 0.;
+    x->x_end = x->x_nleft = x->x_inc = x->x_lastgate = 0.f;
     autofade_fade(x, fadems);
     int i;
     for(i = 0; i < x->x_n_chans; i++)

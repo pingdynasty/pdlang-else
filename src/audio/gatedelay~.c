@@ -1,5 +1,8 @@
 // Porres 2025
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <math.h>
 
@@ -42,7 +45,7 @@ static t_int *gatedelay_perform(t_int *w){
                 value[j] = gate;
             }
             else if(lastin[j] != 0 && gate == 0){
-                value[j] = 0.;
+                value[j] = 0.f;
                 output = count[j] = on[j] = 0;
             }
             if(on[j]){
@@ -62,7 +65,7 @@ static t_int *gatedelay_perform(t_int *w){
 }
 
 static void gatedelay_dsp(t_gatedelay *x, t_signal **sp){
-    x->x_sr_khz = sp[0]->s_sr * 0.001;
+    x->x_sr_khz = sp[0]->s_sr * 0.001f;
     x->x_n = sp[0]->s_n;
     int chs = sp[0]->s_nchans;
     signal_setmultiout(&sp[2], chs);
@@ -103,8 +106,8 @@ static void *gatedelay_new(t_floatarg f1){
     x->x_value = (t_float *)getbytes(sizeof(*x->x_value));
     x->x_lastin = (t_float *)getbytes(sizeof(*x->x_lastin));
     x->x_count[0] = x->x_on[0] = 0;
-    x->x_value[0] = x->x_lastin[0] = 0.;
-    x->x_sr_khz = sys_getsr() * 0.001;
+    x->x_value[0] = x->x_lastin[0] = 0.f;
+    x->x_sr_khz = sys_getsr() * 0.001f;
     x->x_del_let = inlet_new((t_object *)x, (t_pd *)x, &s_signal, &s_signal);
         pd_float((t_pd *)x->x_del_let, f1);
     outlet_new(&x->x_obj, &s_signal);

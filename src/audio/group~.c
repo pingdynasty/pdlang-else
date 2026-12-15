@@ -1,5 +1,8 @@
 // porres 2024
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <math.h>
 
@@ -22,8 +25,8 @@ static void group_n(t_group *x, t_floatarg f){
     int n = f < 1 ? 1 : f > MAX_INOUT ? MAX_INOUT : (int)f;
     if(x->x_nchans != n){
         x->x_nchans = n;
-        float ratio = ceil((float)x->x_n_ins/(float)x->x_nchans);
-        x->x_gain = x->x_norm ? 1./ratio : 1;
+        float ratio = ceilf((float)x->x_n_ins/(float)x->x_nchans);
+        x->x_gain = x->x_norm ? 1.f/ratio : 1;
         canvas_update_dsp();
     }
 }
@@ -32,8 +35,8 @@ static void group_norm(t_group *x, t_floatarg f){
     int norm = f != 0;
     if(x->x_norm != norm){
         x->x_norm = norm;
-        float ratio = ceil((float)x->x_n_ins/(float)x->x_nchans);
-        x->x_gain = x->x_norm ? 1./ratio : 1;
+        float ratio = ceilf((float)x->x_n_ins/(float)x->x_nchans);
+        x->x_gain = x->x_norm ? 1.f/ratio : 1;
     }
 }
 
@@ -47,7 +50,7 @@ t_int *group_perform(t_int *w){
         for(ch = 0; ch < n_ins; ch++) // copy input sample frames
             in[ch] = input[ch*x->x_n+n];
         for(ch = 0; ch < nchs; ch++) // zero outs
-            out[ch*x->x_n+n] = 0.0;
+            out[ch*x->x_n+n] = 0.0f;
         for(int i = 0; i < n_ins; i++) // input loop
             out[(i%nchs)*x->x_n + n] += in[i] * x->x_gain;
 	}
@@ -61,8 +64,8 @@ void group_dsp(t_group *x, t_signal **sp){
         x->x_input = (t_float *)resizebytes(x->x_input,
             x->x_n_ins * sizeof(t_float), ins * sizeof(t_float));
         x->x_n_ins = ins;
-        float ratio = ceil((float)x->x_n_ins/(float)x->x_nchans);
-        x->x_gain = x->x_norm ? 1./ratio : 1;
+        float ratio = ceilf((float)x->x_n_ins/(float)x->x_nchans);
+        x->x_gain = x->x_norm ? 1.f/ratio : 1;
     }
     signal_setmultiout(&sp[1], x->x_nchans);
     dsp_add(group_perform, 3, x, sp[0]->s_vec, sp[1]->s_vec);
@@ -87,7 +90,7 @@ void *group_new(t_symbol *s, int ac, t_atom *av){
             x->x_norm = atom_getfloat(av) != 0;
     }
     x->x_nchans = outs < 1 ? 1 : outs > MAX_INOUT ? MAX_INOUT : outs;
-    x->x_gain = x->x_norm ? 1./(float)x->x_nchans : 1;
+    x->x_gain = x->x_norm ? 1.f/(float)x->x_nchans : 1;
     outlet_new(&x->x_obj, gensym("signal"));
     return(x);
 }

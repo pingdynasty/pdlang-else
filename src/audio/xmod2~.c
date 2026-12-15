@@ -1,5 +1,8 @@
-#define TWOPI (3.14159265358979323846 * 2)
+#define TWOPI (3.14159265358979323846f * 2)
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include <math.h>
 #include <string.h>
@@ -46,14 +49,14 @@ static t_int *xmod2_perform(t_int *w){
             t_float freq2 = ch3 == 1 ? in2[i] : in2[j*n + i];
             t_float idx2 = ch4 == 1 ? index2[i] : index2[j*n + i];
             // osc 1
-            freq1 = tan(freq1 * x->x_scale) / x->x_scale;
+            freq1 = tanf(freq1 * x->x_scale) / x->x_scale;
             z1 = (freq1 + (idx2 * x2[j])) * x->x_scale;
             dx1 = x1[j] - (z1 * y1[j]);
             dy1 = y1[j] + (z1 * x1[j]);
             x1[j] = dx1 > 1 ? 1 : dx1 < -1 ? -1 : dx1;
             y1[j] = dy1 > 1 ? 1 : dy1 < -1 ? -1 : dy1;
             // osc 2
-            freq2 = tan(freq2 * x->x_scale) / x->x_scale;
+            freq2 = tanf(freq2 * x->x_scale) / x->x_scale;
             z2 = (freq2 + (idx1 * x1[j])) * x->x_scale;
             dx2 = x2[j] - (z2 * y2[j]);
             dy2 = y2[j] + (z2 * x2[j]);

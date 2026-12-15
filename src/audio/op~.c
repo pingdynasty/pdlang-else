@@ -1,5 +1,8 @@
 // porrres 2019
 
+#ifndef PL_REAL
+#define PL_REAL float /* this class in single precision */
+#endif
 #include <m_pd.h>
 #include "magic.h"
 #include "math.h"
@@ -36,7 +39,7 @@ static t_float op_compute(int op, t_float f1, t_float f2){
         case 12: return((t_float)((int32_t)f1 ^ (int32_t)f2));
         case 13: return((t_float)((int32_t)f1 << (int32_t)f2));
         case 14: return((t_float)((int32_t)f1 >> (int32_t)f2));
-        case 15: return(f2 == 0 ? 0. : fmod(f1, f2));
+        case 15: return(f2 == 0 ? 0.f : fmodf(f1, f2));
         case 16: return(f1 * f2);
         case 17: return(f1 / f2);
         case 18: return(f1 + f2);
@@ -45,8 +48,8 @@ static t_float op_compute(int op, t_float f1, t_float f2){
         case 21: return(f2 / f1);
         case 22: return(f1 < f2 ? f1 : f2);
         case 23: return(f1 > f2 ? f1 : f2);
-        case 24: return(pow(f1, f2));
-        case 25: return(log(f1) / log(f2));
+        case 24: return(powf(f1, f2));
+        case 25: return(logf(f1) / logf(f2));
         default: return(0);
     }
 }

@@ -1,3 +1,4 @@
+/* mixed precision: the parts docs/SINGLE-PRECISION.md lists as critical stay double */
 // Porres 2026
 
 #include "m_pd.h"
@@ -28,10 +29,10 @@ typedef struct _formlet{
     t_inlet    *x_inlet_t1;
     t_inlet    *x_inlet_t2;
     t_float     x_nyq;
-    double     *x_x1nm1, *x_x1nm2;
-    double     *x_x2nm1, *x_x2nm2;
-    double     *x_y1nm1, *x_y1nm2;
-    double     *x_y2nm1, *x_y2nm2;
+    float     *x_x1nm1, *x_x1nm2;
+    float     *x_x2nm1, *x_x2nm2;
+    float     *x_y1nm1, *x_y1nm2;
+    float     *x_y2nm1, *x_y2nm2;
     t_glist    *x_glist;
     t_float    *x_sigscalar2;
     t_float    *x_sigscalar3;
@@ -87,10 +88,10 @@ static t_int *formlet_perform(t_int *w){
     t_float *in3 = (t_float *)(w[4]);
     t_float *in4 = (t_float *)(w[5]);
     t_float *out = (t_float *)(w[6]);
-    double *x1nm1 = x->x_x1nm1, *x1nm2 = x->x_x1nm2;
-    double *x2nm1 = x->x_x2nm1, *x2nm2 = x->x_x2nm2;
-    double *y1nm1 = x->x_y1nm1, *y1nm2 = x->x_y1nm2;
-    double *y2nm1 = x->x_y2nm1, *y2nm2 = x->x_y2nm2;
+    float *x1nm1 = x->x_x1nm1, *x1nm2 = x->x_x1nm2;
+    float *x2nm1 = x->x_x2nm1, *x2nm2 = x->x_x2nm2;
+    float *y1nm1 = x->x_y1nm1, *y1nm2 = x->x_y1nm2;
+    float *y2nm1 = x->x_y2nm1, *y2nm2 = x->x_y2nm2;
     t_float nyq = x->x_nyq;
     if(!x->x_sig2){
         t_float *scalar = x->x_sigscalar2;
@@ -121,7 +122,7 @@ static t_int *formlet_perform(t_int *w){
     }
     for(int j = 0; j < x->x_nchs; j++){
         for(int i = 0, n = x->x_n; i < n; i++){
-            double xn, f, t1, t2;
+            float xn, f, t1, t2;
             if(!x->x_sig1)
                 xn = 0.0f;
             else{
@@ -136,10 +137,10 @@ static t_int *formlet_perform(t_int *w){
                 f = x->x_sig2 ? in2[i] : x->x_f_list[0];
             else
                 f = x->x_sig2 ? in2[j*n + i] : x->x_f_list[j];
-            if(f < 0.000001)
-                f = 0.000001;
-            if(f > nyq - 0.000001)
-                f = nyq - 0.000001;
+            if(f < 0.000001f)
+                f = 0.000001f;
+            if(f > nyq - 0.000001f)
+                f = nyq - 0.000001f;
             if(x->x_ch3 == 1)
                 t1 = x->x_sig3 ? in3[i] : x->x_a_list[0];
             else
@@ -148,7 +149,7 @@ static t_int *formlet_perform(t_int *w){
                 t2 = x->x_sig4 ? in4[i] : x->x_d_list[0];
             else
                 t2 = x->x_sig4 ? in4[j*n + i] : x->x_d_list[j];
-            double q, omega, alphaQ, cos_w, a0, a2, b0, b1, b2, y1n, y2n;
+            float q, omega, alphaQ, cos_w, a0, a2, b0, b1, b2, y1n, y2n;
             double a = 0, b = 0;
             if(t1 <= 0)
                 y1n = 0; // attack = 0
@@ -182,7 +183,7 @@ static t_int *formlet_perform(t_int *w){
             }
             if((t1 > 0 && t2 > 0) && (t1 != t2)){
                 double t = log(a/b) / (a-b);
-                double amp = fabs(1/(exp(-b*t) - exp(-a*t)));
+                float amp = fabs(1/(exp(-b*t) - exp(-a*t)));
                 out[j*n + i] = (y2n - y1n) * amp; // decay - attack
             }
             else
@@ -238,22 +239,22 @@ static void formlet_dsp(t_formlet *x, t_signal **sp){
     post("x->x_a_list[0] = %f",  x->x_a_list[0]);
     post("x->x_d_list[0] = %f",  x->x_d_list[0]);*/
     if(x->x_nchs != chs){
-        x->x_x1nm1 = (double *)resizebytes(x->x_x1nm1,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
-        x->x_x1nm2 = (double *)resizebytes(x->x_x1nm2,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
-        x->x_x2nm1 = (double *)resizebytes(x->x_x2nm1,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
-        x->x_x2nm2 = (double *)resizebytes(x->x_x2nm2,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
-        x->x_y1nm1 = (double *)resizebytes(x->x_y1nm1,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
-        x->x_y1nm2 = (double *)resizebytes(x->x_y1nm2,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
-        x->x_y2nm1 = (double *)resizebytes(x->x_y2nm1,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
-        x->x_y2nm2 = (double *)resizebytes(x->x_y2nm2,
-            x->x_nchs * sizeof(double), chs * sizeof(double));
+        x->x_x1nm1 = (float *)resizebytes(x->x_x1nm1,
+            x->x_nchs * sizeof(float), chs * sizeof(float));
+        x->x_x1nm2 = (float *)resizebytes(x->x_x1nm2,
+            x->x_nchs * sizeof(float), chs * sizeof(float));
+        x->x_x2nm1 = (float *)resizebytes(x->x_x2nm1,
+            x->x_nchs * sizeof(float), chs * sizeof(float));
+        x->x_x2nm2 = (float *)resizebytes(x->x_x2nm2,
+            x->x_nchs * sizeof(float), chs * sizeof(float));
+        x->x_y1nm1 = (float *)resizebytes(x->x_y1nm1,
+            x->x_nchs * sizeof(float), chs * sizeof(float));
+        x->x_y1nm2 = (float *)resizebytes(x->x_y1nm2,
+            x->x_nchs * sizeof(float), chs * sizeof(float));
+        x->x_y2nm1 = (float *)resizebytes(x->x_y2nm1,
+            x->x_nchs * sizeof(float), chs * sizeof(float));
+        x->x_y2nm2 = (float *)resizebytes(x->x_y2nm2,
+            x->x_nchs * sizeof(float), chs * sizeof(float));
         x->x_nchs = chs;
     }
     signal_setmultiout(&sp[4], x->x_nchs);
@@ -299,14 +300,14 @@ static void *formlet_new(t_symbol *s, int ac, t_atom *av){
     x->x_ignore = s;
     float freq = 0.000001;
     float reson1 = 0, reson2 = 0;
-    x->x_x1nm1 = (double *)getbytes(sizeof(*x->x_x1nm1));
-    x->x_x1nm2 = (double *)getbytes(sizeof(*x->x_x1nm2));
-    x->x_x2nm1 = (double *)getbytes(sizeof(*x->x_x2nm1));
-    x->x_x2nm2 = (double *)getbytes(sizeof(*x->x_x2nm2));
-    x->x_y1nm1 = (double *)getbytes(sizeof(*x->x_y1nm1));
-    x->x_y1nm2 = (double *)getbytes(sizeof(*x->x_y1nm2));
-    x->x_y2nm1 = (double *)getbytes(sizeof(*x->x_y2nm1));
-    x->x_y2nm2 = (double *)getbytes(sizeof(*x->x_y2nm2));
+    x->x_x1nm1 = (float *)getbytes(sizeof(*x->x_x1nm1));
+    x->x_x1nm2 = (float *)getbytes(sizeof(*x->x_x1nm2));
+    x->x_x2nm1 = (float *)getbytes(sizeof(*x->x_x2nm1));
+    x->x_x2nm2 = (float *)getbytes(sizeof(*x->x_x2nm2));
+    x->x_y1nm1 = (float *)getbytes(sizeof(*x->x_y1nm1));
+    x->x_y1nm2 = (float *)getbytes(sizeof(*x->x_y1nm2));
+    x->x_y2nm1 = (float *)getbytes(sizeof(*x->x_y2nm1));
+    x->x_y2nm2 = (float *)getbytes(sizeof(*x->x_y2nm2));
     x->x_f_list = (float*)malloc(MAXLEN * sizeof(float));
     x->x_a_list = (float*)malloc(MAXLEN * sizeof(float));
     x->x_d_list = (float*)malloc(MAXLEN * sizeof(float));
