@@ -36,7 +36,9 @@ What it writes:
   `EXT_LIB.<row> := 1`: its `-pdlang` row also derives `-extlib` (natively, linked with a library of its `ORACLE_C`
   classes alone; a patch object built with `-fextrt=external` also links pdlang's externals runtime,
   libpdlang_extrt.a), `-extlib-wasm32` (the same on wasm32, bit for bit the native render) and
-  `-extlib-thumbv7em` (linked for the Cortex-M4, its header naming each class as loaded from --ext-path).
+  `-extlib-thumbv7em` (linked for the Cortex-M4, its header naming each class as loaded from --ext-path). So does a
+  tests/pd row named `pel_hp_*` (EXT_LIB_PD): a message that resizes a class's heap, whose `malloc` and `realloc` are
+  the externals runtime's only in the library build.
 - tests/suite/patches/else/<row>.pd: a relative link to the row's patch, which stays where it is (and one to each
   of its abstractions, under its own name, which must be unique in the folder), and, for a
   tests/pd row with events, <row>.events, its host events (plibpd's `send <name> 0 [<value>]` lines between
@@ -66,6 +68,8 @@ DEVIATIONS = os.path.join(SUITE, "deviations.tsv")
 PD_ROWS = os.path.join("tests", "pd")
 SIGNAL_ROWS = os.path.join("tests", "signal")
 LIB_ROWS = os.path.join("tests", "lib")
+# the tests/pd rows that also build linked with the classes' library (the docstring)
+EXT_LIB_PD = "pel_hp_"
 DESCRIPTORS = "descriptors"
 # the oracle's creators of the prefixed boxes (prefix_source), linked into the golden of each row that has one
 PREFIX_C = os.path.join(SUITE, "prefix.c")
@@ -573,7 +577,7 @@ def generate():
                 mk.append(f"ORACLE_SHARED.{row} := {' '.join(needs)}")
             if clock:
                 mk.append(f"ORACLE_ONLY.{row} := {CLOCK_C}")
-            if kind == "lib":
+            if kind == "lib" or kind == "pd" and row.startswith(EXT_LIB_PD):
                 mk.append(f"EXT_LIB.{row} := 1")
             mk.append(f"{row}-libpd {row}-pdlang: golden/libpd{'-c' if items else ''}/{row}.out")
             mk.append("\texact $@ $^")
