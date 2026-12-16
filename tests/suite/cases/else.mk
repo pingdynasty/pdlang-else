@@ -2327,7 +2327,7 @@ EXT_PATH.pel_s_trig_delay2 := descriptors
 ORACLE_C.pel_s_trig_delay2 := setup_trig0x2edelay2_tilde=src/aliases/trig.delay2~.c
 pel_s_trig_delay2-libpd pel_s_trig_delay2-pdlang: golden/libpd-c/pel_s_trig_delay2.out
 	exact $@ $^
-	trace-except $@ $^ 'is deprecated'
+	trace $@ $^
 
 EXT_PATH.pel_s_trighold := descriptors
 ORACLE_C.pel_s_trighold := trighold_tilde_setup=src/audio/trighold~.c
