@@ -373,13 +373,43 @@ pel_f_fmt-libpd pel_f_fmt-pdlang: golden/libpd-c/pel_f_fmt.out
 	exact $@ $^
 	trace $@ $^
 
-EXT_PATH.pel_f_refused_twice := descriptors
-pel_f_refused_twice-libpd pel_f_refused_twice-pdlang:
-	refused $@ $^ 'which is not its one input firing once at load'
-
 EXT_PATH.pel_f_symobj := descriptors
 ORACLE_C.pel_f_symobj := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
 pel_f_symobj-libpd pel_f_symobj-pdlang: golden/libpd-c/pel_f_symobj.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_f_twice := descriptors
+ORACLE_C.pel_f_twice := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_f_twice-libpd pel_f_twice-pdlang: golden/libpd-c/pel_f_twice.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_g_empty := descriptors
+ORACLE_C.pel_g_empty := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_g_empty-libpd pel_g_empty-pdlang: golden/libpd-c/pel_g_empty.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_g_head := descriptors
+ORACLE_C.pel_g_head := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_g_head-libpd pel_g_head-pdlang: golden/libpd-c/pel_g_head.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_g_m13 := descriptors
+ORACLE_C.pel_g_m13 := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_g_m13-libpd pel_g_m13-pdlang: golden/libpd-c/pel_g_m13.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_g_refused_open := descriptors
+pel_g_refused_open-libpd pel_g_refused_open-pdlang:
+	refused $@ $^ 'whose ids the run-time queue'\''s interval analysis does not bound'
+
+EXT_PATH.pel_g_shared := descriptors
+ORACLE_C.pel_g_shared := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_g_shared-libpd pel_g_shared-pdlang: golden/libpd-c/pel_g_shared.out
 	exact $@ $^
 	trace $@ $^
 
@@ -392,6 +422,58 @@ pel_h_lb_order-libpd pel_h_lb_order-pdlang: golden/libpd-c/pel_h_lb_order.out
 EXT_PATH.pel_h_loadbanger := descriptors
 ORACLE_C.pel_h_loadbanger := loadbanger_setup=src/control/loadbanger.c
 pel_h_loadbanger-libpd pel_h_loadbanger-pdlang: golden/libpd-c/pel_h_loadbanger.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hp_apr_size := descriptors
+ORACLE_C.pel_hp_apr_size := setup_allpass0x2erev_tilde=src/audio/allpass.rev~.c
+EXT_LIB.pel_hp_apr_size := 1
+pel_hp_apr_size-libpd pel_hp_apr_size-pdlang: golden/libpd-c/pel_hp_apr_size.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hp_avg_grow := descriptors
+ORACLE_C.pel_hp_avg_grow := setup_mov0x2eavg_tilde=src/audio/mov.avg~.c
+EXT_LIB.pel_hp_avg_grow := 1
+pel_hp_avg_grow-libpd pel_hp_avg_grow-pdlang: golden/libpd-c/pel_hp_avg_grow.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hp_avg_shrink := descriptors
+ORACLE_C.pel_hp_avg_shrink := setup_mov0x2eavg_tilde=src/audio/mov.avg~.c
+EXT_LIB.pel_hp_avg_shrink := 1
+pel_hp_avg_shrink-libpd pel_hp_avg_shrink-pdlang: golden/libpd-c/pel_hp_avg_shrink.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hp_limit_quiet := descriptors
+ORACLE_C.pel_hp_limit_quiet := limit_setup=src/control/limit.c
+EXT_LIB.pel_hp_limit_quiet := 1
+pel_hp_limit_quiet-libpd pel_hp_limit_quiet-pdlang: golden/libpd-c/pel_hp_limit_quiet.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hp_seq_set := descriptors
+ORACLE_C.pel_hp_seq_set := sequencer_tilde_setup=src/audio/sequencer~.c
+EXT_LIB.pel_hp_seq_set := 1
+pel_hp_seq_set-libpd pel_hp_seq_set-pdlang: golden/libpd-c/pel_hp_seq_set.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hq_avg_size := descriptors
+ORACLE_C.pel_hq_avg_size := setup_mov0x2eavg_tilde=src/audio/mov.avg~.c
+# pel_hq_avg_size-pdlang-extlib: a run-time `size 4000` (a host event) needs 32,016 bytes past the 864 of pdlang_heap_size(), which counts no run-time message: the library build drops it with one post and keeps its buffer (the deviation ext-heap-cap, pdlang's docs/DESIGN-compat.md); the size arrives before the first block, so the audio is exact.
+EXT_LIB.pel_hq_avg_size := 1
+EXT_LIB_TRACE_EXTRA.pel_hq_avg_size := ^pdlang: mov\.avg~ heap full \(32016 bytes requested\), message dropped
+pel_hq_avg_size-libpd pel_hq_avg_size-pdlang: golden/libpd-c/pel_hq_avg_size.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hq_avg_size_room := descriptors
+ORACLE_C.pel_hq_avg_size_room := setup_mov0x2eavg_tilde=src/audio/mov.avg~.c
+EXT_LIB.pel_hq_avg_size_room := 1
+HOST_HEAP.pel_hq_avg_size_room := 32928
+pel_hq_avg_size_room-libpd pel_hq_avg_size_room-pdlang: golden/libpd-c/pel_hq_avg_size_room.out
 	exact $@ $^
 	trace $@ $^
 
@@ -583,6 +665,64 @@ EXT_LIB.pel_l_vosim_gendyn := 1
 pel_l_vosim_gendyn-libpd pel_l_vosim_gendyn-pdlang: golden/libpd-c/pel_l_vosim_gendyn.out
 	exact $@ $^
 	trace $@ $^
+
+EXT_PATH.pel_lr_deact := descriptors
+ORACLE_C.pel_lr_deact := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_lr_deact-libpd pel_lr_deact-pdlang: golden/libpd-c/pel_lr_deact.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lr_empty := descriptors
+ORACLE_C.pel_lr_empty := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_lr_empty-libpd pel_lr_empty-pdlang: golden/libpd-c/pel_lr_empty.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lr_forget := descriptors
+ORACLE_C.pel_lr_forget := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_lr_forget-libpd pel_lr_forget-pdlang: golden/libpd-c/pel_lr_forget.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lr_learn := descriptors
+ORACLE_C.pel_lr_learn := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_lr_learn-libpd pel_lr_learn-pdlang: golden/libpd-c/pel_lr_learn.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lr_local := descriptors
+ORACLE_C.pel_lr_local := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_lr_local-libpd pel_lr_local-pdlang: golden/libpd-c/pel_lr_local.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lr_nameless := descriptors
+ORACLE_C.pel_lr_nameless := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
+pel_lr_nameless-libpd pel_lr_nameless-pdlang: golden/libpd-c/pel_lr_nameless.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lr_nosender := descriptors
+ORACLE_C.pel_lr_nosender := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_lr_nosender-libpd pel_lr_nosender-pdlang: golden/libpd-c/pel_lr_nosender.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lr_refused_knob := descriptors
+pel_lr_refused_knob-libpd pel_lr_refused_knob-pdlang:
+	refused $@ $^ 'in a patch holding a `knob`'
+
+EXT_PATH.pel_lr_refused_ping := descriptors
+pel_lr_refused_ping-libpd pel_lr_refused_ping-pdlang:
+	refused $@ $^ 'while a ping to the link name is delivered'
+
+EXT_PATH.pel_lr_refused_relearn := descriptors
+pel_lr_refused_relearn-libpd pel_lr_refused_relearn-pdlang:
+	refused $@ $^ 'does not show it out of learn mode'
+
+EXT_PATH.pel_lr_refused_two := descriptors
+pel_lr_refused_two-libpd pel_lr_refused_two-pdlang:
+	refused $@ $^ 'as another `receiver` of the patch does'
 
 EXT_PATH.pel_m_ffdelay_freeze_clear := descriptors
 ORACLE_C.pel_m_ffdelay_freeze_clear := ffdelay_tilde_setup=src/audio/ffdelay~.c
@@ -827,39 +967,45 @@ pel_q_sel-libpd pel_q_sel-pdlang: golden/libpd-c/pel_q_sel.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_r_bang := descriptors
+ORACLE_C.pel_r_bang := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_r_bang-libpd pel_r_bang-pdlang: golden/libpd-c/pel_r_bang.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_r_clear := descriptors
+ORACLE_C.pel_r_clear := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_r_clear-libpd pel_r_clear-pdlang: golden/libpd-c/pel_r_clear.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_r_list := descriptors
+ORACLE_C.pel_r_list := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_r_list-libpd pel_r_list-pdlang: golden/libpd-c/pel_r_list.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_r_local := descriptors
 ORACLE_C.pel_r_local := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
 pel_r_local-libpd pel_r_local-pdlang: golden/libpd-c/pel_r_local.out
 	exact $@ $^
 	trace $@ $^
 
-EXT_PATH.pel_r_refused_bang := descriptors
-pel_r_refused_bang-libpd pel_r_refused_bang-pdlang:
-	refused $@ $^ '(ELSE'\''s receiver.c `receiver_proxy_*`)'
-
-EXT_PATH.pel_r_refused_clear := descriptors
-pel_r_refused_clear-libpd pel_r_refused_clear-pdlang:
-	refused $@ $^ '(ELSE'\''s receiver.c `receiver_proxy_*`)'
-
-EXT_PATH.pel_r_refused_learn := descriptors
-pel_r_refused_learn-libpd pel_r_refused_learn-pdlang:
-	refused $@ $^ '(ELSE'\''s receiver.c `receiver_proxy_*`)'
-
-EXT_PATH.pel_r_refused_list := descriptors
-pel_r_refused_list-libpd pel_r_refused_list-pdlang:
-	refused $@ $^ '(ELSE'\''s receiver.c `receiver_proxy_*`)'
-
-EXT_PATH.pel_r_refused_rt := descriptors
-pel_r_refused_rt-libpd pel_r_refused_rt-pdlang:
-	refused $@ $^ 'which is not its one input firing once at load'
-
-EXT_PATH.pel_r_refused_twice := descriptors
-pel_r_refused_twice-libpd pel_r_refused_twice-pdlang:
-	refused $@ $^ 'which is not its one input firing once at load'
+EXT_PATH.pel_r_rt := descriptors
+ORACLE_C.pel_r_rt := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_r_rt-libpd pel_r_rt-pdlang: golden/libpd-c/pel_r_rt.out
+	exact $@ $^
+	trace $@ $^
 
 EXT_PATH.pel_r_sym := descriptors
 ORACLE_C.pel_r_sym := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
 pel_r_sym-libpd pel_r_sym-pdlang: golden/libpd-c/pel_r_sym.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_r_twice := descriptors
+ORACLE_C.pel_r_twice := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_r_twice-libpd pel_r_twice-pdlang: golden/libpd-c/pel_r_twice.out
 	exact $@ $^
 	trace $@ $^
 
@@ -873,6 +1019,74 @@ EXT_PATH.pel_rh_zero_sum := descriptors
 ORACLE_C.pel_rh_zero_sum := setup_rand0x2ehist=src/control/rand.hist.c
 ORACLE_SHARED.pel_rh_zero_sum := src/shared/random.c
 pel_rh_zero_sum-libpd pel_rh_zero_sum-pdlang: golden/libpd-c/pel_rh_zero_sum.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rl_bang := descriptors
+ORACLE_C.pel_rl_bang := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_rl_bang-libpd pel_rl_bang-pdlang: golden/libpd-c/pel_rl_bang.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rl_clear := descriptors
+ORACLE_C.pel_rl_clear := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_rl_clear-libpd pel_rl_clear-pdlang: golden/libpd-c/pel_rl_clear.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rl_list1 := descriptors
+ORACLE_C.pel_rl_list1 := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_rl_list1-libpd pel_rl_list1-pdlang: golden/libpd-c/pel_rl_list1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rl_list2 := descriptors
+ORACLE_C.pel_rl_list2 := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_rl_list2-libpd pel_rl_list2-pdlang: golden/libpd-c/pel_rl_list2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rl_refused_empty := descriptors
+pel_rl_refused_empty-libpd pel_rl_refused_empty-pdlang:
+	refused $@ $^ 'posts `[receiver]: invalid symbol name`'
+
+EXT_PATH.pel_rl_refused_float := descriptors
+pel_rl_refused_float-libpd pel_rl_refused_float-pdlang:
+	refused $@ $^ 'posts `[receiver]: can'\''t take float as a name argument`'
+
+EXT_PATH.pel_rl_refused_long := descriptors
+pel_rl_refused_long-libpd pel_rl_refused_long-pdlang:
+	refused $@ $^ 'posts `[receiver]: too many name arguments`'
+
+EXT_PATH.pel_rl_twice := descriptors
+ORACLE_C.pel_rl_twice := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_rl_twice-libpd pel_rl_twice-pdlang: golden/libpd-c/pel_rl_twice.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rs_load := descriptors
+ORACLE_C.pel_rs_load := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_rs_load-libpd pel_rs_load-pdlang: golden/libpd-c/pel_rs_load.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rs_loadfirst := descriptors
+ORACLE_C.pel_rs_loadfirst := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_rs_loadfirst-libpd pel_rs_loadfirst-pdlang: golden/libpd-c/pel_rs_loadfirst.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rs_refused_cap := descriptors
+pel_rs_refused_cap-libpd pel_rs_refused_cap-pdlang:
+	refused $@ $^ 'is one of more than 8 `receiver` name slots linked through names'
+
+EXT_PATH.pel_rs_refused_value := descriptors
+pel_rs_refused_value-libpd pel_rs_refused_value-pdlang:
+	refused $@ $^ 'to a name that a nameless `value` takes at load'
+
+EXT_PATH.pel_rs_two := descriptors
+ORACLE_C.pel_rs_two := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
+pel_rs_two-libpd pel_rs_two-pdlang: golden/libpd-c/pel_rs_two.out
 	exact $@ $^
 	trace $@ $^
 
@@ -2275,6 +2489,45 @@ pel_s_zerocross-libpd pel_s_zerocross-pdlang: golden/libpd-c/pel_s_zerocross.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_sy_abs := descriptors
+ORACLE_C.pel_sy_abs := rescale_setup=src/control/rescale.c
+pel_sy_abs-libpd pel_sy_abs-pdlang: golden/libpd-c/pel_sy_abs.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sy_lfnoise_seed := descriptors
+ORACLE_C.pel_sy_lfnoise_seed := lfnoise_tilde_setup=src/audio/lfnoise~.c
+ORACLE_SHARED.pel_sy_lfnoise_seed := src/shared/random.c src/shared/magic.c
+pel_sy_lfnoise_seed-libpd pel_sy_lfnoise_seed-pdlang: golden/libpd-c/pel_sy_lfnoise_seed.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sy_randhist_u := descriptors
+ORACLE_C.pel_sy_randhist_u := setup_rand0x2ehist=src/control/rand.hist.c
+ORACLE_SHARED.pel_sy_randhist_u := src/shared/random.c
+pel_sy_randhist_u-libpd pel_sy_randhist_u-pdlang: golden/libpd-c/pel_sy_randhist_u.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sy_rescale_exp := descriptors
+ORACLE_C.pel_sy_rescale_exp := rescale_setup=src/control/rescale.c
+pel_sy_rescale_exp-libpd pel_sy_rescale_exp-pdlang: golden/libpd-c/pel_sy_rescale_exp.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sy_rescale_log := descriptors
+ORACLE_C.pel_sy_rescale_log := rescale_setup=src/control/rescale.c
+pel_sy_rescale_log-libpd pel_sy_rescale_log-pdlang: golden/libpd-c/pel_sy_rescale_log.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sy_white_seed := descriptors
+ORACLE_C.pel_sy_white_seed := white_tilde_setup=src/audio/white~.c
+ORACLE_SHARED.pel_sy_white_seed := src/shared/random.c
+pel_sy_white_seed-libpd pel_sy_white_seed-pdlang: golden/libpd-c/pel_sy_white_seed.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_t_d1 := descriptors
 ORACLE_C.pel_t_d1 := setup_canvas0x2esetname=src/control/canvas.setname.c pel_prefix_setup=tests/suite/prefix.c
 pel_t_d1-libpd pel_t_d1-pdlang: golden/libpd-c/pel_t_d1.out
@@ -2506,7 +2759,7 @@ pel_x_white_refused_rtch-libpd pel_x_white_refused_rtch-pdlang:
 
 EXT_PATH.pel_x_xselect_refused_n := descriptors
 pel_x_xselect_refused_n-libpd pel_x_xselect_refused_n-pdlang:
-	refused $@ $^ 'the symbol argument `-n` is not lowered for a C external yet'
+	refused $@ $^ '`xselect.mc~ -n 2` has the flag `-n` with 2 after it at creation argument 0: it sets what a `n` message does, and Pd'\''s `dsp` makes the output of `xselect.mc~` multichannel after one whose first atom is above 1'
 
 EXT_PATH.pel_y_autofade2_refused_ch2 := descriptors
 pel_y_autofade2_refused_ch2-libpd pel_y_autofade2_refused_ch2-pdlang:

@@ -64,10 +64,9 @@ NO_ROW = {
 }
 # A class whose source seeds its generator through random.c's `get_seed` reads the wall clock when it is given no seed
 # (`time(NULL)`: vanilla Pd's clock, pdlang's externals runtime's that reads 0), so its row seeds it with SEED, by a loadbang'd
-# `seed SEED` message into its left inlet (the class's `seed` method). Not by the creation arguments `-seed SEED`
-# most such classes parse: pdlang refuses a C external's symbol creation argument ("a C external with a symbol
-# creation argument is not lowered in libpd / pdlang mode"), and chance's other creation arguments are its outlets'
-# weights (`-seed N` alone leaves it no outlet).
+# `seed SEED` message into its left inlet (the class's `seed` method), so each row keeps the creation arguments it
+# probes. The creation arguments `-seed SEED` most such classes parse are the `tests/pd/pel_sy_*` rows' (chance's other
+# creation arguments are its outlets' weights: `-seed N` alone leaves it no outlet).
 SEED = 1
 # A control class a float reaches but whose output only a bang starts: its row's left inlet gets the metro's bangs, not
 # the counter's floats. `chance` with no creation argument is a coin toss on a bang; a float into its `list` method only

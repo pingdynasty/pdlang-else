@@ -36,14 +36,21 @@ What it writes:
   `EXT_LIB.<row> := 1`: its `-pdlang` row also derives `-extlib` (natively, linked with a library of its `ORACLE_C`
   classes alone; a patch object built with `-fextrt=external` also links pdlang's externals runtime,
   libpdlang_extrt.a), `-extlib-wasm32` (the same on wasm32, bit for bit the native render) and
-  `-extlib-thumbv7em` (linked for the Cortex-M4, its header naming each class as loaded from --ext-path).
+  `-extlib-thumbv7em` (linked for the Cortex-M4, its header naming each class as loaded from --ext-path). So does a
+  tests/pd row named `pel_hp_*` or `pel_hq_*` (EXT_LIB_PD): a message that resizes a class's heap, whose `malloc` and
+  `realloc` are the externals runtime's only in the library build. A row of EXT_LIB_TRACE_EXTRA (below) also has the
+  argument `EXT_LIB_TRACE_EXTRA.<row>`, its `-extlib` row's trace judged with that post left out, and a comment saying
+  why; a row of HOST_HEAP has the argument `HOST_HEAP.<row>`, the bytes of C externals heap its host gives (its
+  folder's patch and events may be links to another row's, the same patch given another heap).
 - tests/suite/patches/else/<row>.pd: a relative link to the row's patch, which stays where it is (and one to each
   of its abstractions, under its own name, which must be unique in the folder), and, for a
   tests/pd row with events, <row>.events, its host events (plibpd's `send <name> 0 [<value>]` lines between
   `process 512` blocks) in the suite's form (pdlang's tests/events.h): `<frame> float <name> <value>` or
   `<frame> bang <name>`, the frame 512 times the blocks before it.
-- tests/suite/deviations.tsv: a `refused` line for each row of a `_refused_` patch and a `trace-except` line for each
-  row of TRACE_EXCEPT (below); every other check is exact. The patches of HELD_OUT have no row.
+- tests/suite/deviations.tsv: a `refused` line for each row of a `_refused_` patch, a `trace-except` line for each
+  row of TRACE_EXCEPT (below) and a `trace-extra` line naming the `<row>-pdlang-extlib` row of each row of
+  EXT_LIB_TRACE_EXTRA (a derived row judged below its row, which pdlang's validate step holds to its own line); every
+  other check is exact. The patches of HELD_OUT have no row.
 
 Every class the manifest gives the kind `signal`, `mixed` or `control` (a class pdlang lowers) must be created by at
 least one row that is not a `_refused_` one; the script stops naming each class no row creates. `--self-test` checks
@@ -66,6 +73,8 @@ DEVIATIONS = os.path.join(SUITE, "deviations.tsv")
 PD_ROWS = os.path.join("tests", "pd")
 SIGNAL_ROWS = os.path.join("tests", "signal")
 LIB_ROWS = os.path.join("tests", "lib")
+# the tests/pd rows that also build linked with the classes' library (the docstring)
+EXT_LIB_PD = ("pel_hp_", "pel_hq_")
 DESCRIPTORS = "descriptors"
 # the oracle's creators of the prefixed boxes (prefix_source), linked into the golden of each row that has one
 PREFIX_C = os.path.join(SUITE, "prefix.c")
@@ -162,32 +171,46 @@ REFUSED_OWN = {
         "symbol foo",
         "a symbol into a `var`: Pd gives it to `var_list` as a list of one symbol, which sets the first value to 0; "
         "pdlang's lowering does not model it"),
-    "pel_r_refused_twice": (
-        "which is not its one input firing once at load",
-        "a `symbol` into a `receiver` twice at load: the second re-binds it, which pdlang's load-time bind does not "
-        "model"),
-    "pel_f_refused_twice": (
-        "which is not its one input firing once at load",
-        "a computed symbol into a `receiver` twice at load (a `makefilename` banged twice): the second re-binds it, "
-        "which pdlang's load-time bind does not model"),
-    "pel_r_refused_rt": (
-        "which is not its one input firing once at load",
-        "a `symbol` into a `receiver` from a receive: a re-bind while the patch runs, which pdlang's load-time bind "
-        "does not model"),
-    "pel_r_refused_list": (
-        "(ELSE's receiver.c `receiver_proxy_*`)",
-        "a list into a `receiver`: its proxy inlet binds the list's names (`receiver_proxy_list`), which pdlang does "
-        "not model"),
-    "pel_r_refused_clear": (
-        "(ELSE's receiver.c `receiver_proxy_*`)",
-        "a `clear` into a `receiver`: it unbinds its names (`receiver_proxy_clear`), which pdlang does not model"),
-    "pel_r_refused_bang": (
-        "(ELSE's receiver.c `receiver_proxy_*`)",
-        "a bang into a `receiver`: it sends its names out (`receiver_proxy_bang`), which pdlang does not model"),
-    "pel_r_refused_learn": (
-        "(ELSE's receiver.c `receiver_proxy_*`)",
-        "a `learn` into a `receiver`: it binds its root's link name for the senders' pings (`receiver_proxy_learn`), "
-        "which pdlang does not model"),
+    "pel_g_refused_open": (
+        "whose ids the run-time queue's interval analysis does not bound",
+        "a `receiver` re-bound while the patch runs by a symbol of more than 4096 possible names (a `makefilename` "
+        "of a counter): pdlang lowers a re-bind only over the names of a bounded set"),
+    "pel_rs_refused_cap": (
+        "is one of more than 8 `receiver` name slots linked through names",
+        "nine `receiver`s re-bound to one name while the patch runs: pdlang orders a name's bindings at run time with "
+        "code that grows with the square of their count, and lowers at most 8"),
+    "pel_rs_refused_value": (
+        "to a name that a nameless `value` takes at load",
+        "a `receiver` re-bound while the patch runs to the name a nameless `value` takes at load: the value's place "
+        "among the name's bindings, seen only by a read of the value, which pdlang does not model"),
+    "pel_rl_refused_long": (
+        "posts `[receiver]: too many name arguments`",
+        "a list of three names into a `receiver`, for which ELSE posts an error (`receiver_proxy_list`): pdlang "
+        "builds no patch that makes ELSE post one"),
+    "pel_rl_refused_float": (
+        "posts `[receiver]: can't take float as a name argument`",
+        "a list of a name and a float into a `receiver`, for which ELSE posts an error (`receiver_proxy_list`): "
+        "pdlang builds no patch that makes ELSE post one"),
+    "pel_rl_refused_empty": (
+        "posts `[receiver]: invalid symbol name`",
+        "a list of the empty symbol and a name into a `receiver`, for which ELSE posts an error "
+        "(`receiver_proxy_list`): pdlang builds no patch that makes ELSE post one"),
+    "pel_lr_refused_two": (
+        "as another `receiver` of the patch does",
+        "`learn` into two `receiver`s: both bind the link name, and a ping that makes the first leave learn mode "
+        "unbinds it while Pd's bind list delivers to it, which is undefined; pdlang lowers one learner per patch"),
+    "pel_lr_refused_knob": (
+        "in a patch holding a `knob`",
+        "a learning `receiver` beside an ELSE `knob`, which pings the link name when banged (`knob_ping`): pdlang's "
+        "lowering of the knob does not ping"),
+    "pel_lr_refused_ping": (
+        "while a ping to the link name is delivered",
+        "a `learn` sent from a `receiver`'s learn outlet back into it: ELSE leaves learn mode after that outlet fires, "
+        "so the box would stay bound to the link name, which pdlang does not model"),
+    "pel_lr_refused_relearn": (
+        "does not show it out of learn mode",
+        "a `learn` at each `metro` tick: a `learn` in learn mode binds the link name twice, and the next ping unbinds "
+        "one binding while Pd's bind list delivers to it, which is undefined"),
     "pel_n_refused_sin1": (
         "only with nothing wired into its name inlets",
         "a symbol into a `sender`'s inlet 1 sets its first name, which pdlang's lowering of creation names does not "
@@ -301,10 +324,11 @@ REFUSED_OWN = {
         "`multiout` line, its `v:float` entry), and pdlang does not lower the float method of a C external's main "
         "signal inlet"),
     "pel_x_xselect_refused_n": (
-        "the symbol argument `-n` is not lowered for a C external yet",
-        "an `xselect.mc~ -n 2`: its `-n` flag sets the channels of Pd's output, and pdlang does not lower a C "
-        "external's symbol creation arguments (its `n` method's value is refused by the descriptor's `multiout` line, "
-        "its `v:n` entry)"),
+        "`xselect.mc~ -n 2` has the flag `-n` with 2 after it at creation argument 0: it sets what a `n` message does, "
+        "and Pd's `dsp` makes the output of `xselect.mc~` multichannel after one whose first atom is above 1",
+        "an `xselect.mc~ -n 2`: its `-n` flag sets the channels of Pd's output as its `n` method does, and pdlang's "
+        "signals have one (the descriptor's `multiout` line, its `v:n` entry, which refuses the flag's value as the "
+        "method's)"),
 }
 # The rows of a class whose inlets and outlets a creation value sets (the descriptor's `letvalues` line) or the number
 # of its creation arguments (a `variadic table` row of other lets): pdlang builds only the lets of the descriptor's
@@ -365,6 +389,18 @@ TRACE_EXCEPT = {
                           "use just [trig.delay~] now`; pdlang's build of the class posts nothing"),
 }
 HELD_OUT = {}
+# EXT_LIB_TRACE_EXTRA: row -> (the regex of the post its `-extlib` row's trace leaves out, why), for an EXT_LIB_PD row
+# whose library build drops a message its `-pdlang` row, allocating from libc, serves: pdlang's argument of that name.
+EXT_LIB_TRACE_EXTRA = {
+    "pel_hq_avg_size": (r"^pdlang: mov\.avg~ heap full \(32016 bytes requested\), message dropped",
+                        "a run-time `size 4000` (a host event) needs 32,016 bytes past the 864 of pdlang_heap_size(), "
+                        "which counts no run-time message: the library build drops it with one post and keeps its "
+                        "buffer (the deviation ext-heap-cap, pdlang's docs/DESIGN-compat.md); the size arrives before "
+                        "the first block, so the audio is exact"),
+}
+# HOST_HEAP: row -> the bytes of C externals heap its host gives (pdlang's HOST_HEAP argument); such a row's folder
+# may link another row's patch and events (`tests/pd/pel_hq_avg_size_room/`: the patch of `pel_hq_avg_size`).
+HOST_HEAP = {"pel_hq_avg_size_room": 32928}
 
 
 def recipe_arg(row, text):
@@ -479,9 +515,10 @@ def rows():
     twice = sorted({r for r in names if names.count(r) > 1})
     if twice:
         sys.exit(f"gen_suite: rows of one name in two folders: {', '.join(twice)}")
-    stale = sorted((set(HELD_OUT) | set(TRACE_EXCEPT)) - set(names))
+    stale = sorted((set(HELD_OUT) | set(TRACE_EXCEPT) | set(EXT_LIB_TRACE_EXTRA) | set(HOST_HEAP)) - set(names))
     if stale:
-        sys.exit(f"gen_suite: HELD_OUT / TRACE_EXCEPT name no patch: {', '.join(stale)}")
+        sys.exit(f"gen_suite: HELD_OUT / TRACE_EXCEPT / EXT_LIB_TRACE_EXTRA / HOST_HEAP name no patch: "
+                 f"{', '.join(stale)}")
     return sorted(r for r in found if r[0] not in HELD_OUT)
 
 
@@ -528,7 +565,8 @@ def generate():
         mk += [f"# Left out: {row} ({why})." for row, why in sorted(HELD_OUT.items())]
     mk += ["", f"ORACLE_INC.{FAMILY} := {' '.join(incs)}"]
     dev = [f"# The deviations of the {FAMILY} family (pdlang's tests/deviations.tsv has the format), written by "
-           "scripts/gen_suite.py: the `_refused_` rows and TRACE_EXCEPT's; every other check is exact."]
+           "scripts/gen_suite.py: the `_refused_` rows, TRACE_EXCEPT's and EXT_LIB_TRACE_EXTRA's; every other check "
+           "is exact."]
     prefixed_all = set()
     clocked = False
     for row, kind, path in found:
@@ -559,8 +597,15 @@ def generate():
                 mk.append(f"ORACLE_SHARED.{row} := {' '.join(needs)}")
             if clock:
                 mk.append(f"ORACLE_ONLY.{row} := {CLOCK_C}")
-            if kind == "lib":
+            if kind == "lib" or kind == "pd" and row.startswith(EXT_LIB_PD):
                 mk.append(f"EXT_LIB.{row} := 1")
+            if row in EXT_LIB_TRACE_EXTRA:
+                post, why = EXT_LIB_TRACE_EXTRA[row]
+                mk[-1:-1] = [f"# {row}-pdlang-extlib: {why}."]
+                mk.append(f"EXT_LIB_TRACE_EXTRA.{row} := {post}")
+                dev.append(f"{row}-pdlang-extlib\ttrace-extra\t{why}\tscripts/gen_suite.py EXT_LIB_TRACE_EXTRA")
+            if row in HOST_HEAP:
+                mk.append(f"HOST_HEAP.{row} := {HOST_HEAP[row]}")
             mk.append(f"{row}-libpd {row}-pdlang: golden/libpd{'-c' if items else ''}/{row}.out")
             mk.append("\texact $@ $^")
             if row in TRACE_EXCEPT:

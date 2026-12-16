@@ -1,0 +1,14 @@
+#N canvas 0 50 450 300 12;
+#X obj 30 30 osc~ 220;
+#X obj 120 30 sig~ 20;
+#X obj 210 30 sig~ 0.5;
+#X obj 30 110 allpass.rev~;
+#X obj 30 150 dac~;
+#X obj 300 30 loadbang;
+#X msg 300 70 size 30;
+#X connect 0 0 3 0;
+#X connect 1 0 3 1;
+#X connect 2 0 3 2;
+#X connect 3 0 4 0;
+#X connect 5 0 6 0;
+#X connect 6 0 3 0;

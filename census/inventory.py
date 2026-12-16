@@ -88,9 +88,13 @@ LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOP
                              "(pdlang docs/DESIGN-else-canvas.md); its rows link canvas.setname.c into the oracle",
            "receiver": "pdlang's loader replaces a box whose names are creation arguments, with nothing wired into "
                        "it, with a vanilla [r] per name it binds (realised against the canvas its depth walks to, "
-                       "-local per canvas) into a route giving a list of one atom as its atom, and a box fed one "
-                       "constant `symbol` once at load with the plain [r] of that name, bound after the patch's "
-                       "boxes (pdlang docs/DESIGN-else-canvas.md); its rows link receiver.c into the oracle",
+                       "-local per canvas) into a route giving a list of one atom as its atom, and a box fed "
+                       "`symbol` messages or lists of one or two names, at load or while the patch runs, with the "
+                       "plain [r] of each name they may bind into either of its two name slots, bound after the "
+                       "patch's boxes and passing on while that slot holds that name, the boxes bound to one name "
+                       "newest bind first; `clear` empties both slots and "
+                       "`bang` sends them out (pdlang docs/DESIGN-else-canvas.md); its rows link receiver.c into the "
+                       "oracle",
            "sender": "pdlang's loader replaces a box whose names are creation arguments, with nothing wired into its "
                      "name inlets, with a vanilla [s] per name, the first name sent first (pdlang "
                      "docs/DESIGN-else-canvas.md); its rows link sender.c into the oracle",
@@ -432,8 +436,8 @@ def doc():
     w("  no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain. Four of them,")
     w("  read in their sources:")
     w("  - `fdn.rev~`'s constructor mallocs a buffer of 2^size floats, `-size 23` by default (32 MiB), past the runtime's")
-    w("    8 MiB heap, and uses it unchecked; `-size 16` (256 KiB) would fit, but a symbol creation argument (`-size`) is")
-    w("    not lowered in libpd / pdlang mode.")
+    w("    8 MiB heap, and uses it unchecked; `-size 16` (256 KiB) would fit (pdlang lowers a symbol creation argument),")
+    w("    but the generator refused the class from its probe with no creation argument.")
     w("  - `xmod~`'s perform routine reads Source/Shared/buffer.c's sine table (`read_sintab`), which its setup never")
     w("    makes (`init_sine_table`, which `fm~`, `pm~`, `rotate~` and others call in theirs): the table is NULL, and in")
     w("    Pd too (ELSE's shared library holds one table) the class reads it only when another such class was set up")
@@ -590,7 +594,24 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "name a send reaches before the bind), a second refused by name, with 4 rows", 0.9),
                 ("a `receiver` named at load in two instances of one module through a shared `value`'s count: "
                  "pdlang's walk of the load takes only the arm of a test the load's own values decide, with 1 row",
-                 1.0))
+                 1.0),
+                ("a `receiver` re-bound by `symbol` messages at load or while the patch runs, over the names the "
+                 "run-time queue bounds, first in the new name's bus: 3 refused rows built and 6 new ones, 2 of them "
+                 "refused by name (an open set, a shared name)", 0.5),
+                ("a `receiver` re-bound by lists of one or two names, emptied by `clear` and asked for its names by "
+                 "`bang`, at load or while the patch runs, in two name slots: 3 refused rows built and 8 new ones, "
+                 "3 of them refused by name (each list ELSE posts an error for)", 1.0),
+                ("two or more `receiver`s bound to one name after creation, ordered by their binds while the patch "
+                 "runs: 1 refused row built and 5 new ones, 2 of them refused by name (a nameless `value`'s name, "
+                 "more than 8 slots)", 1.5),
+                ("the externals runtime's in-place shrink and its undone method calls, with mov.avg~'s shrinking "
+                 "`size`: 1 new row and its -extlib rows", 0.8),
+                ("the externals runtime's getbytes with malloc's header for a manifest's `getbytes-header` class, "
+                 "so limit reallocs its getbytes block: limit's descriptor (its header unit and a 1,024-byte "
+                 "`heap_msg`), 1 new row and its -extlib rows", 1.0),
+                ("a run-time `size` into mov.avg~ past pdlang's heap minimum: dropped in its -extlib rows and served "
+                 "with a larger host heap (pdlang's `HOST_HEAP`), 2 new rows of one patch and their -extlib rows",
+                 0.75))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -723,8 +744,9 @@ MULTIOUT_FORMS = (
      "`pel_s_xgate_mc`)"),
     ("a float into `repeat~`", "refused: pdlang does not lower the float method of a C external's main signal inlet "
      "(`v:float=1` names the shape it would make; `pel_x_repeat_refused_float`)"),
-    ("`xselect.mc~ -n <n>`, a noise's `-ch <n>`", "refused: pdlang does not lower a C external's symbol creation "
-     "arguments (`pel_x_xselect_refused_n`)"),
+    ("`xselect.mc~ -n <n>`, a noise's `-ch <n>`", "refused for an `<n>` above 1: the flag sets what the method of its "
+     "`v:` entry does (`v:n=1`, `v:ch=1`; `pel_x_xselect_refused_n`); other symbol creation arguments build "
+     "(`pel_sy_white_seed`)"),
 )
 # The shapes of the classes whose inlets and outlets a creation value sets (manifest.txt's `letvalues`) or the number
 # of their creation arguments (vectors of 0..3 atoms: a `variadic table`), (form, its rows or why pdlang refuses it),
@@ -883,7 +905,8 @@ def tests_section():
     w("`rand.hist 1 1 -1` as Pd does and runs silently at `rand.hist -1`. Weights summing to 0 (`rand.hist 1 -1`) make")
     w("no array, and each bang posts `[rand.hist]: probabilities are null`, in pdlang's build as in Pd's (`pel_rh_zero_sum`,")
     w("exact). With `-u` the constructor leaves the fill to the first bang, which crashes the same way")
-    w("(`rand.hist -u 1 1 -1`; pdlang refuses the box for its symbol creation argument). A `list` clamps each negative")
+    w("(`rand.hist -u 1 1 -1`; pdlang builds the box, whose first bang runs that fill in ELSE's C; `pel_sy_randhist_u`")
+    w("draws with `-u` and weights of 1). A `list` clamps each negative")
     w("weight to 0 (`pel_rh_zero_sum`'s `1 -1` then draws 0), so no message crashes it this way.")
     w("")
     w("Every class a probe of every class with the runtime showed multichannel for two or more float atoms (creation")
