@@ -1,3 +1,4 @@
+format             2
 class              ffdelay~
 setup              ffdelay_tilde_setup
 library            else ea4610c  Source/Audio/ffdelay~.c  sha256 7372a26b68cb6fbc72d78d1a90bc8f78baa1f3117a61adfd7a311ccaa792b273  licence WTFPL
@@ -15,3 +16,4 @@ emits_from_perform no
 variadic           none
 inlet_scalars      0=ctor 1=ctor
 multiout           unconnected=1 args=1 m:time=1
+flags              -size heap arg0 * 192 + 4144 sr
