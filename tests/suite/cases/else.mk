@@ -460,6 +460,23 @@ pel_hp_seq_set-libpd pel_hp_seq_set-pdlang: golden/libpd-c/pel_hp_seq_set.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_hq_avg_size := descriptors
+ORACLE_C.pel_hq_avg_size := setup_mov0x2eavg_tilde=src/audio/mov.avg~.c
+# pel_hq_avg_size-pdlang-extlib: a run-time `size 4000` (a host event) needs 32,016 bytes past the 864 of pdlang_heap_size(), which counts no run-time message: the library build drops it with one post and keeps its buffer (the deviation ext-heap-cap, pdlang's docs/DESIGN-compat.md); the size arrives before the first block, so the audio is exact.
+EXT_LIB.pel_hq_avg_size := 1
+EXT_LIB_TRACE_EXTRA.pel_hq_avg_size := ^pdlang: mov\.avg~ heap full \(32016 bytes requested\), message dropped
+pel_hq_avg_size-libpd pel_hq_avg_size-pdlang: golden/libpd-c/pel_hq_avg_size.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hq_avg_size_room := descriptors
+ORACLE_C.pel_hq_avg_size_room := setup_mov0x2eavg_tilde=src/audio/mov.avg~.c
+EXT_LIB.pel_hq_avg_size_room := 1
+HOST_HEAP.pel_hq_avg_size_room := 32928
+pel_hq_avg_size_room-libpd pel_hq_avg_size_room-pdlang: golden/libpd-c/pel_hq_avg_size_room.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_i_args_lb2 := descriptors
 ORACLE_C.pel_i_args_lb2 := lb_setup=src/aliases/lb.c args_setup=src/control/args.c pel_prefix_setup=tests/suite/prefix.c
 pel_i_args_lb2-libpd pel_i_args_lb2-pdlang: golden/libpd-c/pel_i_args_lb2.out

@@ -608,7 +608,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "`size`: 1 new row and its -extlib rows", 0.8),
                 ("the externals runtime's getbytes with malloc's header for a manifest's `getbytes-header` class, "
                  "so limit reallocs its getbytes block: limit's descriptor (its header unit and a 1,024-byte "
-                 "`heap_msg`), 1 new row and its -extlib rows", 1.0))
+                 "`heap_msg`), 1 new row and its -extlib rows", 1.0),
+                ("a run-time `size` into mov.avg~ past pdlang's heap minimum: dropped in its -extlib rows and served "
+                 "with a larger host heap (pdlang's `HOST_HEAP`), 2 new rows of one patch and their -extlib rows",
+                 0.75))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
