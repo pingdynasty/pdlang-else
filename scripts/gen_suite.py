@@ -339,6 +339,12 @@ REFUSED_OWN = {
         "an `xselect.mc~ -n 2`: its `-n` flag sets the channels of Pd's output as its `n` method does, and pdlang's "
         "signals have one (the descriptor's `multiout` line, its `v:n` entry, which refuses the flag's value as the "
         "method's)"),
+    "pel_hf_refused_filt": (
+        "creation argument 0 (200000) sizes the heap of `allpass.filt~`, which its descriptor's `heap_args` line "
+        "measured from 0 to 100000",
+        "an `allpass.filt~ 200000`: its order sizes the heap, capped at 64 sections in the C, which no one rule over "
+        "the atom follows, so its descriptor holds the largest heap measured up to an order of 100,000 (its "
+        "`heap_args` entry's `upto`) and pdlang refuses a larger one by name"),
 }
 # The rows of a class whose inlets and outlets a creation value sets (the descriptor's `letvalues` line) or the number
 # of its creation arguments (a `variadic table` row of other lets): pdlang builds only the lets of the descriptor's

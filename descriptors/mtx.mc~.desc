@@ -1,3 +1,4 @@
+format             3
 class              mtx.mc~
 setup              setup_mtx0x2emc_tilde
 library            else ea4610c  Source/Audio/mtx.mc~.c  sha256 948ec0cb2cb393252529cac9d8c9071e343c408dda8378c77e93f02be2dcbaed  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 multiout           args=1 arg1=1 v:outs=1
+heap_args          arg0 heap arg0 * 272 + 48

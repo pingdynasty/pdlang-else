@@ -217,6 +217,16 @@ def manifest_flags():
     return out
 
 
+def heap_args_classes():
+    """The classes whose descriptor has a `heap_args` line."""
+    out = []
+    for f in sorted(os.listdir(DESCRIPTORS)):
+        with open(os.path.join(DESCRIPTORS, f)) as d:
+            if any(ln.startswith("heap_args ") for ln in d):
+                out.append(f[:-len(".desc")])
+    return out
+
+
 def manifest_classes(path):
     names = []
     with open(path) as f:
@@ -621,7 +631,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "`heap_msg`), 1 new row and its -extlib rows", 1.0),
                 ("a run-time `size` into mov.avg~ past pdlang's heap minimum: dropped in its -extlib rows and served "
                  "with a larger host heap (pdlang's `HOST_HEAP`), 2 new rows of one patch and their -extlib rows",
-                 0.75))
+                 0.75),
+                ("the float creation atoms that size the heap (pdlang's `heap_args` descriptor line): a measured census "
+                 "of the described classes, 14 classes' manifest vectors and descriptors, op~'s `heap_ctor`, 3 new rows "
+                 "and their -extlib rows", 1.5))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -929,6 +942,14 @@ def tests_section():
     w("")
     for name, flags in sorted(manifest_flags().items()):
         w("- `%s`: %s" % (name, ", ".join("`%s`" % f for f in flags)))
+    w("")
+    w("A float creation atom that sizes the heap (`mov.avg~ 5000`, `comb.rev~ 2000`) is measured from the class's")
+    w("manifest vectors, the empty one and vectors that differ at that atom alone: the descriptor's `heap_ctor` is the")
+    w("empty vector's and its `heap_args` line (descriptor format 3) the atom's rule, which pdlang reads at the box's")
+    w("largest float from that atom on and counts in the box's heap, `sr` for a duration; for a size the C caps, the")
+    w("largest heap measured `upto` the largest value, past which pdlang refuses the box by name (`allpass.filt~")
+    w("200000`: `pel_hf_refused_filt`). The rows `pel_hf_avg5000` and `pel_hf_comb2000` build such boxes exactly, their")
+    w("library rows too. The classes measured so: %s." % ", ".join("`%s`" % c for c in sorted(heap_args_classes())))
     w("")
     w("Every class a probe of every class with the runtime showed multichannel for two or more float atoms (creation")
     w("arguments or a method's message), or for one atom of a value above one (a creation atom, a method's first atom,")

@@ -1,4 +1,4 @@
-format             2
+format             3
 class              mov.rms~
 setup              setup_mov0x2erms_tilde
 library            else ea4610c  Source/Audio/mov.rms~.c  sha256 90d855d77f53cad8ae657f8080a6beb152470845b1c9625bcc8d0d455a3c5323  licence WTFPL
@@ -16,3 +16,4 @@ emits_from_perform no
 variadic           none
 msgheap            size arg0 * 8 + 64 peak
 flags              -size heap arg0 * 8 + 64
+heap_args          arg0 heap arg0 * 8 + 72
