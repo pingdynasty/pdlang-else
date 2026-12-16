@@ -647,7 +647,7 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "of the described classes, 14 classes' manifest vectors and descriptors, op~'s `heap_ctor`, 3 new rows "
                  "and their -extlib rows", 1.5),
                 ("a heap that grows with the sample rate with no creation atom (pdlang's `heap_sr` descriptor line): "
-                 "the 8 classes' descriptors measured at 48, 96 and 192 kHz, 2 new rows and their -extlib rows", 1.75))
+                 "the 8 classes' descriptors measured at 48, 96 and 192 kHz, 2 new rows and their -extlib rows", 1.0))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
