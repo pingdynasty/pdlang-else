@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""gen_probes.py OUT [--kinds]: one test patch per class of manifest.txt, written under OUT as this repository lays
-them out (OUT/tests/signal/<row>.pd, OUT/tests/pd/<row>/<row>.pd); copy them into tests/ and run
+"""gen_probes.py OUT [--kinds] | --help: one test patch per class of manifest.txt, written under OUT as this repository
+lays them out (OUT/tests/signal/<row>.pd, OUT/tests/pd/<row>/<row>.pd); copy them into tests/ and run
 scripts/gen_suite.py. With --kinds it writes nothing and prints `<class> <kind>` for each class that has a row, its
 kind derived from its descriptor as pdlang derives it (pdlang's docs/DESIGN-externals.md 2.10): `signal` a class with
 a signal let, `mixed` one of those with no signal outlet (a clock or a message outlet then sends what reaches the
-patch), `control` a class with no signal let.
+patch), `control` a class with no signal let. `--help` (or `-h`) prints this text; any other OUT that starts with `-`,
+or other arguments, print the usage line and exit 2, writing nothing.
 
 A class's lets are read from its descriptor (descriptors/<class>.desc, `inlets` / `outlets`); the patch drives each
 of them with an ordinary source:
@@ -387,15 +388,27 @@ CTOR_ROWS = {
 }
 
 
+USAGE = "usage: gen_probes.py OUT [--kinds]"
+
+
 def main():
     args = sys.argv[1:]
+    if args and args[0] in ("-h", "--help"):
+        print(USAGE)
+        print(__doc__)
+        return
+    # an option-like OUT is a mistyped option, not a folder to write 240 patches into
+    if any(a.startswith("-") for a in args[:1]) or args[1:] not in ([], ["--kinds"]):
+        print(USAGE, file=sys.stderr)
+        sys.exit(2)
     if len(args) == 2 and args[1] == "--kinds":
         for cls in manifest():
             if cls not in NO_ROW:
                 print(cls, kind(cls))
         return
     if len(args) != 1:
-        sys.exit("usage: gen_probes.py OUT [--kinds]")
+        print(USAGE, file=sys.stderr)
+        sys.exit(2)
     out = args[0]
     n = 0
     for cls in manifest():
