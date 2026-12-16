@@ -103,8 +103,8 @@ Reading them:
   no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain. Four of them,
   read in their sources:
   - `fdn.rev~`'s constructor mallocs a buffer of 2^size floats, `-size 23` by default (32 MiB), past the runtime's
-    8 MiB heap, and uses it unchecked; `-size 16` (256 KiB) would fit, but a symbol creation argument (`-size`) is
-    not lowered in libpd / pdlang mode.
+    8 MiB heap, and uses it unchecked; `-size 16` (256 KiB) would fit (pdlang lowers a symbol creation argument),
+    but the generator refused the class from its probe with no creation argument.
   - `xmod~`'s perform routine reads Source/Shared/buffer.c's sine table (`read_sintab`), which its setup never
     makes (`init_sine_table`, which `fm~`, `pm~`, `rotate~` and others call in theirs): the table is NULL, and in
     Pd too (ELSE's shared library holds one table) the class reads it only when another such class was set up
@@ -192,7 +192,7 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 them the `else` family of pdlang's compliance suite (`tests/suite/`; README.md, "The tests"): each row's `-libpd` and
 `-pdlang` builds are judged exact, audio and trace, against vanilla Pd running the class's C.
 
-Of the 253 described classes, 240 have a row; the family has 468 rows (with `tests/lib`'s). The manifest's kind of a
+Of the 253 described classes, 240 have a row; the family has 474 rows (with `tests/lib`'s). The manifest's kind of a
 class whose row is in the family is the one pdlang derives from its descriptor: 188 `signal`, 5 `mixed`, 44 `control`; the class of a row held out
 and a class with no row are `described`.
 
@@ -277,7 +277,7 @@ one-channel signals do not have: the generator probes them for the classes `mani
 | one of those messages whose first atom is above 1, or one only the running patch knows (a counter's `ch $1`) | refused: Pd's output then has as many channels as the value, truncated (`v:ch=1`, `v:n=1`, `v:outs=1`; `pel_x_white_refused_ch`, `pel_x_white_refused_rtch`, `pel_x_group_refused_n`, `pel_x_mtx_refused_outs`). The value is compared before Pd truncates it, so `ch 1.5` is refused though Pd's has one channel; `brown~`'s `ch` only while no signal reaches its inlet (`vunconnected=0`), the others' whatever reaches theirs |
 | `repeat~`, `group~` or `xgate.mc~` with a first creation argument above 1, `mtx.mc~` with a second one | refused: Pd's output has that many channels, `repeat~`'s that many copies of its input (`arg0=1`, `mtx.mc~`'s `arg1=1` beside its `args=1`; `pel_x_repeat_refused_arg`); with none they build (`pel_s_repeat`, `pel_s_group`, `pel_s_xgate_mc`) |
 | a float into `repeat~` | refused: pdlang does not lower the float method of a C external's main signal inlet (`v:float=1` names the shape it would make; `pel_x_repeat_refused_float`) |
-| `xselect.mc~ -n <n>`, a noise's `-ch <n>` | refused: pdlang does not lower a C external's symbol creation arguments (`pel_x_xselect_refused_n`) |
+| `xselect.mc~ -n <n>`, a noise's `-ch <n>` | refused for an `<n>` above 1: the flag sets what the method of its `v:` entry does (`v:n=1`, `v:ch=1`; `pel_x_xselect_refused_n`); other symbol creation arguments build (`pel_sy_white_seed`) |
 
 The classes whose inlets and outlets a creation value or the number of creation arguments sets: pdlang builds
 only the lets of a descriptor's `inlets` / `outlets` lines, so the generator probes the first three float creation
@@ -309,7 +309,8 @@ array's allocation fails and the fill writes through a null pointer (`rand.hist 
 `rand.hist 1 1 -1` as Pd does and runs silently at `rand.hist -1`. Weights summing to 0 (`rand.hist 1 -1`) make
 no array, and each bang posts `[rand.hist]: probabilities are null`, in pdlang's build as in Pd's (`pel_rh_zero_sum`,
 exact). With `-u` the constructor leaves the fill to the first bang, which crashes the same way
-(`rand.hist -u 1 1 -1`; pdlang refuses the box for its symbol creation argument). A `list` clamps each negative
+(`rand.hist -u 1 1 -1`; pdlang builds the box, whose first bang runs that fill in ELSE's C; `pel_sy_randhist_u`
+draws with `-u` and weights of 1). A `list` clamps each negative
 weight to 0 (`pel_rh_zero_sum`'s `1 -1` then draws 0), so no message crashes it this way.
 
 Every class a probe of every class with the runtime showed multichannel for two or more float atoms (creation

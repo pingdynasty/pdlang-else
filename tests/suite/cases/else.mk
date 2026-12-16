@@ -2489,6 +2489,45 @@ pel_s_zerocross-libpd pel_s_zerocross-pdlang: golden/libpd-c/pel_s_zerocross.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_sy_abs := descriptors
+ORACLE_C.pel_sy_abs := rescale_setup=src/control/rescale.c
+pel_sy_abs-libpd pel_sy_abs-pdlang: golden/libpd-c/pel_sy_abs.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sy_lfnoise_seed := descriptors
+ORACLE_C.pel_sy_lfnoise_seed := lfnoise_tilde_setup=src/audio/lfnoise~.c
+ORACLE_SHARED.pel_sy_lfnoise_seed := src/shared/random.c src/shared/magic.c
+pel_sy_lfnoise_seed-libpd pel_sy_lfnoise_seed-pdlang: golden/libpd-c/pel_sy_lfnoise_seed.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sy_randhist_u := descriptors
+ORACLE_C.pel_sy_randhist_u := setup_rand0x2ehist=src/control/rand.hist.c
+ORACLE_SHARED.pel_sy_randhist_u := src/shared/random.c
+pel_sy_randhist_u-libpd pel_sy_randhist_u-pdlang: golden/libpd-c/pel_sy_randhist_u.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sy_rescale_exp := descriptors
+ORACLE_C.pel_sy_rescale_exp := rescale_setup=src/control/rescale.c
+pel_sy_rescale_exp-libpd pel_sy_rescale_exp-pdlang: golden/libpd-c/pel_sy_rescale_exp.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sy_rescale_log := descriptors
+ORACLE_C.pel_sy_rescale_log := rescale_setup=src/control/rescale.c
+pel_sy_rescale_log-libpd pel_sy_rescale_log-pdlang: golden/libpd-c/pel_sy_rescale_log.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sy_white_seed := descriptors
+ORACLE_C.pel_sy_white_seed := white_tilde_setup=src/audio/white~.c
+ORACLE_SHARED.pel_sy_white_seed := src/shared/random.c
+pel_sy_white_seed-libpd pel_sy_white_seed-pdlang: golden/libpd-c/pel_sy_white_seed.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_t_d1 := descriptors
 ORACLE_C.pel_t_d1 := setup_canvas0x2esetname=src/control/canvas.setname.c pel_prefix_setup=tests/suite/prefix.c
 pel_t_d1-libpd pel_t_d1-pdlang: golden/libpd-c/pel_t_d1.out
@@ -2720,7 +2759,7 @@ pel_x_white_refused_rtch-libpd pel_x_white_refused_rtch-pdlang:
 
 EXT_PATH.pel_x_xselect_refused_n := descriptors
 pel_x_xselect_refused_n-libpd pel_x_xselect_refused_n-pdlang:
-	refused $@ $^ 'the symbol argument `-n` is not lowered for a C external yet'
+	refused $@ $^ '`xselect.mc~ -n 2` has the flag `-n` with 2 after it at creation argument 0: it sets what a `n` message does, and Pd'\''s `dsp` makes the output of `xselect.mc~` multichannel after one whose first atom is above 1'
 
 EXT_PATH.pel_y_autofade2_refused_ch2 := descriptors
 pel_y_autofade2_refused_ch2-libpd pel_y_autofade2_refused_ch2-pdlang:

@@ -1,0 +1,6 @@
+#N canvas 0 50 450 300 12;
+#X obj 30 30 inlet;
+#X obj 30 70 rescale \$1 \$2 0 1;
+#X obj 30 110 outlet;
+#X connect 0 0 1 0;
+#X connect 1 0 2 0;

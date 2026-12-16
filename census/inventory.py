@@ -436,8 +436,8 @@ def doc():
     w("  no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain. Four of them,")
     w("  read in their sources:")
     w("  - `fdn.rev~`'s constructor mallocs a buffer of 2^size floats, `-size 23` by default (32 MiB), past the runtime's")
-    w("    8 MiB heap, and uses it unchecked; `-size 16` (256 KiB) would fit, but a symbol creation argument (`-size`) is")
-    w("    not lowered in libpd / pdlang mode.")
+    w("    8 MiB heap, and uses it unchecked; `-size 16` (256 KiB) would fit (pdlang lowers a symbol creation argument),")
+    w("    but the generator refused the class from its probe with no creation argument.")
     w("  - `xmod~`'s perform routine reads Source/Shared/buffer.c's sine table (`read_sintab`), which its setup never")
     w("    makes (`init_sine_table`, which `fm~`, `pm~`, `rotate~` and others call in theirs): the table is NULL, and in")
     w("    Pd too (ELSE's shared library holds one table) the class reads it only when another such class was set up")
@@ -744,8 +744,9 @@ MULTIOUT_FORMS = (
      "`pel_s_xgate_mc`)"),
     ("a float into `repeat~`", "refused: pdlang does not lower the float method of a C external's main signal inlet "
      "(`v:float=1` names the shape it would make; `pel_x_repeat_refused_float`)"),
-    ("`xselect.mc~ -n <n>`, a noise's `-ch <n>`", "refused: pdlang does not lower a C external's symbol creation "
-     "arguments (`pel_x_xselect_refused_n`)"),
+    ("`xselect.mc~ -n <n>`, a noise's `-ch <n>`", "refused for an `<n>` above 1: the flag sets what the method of its "
+     "`v:` entry does (`v:n=1`, `v:ch=1`; `pel_x_xselect_refused_n`); other symbol creation arguments build "
+     "(`pel_sy_white_seed`)"),
 )
 # The shapes of the classes whose inlets and outlets a creation value sets (manifest.txt's `letvalues`) or the number
 # of their creation arguments (vectors of 0..3 atoms: a `variadic table`), (form, its rows or why pdlang refuses it),
@@ -904,7 +905,8 @@ def tests_section():
     w("`rand.hist 1 1 -1` as Pd does and runs silently at `rand.hist -1`. Weights summing to 0 (`rand.hist 1 -1`) make")
     w("no array, and each bang posts `[rand.hist]: probabilities are null`, in pdlang's build as in Pd's (`pel_rh_zero_sum`,")
     w("exact). With `-u` the constructor leaves the fill to the first bang, which crashes the same way")
-    w("(`rand.hist -u 1 1 -1`; pdlang refuses the box for its symbol creation argument). A `list` clamps each negative")
+    w("(`rand.hist -u 1 1 -1`; pdlang builds the box, whose first bang runs that fill in ELSE's C; `pel_sy_randhist_u`")
+    w("draws with `-u` and weights of 1). A `list` clamps each negative")
     w("weight to 0 (`pel_rh_zero_sum`'s `1 -1` then draws 0), so no message crashes it this way.")
     w("")
     w("Every class a probe of every class with the runtime showed multichannel for two or more float atoms (creation")

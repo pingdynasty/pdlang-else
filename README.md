@@ -221,8 +221,10 @@ constructor's 528, has a heap of 1,680 bytes.
 A class that calls a helper of the manifest's `shared` sources (`src/shared/random.c`, `src/shared/buffer.c`) has its
 row's `ORACLE_SHARED` argument naming them (`scripts/gen_suite.py`), so pdlang's suite links them beside the class in
 the oracle and in pdlang's build. A class that seeds a generator through `get_seed` gets a loadbang'd `seed 1` into
-its left inlet: unseeded, it reads the wall clock (vanilla Pd's; the externals runtime's reads 0), and pdlang refuses the
-`-seed 1` creation arguments (a symbol creation argument of a C external). A class that calls `get_seed` and has no
+its left inlet: unseeded, it reads the wall clock (vanilla Pd's; the externals runtime's reads 0). The creation
+arguments `-seed 1` seed it too (pdlang hands a C external its symbol creation arguments as Pd does: `pel_sy_white_seed`,
+`pel_sy_lfnoise_seed`, `pel_sy_randhist_u`; `pel_sy_rescale_*` and `pel_sy_abs` give `rescale` its flags, the last
+through an abstraction's `$1` in two instances). A class that calls `get_seed` and has no
 `seed` method (`moog~`) cannot be seeded: its row's `ORACLE_ONLY` argument names `tests/suite/clock0.c`, a `time` that
 reads 0, linked into the oracle alone. pdlang's suite builds a class with its `time` the externals runtime's, which reads
 0 (as the library build does), so the oracle and pdlang's build of the row draw the same numbers; clock0.c in pdlang's
