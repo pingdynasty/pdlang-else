@@ -207,6 +207,16 @@ def read_header(path):
     return head
 
 
+def manifest_flags():
+    """{class: [flag, ...]}: the manifest's `ctorflag` lines, each class's flags in the file's order."""
+    out = {}
+    for k, v in read_header(MANIFEST):
+        if k == "ctorflag":
+            name, flag = v.split()[:2]
+            out.setdefault(name, []).append(flag)
+    return out
+
+
 def manifest_classes(path):
     names = []
     with open(path) as f:
@@ -908,6 +918,17 @@ def tests_section():
     w("(`rand.hist -u 1 1 -1`; pdlang builds the box, whose first bang runs that fill in ELSE's C; `pel_sy_randhist_u`")
     w("draws with `-u` and weights of 1). A `list` clamps each negative")
     w("weight to 0 (`pel_rh_zero_sum`'s `1 -1` then draws 0), so no message crashes it this way.")
+    w("")
+    w("A creation flag whose float sizes the heap is measured from the manifest's `ctorflag` lines: the descriptor's")
+    w("`flags` line holds its rule over the flag's float, which pdlang counts in the box's heap (`rand.hist -size 1000`,")
+    w("`mov.avg~ -size 3000`, `ffdelay~ -size 3000`, whose `-size` is a duration; `pel_sz_*`), and the rule of two such")
+    w("flags together (`rand.hist -size 1000 -eq 1`: its `-eq` table holds `eq` entries per element, 12,000 bytes, past")
+    w("the 1,024 measured with no flag). A flag that gives the instance other outlet messages is refused by name")
+    w("(`rand.f -n 3` and `rand.i -n 3` send lists of three from a float outlet: `pel_sz_refused_randf_n`,")
+    w("`pel_sz_refused_randi_n`). The flags the manifest measures, by class:")
+    w("")
+    for name, flags in sorted(manifest_flags().items()):
+        w("- `%s`: %s" % (name, ", ".join("`%s`" % f for f in flags)))
     w("")
     w("Every class a probe of every class with the runtime showed multichannel for two or more float atoms (creation")
     w("arguments or a method's message), or for one atom of a value above one (a creation atom, a method's first atom,")

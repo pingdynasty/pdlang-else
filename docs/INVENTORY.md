@@ -192,7 +192,7 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 them the `else` family of pdlang's compliance suite (`tests/suite/`; README.md, "The tests"): each row's `-libpd` and
 `-pdlang` builds are judged exact, audio and trace, against vanilla Pd running the class's C.
 
-Of the 253 described classes, 240 have a row; the family has 474 rows (with `tests/lib`'s). The manifest's kind of a
+Of the 253 described classes, 240 have a row; the family has 483 rows (with `tests/lib`'s). The manifest's kind of a
 class whose row is in the family is the one pdlang derives from its descriptor: 188 `signal`, 5 `mixed`, 44 `control`; the class of a row held out
 and a class with no row are `described`.
 
@@ -312,6 +312,24 @@ exact). With `-u` the constructor leaves the fill to the first bang, which crash
 (`rand.hist -u 1 1 -1`; pdlang builds the box, whose first bang runs that fill in ELSE's C; `pel_sy_randhist_u`
 draws with `-u` and weights of 1). A `list` clamps each negative
 weight to 0 (`pel_rh_zero_sum`'s `1 -1` then draws 0), so no message crashes it this way.
+
+A creation flag whose float sizes the heap is measured from the manifest's `ctorflag` lines: the descriptor's
+`flags` line holds its rule over the flag's float, which pdlang counts in the box's heap (`rand.hist -size 1000`,
+`mov.avg~ -size 3000`, `ffdelay~ -size 3000`, whose `-size` is a duration; `pel_sz_*`), and the rule of two such
+flags together (`rand.hist -size 1000 -eq 1`: its `-eq` table holds `eq` entries per element, 12,000 bytes, past
+the 1,024 measured with no flag). A flag that gives the instance other outlet messages is refused by name
+(`rand.f -n 3` and `rand.i -n 3` send lists of three from a float outlet: `pel_sz_refused_randf_n`,
+`pel_sz_refused_randi_n`). The flags the manifest measures, by class:
+
+- `comb.rev~`: `-size`
+- `fbdelay2~`: `-size`
+- `fbdelay~`: `-size`
+- `ffdelay~`: `-size`
+- `mov.avg~`: `-size`
+- `mov.rms~`: `-size`
+- `rand.f`: `-n`
+- `rand.hist`: `-size`, `-eq`
+- `rand.i`: `-n`
 
 Every class a probe of every class with the runtime showed multichannel for two or more float atoms (creation
 arguments or a method's message), or for one atom of a value above one (a creation atom, a method's first atom,
