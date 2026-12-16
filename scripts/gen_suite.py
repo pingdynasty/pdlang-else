@@ -144,6 +144,16 @@ REFUSED_OWN = {
         "pluck~'s `-in` flag (a fifth signal inlet, the noise it excites the string with): the instance's lets are a "
         "row of its descriptor's variadic table other than the descriptor's `inlets` / `outlets` lines, which pdlang "
         "does not lower"),
+    "pel_sz_refused_randf_n": (
+        "has the flag `-n` at creation argument 2: with it the constructor of `rand.f` makes other lets, or its outlets "
+        "send other messages",
+        "rand.f's `-n 3` flag: a bang then sends a list of three floats from its float outlet, which its descriptor's "
+        "`flags` line measured (`-n refused`), and pdlang does not lower"),
+    "pel_sz_refused_randi_n": (
+        "has the flag `-n` at creation argument 2: with it the constructor of `rand.i` makes other lets, or its outlets "
+        "send other messages",
+        "rand.i's `-n 3` flag: a bang then sends a list of three floats from its float outlet, which its descriptor's "
+        "`flags` line measured (`-n refused`), and pdlang does not lower"),
     "pel_i_refused_init_out": (
         "box inside an abstraction bangs when Pd has read the abstraction's file",
         "an `lb -init` inside an abstraction whose bang reaches its outlet into the parent and a send to receivers "

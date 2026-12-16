@@ -230,6 +230,18 @@ reads 0, linked into the oracle alone. pdlang's suite builds a class with its `t
 0 (as the library build does), so the oracle and pdlang's build of the row draw the same numbers; clock0.c in pdlang's
 build would define that clock a second time.
 
+A creation flag whose float sizes the constructor's heap is measured by the generator from the manifest's `ctorflag`
+lines (`ctorflag rand.hist -size 100;1000;3000`): it makes the instance with the flag and each value alone, and the
+descriptor's `flags` line (descriptor format 2) holds the rule over the flag's float, `-size heap arg0 * 8`, which
+pdlang counts in the box's heap, `sr` for a duration (`ffdelay~ -size <ms>`), and for two such flags together their
+`pair` rule over a grid of both (`rand.hist`'s `-eq` table grows with its `-size`: `-size -eq pair 4 8 0 0`). The rows
+`pel_sz_randhist_1000` (`rand.hist -seed 1 -size 1000 -eq 1`, whose 12,000 bytes passed the constructor's measured
+1,024), `pel_sz_randhist_100`, `pel_sz_randhist_eq`, `pel_sz_randhist_size`, `pel_sz_mov_avg`, `pel_sz_mov_rms` and
+`pel_sz_ffdelay` build such boxes exactly. A flag that gives the instance other outlet messages is `refused` there:
+`rand.f -n 3` and `rand.i -n 3` send lists of three from a float outlet (`pel_sz_refused_randf_n`,
+`pel_sz_refused_randi_n`). `comb.rev~`, `fbdelay~` and `fbdelay2~` take their `-size` only before their floats, where
+pdlang refuses any symbol since the descriptor reads argument 0 as an inlet's scalar.
+
 A manifest vector may hold symbol atoms (`pluck~ -in`, `lb -init 2`, `initmess -2.5 foo`): pdlang's generator gives a
 symbol position no `argI` rule. `pluck~ -in`'s fifth inlet is a row of its descriptor's `variadic` table other than its
 `inlets` / `outlets` lines, which pdlang does not lower (`pel_s_pluck_refused_in`); `lb` / `loadbanger`, whose outlets

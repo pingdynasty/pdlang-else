@@ -2528,6 +2528,61 @@ pel_sy_white_seed-libpd pel_sy_white_seed-pdlang: golden/libpd-c/pel_sy_white_se
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_sz_ffdelay := descriptors
+ORACLE_C.pel_sz_ffdelay := ffdelay_tilde_setup=src/audio/ffdelay~.c
+ORACLE_SHARED.pel_sz_ffdelay := src/shared/buffer.c src/shared/magic.c
+pel_sz_ffdelay-libpd pel_sz_ffdelay-pdlang: golden/libpd-c/pel_sz_ffdelay.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sz_mov_avg := descriptors
+ORACLE_C.pel_sz_mov_avg := setup_mov0x2eavg_tilde=src/audio/mov.avg~.c
+pel_sz_mov_avg-libpd pel_sz_mov_avg-pdlang: golden/libpd-c/pel_sz_mov_avg.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sz_mov_rms := descriptors
+ORACLE_C.pel_sz_mov_rms := setup_mov0x2erms_tilde=src/audio/mov.rms~.c
+pel_sz_mov_rms-libpd pel_sz_mov_rms-pdlang: golden/libpd-c/pel_sz_mov_rms.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sz_randhist_100 := descriptors
+ORACLE_C.pel_sz_randhist_100 := setup_rand0x2ehist=src/control/rand.hist.c
+ORACLE_SHARED.pel_sz_randhist_100 := src/shared/random.c
+pel_sz_randhist_100-libpd pel_sz_randhist_100-pdlang: golden/libpd-c/pel_sz_randhist_100.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sz_randhist_1000 := descriptors
+ORACLE_C.pel_sz_randhist_1000 := setup_rand0x2ehist=src/control/rand.hist.c
+ORACLE_SHARED.pel_sz_randhist_1000 := src/shared/random.c
+pel_sz_randhist_1000-libpd pel_sz_randhist_1000-pdlang: golden/libpd-c/pel_sz_randhist_1000.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sz_randhist_eq := descriptors
+ORACLE_C.pel_sz_randhist_eq := setup_rand0x2ehist=src/control/rand.hist.c
+ORACLE_SHARED.pel_sz_randhist_eq := src/shared/random.c
+pel_sz_randhist_eq-libpd pel_sz_randhist_eq-pdlang: golden/libpd-c/pel_sz_randhist_eq.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sz_randhist_size := descriptors
+ORACLE_C.pel_sz_randhist_size := setup_rand0x2ehist=src/control/rand.hist.c
+ORACLE_SHARED.pel_sz_randhist_size := src/shared/random.c
+pel_sz_randhist_size-libpd pel_sz_randhist_size-pdlang: golden/libpd-c/pel_sz_randhist_size.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sz_refused_randf_n := descriptors
+pel_sz_refused_randf_n-libpd pel_sz_refused_randf_n-pdlang:
+	refused $@ $^ 'has the flag `-n` at creation argument 2: with it the constructor of `rand.f` makes other lets, or its outlets send other messages'
+
+EXT_PATH.pel_sz_refused_randi_n := descriptors
+pel_sz_refused_randi_n-libpd pel_sz_refused_randi_n-pdlang:
+	refused $@ $^ 'has the flag `-n` at creation argument 2: with it the constructor of `rand.i` makes other lets, or its outlets send other messages'
+
 EXT_PATH.pel_t_d1 := descriptors
 ORACLE_C.pel_t_d1 := setup_canvas0x2esetname=src/control/canvas.setname.c pel_prefix_setup=tests/suite/prefix.c
 pel_t_d1-libpd pel_t_d1-pdlang: golden/libpd-c/pel_t_d1.out

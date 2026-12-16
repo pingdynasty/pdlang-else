@@ -1,3 +1,4 @@
+format             2
 class              rand.i
 setup              setup_rand0x2ei
 library            else ea4610c  Source/Control/rand.i.c  sha256 253ca21504fffe8379c976a3af29ec8aa27a56dfd27647a27b2ea116609a9648  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 sends              bang=0:1 seed=none n=none
+flags              -n refused

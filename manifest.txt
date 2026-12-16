@@ -41,6 +41,13 @@
 #   msgheap-state `<class> <atoms> , <message> ...`: the instance those measurements make, its creation atoms (`-` for
 #                 none) and the messages it gets first (`limit 10 , bang`: a first message closes it for 10 ms, and
 #                 only a closed `limit` stores, and grows for, the next one)
+#   ctorflag      `<class> <flag> <value>;<value>...`: a creation flag the generator measures (repeatable, each flag of a
+#                 class once), making the instance with `<flag> <value>` alone at each value; the descriptor's `flags`
+#                 line holds what it found: `heap <rule>` when the flag's float sizes the heap (`rand.hist -size 1000`,
+#                 `sr` for a duration, `comb.rev~ -size <ms>`), counted in the box's heap; `refused` when the flag
+#                 gives the instance other lets or outlet messages than its lines (`rand.f -n 3` sends lists of three);
+#                 no entry when it sizes nothing (docs/DESIGN-externals.md 2.3 in pdlang). The values of a delay's
+#                 `-size` start at 1000 ms, past the 48000-sample buffer `fbdelay~` keeps whatever its size
 #
 # A class row: the class name; its setup function; its source; the source's path upstream; its licence (the word the
 # descriptor records); the kind (`signal` a unit of pdlang's signal seam, `control` a call target of its run-time queue,
@@ -154,6 +161,16 @@ msgheap       impseq~ set 1 0 1;1;-
 msgheap       limit list 40*1;48*1;64*1
 msgheap       limit anything 40*1;48*1;64*1
 msgheap-state limit 10 , bang
+ctorflag      comb.rev~ -size 1000;2000;4000
+ctorflag      fbdelay~ -size 1000;2000;4000
+ctorflag      fbdelay2~ -size 1000;2000;4000
+ctorflag      ffdelay~ -size 1000;2000;4000
+ctorflag      mov.avg~ -size 100;1000;3000
+ctorflag      mov.rms~ -size 100;1000;3000
+ctorflag      rand.hist -size 100;1000;3000
+ctorflag      rand.hist -eq 1;2;5
+ctorflag      rand.f -n 1;3
+ctorflag      rand.i -n 1;3
 
 add~                 | add_tilde_setup                | src/audio/add~.c                   | Source/Audio/add~.c                    | WTFPL | signal    | 0 | -
 adsr~                | adsr_tilde_setup               | src/audio/adsr~.c                  | Source/Audio/adsr~.c                   | WTFPL | described | 0 | -
