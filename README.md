@@ -198,7 +198,7 @@ through. Two rows of one patch, `tests/pd/pel_hq_avg_size`, send `mov.avg~ 50` a
 `pdlang_heap_size()`, does not count (864 bytes, the constructor's). `pel_hq_avg_size`'s `-extlib` rows, given that
 heap, drop it with one post, `pdlang: mov.avg~ heap full (32016 bytes requested), message dropped`, and keep the
 old buffer (pdlang's deviation `ext-heap-cap`; its `-extlib` row's trace leaves the post out, the argument
-`EXT_LIB_TRACE_EXTRA` that `scripts/gen_suite.py` writes); `pel_hq_avg_size_room` is the same patch whose host gives
+`EXT_LIB_TRACE_EXTRA` that `scripts/gen_suite.py` writes); `pel_hq_avg_size_room` is the same patch (its folder's patch and events are links to them) whose host gives
 a heap of 32,928 bytes (pdlang's `HOST_HEAP` argument: the minimum plus the message's 32,064), which serves it, its
 every row exact. The size arrives while the buffer is still zero and the average is over 50 samples either way, so
 the audio of both is Pd's; the post is what tells them apart.

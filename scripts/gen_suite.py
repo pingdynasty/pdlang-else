@@ -40,8 +40,8 @@ What it writes:
   tests/pd row named `pel_hp_*` or `pel_hq_*` (EXT_LIB_PD): a message that resizes a class's heap, whose `malloc` and
   `realloc` are the externals runtime's only in the library build. A row of EXT_LIB_TRACE_EXTRA (below) also has the
   argument `EXT_LIB_TRACE_EXTRA.<row>`, its `-extlib` row's trace judged with that post left out, and a comment saying
-  why; a row of HOST_HEAP is a second row of another tests/pd row's patch (and its events), with the argument
-  `HOST_HEAP.<row>`, the bytes of C externals heap its host gives.
+  why; a row of HOST_HEAP has the argument `HOST_HEAP.<row>`, the bytes of C externals heap its host gives (its
+  folder's patch and events may be links to another row's, the same patch given another heap).
 - tests/suite/patches/else/<row>.pd: a relative link to the row's patch, which stays where it is (and one to each
   of its abstractions, under its own name, which must be unique in the folder), and, for a
   tests/pd row with events, <row>.events, its host events (plibpd's `send <name> 0 [<value>]` lines between
@@ -395,9 +395,9 @@ EXT_LIB_TRACE_EXTRA = {
                         "buffer (the deviation ext-heap-cap, pdlang's docs/DESIGN-compat.md); the size arrives before "
                         "the first block, so the audio is exact"),
 }
-# HOST_HEAP: row -> (the tests/pd row whose patch and events it runs, the bytes of C externals heap its host gives),
-# a second row of that patch: pdlang's HOST_HEAP argument.
-HOST_HEAP = {"pel_hq_avg_size_room": ("pel_hq_avg_size", 32928)}
+# HOST_HEAP: row -> the bytes of C externals heap its host gives (pdlang's HOST_HEAP argument); such a row's folder
+# may link another row's patch and events (`tests/pd/pel_hq_avg_size_room/`: the patch of `pel_hq_avg_size`).
+HOST_HEAP = {"pel_hq_avg_size_room": 32928}
 
 
 def recipe_arg(row, text):
@@ -508,18 +508,14 @@ def rows():
     for kind, folder in (("signal", SIGNAL_ROWS), ("lib", LIB_ROWS)):
         found += [(f[:-3], kind, os.path.join(folder, f)) for f in os.listdir(os.path.join(HERE, folder))
                   if f.endswith(".pd")]
-    pd_paths = {r: p for r, kind, p in found if kind == "pd"}
-    for row, (base, _) in sorted(HOST_HEAP.items()):
-        if base not in pd_paths:
-            sys.exit(f"gen_suite: HOST_HEAP {row}: {base} is no tests/pd row")
-        found.append((row, "pd", pd_paths[base]))
     names = [r for r, _, _ in found]
     twice = sorted({r for r in names if names.count(r) > 1})
     if twice:
         sys.exit(f"gen_suite: rows of one name in two folders: {', '.join(twice)}")
-    stale = sorted((set(HELD_OUT) | set(TRACE_EXCEPT) | set(EXT_LIB_TRACE_EXTRA)) - set(names))
+    stale = sorted((set(HELD_OUT) | set(TRACE_EXCEPT) | set(EXT_LIB_TRACE_EXTRA) | set(HOST_HEAP)) - set(names))
     if stale:
-        sys.exit(f"gen_suite: HELD_OUT / TRACE_EXCEPT / EXT_LIB_TRACE_EXTRA name no patch: {', '.join(stale)}")
+        sys.exit(f"gen_suite: HELD_OUT / TRACE_EXCEPT / EXT_LIB_TRACE_EXTRA / HOST_HEAP name no patch: "
+                 f"{', '.join(stale)}")
     return sorted(r for r in found if r[0] not in HELD_OUT)
 
 
@@ -604,7 +600,7 @@ def generate():
                 mk[-1:-1] = [f"# {row}-pdlang-extlib: {why}."]
                 mk.append(f"EXT_LIB_TRACE_EXTRA.{row} := {post}")
             if row in HOST_HEAP:
-                mk.append(f"HOST_HEAP.{row} := {HOST_HEAP[row][1]}")
+                mk.append(f"HOST_HEAP.{row} := {HOST_HEAP[row]}")
             mk.append(f"{row}-libpd {row}-pdlang: golden/libpd{'-c' if items else ''}/{row}.out")
             mk.append("\texact $@ $^")
             if row in TRACE_EXCEPT:
@@ -620,7 +616,7 @@ def generate():
             if link in links:
                 sys.exit(f"gen_suite: {a}: an abstraction of this name is already linked into {PATCHES}")
             links[link] = os.path.relpath(a, PATCHES)
-        ev = os.path.join(HERE, os.path.splitext(path)[0] + ".events.txt")
+        ev = os.path.join(HERE, os.path.dirname(path), row + ".events.txt")
         if kind == "pd" and os.path.isfile(ev):
             text = events(ev)
             if text:
