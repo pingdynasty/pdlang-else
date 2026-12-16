@@ -18,7 +18,7 @@ pdlang writes, which carries pdlang's externals runtime, is linked with this lib
 | `descriptors/` | `<class>.desc` for each class of the manifest: what pdlang knows of a class (its lets, methods, sizes, heap). Written by `make descriptors`, committed. |
 | `PROVENANCE`, `licenses/` | One line per vendored file (path, upstream path, commit, sha256, licence), and ELSE's licence. |
 | `census/inventory.py`, `census/inventory-inputs.tsv`, `census/inventory.tsv`, `docs/INVENTORY.md` | The inventory: what an ELSE checkout and the descriptor generator's run over every class said (the inputs), one row per class ELSE's C makes (its source, setup function, role, and its outcome: described, refused with the generator's reason, lowered by pdlang itself, or not tried and why), and its summary. "The inventory" below. |
-| `tests/signal/`, `tests/pd/<row>/`, `tests/lib/` | The test patches: one per class pdlang builds (`pel_s_<name>.pd` for a class with a signal let, `pel_c_<name>/pel_c_<name>.pd` for one without, written by `scripts/gen_probes.py`, with its method rows `pel_m_<row>/pel_m_<row>.pd`), and the patches the suite also links with the library alone (`tests/lib/pel_l_dcblock_phasor.pd`; `tests/lib/pel_l_sin_white.pd`, whose classes call the shared sources; `tests/lib/pel_l_vosim_gendyn.pd`, whose classes call `fmin` and `remainder`; `tests/lib/pel_b_lib_comb_filt.pd`, a class whose setup symbol is Pd's hex-escaped `setup_comb0x2efilt_tilde`), and the heap rows, linked with the library alone too (`tests/pd/pel_hp_<row>/`: a message that resizes a class's heap). "The tests" below. |
+| `tests/signal/`, `tests/pd/<row>/`, `tests/lib/` | The test patches: one per class pdlang builds (`pel_s_<name>.pd` for a class with a signal let, `pel_c_<name>/pel_c_<name>.pd` for one without, written by `scripts/gen_probes.py`, with its method rows `pel_m_<row>/pel_m_<row>.pd`), and the patches the suite also links with the library alone (`tests/lib/pel_l_dcblock_phasor.pd`; `tests/lib/pel_l_sin_white.pd`, whose classes call the shared sources; `tests/lib/pel_l_vosim_gendyn.pd`, whose classes call `fmin` and `remainder`; `tests/lib/pel_b_lib_comb_filt.pd`, a class whose setup symbol is Pd's hex-escaped `setup_comb0x2efilt_tilde`), and the heap rows, linked with the library alone too (`tests/pd/pel_hp_<row>/`, `tests/pd/pel_hq_<row>/`: a message that resizes a class's heap). "The tests" below. |
 | `tests/suite/` | Those patches as the `else` family of pdlang's compliance suite (`cases/else.mk`, `patches/else/` links to them, `deviations.tsv`), written by `scripts/gen_suite.py`; `make suite` runs them. |
 | `tests/arm-pools-known.txt` | The pools of pdlang's arm runtime the classes are known to outgrow, with their measured use and why (read by pdlang's `externals/ext_pool_check.sh --known`). |
 | `Makefile`, `scripts/check-provenance.sh`, `scripts/check-parse.sh` | The targets below, from the pdlang-cyclone repository's Makefile; a target that reads a script of one library only runs where that script is (`check-census`, `check-inventory`, `check-classes`); `scripts/check-provenance.sh` is `make check-provenance`, `scripts/check-parse.sh` `make check-parse`. |
@@ -119,7 +119,7 @@ may be mounted read-only:
 | `make check-suite` | `tests/suite/` is what `scripts/gen_suite.py` writes, every class of kind `signal`, `mixed` or `control` is created by a row, and the script's self-test of that rule. Needs no `PDLANG`. |
 | `make check-inventory` | `census/inventory.tsv` is what `census/inventory.py table` writes from `census/inventory-inputs.tsv` and `manifest.txt`, `docs/INVENTORY.md` is what `census/inventory.py doc` writes from those, and every described row of the table has its manifest row and descriptor. Needs no `PDLANG` and no ELSE checkout. |
 | `make check BIN=<pdlang compiler>` | All of the above, `lib` for the three targets; prints `check: PASS`. |
-| `make suite BIN=<pdlang compiler> [GOLDEN_CACHE=<dir>] [ROWS=<patterns>] [-j N]` | The rows of `tests/suite/` through pdlang's compliance suite (pdlang's `tests/README.md`, "Running another repository's rows"): each row's `-libpd` and `-pdlang` build `exact` and `trace` against the golden vanilla Pd renders with the classes' C linked (`golden/libpd-c/`), and the `-extlib` rows of the `tests/lib` and `tests/pd/pel_hp_*` rows (native, wasm32 bit for bit, thumbv7em link). |
+| `make suite BIN=<pdlang compiler> [GOLDEN_CACHE=<dir>] [ROWS=<patterns>] [-j N]` | The rows of `tests/suite/` through pdlang's compliance suite (pdlang's `tests/README.md`, "Running another repository's rows"): each row's `-libpd` and `-pdlang` build `exact` and `trace` against the golden vanilla Pd renders with the classes' C linked (`golden/libpd-c/`), and the `-extlib` rows of the `tests/lib`, `tests/pd/pel_hp_*` and `tests/pd/pel_hq_*` rows (native, wasm32 bit for bit, thumbv7em link). |
 
 The Makefile's `check-census` and `check-classes` (the census of pdlang-cyclone's classes through pdlang's externals runtime) read
 scripts this repository does not have (`census/ext_census.py`, `census/test_classes.py`); `make check` runs each only
@@ -178,7 +178,7 @@ other than a bang, a float, a list of floats or a message of one of its methods 
 bangs, `chance`'s and `tempo`'s). So `separate`'s row sends it
 floats only, which it answers with its `needs a symbol input` error and nothing from its outlet.
 
-The heap rows (`tests/pd/pel_hp_*`) send a class a message that resizes the heap its constructor took. pdlang's suite
+The heap rows (`tests/pd/pel_hp_*` and `pel_hq_*`) send a class a message that resizes the heap its constructor took. pdlang's suite
 builds a row's `-libpd` and `-pdlang` rows with the C library's `malloc` and `realloc`; only the library build gives a
 class the externals runtime's, sized by its descriptor as on a target, so `scripts/gen_suite.py` gives these rows
 their `-extlib` rows. `pel_hp_avg_shrink` sends `mov.avg~` a smaller `size` from a loadbang, whose buffer, the last
@@ -193,7 +193,15 @@ that grows its heap past its constructor's, from a loadbang, so pdlang sizes the
 descriptor's `msgheap` line (below): `pel_hp_avg_grow` sends `mov.avg~` `size 400` (a heap of 3,264 bytes against its
 constructor's 864), `pel_hp_apr_size` sends `allpass.rev~` `size 30` (two buffers of 30 ms at the build's maximum
 sample rate), and `pel_hp_seq_set` sends `sequencer~` one `set 5 6 7` (4,112 bytes more), which a metro then steps
-through.
+through. Two rows of one patch, `tests/pd/pel_hq_avg_size`, send `mov.avg~ 50` a `size 4000` from a host event (an
+`[r sz]` into `[size $1(`), before the first block: a message of a run-time value, which the heap the compiler sizes,
+`pdlang_heap_size()`, does not count (864 bytes, the constructor's). `pel_hq_avg_size`'s `-extlib` rows, given that
+heap, drop it with one post, `pdlang: mov.avg~ heap full (32016 bytes requested), message dropped`, and keep the
+old buffer (pdlang's deviation `ext-heap-cap`; its `-extlib` row's trace leaves the post out, the argument
+`EXT_LIB_TRACE_EXTRA` that `scripts/gen_suite.py` writes); `pel_hq_avg_size_room` is the same patch whose host gives
+a heap of 32,928 bytes (pdlang's `HOST_HEAP` argument: the minimum plus the message's 32,064), which serves it, its
+every row exact. The size arrives while the buffer is still zero and the average is over 50 samples either way, so
+the audio of both is Pd's; the post is what tells them apart.
 
 The manifest's `msgheap` lines name the six classes whose message methods allocate past their constructor, each with
 the messages the generator sends the method (`msgheap-state limit 10 , bang` makes the `limit` it measures, closed by a

@@ -37,8 +37,11 @@ What it writes:
   classes alone; a patch object built with `-fextrt=external` also links pdlang's externals runtime,
   libpdlang_extrt.a), `-extlib-wasm32` (the same on wasm32, bit for bit the native render) and
   `-extlib-thumbv7em` (linked for the Cortex-M4, its header naming each class as loaded from --ext-path). So does a
-  tests/pd row named `pel_hp_*` (EXT_LIB_PD): a message that resizes a class's heap, whose `malloc` and `realloc` are
-  the externals runtime's only in the library build.
+  tests/pd row named `pel_hp_*` or `pel_hq_*` (EXT_LIB_PD): a message that resizes a class's heap, whose `malloc` and
+  `realloc` are the externals runtime's only in the library build. A row of EXT_LIB_TRACE_EXTRA (below) also has the
+  argument `EXT_LIB_TRACE_EXTRA.<row>`, its `-extlib` row's trace judged with that post left out, and a comment saying
+  why; a row of HOST_HEAP is a second row of another tests/pd row's patch (and its events), with the argument
+  `HOST_HEAP.<row>`, the bytes of C externals heap its host gives.
 - tests/suite/patches/else/<row>.pd: a relative link to the row's patch, which stays where it is (and one to each
   of its abstractions, under its own name, which must be unique in the folder), and, for a
   tests/pd row with events, <row>.events, its host events (plibpd's `send <name> 0 [<value>]` lines between
@@ -69,7 +72,7 @@ PD_ROWS = os.path.join("tests", "pd")
 SIGNAL_ROWS = os.path.join("tests", "signal")
 LIB_ROWS = os.path.join("tests", "lib")
 # the tests/pd rows that also build linked with the classes' library (the docstring)
-EXT_LIB_PD = "pel_hp_"
+EXT_LIB_PD = ("pel_hp_", "pel_hq_")
 DESCRIPTORS = "descriptors"
 # the oracle's creators of the prefixed boxes (prefix_source), linked into the golden of each row that has one
 PREFIX_C = os.path.join(SUITE, "prefix.c")
@@ -383,6 +386,18 @@ TRACE_EXCEPT = {
                           "use just [trig.delay~] now`; pdlang's build of the class posts nothing"),
 }
 HELD_OUT = {}
+# EXT_LIB_TRACE_EXTRA: row -> (the regex of the post its `-extlib` row's trace leaves out, why), for an EXT_LIB_PD row
+# whose library build drops a message its `-pdlang` row, allocating from libc, serves: pdlang's argument of that name.
+EXT_LIB_TRACE_EXTRA = {
+    "pel_hq_avg_size": (r"^pdlang: mov\.avg~ heap full \(32016 bytes requested\), message dropped",
+                        "a run-time `size 4000` (a host event) needs 32,016 bytes past the 864 of pdlang_heap_size(), "
+                        "which counts no run-time message: the library build drops it with one post and keeps its "
+                        "buffer (the deviation ext-heap-cap, pdlang's docs/DESIGN-compat.md); the size arrives before "
+                        "the first block, so the audio is exact"),
+}
+# HOST_HEAP: row -> (the tests/pd row whose patch and events it runs, the bytes of C externals heap its host gives),
+# a second row of that patch: pdlang's HOST_HEAP argument.
+HOST_HEAP = {"pel_hq_avg_size_room": ("pel_hq_avg_size", 32928)}
 
 
 def recipe_arg(row, text):
@@ -493,13 +508,18 @@ def rows():
     for kind, folder in (("signal", SIGNAL_ROWS), ("lib", LIB_ROWS)):
         found += [(f[:-3], kind, os.path.join(folder, f)) for f in os.listdir(os.path.join(HERE, folder))
                   if f.endswith(".pd")]
+    pd_paths = {r: p for r, kind, p in found if kind == "pd"}
+    for row, (base, _) in sorted(HOST_HEAP.items()):
+        if base not in pd_paths:
+            sys.exit(f"gen_suite: HOST_HEAP {row}: {base} is no tests/pd row")
+        found.append((row, "pd", pd_paths[base]))
     names = [r for r, _, _ in found]
     twice = sorted({r for r in names if names.count(r) > 1})
     if twice:
         sys.exit(f"gen_suite: rows of one name in two folders: {', '.join(twice)}")
-    stale = sorted((set(HELD_OUT) | set(TRACE_EXCEPT)) - set(names))
+    stale = sorted((set(HELD_OUT) | set(TRACE_EXCEPT) | set(EXT_LIB_TRACE_EXTRA)) - set(names))
     if stale:
-        sys.exit(f"gen_suite: HELD_OUT / TRACE_EXCEPT name no patch: {', '.join(stale)}")
+        sys.exit(f"gen_suite: HELD_OUT / TRACE_EXCEPT / EXT_LIB_TRACE_EXTRA name no patch: {', '.join(stale)}")
     return sorted(r for r in found if r[0] not in HELD_OUT)
 
 
@@ -579,6 +599,12 @@ def generate():
                 mk.append(f"ORACLE_ONLY.{row} := {CLOCK_C}")
             if kind == "lib" or kind == "pd" and row.startswith(EXT_LIB_PD):
                 mk.append(f"EXT_LIB.{row} := 1")
+            if row in EXT_LIB_TRACE_EXTRA:
+                post, why = EXT_LIB_TRACE_EXTRA[row]
+                mk[-1:-1] = [f"# {row}-pdlang-extlib: {why}."]
+                mk.append(f"EXT_LIB_TRACE_EXTRA.{row} := {post}")
+            if row in HOST_HEAP:
+                mk.append(f"HOST_HEAP.{row} := {HOST_HEAP[row][1]}")
             mk.append(f"{row}-libpd {row}-pdlang: golden/libpd{'-c' if items else ''}/{row}.out")
             mk.append("\texact $@ $^")
             if row in TRACE_EXCEPT:
@@ -594,7 +620,7 @@ def generate():
             if link in links:
                 sys.exit(f"gen_suite: {a}: an abstraction of this name is already linked into {PATCHES}")
             links[link] = os.path.relpath(a, PATCHES)
-        ev = os.path.join(HERE, os.path.dirname(path), row + ".events.txt")
+        ev = os.path.join(HERE, os.path.splitext(path)[0] + ".events.txt")
         if kind == "pd" and os.path.isfile(ev):
             text = events(ev)
             if text:
