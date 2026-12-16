@@ -324,10 +324,11 @@ REFUSED_OWN = {
         "`multiout` line, its `v:float` entry), and pdlang does not lower the float method of a C external's main "
         "signal inlet"),
     "pel_x_xselect_refused_n": (
-        "the symbol argument `-n` is not lowered for a C external yet",
-        "an `xselect.mc~ -n 2`: its `-n` flag sets the channels of Pd's output, and pdlang does not lower a C "
-        "external's symbol creation arguments (its `n` method's value is refused by the descriptor's `multiout` line, "
-        "its `v:n` entry)"),
+        "`xselect.mc~ -n 2` has the flag `-n` with 2 after it at creation argument 0: it sets what a `n` message does, "
+        "and Pd's `dsp` makes the output of `xselect.mc~` multichannel after one whose first atom is above 1",
+        "an `xselect.mc~ -n 2`: its `-n` flag sets the channels of Pd's output as its `n` method does, and pdlang's "
+        "signals have one (the descriptor's `multiout` line, its `v:n` entry, which refuses the flag's value as the "
+        "method's)"),
 }
 # The rows of a class whose inlets and outlets a creation value sets (the descriptor's `letvalues` line) or the number
 # of its creation arguments (a `variadic table` row of other lets): pdlang builds only the lets of the descriptor's
