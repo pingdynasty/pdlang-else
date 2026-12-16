@@ -394,10 +394,7 @@ REFUSED_OWN["pel_z_xfade_refused_2p5"] = (
 # whose trace holds posts pdlang does not make; judged `exact` and `trace-except`, with a deviations line.
 # HELD_OUT: row -> why, for a row that is not exact against its golden, left out of the family (named in its row
 # file) until pdlang gives Pd's behaviour.
-TRACE_EXCEPT = {
-    "pel_s_trig_delay2": ("is deprecated", "Pd posts trig.delay2~'s creation-time `error: [trig.delay2]: is deprecated, "
-                          "use just [trig.delay~] now`; pdlang's build of the class posts nothing"),
-}
+TRACE_EXCEPT = {}
 HELD_OUT = {}
 # EXT_LIB_TRACE_EXTRA: row -> (the regex of the post its `-extlib` row's trace leaves out, why), for an EXT_LIB_PD row
 # whose library build drops a message its `-pdlang` row, allocating from libc, serves: pdlang's argument of that name.

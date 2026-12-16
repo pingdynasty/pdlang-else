@@ -343,7 +343,6 @@ their audio is exact):
 
 | Row | Post left out | Why |
 |---|---|---|
-| `pel_s_trig_delay2` | `is deprecated` | Pd posts trig.delay2~'s creation-time `error: [trig.delay2]: is deprecated, use just [trig.delay~] now`; pdlang's build of the class posts nothing |
 
 The classes with no row (`scripts/gen_probes.py` `NO_ROW`), with pdlang's error for the patch:
 
