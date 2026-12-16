@@ -425,6 +425,24 @@ pel_h_loadbanger-libpd pel_h_loadbanger-pdlang: golden/libpd-c/pel_h_loadbanger.
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_hf_avg5000 := descriptors
+ORACLE_C.pel_hf_avg5000 := setup_mov0x2eavg_tilde=src/audio/mov.avg~.c
+EXT_LIB.pel_hf_avg5000 := 1
+pel_hf_avg5000-libpd pel_hf_avg5000-pdlang: golden/libpd-c/pel_hf_avg5000.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hf_comb2000 := descriptors
+ORACLE_C.pel_hf_comb2000 := setup_comb0x2erev_tilde=src/audio/comb.rev~.c
+EXT_LIB.pel_hf_comb2000 := 1
+pel_hf_comb2000-libpd pel_hf_comb2000-pdlang: golden/libpd-c/pel_hf_comb2000.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hf_refused_filt := descriptors
+pel_hf_refused_filt-libpd pel_hf_refused_filt-pdlang:
+	refused $@ $^ 'creation argument 0 (200000) sizes the heap of `allpass.filt~`, which its descriptor'\''s `heap_args` line measured from 0 to 100000'
+
 EXT_PATH.pel_hp_apr_size := descriptors
 ORACLE_C.pel_hp_apr_size := setup_allpass0x2erev_tilde=src/audio/allpass.rev~.c
 EXT_LIB.pel_hp_apr_size := 1

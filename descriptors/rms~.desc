@@ -1,3 +1,4 @@
+format             3
 class              rms~
 setup              rms_tilde_setup
 library            else ea4610c  Source/Audio/rms~.c  sha256 4852f1adefe5ff49de90ecdbe948ec3b294e2fc66a351c2e8a4f6fc703265c3a  licence WTFPL
@@ -13,3 +14,4 @@ clocks             1
 alloc_in_perform   no
 emits_from_perform no
 variadic           none
+heap_args          arg0 heap arg0 * 4 + 428

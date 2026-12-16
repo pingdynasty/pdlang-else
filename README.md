@@ -242,6 +242,18 @@ pdlang counts in the box's heap, `sr` for a duration (`ffdelay~ -size <ms>`), an
 `pel_sz_refused_randi_n`). `comb.rev~`, `fbdelay~` and `fbdelay2~` take their `-size` only before their floats, where
 pdlang refuses any symbol since the descriptor reads argument 0 as an inlet's scalar.
 
+A float creation atom that sizes the heap (`mov.avg~ 5000`: 40,072 bytes past the 864 of its default 100 samples) is
+measured from the class's manifest vectors, `-` and vectors that differ at that atom alone (`-;1000;3000;5000`): the
+descriptor's `heap_ctor` is the empty vector's and its `heap_args` line (descriptor format 3) the atom's rule,
+`arg0 heap arg0 * 8 + 72`, measured at 48 and 96 kHz and raised past the 16-byte rounding of the runtime's blocks at
+the 15 values after the largest; `sr` for a duration (`comb.rev~ 2000`: `arg0 heap arg0 * 768 + 80 sr`). pdlang reads
+it at the box's largest float from that atom on (`mov.avg~ 10 5000` takes its last float as the size) and counts it in
+the box's heap; the C externals library build (the `-extlib` rows), whose `malloc` is the runtime's, ran out of heap
+without it. For a size the C caps (`allpass.filt~`'s 64 sections) the line holds the largest heap measured `upto` the
+largest value, `arg0 upto 100000 heap const 10288`, and pdlang refuses a larger atom by name
+(`pel_hf_refused_filt`). The rows `pel_hf_avg5000` and `pel_hf_comb2000` (tests/lib) build such boxes exactly, their
+library rows too.
+
 A manifest vector may hold symbol atoms (`pluck~ -in`, `lb -init 2`, `initmess -2.5 foo`): pdlang's generator gives a
 symbol position no `argI` rule. `pluck~ -in`'s fifth inlet is a row of its descriptor's `variadic` table other than its
 `inlets` / `outlets` lines, which pdlang does not lower (`pel_s_pluck_refused_in`); `lb` / `loadbanger`, whose outlets

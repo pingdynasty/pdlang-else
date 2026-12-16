@@ -1,3 +1,4 @@
+format             3
 class              allpass.filt~
 setup              setup_allpass0x2efilt_tilde
 library            else ea4610c  Source/Audio/allpass.filt~.c  sha256 8866df69233f4636425c7510def4c8db60629bfcdf3e5eb8591af1d645bbf102  licence WTFPL
@@ -15,3 +16,4 @@ emits_from_perform no
 variadic           none
 inlet_scalars      0=ctor 1=ctor 2=ctor 3=ctor
 multiout           m:freq=1 m:reson=1
+heap_args          arg0 upto 100000 heap const 10288
