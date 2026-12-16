@@ -47,8 +47,10 @@ What it writes:
   tests/pd row with events, <row>.events, its host events (plibpd's `send <name> 0 [<value>]` lines between
   `process 512` blocks) in the suite's form (pdlang's tests/events.h): `<frame> float <name> <value>` or
   `<frame> bang <name>`, the frame 512 times the blocks before it.
-- tests/suite/deviations.tsv: a `refused` line for each row of a `_refused_` patch and a `trace-except` line for each
-  row of TRACE_EXCEPT (below); every other check is exact. The patches of HELD_OUT have no row.
+- tests/suite/deviations.tsv: a `refused` line for each row of a `_refused_` patch, a `trace-except` line for each
+  row of TRACE_EXCEPT (below) and a `trace-extra` line naming the `<row>-pdlang-extlib` row of each row of
+  EXT_LIB_TRACE_EXTRA (a derived row judged below its row, which pdlang's validate step holds to its own line); every
+  other check is exact. The patches of HELD_OUT have no row.
 
 Every class the manifest gives the kind `signal`, `mixed` or `control` (a class pdlang lowers) must be created by at
 least one row that is not a `_refused_` one; the script stops naming each class no row creates. `--self-test` checks
@@ -562,7 +564,8 @@ def generate():
         mk += [f"# Left out: {row} ({why})." for row, why in sorted(HELD_OUT.items())]
     mk += ["", f"ORACLE_INC.{FAMILY} := {' '.join(incs)}"]
     dev = [f"# The deviations of the {FAMILY} family (pdlang's tests/deviations.tsv has the format), written by "
-           "scripts/gen_suite.py: the `_refused_` rows and TRACE_EXCEPT's; every other check is exact."]
+           "scripts/gen_suite.py: the `_refused_` rows, TRACE_EXCEPT's and EXT_LIB_TRACE_EXTRA's; every other check "
+           "is exact."]
     prefixed_all = set()
     clocked = False
     for row, kind, path in found:
@@ -599,6 +602,7 @@ def generate():
                 post, why = EXT_LIB_TRACE_EXTRA[row]
                 mk[-1:-1] = [f"# {row}-pdlang-extlib: {why}."]
                 mk.append(f"EXT_LIB_TRACE_EXTRA.{row} := {post}")
+                dev.append(f"{row}-pdlang-extlib\ttrace-extra\t{why}\tscripts/gen_suite.py EXT_LIB_TRACE_EXTRA")
             if row in HOST_HEAP:
                 mk.append(f"HOST_HEAP.{row} := {HOST_HEAP[row]}")
             mk.append(f"{row}-libpd {row}-pdlang: golden/libpd{'-c' if items else ''}/{row}.out")
