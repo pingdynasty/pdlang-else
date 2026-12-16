@@ -495,6 +495,21 @@ pel_hq_avg_size_room-libpd pel_hq_avg_size_room-pdlang: golden/libpd-c/pel_hq_av
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_hs_comb := descriptors
+ORACLE_C.pel_hs_comb := setup_comb0x2erev_tilde=src/audio/comb.rev~.c
+EXT_LIB.pel_hs_comb := 1
+pel_hs_comb-libpd pel_hs_comb-pdlang: golden/libpd-c/pel_hs_comb.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hs_fbdel := descriptors
+ORACLE_C.pel_hs_fbdel := fbdelay_tilde_setup=src/audio/fbdelay~.c
+ORACLE_SHARED.pel_hs_fbdel := src/shared/buffer.c
+EXT_LIB.pel_hs_fbdel := 1
+pel_hs_fbdel-libpd pel_hs_fbdel-pdlang: golden/libpd-c/pel_hs_fbdel.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_i_args_lb2 := descriptors
 ORACLE_C.pel_i_args_lb2 := lb_setup=src/aliases/lb.c args_setup=src/control/args.c pel_prefix_setup=tests/suite/prefix.c
 pel_i_args_lb2-libpd pel_i_args_lb2-pdlang: golden/libpd-c/pel_i_args_lb2.out

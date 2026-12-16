@@ -254,6 +254,14 @@ largest value, `arg0 upto 100000 heap const 10288`, and pdlang refuses a larger 
 (`pel_hf_refused_filt`). The rows `pel_hf_avg5000` and `pel_hf_comb2000` (tests/lib) build such boxes exactly, their
 library rows too.
 
+A heap that grows with the sample rate with no creation atom (`comb.rev~`: 768,080 bytes at 48 kHz, 1,536,080 at 96
+kHz, its default buffer `ms * sr / 1000` samples) is measured at 48, 96 and 192 kHz: the descriptor's `heap_sr` line
+(descriptor format 4), `heap_sr 768000`, is the least step per 48 kHz above 48 kHz that covers each rate's heap, and
+pdlang adds `ceil(heap_sr * (R - 48000) / 48000)` to `heap_ctor` at a `--max-sample-rate` R above 48 kHz; a heap
+that grows by more than one step per 48 kHz is refused by name. The library build ran out of heap at 96 kHz without
+it. The rows `pel_hs_comb` and `pel_hs_fbdel` (tests/lib) build such boxes exactly, their library rows too; the suite
+renders at 48 kHz, and run with `SR=96000` the same rows pass.
+
 A manifest vector may hold symbol atoms (`pluck~ -in`, `lb -init 2`, `initmess -2.5 foo`): pdlang's generator gives a
 symbol position no `argI` rule. `pluck~ -in`'s fifth inlet is a row of its descriptor's `variadic` table other than its
 `inlets` / `outlets` lines, which pdlang does not lower (`pel_s_pluck_refused_in`); `lb` / `loadbanger`, whose outlets

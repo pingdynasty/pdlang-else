@@ -227,6 +227,17 @@ def heap_args_classes():
     return out
 
 
+def heap_sr_classes():
+    """The classes whose descriptor has a `heap_sr` line, with its value."""
+    out = []
+    for f in sorted(os.listdir(DESCRIPTORS)):
+        with open(os.path.join(DESCRIPTORS, f)) as d:
+            for ln in d:
+                if ln.startswith("heap_sr "):
+                    out.append((f[:-len(".desc")], int(ln.split()[1])))
+    return out
+
+
 def manifest_classes(path):
     names = []
     with open(path) as f:
@@ -634,7 +645,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  0.75),
                 ("the float creation atoms that size the heap (pdlang's `heap_args` descriptor line): a measured census "
                  "of the described classes, 14 classes' manifest vectors and descriptors, op~'s `heap_ctor`, 3 new rows "
-                 "and their -extlib rows", 1.5))
+                 "and their -extlib rows", 1.5),
+                ("a heap that grows with the sample rate with no creation atom (pdlang's `heap_sr` descriptor line): "
+                 "the 8 classes' descriptors measured at 48, 96 and 192 kHz, 2 new rows and their -extlib rows", 1.75))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -950,6 +963,15 @@ def tests_section():
     w("largest heap measured `upto` the largest value, past which pdlang refuses the box by name (`allpass.filt~")
     w("200000`: `pel_hf_refused_filt`). The rows `pel_hf_avg5000` and `pel_hf_comb2000` build such boxes exactly, their")
     w("library rows too. The classes measured so: %s." % ", ".join("`%s`" % c for c in sorted(heap_args_classes())))
+    w("")
+    w("A heap that grows with the sample rate with no creation atom (a default buffer of `ms * sr / 1000` samples:")
+    w("`comb.rev~`, `fbdelay~`) is measured at 48, 96 and 192 kHz: the descriptor's `heap_sr` line (descriptor")
+    w("format 4) is the least step per 48 kHz above 48 kHz that covers each rate's heap, which pdlang adds to")
+    w("`heap_ctor` at a `--max-sample-rate` above 48 kHz; the C externals library build ran out of heap at 96 kHz")
+    w("without it. The rows `pel_hs_comb` and `pel_hs_fbdel` build such boxes exactly, their library rows too (the")
+    w("suite renders at 48 kHz; run with `SR=96000` the same rows pass). The classes measured so, with their step in")
+    w("bytes:")
+    w("%s." % ", ".join("`%s` %d" % (c, d) for c, d in heap_sr_classes()))
     w("")
     w("Every class a probe of every class with the runtime showed multichannel for two or more float atoms (creation")
     w("arguments or a method's message), or for one atom of a value above one (a creation atom, a method's first atom,")
