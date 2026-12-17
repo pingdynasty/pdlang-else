@@ -361,6 +361,10 @@ REFUSED_OWN = {
         "a `channel` message into `tabreader` names its table at run time",
         "a `channel` message into a `tabreader`: it picks the table of another channel at run time, and pdlang binds "
         "the table the class names at creation"),
+    "pel_cf_refused_set": (
+        "a `set` message into `conv.filt~` names its table at run time",
+        "a `set` message into a `conv.filt~`: it names another table at run time, and pdlang binds the table the "
+        "class names at creation"),
 }
 # The rows of a class whose inlets and outlets a creation value sets (the descriptor's `letvalues` line) or the number
 # of its creation arguments (a `variadic table` row of other lets): pdlang builds only the lets of the descriptor's

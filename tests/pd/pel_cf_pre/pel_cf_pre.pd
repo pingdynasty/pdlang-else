@@ -1,0 +1,15 @@
+#N canvas 0 50 450 300 12;
+#X obj 30 30 osc~ 1000;
+#X obj 30 70 conv.filt~ pel_cf_pre_ir;
+#N canvas 0 0 450 250 (subpatch) 0;
+#X array pel_cf_pre_ir 8 float 3;
+#A 0 1 0.5 0.25 -0.125 0.0625 0 -0.5 0.75;
+#X coords 0 1 7 -1 200 140 1 0 0;
+#X restore 230 150 graph;
+#X obj 230 30 osc~ 750;
+#X obj 230 70 conv.filt~ pel_cf_pre_ir;
+#X obj 30 110 dac~;
+#X connect 0 0 1 0;
+#X connect 1 0 5 0;
+#X connect 3 0 4 0;
+#X connect 4 0 5 1;

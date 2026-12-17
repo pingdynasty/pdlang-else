@@ -35,7 +35,7 @@ changed2~	Source/Audio/changed2~.c	changed2_tilde_setup	class	described	-
 changed~	Source/Audio/changed~.c	changed_tilde_setup	class	described	-
 comb.filt~	Source/Audio/comb.filt~.c	setup_comb0x2efilt_tilde	class	described	-
 comb.rev~	Source/Audio/comb.rev~.c	setup_comb0x2erev_tilde	class	described	-
-conv.filt~	Source/Audio/conv.filt~.c	setup_conv0x2efilt_tilde	class	refused	calls garray_class
+conv.filt~	Source/Audio/conv.filt~.c	setup_conv0x2efilt_tilde	class	described	-
 conv~	Source/Audio/conv~.c	conv_tilde_setup	class	refused	does not compile: conv~.c:9:10: fatal error: kiss_fft/kiss_fft.h: No such file or directory
 cosine~	Source/Audio/cosine~.c	cosine_tilde_setup	class	described	-
 crackle~	Source/Audio/crackle~.c	crackle_tilde_setup	class	described	-

@@ -423,7 +423,6 @@ refused	canvas.pos	does not compile: canvas.pos.c:14:29: error: invalid use of u
 refused	canvas.vis	does not compile: canvas.vis.c:56:33: error: invalid use of undefined type ‘struct _glist’
 refused	canvas.zoom	does not compile: canvas.zoom.c:23:62: error: invalid use of undefined type ‘struct _glist’
 refused	colors	does not compile: colors.c:312:14: fatal error: ../Extra/else_tcl_utils.h: No such file or directory
-refused	conv.filt~	calls garray_class
 refused	conv~	does not compile: conv~.c:9:10: fatal error: kiss_fft/kiss_fft.h: No such file or directory
 refused	ctl.in	calls pd_bind
 refused	ctl.out	does not compile: ctl.out.c:4:10: fatal error: s_stuff.h: No such file or directory
