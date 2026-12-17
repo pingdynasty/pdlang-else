@@ -230,6 +230,13 @@ reads 0, linked into the oracle alone. pdlang's suite builds a class with its `t
 0 (as the library build does), so the oracle and pdlang's build of the row draw the same numbers; clock0.c in pdlang's
 build would define that clock a second time.
 
+A class that reads a Pd table it names at creation is listed on a manifest `tables` line (`tables tabreader~`): the
+generator then lets it reach pdlang's table calls (`garray_class`, `pd_findbyclass`, `garray_getfloatwords`, ...), which
+it measures over a probe table, and writes the descriptor's `tables creation` line (descriptor format 5); every other
+class calling them stays refused (`calls garray_class`). pdlang builds such a box over a table of the patch that
+nothing writes at run time, refusing by name a name no table has and a `set` or `channel` message. `tabreader~` and
+`tabreader` are the two: rows `pel_tb_*`, and `pel_tb_lib_reader` in tests/lib.
+
 A creation flag whose float sizes the constructor's heap is measured by the generator from the manifest's `ctorflag`
 lines (`ctorflag rand.hist -size 100;1000;3000`): it makes the instance with the flag and each value alone, and the
 descriptor's `flags` line (descriptor format 2) holds the rule over the flag's float, `-size heap arg0 * 8`, which
