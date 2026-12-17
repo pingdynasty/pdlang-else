@@ -2934,6 +2934,75 @@ pel_v_selector-libpd pel_v_selector-pdlang: golden/libpd-c/pel_v_selector.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_w2d_abs := descriptors
+ORACLE_C.pel_w2d_abs := wt2d_tilde_setup=src/audio/wt2d~.c
+ORACLE_SHARED.pel_w2d_abs := src/shared/buffer.c src/shared/magic.c
+pel_w2d_abs-libpd pel_w2d_abs-pdlang: golden/libpd-c/pel_w2d_abs.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w2d_arr := descriptors
+ORACLE_C.pel_w2d_arr := wt2d_tilde_setup=src/audio/wt2d~.c
+ORACLE_SHARED.pel_w2d_arr := src/shared/buffer.c src/shared/magic.c
+pel_w2d_arr-libpd pel_w2d_arr-pdlang: golden/libpd-c/pel_w2d_arr.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w2d_inlets := descriptors
+ORACLE_C.pel_w2d_inlets := wt2d_tilde_setup=src/audio/wt2d~.c
+ORACLE_SHARED.pel_w2d_inlets := src/shared/buffer.c src/shared/magic.c
+pel_w2d_inlets-libpd pel_w2d_inlets-pdlang: golden/libpd-c/pel_w2d_inlets.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w2d_lib_xfade := descriptors
+ORACLE_C.pel_w2d_lib_xfade := wt2d_tilde_setup=src/audio/wt2d~.c
+ORACLE_SHARED.pel_w2d_lib_xfade := src/shared/buffer.c src/shared/magic.c
+EXT_LIB.pel_w2d_lib_xfade := 1
+pel_w2d_lib_xfade-libpd pel_w2d_lib_xfade-pdlang: golden/libpd-c/pel_w2d_lib_xfade.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w2d_lin := descriptors
+ORACLE_C.pel_w2d_lin := wt2d_tilde_setup=src/audio/wt2d~.c
+ORACLE_SHARED.pel_w2d_lin := src/shared/buffer.c src/shared/magic.c
+pel_w2d_lin-libpd pel_w2d_lin-pdlang: golden/libpd-c/pel_w2d_lin.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w2d_n := descriptors
+ORACLE_C.pel_w2d_n := wt2d_tilde_setup=src/audio/wt2d~.c
+ORACLE_SHARED.pel_w2d_n := src/shared/buffer.c src/shared/magic.c
+pel_w2d_n-libpd pel_w2d_n-pdlang: golden/libpd-c/pel_w2d_n.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w2d_phase := descriptors
+ORACLE_C.pel_w2d_phase := wt2d_tilde_setup=src/audio/wt2d~.c
+ORACLE_SHARED.pel_w2d_phase := src/shared/buffer.c src/shared/magic.c
+pel_w2d_phase-libpd pel_w2d_phase-pdlang: golden/libpd-c/pel_w2d_phase.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w2d_refused_mc := descriptors
+pel_w2d_refused_mc-libpd pel_w2d_refused_mc-pdlang:
+	refused $@ $^ 'has the flag `-mc` with 2 floats after it at creation argument 1: Pd'\''s `dsp` makes the output of `wt2d~` multichannel'
+
+EXT_PATH.pel_w2d_refused_n := descriptors
+pel_w2d_refused_n-libpd pel_w2d_refused_n-pdlang:
+	refused $@ $^ 'a `n` message into `wt2d~` calls a C function that reads two floats'
+
+EXT_PATH.pel_w2d_refused_table := descriptors
+pel_w2d_refused_table-libpd pel_w2d_refused_table-pdlang:
+	refused $@ $^ 'a `table` message into `wt2d~` names its table at run time'
+
+EXT_PATH.pel_w2d_set := descriptors
+ORACLE_C.pel_w2d_set := wt2d_tilde_setup=src/audio/wt2d~.c
+ORACLE_SHARED.pel_w2d_set := src/shared/buffer.c src/shared/magic.c
+pel_w2d_set-libpd pel_w2d_set-pdlang: golden/libpd-c/pel_w2d_set.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_w_bandpass_freq1 := descriptors
 ORACLE_C.pel_w_bandpass_freq1 := bandpass_tilde_setup=src/audio/bandpass~.c
 ORACLE_SHARED.pel_w_bandpass_freq1 := src/shared/magic.c

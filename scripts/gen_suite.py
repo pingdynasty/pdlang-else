@@ -378,6 +378,19 @@ REFUSED_OWN = {
         "`wavetable~` multichannel",
         "a `wavetable~` of two `-mc` frequencies with no signal into its left inlet: Pd's output has one channel per "
         "frequency, and pdlang's signals have one (the descriptor's `multiout` line)"),
+    "pel_w2d_refused_table": (
+        "a `table` message into `wt2d~` names its table at run time",
+        "a `table` message into a `wt2d~`: it names another table at run time, and pdlang binds the table the "
+        "class names at creation"),
+    "pel_w2d_refused_mc": (
+        "has the flag `-mc` with 2 floats after it at creation argument 1: Pd's `dsp` makes the output of "
+        "`wt2d~` multichannel",
+        "a `wt2d~` of two `-mc` frequencies with no signal into its left inlet: Pd's output has one channel per "
+        "frequency, and pdlang's signals have one (the descriptor's `multiout` line)"),
+    "pel_w2d_refused_n": (
+        "a `n` message into `wt2d~` calls a C function that reads two floats",
+        "an `n 2 2` message into a `wt2d~`: its C function `wt2d_slices` reads two floats, the class registers `n` "
+        "with one, so Pd calls it with one and the rows it sets are read from an argument Pd never passes"),
 }
 # The rows of a class whose inlets and outlets a creation value sets (the descriptor's `letvalues` line) or the number
 # of its creation arguments (a `variadic table` row of other lets): pdlang builds only the lets of the descriptor's
