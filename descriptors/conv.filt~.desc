@@ -1,0 +1,17 @@
+format             5
+class              conv.filt~
+setup              setup_conv0x2efilt_tilde
+library            else ea4610c  Source/Audio/conv.filt~.c  sha256 5e1a5f901c6e4c1dc0f515a795919c6879703aa1a68057f9adc9840ee5caf54d  licence WTFPL
+pd                 0.56-5 f009fd8d  extrt 1
+creation           A_DEFSYM
+inlets             s
+outlets            s
+methods            dsp(!) signal clear() set(s)
+size               96
+heap_ctor          const 32896
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+tables             creation
