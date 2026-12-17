@@ -1,3 +1,4 @@
+format             4
 class              comb.filt~
 setup              setup_comb0x2efilt_tilde
 library            else ea4610c  Source/Audio/comb.filt~.c  sha256 474cf3b0f937a782f01968ca13de8c27b635fd79d4a429ced2d67e61b81d1734  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 inlet_scalars      1=arg0:0:min0 2=arg1:0
+heap_sr            768000

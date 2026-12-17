@@ -1,0 +1,15 @@
+#N canvas 0 50 450 300 12;
+#N canvas 0 0 450 250 (subpatch) 0;
+#X array pel_tbs 8 float 3;
+#A 0 0.5 1 -0.25 0.75 2 -1 0.125 3;
+#X coords 0 1 7 -1 200 140 1 0 0;
+#X restore 230 150 graph;
+#X obj 30 30 phasor~ 100;
+#X obj 30 70 tabreader~ pel_tbs;
+#X obj 30 110 dac~;
+#X obj 230 30 loadbang;
+#X msg 230 70 set pel_tbs;
+#X connect 1 0 2 0;
+#X connect 2 0 3 0;
+#X connect 4 0 5 0;
+#X connect 5 0 2 0;

@@ -1,0 +1,17 @@
+format             5
+class              tabreader~
+setup              tabreader_tilde_setup
+library            else ea4610c  Source/Audio/tabreader~.c  sha256 856ccc9e2559575c32c0aeadb2e5dc6ff8bb0ff48d510804c0b87f564537df0c  licence WTFPL
+pd                 0.56-5 f009fd8d  extrt 1
+creation           A_GIMME
+inlets             s
+outlets            s
+methods            signal dsp(!) set(s) channel(f) index(f) loop(f) none() lin() cos() lagrange() cubic() spline() hermite(ff)
+size               96
+heap_ctor          const 96
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+tables             creation ch

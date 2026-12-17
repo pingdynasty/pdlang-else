@@ -1,0 +1,11 @@
+#N canvas 0 50 450 300 12;
+#N canvas 0 0 450 250 (subpatch) 0;
+#X array \$0-ir 8 float 3;
+#A 0 0.9 -0.6 0.3 0.15 -0.4 0.2 0.05 -0.1;
+#X coords 0 1 7 -1 200 140 1 0 0;
+#X restore 230 30 graph;
+#X obj 30 30 osc~ \$1;
+#X obj 30 70 conv.filt~ \$0-ir;
+#X obj 30 110 outlet~;
+#X connect 1 0 2 0;
+#X connect 2 0 3 0;

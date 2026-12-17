@@ -35,7 +35,7 @@ changed2~	Source/Audio/changed2~.c	changed2_tilde_setup	class	described	-
 changed~	Source/Audio/changed~.c	changed_tilde_setup	class	described	-
 comb.filt~	Source/Audio/comb.filt~.c	setup_comb0x2efilt_tilde	class	described	-
 comb.rev~	Source/Audio/comb.rev~.c	setup_comb0x2erev_tilde	class	described	-
-conv.filt~	Source/Audio/conv.filt~.c	setup_conv0x2efilt_tilde	class	refused	calls garray_class
+conv.filt~	Source/Audio/conv.filt~.c	setup_conv0x2efilt_tilde	class	described	-
 conv~	Source/Audio/conv~.c	conv_tilde_setup	class	refused	does not compile: conv~.c:9:10: fatal error: kiss_fft/kiss_fft.h: No such file or directory
 cosine~	Source/Audio/cosine~.c	cosine_tilde_setup	class	described	-
 crackle~	Source/Audio/crackle~.c	crackle_tilde_setup	class	described	-
@@ -171,7 +171,7 @@ scope~	Source/Audio/scope~.c	scope_tilde_setup	class	refused	does not compile: s
 _handle	Source/Audio/scope~.c	scope_tilde_setup	internal	not tried	an internal class (no box of its own)
 select~	Source/Audio/select~.c	select_tilde_setup	class	described	-
 sequencer~	Source/Audio/sequencer~.c	sequencer_tilde_setup	class	described	-
-shaper~	Source/Audio/shaper~.c	shaper_tilde_setup	class	refused	calls garray_class
+shaper~	Source/Audio/shaper~.c	shaper_tilde_setup	class	described	-
 sh~	Source/Audio/sh~.c	sh_tilde_setup	class	described	-
 sig2float~	Source/Audio/sig2float~.c	sig2float_tilde_setup	class	described	-
 s2f~	Source/Audio/sig2float~.c	s2f_tilde_setup	class	described	-
@@ -197,7 +197,7 @@ susloop~	Source/Audio/susloop~.c	susloop_tilde_setup	class	described	-
 svfilter2~	Source/Audio/svfilter2~.c	svfilter2_tilde_setup	class	described	-
 svfilter~	Source/Audio/svfilter~.c	svfilter_tilde_setup	class	described	-
 tabplayer~	Source/Audio/tabplayer~.c	tabplayer_tilde_setup	class	refused	calls garray_class
-tabreader~	Source/Audio/tabreader~.c	tabreader_tilde_setup	class	refused	calls garray_class
+tabreader~	Source/Audio/tabreader~.c	tabreader_tilde_setup	class	described	-
 tabwriter~	Source/Audio/tabwriter~.c	tabwriter_tilde_setup	class	refused	calls garray_class
 tanh~	Source/Audio/tanh~.c	tanh_tilde_setup	class	described	-
 tempo~	Source/Audio/tempo~.c	tempo_tilde_setup	class	described	-
@@ -212,7 +212,7 @@ velvet~	Source/Audio/velvet~.c	velvet_tilde_setup	class	described	-
 vosim~	Source/Audio/vosim~.c	vosim_tilde_setup	class	described	-
 vsaw~	Source/Audio/vsaw~.c	vsaw_tilde_setup	class	described	-
 vu~	Source/Audio/vu~.c	vu_tilde_setup	class	described	-
-wavetable~	Source/Audio/wavetable~.c	wavetable_tilde_setup	class	refused	calls garray_class
+wavetable~	Source/Audio/wavetable~.c	wavetable_tilde_setup	class	described	-
 white~	Source/Audio/white~.c	white_tilde_setup	class	described	-
 width~	Source/Audio/width~.c	width_tilde_setup	class	described	-
 wrap2~	Source/Audio/wrap2~.c	wrap2_tilde_setup	class	described	-
@@ -382,7 +382,7 @@ sort	Source/Control/sort.c	sort_setup	class	not tried	described by the probe run
 spread	Source/Control/spread.c	spread_setup	class	refused	outlet 0 is a list outlet whose length is never sent, not one constant of 1..64 atoms
 suspedal	Source/Control/suspedal.c	suspedal_setup	class	described	-
 symbol2any	Source/Control/symbol2any.c	symbol2any_setup	class	described	-
-tabreader	Source/Control/tabreader.c	tabreader_setup	class	refused	calls garray_class
+tabreader	Source/Control/tabreader.c	tabreader_setup	class	described	-
 tanh	Source/Control/tanh.c	tanh_setup	class	described	-
 tempo	Source/Control/tempo.c	tempo_setup	class	described	-
 touch.in	Source/Control/touch.in.c	setup_touch0x2ein	class	refused	calls pd_bind
@@ -401,7 +401,7 @@ imp2~	Source/Extra/Aliases/imp2~.c	imp2_tilde_setup	class	described	-
 imp~	Source/Extra/Aliases/imp~.c	imp_tilde_setup	class	described	-
 lb	Source/Extra/Aliases/lb.c	lb_setup	class	described	-
 trig.delay2~	Source/Extra/Aliases/trig.delay2~.c	setup_trig0x2edelay2_tilde	class	described	-
-wt~	Source/Extra/Aliases/wt~.c	wt_tilde_setup	class	refused	calls garray_class
+wt~	Source/Extra/Aliases/wt~.c	wt_tilde_setup	class	described	-
 _elsefile	Source/Shared/elsefile.c	-	internal	not tried	an internal class (no box of its own)
 circuit~	Source/Audio/circuit~/Source/circuit~.c	circuit_tilde_setup	class	not tried	a sub-project (C++ or many files with their own libraries)
 plaits~	Source/Audio/plaits~/plaits~.cpp	plaits_tilde_setup	class	not tried	a sub-project (C++ or many files with their own libraries)

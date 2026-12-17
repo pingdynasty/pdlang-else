@@ -1,3 +1,4 @@
+format             3
 class              rand.hist
 setup              setup_rand0x2ehist
 library            else ea4610c  Source/Control/rand.hist.c  sha256 1d739e28c3bea61e45e29e8efff7813db2a2fda80386ad1068674adb0f2b0b97  licence WTFPL
@@ -14,3 +15,5 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 sends              list=0:1 unrepeat=none eq=none clear=none inc=none dec=none size=none seed=none set=none restart=none
+flags              -size heap arg0 * 8 ; -eq heap arg0 * 512 + 1024 ; -size -eq pair 4 8 0 0
+heap_args          arg0 heap arg0 * 4 + 44

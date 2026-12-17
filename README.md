@@ -237,6 +237,59 @@ reads 0, linked into the oracle alone. pdlang's suite builds a class with its `t
 0 (as the library build does), so the oracle and pdlang's build of the row draw the same numbers; clock0.c in pdlang's
 build would define that clock a second time.
 
+A class that reads a Pd table it names at creation is listed on a manifest `tables` line (`tables tabreader~`): the
+generator then lets it reach pdlang's table calls (`garray_class`, `pd_findbyclass`, `garray_getfloatwords`, ...), which
+it measures over a probe table, and writes the descriptor's `tables creation` line (descriptor format 5); every other
+class calling them stays refused (`calls garray_class`). A class that passes buffer.c the channel its creation atoms
+give (`-ch 3`, or a float after the name: `tabreader~ t 2` reads `1-t`) is listed `tables <class> ch`, its line
+`tables creation ch`; every other one passes channel 0, so a float after its name is its own parameter
+(`wavetable~ t 220 0.25`, a frequency and a phase). pdlang builds such a box over a table of the patch that nothing
+writes at run time, refusing by name a name no table has and a message that renames the table: a method of one symbol
+(`set`, `wavetable~`'s `table`) and, with `ch`, `channel`. `tabreader~`, `tabreader`, `conv.filt~`, `shaper~`,
+`wavetable~` and its alias `wt~` are the six: rows `pel_tb_*`, `pel_cf_*`, `pel_shp_*` and `pel_wt_*`, and
+`pel_tb_lib_reader`, `pel_cf_lib_ir` and `pel_shp_lib_tf` in tests/lib. `wavetable~`'s `set 1 330` (a frequency of
+its list) is a call (`pel_wt_set`); its four signal inlets are rows (`pel_wt_inlets`), and a list of two frequencies
+or `-mc 220 330` makes Pd's output two channels, refused by name (`pel_wt_refused_mc`; its `multiout` line's `f:-mc`
+entry, measured from its `ctorflag -mc` line). A box Pd makes before its table (a box above the table's `#X array` in the file) misses
+the table in its constructor, as in Pd, and finds it when DSP starts or at its next lookup: `tabreader~` and
+`tabreader` then post Pd's `no such array` (rows `pel_tb_pre_*`), `conv.filt~` posts nothing (`pel_cf_pre`). Each
+array is placed in that order by its own record, whatever canvas holds it: the rows `pel_tb_ord_*` read the arrays of
+a graph holding two (`pel_tb_ord_two`, `pel_tb_ord_cf2`, and `pel_tb_ord_pre2` with a reader above the graph), a graph
+beside an empty sub-patch (`pel_tb_ord_empty`), one two canvases deep (`pel_tb_ord_deep`) and one in an abstraction
+used twice (`pel_tb_ord_abs`).
+
+A creation flag whose float sizes the constructor's heap is measured by the generator from the manifest's `ctorflag`
+lines (`ctorflag rand.hist -size 100;1000;3000`): it makes the instance with the flag and each value alone, and the
+descriptor's `flags` line (descriptor format 2) holds the rule over the flag's float, `-size heap arg0 * 8`, which
+pdlang counts in the box's heap, `sr` for a duration (`ffdelay~ -size <ms>`), and for two such flags together their
+`pair` rule over a grid of both (`rand.hist`'s `-eq` table grows with its `-size`: `-size -eq pair 4 8 0 0`). The rows
+`pel_sz_randhist_1000` (`rand.hist -seed 1 -size 1000 -eq 1`, whose 12,000 bytes passed the constructor's measured
+1,024), `pel_sz_randhist_100`, `pel_sz_randhist_eq`, `pel_sz_randhist_size`, `pel_sz_mov_avg`, `pel_sz_mov_rms` and
+`pel_sz_ffdelay` build such boxes exactly. A flag that gives the instance other outlet messages is `refused` there:
+`rand.f -n 3` and `rand.i -n 3` send lists of three from a float outlet (`pel_sz_refused_randf_n`,
+`pel_sz_refused_randi_n`). `comb.rev~`, `fbdelay~` and `fbdelay2~` take their `-size` only before their floats, where
+pdlang refuses any symbol since the descriptor reads argument 0 as an inlet's scalar.
+
+A float creation atom that sizes the heap (`mov.avg~ 5000`: 40,072 bytes past the 864 of its default 100 samples) is
+measured from the class's manifest vectors, `-` and vectors that differ at that atom alone (`-;1000;3000;5000`): the
+descriptor's `heap_ctor` is the empty vector's and its `heap_args` line (descriptor format 3) the atom's rule,
+`arg0 heap arg0 * 8 + 72`, measured at 48 and 96 kHz and raised past the 16-byte rounding of the runtime's blocks at
+the 15 values after the largest; `sr` for a duration (`comb.rev~ 2000`: `arg0 heap arg0 * 768 + 80 sr`). pdlang reads
+it at the box's largest float from that atom on (`mov.avg~ 10 5000` takes its last float as the size) and counts it in
+the box's heap; the C externals library build (the `-extlib` rows), whose `malloc` is the runtime's, ran out of heap
+without it. For a size the C caps (`allpass.filt~`'s 64 sections) the line holds the largest heap measured `upto` the
+largest value, `arg0 upto 100000 heap const 10288`, and pdlang refuses a larger atom by name
+(`pel_hf_refused_filt`). The rows `pel_hf_avg5000` and `pel_hf_comb2000` (tests/lib) build such boxes exactly, their
+library rows too.
+
+A heap that grows with the sample rate with no creation atom (`comb.rev~`: 768,080 bytes at 48 kHz, 1,536,080 at 96
+kHz, its default buffer `ms * sr / 1000` samples) is measured at 48, 96 and 192 kHz: the descriptor's `heap_sr` line
+(descriptor format 4), `heap_sr 768000`, is the least step per 48 kHz above 48 kHz that covers each rate's heap, and
+pdlang adds `ceil(heap_sr * (R - 48000) / 48000)` to `heap_ctor` at a `--max-sample-rate` R above 48 kHz; a heap
+that grows by more than one step per 48 kHz is refused by name. The library build ran out of heap at 96 kHz without
+it. The rows `pel_hs_comb` and `pel_hs_fbdel` (tests/lib) build such boxes exactly, their library rows too; the suite
+renders at 48 kHz, and run with `SR=96000` the same rows pass.
+
 A manifest vector may hold symbol atoms (`pluck~ -in`, `lb -init 2`, `initmess -2.5 foo`): pdlang's generator gives a
 symbol position no `argI` rule. `pluck~ -in`'s fifth inlet is a row of its descriptor's `variadic` table other than its
 `inlets` / `outlets` lines, which pdlang does not lower (`pel_s_pluck_refused_in`); `lb` / `loadbanger`, whose outlets

@@ -319,6 +319,60 @@ pel_c_wrap2-libpd pel_c_wrap2-pdlang: golden/libpd-c/pel_c_wrap2.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_cf_abs := descriptors
+ORACLE_C.pel_cf_abs := setup_conv0x2efilt_tilde=src/audio/conv.filt~.c
+ORACLE_SHARED.pel_cf_abs := src/shared/buffer.c
+pel_cf_abs-libpd pel_cf_abs-pdlang: golden/libpd-c/pel_cf_abs.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_cf_arr := descriptors
+ORACLE_C.pel_cf_arr := setup_conv0x2efilt_tilde=src/audio/conv.filt~.c
+ORACLE_SHARED.pel_cf_arr := src/shared/buffer.c
+pel_cf_arr-libpd pel_cf_arr-pdlang: golden/libpd-c/pel_cf_arr.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_cf_cap := descriptors
+ORACLE_C.pel_cf_cap := setup_conv0x2efilt_tilde=src/audio/conv.filt~.c
+ORACLE_SHARED.pel_cf_cap := src/shared/buffer.c
+pel_cf_cap-libpd pel_cf_cap-pdlang: golden/libpd-c/pel_cf_cap.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_cf_clear := descriptors
+ORACLE_C.pel_cf_clear := setup_conv0x2efilt_tilde=src/audio/conv.filt~.c
+ORACLE_SHARED.pel_cf_clear := src/shared/buffer.c
+pel_cf_clear-libpd pel_cf_clear-pdlang: golden/libpd-c/pel_cf_clear.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_cf_lib_ir := descriptors
+ORACLE_C.pel_cf_lib_ir := setup_conv0x2efilt_tilde=src/audio/conv.filt~.c
+ORACLE_SHARED.pel_cf_lib_ir := src/shared/buffer.c
+EXT_LIB.pel_cf_lib_ir := 1
+pel_cf_lib_ir-libpd pel_cf_lib_ir-pdlang: golden/libpd-c/pel_cf_lib_ir.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_cf_none := descriptors
+ORACLE_C.pel_cf_none := setup_conv0x2efilt_tilde=src/audio/conv.filt~.c
+ORACLE_SHARED.pel_cf_none := src/shared/buffer.c
+pel_cf_none-libpd pel_cf_none-pdlang: golden/libpd-c/pel_cf_none.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_cf_pre := descriptors
+ORACLE_C.pel_cf_pre := setup_conv0x2efilt_tilde=src/audio/conv.filt~.c
+ORACLE_SHARED.pel_cf_pre := src/shared/buffer.c
+pel_cf_pre-libpd pel_cf_pre-pdlang: golden/libpd-c/pel_cf_pre.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_cf_refused_set := descriptors
+pel_cf_refused_set-libpd pel_cf_refused_set-pdlang:
+	refused $@ $^ 'a `set` message into `conv.filt~` names its table at run time'
+
 EXT_PATH.pel_d_default_args := descriptors
 ORACLE_C.pel_d_default_args := args_setup=src/control/args.c default_setup=src/control/default.c pel_prefix_setup=tests/suite/prefix.c
 pel_d_default_args-libpd pel_d_default_args-pdlang: golden/libpd-c/pel_d_default_args.out
@@ -425,6 +479,24 @@ pel_h_loadbanger-libpd pel_h_loadbanger-pdlang: golden/libpd-c/pel_h_loadbanger.
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_hf_avg5000 := descriptors
+ORACLE_C.pel_hf_avg5000 := setup_mov0x2eavg_tilde=src/audio/mov.avg~.c
+EXT_LIB.pel_hf_avg5000 := 1
+pel_hf_avg5000-libpd pel_hf_avg5000-pdlang: golden/libpd-c/pel_hf_avg5000.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hf_comb2000 := descriptors
+ORACLE_C.pel_hf_comb2000 := setup_comb0x2erev_tilde=src/audio/comb.rev~.c
+EXT_LIB.pel_hf_comb2000 := 1
+pel_hf_comb2000-libpd pel_hf_comb2000-pdlang: golden/libpd-c/pel_hf_comb2000.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hf_refused_filt := descriptors
+pel_hf_refused_filt-libpd pel_hf_refused_filt-pdlang:
+	refused $@ $^ 'creation argument 0 (200000) sizes the heap of `allpass.filt~`, which its descriptor'\''s `heap_args` line measured from 0 to 100000'
+
 EXT_PATH.pel_hp_apr_size := descriptors
 ORACLE_C.pel_hp_apr_size := setup_allpass0x2erev_tilde=src/audio/allpass.rev~.c
 EXT_LIB.pel_hp_apr_size := 1
@@ -474,6 +546,21 @@ ORACLE_C.pel_hq_avg_size_room := setup_mov0x2eavg_tilde=src/audio/mov.avg~.c
 EXT_LIB.pel_hq_avg_size_room := 1
 HOST_HEAP.pel_hq_avg_size_room := 32928
 pel_hq_avg_size_room-libpd pel_hq_avg_size_room-pdlang: golden/libpd-c/pel_hq_avg_size_room.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hs_comb := descriptors
+ORACLE_C.pel_hs_comb := setup_comb0x2erev_tilde=src/audio/comb.rev~.c
+EXT_LIB.pel_hs_comb := 1
+pel_hs_comb-libpd pel_hs_comb-pdlang: golden/libpd-c/pel_hs_comb.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hs_fbdel := descriptors
+ORACLE_C.pel_hs_fbdel := fbdelay_tilde_setup=src/audio/fbdelay~.c
+ORACLE_SHARED.pel_hs_fbdel := src/shared/buffer.c
+EXT_LIB.pel_hs_fbdel := 1
+pel_hs_fbdel-libpd pel_hs_fbdel-pdlang: golden/libpd-c/pel_hs_fbdel.out
 	exact $@ $^
 	trace $@ $^
 
@@ -2327,7 +2414,7 @@ EXT_PATH.pel_s_trig_delay2 := descriptors
 ORACLE_C.pel_s_trig_delay2 := setup_trig0x2edelay2_tilde=src/aliases/trig.delay2~.c
 pel_s_trig_delay2-libpd pel_s_trig_delay2-pdlang: golden/libpd-c/pel_s_trig_delay2.out
 	exact $@ $^
-	trace-except $@ $^ 'is deprecated'
+	trace $@ $^
 
 EXT_PATH.pel_s_trighold := descriptors
 ORACLE_C.pel_s_trighold := trighold_tilde_setup=src/audio/trighold~.c
@@ -2489,6 +2576,60 @@ pel_s_zerocross-libpd pel_s_zerocross-pdlang: golden/libpd-c/pel_s_zerocross.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_shp_abs := descriptors
+ORACLE_C.pel_shp_abs := shaper_tilde_setup=src/audio/shaper~.c
+ORACLE_SHARED.pel_shp_abs := src/shared/buffer.c
+pel_shp_abs-libpd pel_shp_abs-pdlang: golden/libpd-c/pel_shp_abs.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_shp_arr := descriptors
+ORACLE_C.pel_shp_arr := shaper_tilde_setup=src/audio/shaper~.c
+ORACLE_SHARED.pel_shp_arr := src/shared/buffer.c
+pel_shp_arr-libpd pel_shp_arr-pdlang: golden/libpd-c/pel_shp_arr.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_shp_cheb := descriptors
+ORACLE_C.pel_shp_cheb := shaper_tilde_setup=src/audio/shaper~.c
+ORACLE_SHARED.pel_shp_cheb := src/shared/buffer.c
+pel_shp_cheb-libpd pel_shp_cheb-pdlang: golden/libpd-c/pel_shp_cheb.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_shp_flags := descriptors
+ORACLE_C.pel_shp_flags := shaper_tilde_setup=src/audio/shaper~.c
+ORACLE_SHARED.pel_shp_flags := src/shared/buffer.c
+pel_shp_flags-libpd pel_shp_flags-pdlang: golden/libpd-c/pel_shp_flags.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_shp_lib_tf := descriptors
+ORACLE_C.pel_shp_lib_tf := shaper_tilde_setup=src/audio/shaper~.c
+ORACLE_SHARED.pel_shp_lib_tf := src/shared/buffer.c
+EXT_LIB.pel_shp_lib_tf := 1
+pel_shp_lib_tf-libpd pel_shp_lib_tf-pdlang: golden/libpd-c/pel_shp_lib_tf.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_shp_list := descriptors
+ORACLE_C.pel_shp_list := shaper_tilde_setup=src/audio/shaper~.c
+ORACLE_SHARED.pel_shp_list := src/shared/buffer.c
+pel_shp_list-libpd pel_shp_list-pdlang: golden/libpd-c/pel_shp_list.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_shp_pre := descriptors
+ORACLE_C.pel_shp_pre := shaper_tilde_setup=src/audio/shaper~.c
+ORACLE_SHARED.pel_shp_pre := src/shared/buffer.c
+pel_shp_pre-libpd pel_shp_pre-pdlang: golden/libpd-c/pel_shp_pre.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_shp_refused_set := descriptors
+pel_shp_refused_set-libpd pel_shp_refused_set-pdlang:
+	refused $@ $^ 'a `set` message into `shaper~` names its table at run time'
+
 EXT_PATH.pel_sy_abs := descriptors
 ORACLE_C.pel_sy_abs := rescale_setup=src/control/rescale.c
 pel_sy_abs-libpd pel_sy_abs-pdlang: golden/libpd-c/pel_sy_abs.out
@@ -2528,6 +2669,61 @@ pel_sy_white_seed-libpd pel_sy_white_seed-pdlang: golden/libpd-c/pel_sy_white_se
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_sz_ffdelay := descriptors
+ORACLE_C.pel_sz_ffdelay := ffdelay_tilde_setup=src/audio/ffdelay~.c
+ORACLE_SHARED.pel_sz_ffdelay := src/shared/buffer.c src/shared/magic.c
+pel_sz_ffdelay-libpd pel_sz_ffdelay-pdlang: golden/libpd-c/pel_sz_ffdelay.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sz_mov_avg := descriptors
+ORACLE_C.pel_sz_mov_avg := setup_mov0x2eavg_tilde=src/audio/mov.avg~.c
+pel_sz_mov_avg-libpd pel_sz_mov_avg-pdlang: golden/libpd-c/pel_sz_mov_avg.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sz_mov_rms := descriptors
+ORACLE_C.pel_sz_mov_rms := setup_mov0x2erms_tilde=src/audio/mov.rms~.c
+pel_sz_mov_rms-libpd pel_sz_mov_rms-pdlang: golden/libpd-c/pel_sz_mov_rms.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sz_randhist_100 := descriptors
+ORACLE_C.pel_sz_randhist_100 := setup_rand0x2ehist=src/control/rand.hist.c
+ORACLE_SHARED.pel_sz_randhist_100 := src/shared/random.c
+pel_sz_randhist_100-libpd pel_sz_randhist_100-pdlang: golden/libpd-c/pel_sz_randhist_100.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sz_randhist_1000 := descriptors
+ORACLE_C.pel_sz_randhist_1000 := setup_rand0x2ehist=src/control/rand.hist.c
+ORACLE_SHARED.pel_sz_randhist_1000 := src/shared/random.c
+pel_sz_randhist_1000-libpd pel_sz_randhist_1000-pdlang: golden/libpd-c/pel_sz_randhist_1000.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sz_randhist_eq := descriptors
+ORACLE_C.pel_sz_randhist_eq := setup_rand0x2ehist=src/control/rand.hist.c
+ORACLE_SHARED.pel_sz_randhist_eq := src/shared/random.c
+pel_sz_randhist_eq-libpd pel_sz_randhist_eq-pdlang: golden/libpd-c/pel_sz_randhist_eq.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sz_randhist_size := descriptors
+ORACLE_C.pel_sz_randhist_size := setup_rand0x2ehist=src/control/rand.hist.c
+ORACLE_SHARED.pel_sz_randhist_size := src/shared/random.c
+pel_sz_randhist_size-libpd pel_sz_randhist_size-pdlang: golden/libpd-c/pel_sz_randhist_size.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sz_refused_randf_n := descriptors
+pel_sz_refused_randf_n-libpd pel_sz_refused_randf_n-pdlang:
+	refused $@ $^ 'has the flag `-n` at creation argument 2: with it the constructor of `rand.f` makes other lets, or its outlets send other messages'
+
+EXT_PATH.pel_sz_refused_randi_n := descriptors
+pel_sz_refused_randi_n-libpd pel_sz_refused_randi_n-pdlang:
+	refused $@ $^ 'has the flag `-n` at creation argument 2: with it the constructor of `rand.i` makes other lets, or its outlets send other messages'
+
 EXT_PATH.pel_t_d1 := descriptors
 ORACLE_C.pel_t_d1 := setup_canvas0x2esetname=src/control/canvas.setname.c pel_prefix_setup=tests/suite/prefix.c
 pel_t_d1-libpd pel_t_d1-pdlang: golden/libpd-c/pel_t_d1.out
@@ -2559,6 +2755,114 @@ pel_t_refused_obj-libpd pel_t_refused_obj-pdlang:
 EXT_PATH.pel_t_refused_wired := descriptors
 pel_t_refused_wired-libpd pel_t_refused_wired-pdlang:
 	refused $@ $^ 'its `name`, `depth` and `mode` methods re-bind the canvas name while the patch runs'
+
+EXT_PATH.pel_tb_abs := descriptors
+ORACLE_C.pel_tb_abs := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_abs := src/shared/buffer.c
+pel_tb_abs-libpd pel_tb_abs-pdlang: golden/libpd-c/pel_tb_abs.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_arr := descriptors
+ORACLE_C.pel_tb_arr := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_arr := src/shared/buffer.c
+pel_tb_arr-libpd pel_tb_arr-pdlang: golden/libpd-c/pel_tb_arr.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_ch := descriptors
+ORACLE_C.pel_tb_ch := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_ch := src/shared/buffer.c
+pel_tb_ch-libpd pel_tb_ch-pdlang: golden/libpd-c/pel_tb_ch.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_ctl := descriptors
+ORACLE_C.pel_tb_ctl := tabreader_setup=src/control/tabreader.c
+ORACLE_SHARED.pel_tb_ctl := src/shared/buffer.c
+pel_tb_ctl-libpd pel_tb_ctl-pdlang: golden/libpd-c/pel_tb_ctl.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_lib_reader := descriptors
+ORACLE_C.pel_tb_lib_reader := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_lib_reader := src/shared/buffer.c
+EXT_LIB.pel_tb_lib_reader := 1
+pel_tb_lib_reader-libpd pel_tb_lib_reader-pdlang: golden/libpd-c/pel_tb_lib_reader.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_ord_abs := descriptors
+ORACLE_C.pel_tb_ord_abs := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_ord_abs := src/shared/buffer.c
+pel_tb_ord_abs-libpd pel_tb_ord_abs-pdlang: golden/libpd-c/pel_tb_ord_abs.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_ord_cf2 := descriptors
+ORACLE_C.pel_tb_ord_cf2 := setup_conv0x2efilt_tilde=src/audio/conv.filt~.c
+ORACLE_SHARED.pel_tb_ord_cf2 := src/shared/buffer.c
+pel_tb_ord_cf2-libpd pel_tb_ord_cf2-pdlang: golden/libpd-c/pel_tb_ord_cf2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_ord_deep := descriptors
+ORACLE_C.pel_tb_ord_deep := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_ord_deep := src/shared/buffer.c
+pel_tb_ord_deep-libpd pel_tb_ord_deep-pdlang: golden/libpd-c/pel_tb_ord_deep.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_ord_empty := descriptors
+ORACLE_C.pel_tb_ord_empty := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_ord_empty := src/shared/buffer.c
+pel_tb_ord_empty-libpd pel_tb_ord_empty-pdlang: golden/libpd-c/pel_tb_ord_empty.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_ord_pre2 := descriptors
+ORACLE_C.pel_tb_ord_pre2 := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_ord_pre2 := src/shared/buffer.c
+pel_tb_ord_pre2-libpd pel_tb_ord_pre2-pdlang: golden/libpd-c/pel_tb_ord_pre2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_ord_two := descriptors
+ORACLE_C.pel_tb_ord_two := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_ord_two := src/shared/buffer.c
+pel_tb_ord_two-libpd pel_tb_ord_two-pdlang: golden/libpd-c/pel_tb_ord_two.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_pre_ctl := descriptors
+ORACLE_C.pel_tb_pre_ctl := tabreader_setup=src/control/tabreader.c
+ORACLE_SHARED.pel_tb_pre_ctl := src/shared/buffer.c
+pel_tb_pre_ctl-libpd pel_tb_pre_ctl-pdlang: golden/libpd-c/pel_tb_pre_ctl.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_pre_sig := descriptors
+ORACLE_C.pel_tb_pre_sig := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_pre_sig := src/shared/buffer.c
+pel_tb_pre_sig-libpd pel_tb_pre_sig-pdlang: golden/libpd-c/pel_tb_pre_sig.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_refused_channel := descriptors
+pel_tb_refused_channel-libpd pel_tb_refused_channel-pdlang:
+	refused $@ $^ 'a `channel` message into `tabreader` names its table at run time'
+
+EXT_PATH.pel_tb_refused_noname := descriptors
+pel_tb_refused_noname-libpd pel_tb_refused_noname-pdlang:
+	refused $@ $^ 'which no table of the patch is'
+
+EXT_PATH.pel_tb_refused_set := descriptors
+pel_tb_refused_set-libpd pel_tb_refused_set-pdlang:
+	refused $@ $^ 'a `set` message into `tabreader~` names its table at run time'
+
+EXT_PATH.pel_tb_refused_written := descriptors
+pel_tb_refused_written-libpd pel_tb_refused_written-pdlang:
+	refused $@ $^ 'writes at run time: it writes the table'
 
 EXT_PATH.pel_u_pluck_clear := descriptors
 ORACLE_C.pel_u_pluck_clear := pluck_tilde_setup=src/audio/pluck~.c
@@ -2711,6 +3015,63 @@ EXT_PATH.pel_w_tempo_tempo1 := descriptors
 ORACLE_C.pel_w_tempo_tempo1 := tempo_tilde_setup=src/audio/tempo~.c
 ORACLE_SHARED.pel_w_tempo_tempo1 := src/shared/random.c src/shared/magic.c
 pel_w_tempo_tempo1-libpd pel_w_tempo_tempo1-pdlang: golden/libpd-c/pel_w_tempo_tempo1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_wt_abs := descriptors
+ORACLE_C.pel_wt_abs := wavetable_tilde_setup=src/audio/wavetable~.c
+ORACLE_SHARED.pel_wt_abs := src/shared/buffer.c src/shared/magic.c
+pel_wt_abs-libpd pel_wt_abs-pdlang: golden/libpd-c/pel_wt_abs.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_wt_alias := descriptors
+ORACLE_C.pel_wt_alias := wt_tilde_setup=src/aliases/wt~.c
+ORACLE_SHARED.pel_wt_alias := src/shared/buffer.c src/shared/magic.c
+pel_wt_alias-libpd pel_wt_alias-pdlang: golden/libpd-c/pel_wt_alias.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_wt_arr := descriptors
+ORACLE_C.pel_wt_arr := wavetable_tilde_setup=src/audio/wavetable~.c
+ORACLE_SHARED.pel_wt_arr := src/shared/buffer.c src/shared/magic.c
+pel_wt_arr-libpd pel_wt_arr-pdlang: golden/libpd-c/pel_wt_arr.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_wt_inlets := descriptors
+ORACLE_C.pel_wt_inlets := wavetable_tilde_setup=src/audio/wavetable~.c
+ORACLE_SHARED.pel_wt_inlets := src/shared/buffer.c src/shared/magic.c
+pel_wt_inlets-libpd pel_wt_inlets-pdlang: golden/libpd-c/pel_wt_inlets.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_wt_phase := descriptors
+ORACLE_C.pel_wt_phase := wavetable_tilde_setup=src/audio/wavetable~.c
+ORACLE_SHARED.pel_wt_phase := src/shared/buffer.c src/shared/magic.c
+pel_wt_phase-libpd pel_wt_phase-pdlang: golden/libpd-c/pel_wt_phase.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_wt_refused_mc := descriptors
+pel_wt_refused_mc-libpd pel_wt_refused_mc-pdlang:
+	refused $@ $^ 'has the flag `-mc` with 2 floats after it at creation argument 1: Pd'\''s `dsp` makes the output of `wavetable~` multichannel'
+
+EXT_PATH.pel_wt_refused_table := descriptors
+pel_wt_refused_table-libpd pel_wt_refused_table-pdlang:
+	refused $@ $^ 'a `table` message into `wavetable~` names its table at run time'
+
+EXT_PATH.pel_wt_set := descriptors
+ORACLE_C.pel_wt_set := wavetable_tilde_setup=src/audio/wavetable~.c
+ORACLE_SHARED.pel_wt_set := src/shared/buffer.c src/shared/magic.c
+pel_wt_set-libpd pel_wt_set-pdlang: golden/libpd-c/pel_wt_set.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_wt_sig := descriptors
+ORACLE_C.pel_wt_sig := wavetable_tilde_setup=src/audio/wavetable~.c
+ORACLE_SHARED.pel_wt_sig := src/shared/buffer.c src/shared/magic.c
+pel_wt_sig-libpd pel_wt_sig-pdlang: golden/libpd-c/pel_wt_sig.out
 	exact $@ $^
 	trace $@ $^
 

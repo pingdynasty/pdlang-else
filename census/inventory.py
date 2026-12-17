@@ -207,6 +207,37 @@ def read_header(path):
     return head
 
 
+def manifest_flags():
+    """{class: [flag, ...]}: the manifest's `ctorflag` lines, each class's flags in the file's order."""
+    out = {}
+    for k, v in read_header(MANIFEST):
+        if k == "ctorflag":
+            name, flag = v.split()[:2]
+            out.setdefault(name, []).append(flag)
+    return out
+
+
+def heap_args_classes():
+    """The classes whose descriptor has a `heap_args` line."""
+    out = []
+    for f in sorted(os.listdir(DESCRIPTORS)):
+        with open(os.path.join(DESCRIPTORS, f)) as d:
+            if any(ln.startswith("heap_args ") for ln in d):
+                out.append(f[:-len(".desc")])
+    return out
+
+
+def heap_sr_classes():
+    """The classes whose descriptor has a `heap_sr` line, with its value."""
+    out = []
+    for f in sorted(os.listdir(DESCRIPTORS)):
+        with open(os.path.join(DESCRIPTORS, f)) as d:
+            for ln in d:
+                if ln.startswith("heap_sr "):
+                    out.append((f[:-len(".desc")], int(ln.split()[1])))
+    return out
+
+
 def manifest_classes(path):
     names = []
     with open(path) as f:
@@ -432,6 +463,12 @@ def doc():
     w("  `Source/Shared/buffer.c` also calls Pd's array functions (`garray_*`), which the runtime does not define, and")
     w("  `Source/Shared/random.c`'s `get_seed` reads the wall clock (`time`).")
     w("- `calls free`, `malloc`, `realloc`: memory outside Pd's `getbytes`, which the runtime meters.")
+    w("- `calls garray_class`: a class that reads a Pd table, which the runtime lets reach its table calls only when the")
+    w("  manifest lists it on a `tables` line (README.md, \"The tests\"). `wt2d~` is `wavetable~` with a fifth signal")
+    w("  inlet, its table named at creation and read at channel 0, its frequency list multichannel: it needs its row, a")
+    w("  `tables` line, `multiout` and `ctorflag -mc` lines as `wavetable~`'s, and its rows. `tabplayer~` and")
+    w("  `tabwriter~` need more: a bound name and `value_getfloat`, a writer at perform time (pdlang's")
+    w("  docs/DESIGN-extrt-tables.md).")
     w("- The rest are the generator's own measurements: a crash or a failed constructor or `dsp` method under the runtime with")
     w("  no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain. Four of them,")
     w("  read in their sources:")
@@ -611,7 +648,23 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "`heap_msg`), 1 new row and its -extlib rows", 1.0),
                 ("a run-time `size` into mov.avg~ past pdlang's heap minimum: dropped in its -extlib rows and served "
                  "with a larger host heap (pdlang's `HOST_HEAP`), 2 new rows of one patch and their -extlib rows",
-                 0.75))
+                 0.75),
+                ("the float creation atoms that size the heap (pdlang's `heap_args` descriptor line): a measured census "
+                 "of the described classes, 14 classes' manifest vectors and descriptors, op~'s `heap_ctor`, 3 new rows "
+                 "and their -extlib rows", 1.5),
+                ("a heap that grows with the sample rate with no creation atom (pdlang's `heap_sr` descriptor line): "
+                 "the 8 classes' descriptors measured at 48, 96 and 192 kHz, 2 new rows and their -extlib rows", 1.0),
+                ("pdlang's table registry (a class's `tables creation` descriptor line, the runtime's `garray_*` over "
+                 "the patch's tables and its `fprintf`): tabreader~ and tabreader described with 9 rows, 4 of them "
+                 "refused by name, and a tests/lib row of tabreader~", 1.1),
+                ("conv.filt~ described over the table registry with 7 rows, 1 of them refused by name, and a tests/lib "
+                 "row; each table registered where Pd makes it among the constructors, with 2 rows of a reader made "
+                 "before its table", 0.55),
+                ("each table placed among the constructors by its own `#X array` record (several arrays of a graph, a "
+                 "graph beside an empty sub-patch, two canvases deep or in an abstraction), with 6 rows", 0.45),
+                ("shaper~, wavetable~ and wt~ described over the table registry (a `tables` line's channel, `ch` for "
+                 "tabreader~ and tabreader, and the `multiout` line's `f:-mc` entry) with 17 rows, 3 of them refused "
+                 "by name, and a tests/lib row of shaper~", 0.65))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -908,6 +961,34 @@ def tests_section():
     w("(`rand.hist -u 1 1 -1`; pdlang builds the box, whose first bang runs that fill in ELSE's C; `pel_sy_randhist_u`")
     w("draws with `-u` and weights of 1). A `list` clamps each negative")
     w("weight to 0 (`pel_rh_zero_sum`'s `1 -1` then draws 0), so no message crashes it this way.")
+    w("")
+    w("A creation flag whose float sizes the heap is measured from the manifest's `ctorflag` lines: the descriptor's")
+    w("`flags` line holds its rule over the flag's float, which pdlang counts in the box's heap (`rand.hist -size 1000`,")
+    w("`mov.avg~ -size 3000`, `ffdelay~ -size 3000`, whose `-size` is a duration; `pel_sz_*`), and the rule of two such")
+    w("flags together (`rand.hist -size 1000 -eq 1`: its `-eq` table holds `eq` entries per element, 12,000 bytes, past")
+    w("the 1,024 measured with no flag). A flag that gives the instance other outlet messages is refused by name")
+    w("(`rand.f -n 3` and `rand.i -n 3` send lists of three from a float outlet: `pel_sz_refused_randf_n`,")
+    w("`pel_sz_refused_randi_n`). The flags the manifest measures, by class:")
+    w("")
+    for name, flags in sorted(manifest_flags().items()):
+        w("- `%s`: %s" % (name, ", ".join("`%s`" % f for f in flags)))
+    w("")
+    w("A float creation atom that sizes the heap (`mov.avg~ 5000`, `comb.rev~ 2000`) is measured from the class's")
+    w("manifest vectors, the empty one and vectors that differ at that atom alone: the descriptor's `heap_ctor` is the")
+    w("empty vector's and its `heap_args` line (descriptor format 3) the atom's rule, which pdlang reads at the box's")
+    w("largest float from that atom on and counts in the box's heap, `sr` for a duration; for a size the C caps, the")
+    w("largest heap measured `upto` the largest value, past which pdlang refuses the box by name (`allpass.filt~")
+    w("200000`: `pel_hf_refused_filt`). The rows `pel_hf_avg5000` and `pel_hf_comb2000` build such boxes exactly, their")
+    w("library rows too. The classes measured so: %s." % ", ".join("`%s`" % c for c in sorted(heap_args_classes())))
+    w("")
+    w("A heap that grows with the sample rate with no creation atom (a default buffer of `ms * sr / 1000` samples:")
+    w("`comb.rev~`, `fbdelay~`) is measured at 48, 96 and 192 kHz: the descriptor's `heap_sr` line (descriptor")
+    w("format 4) is the least step per 48 kHz above 48 kHz that covers each rate's heap, which pdlang adds to")
+    w("`heap_ctor` at a `--max-sample-rate` above 48 kHz; the C externals library build ran out of heap at 96 kHz")
+    w("without it. The rows `pel_hs_comb` and `pel_hs_fbdel` build such boxes exactly, their library rows too (the")
+    w("suite renders at 48 kHz; run with `SR=96000` the same rows pass). The classes measured so, with their step in")
+    w("bytes:")
+    w("%s." % ", ".join("`%s` %d" % (c, d) for c, d in heap_sr_classes()))
     w("")
     w("Every class a probe of every class with the runtime showed multichannel for two or more float atoms (creation")
     w("arguments or a method's message), or for one atom of a value above one (a creation atom, a method's first atom,")

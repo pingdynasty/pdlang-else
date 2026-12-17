@@ -144,6 +144,16 @@ REFUSED_OWN = {
         "pluck~'s `-in` flag (a fifth signal inlet, the noise it excites the string with): the instance's lets are a "
         "row of its descriptor's variadic table other than the descriptor's `inlets` / `outlets` lines, which pdlang "
         "does not lower"),
+    "pel_sz_refused_randf_n": (
+        "has the flag `-n` at creation argument 2: with it the constructor of `rand.f` makes other lets, or its outlets "
+        "send other messages",
+        "rand.f's `-n 3` flag: a bang then sends a list of three floats from its float outlet, which its descriptor's "
+        "`flags` line measured (`-n refused`), and pdlang does not lower"),
+    "pel_sz_refused_randi_n": (
+        "has the flag `-n` at creation argument 2: with it the constructor of `rand.i` makes other lets, or its outlets "
+        "send other messages",
+        "rand.i's `-n 3` flag: a bang then sends a list of three floats from its float outlet, which its descriptor's "
+        "`flags` line measured (`-n refused`), and pdlang does not lower"),
     "pel_i_refused_init_out": (
         "box inside an abstraction bangs when Pd has read the abstraction's file",
         "an `lb -init` inside an abstraction whose bang reaches its outlet into the parent and a send to receivers "
@@ -329,6 +339,45 @@ REFUSED_OWN = {
         "an `xselect.mc~ -n 2`: its `-n` flag sets the channels of Pd's output as its `n` method does, and pdlang's "
         "signals have one (the descriptor's `multiout` line, its `v:n` entry, which refuses the flag's value as the "
         "method's)"),
+    "pel_hf_refused_filt": (
+        "creation argument 0 (200000) sizes the heap of `allpass.filt~`, which its descriptor's `heap_args` line "
+        "measured from 0 to 100000",
+        "an `allpass.filt~ 200000`: its order sizes the heap, capped at 64 sections in the C, which no one rule over "
+        "the atom follows, so its descriptor holds the largest heap measured up to an order of 100,000 (its "
+        "`heap_args` entry's `upto`) and pdlang refuses a larger one by name"),
+    "pel_tb_refused_noname": (
+        "which no table of the patch is",
+        "a `tabreader~` naming a table the patch has none of: Pd reads it from a table found by name at run time, "
+        "and pdlang reads only a table of the patch it names at creation (the descriptor's `tables` line)"),
+    "pel_tb_refused_written": (
+        "writes at run time: it writes the table",
+        "a `tabreader~` over a table a `tabwrite` writes: pdlang hands the C a copy of the table's saved contents, "
+        "which a write at run time does not reach"),
+    "pel_tb_refused_set": (
+        "a `set` message into `tabreader~` names its table at run time",
+        "a `set` message into a `tabreader~`: it names another table at run time, and pdlang binds the table the "
+        "class names at creation"),
+    "pel_tb_refused_channel": (
+        "a `channel` message into `tabreader` names its table at run time",
+        "a `channel` message into a `tabreader`: it picks the table of another channel at run time, and pdlang binds "
+        "the table the class names at creation"),
+    "pel_cf_refused_set": (
+        "a `set` message into `conv.filt~` names its table at run time",
+        "a `set` message into a `conv.filt~`: it names another table at run time, and pdlang binds the table the "
+        "class names at creation"),
+    "pel_shp_refused_set": (
+        "a `set` message into `shaper~` names its table at run time",
+        "a `set` message into a `shaper~`: it names another table at run time, and pdlang binds the table the "
+        "class names at creation"),
+    "pel_wt_refused_table": (
+        "a `table` message into `wavetable~` names its table at run time",
+        "a `table` message into a `wavetable~`: it names another table at run time, and pdlang binds the table the "
+        "class names at creation"),
+    "pel_wt_refused_mc": (
+        "has the flag `-mc` with 2 floats after it at creation argument 1: Pd's `dsp` makes the output of "
+        "`wavetable~` multichannel",
+        "a `wavetable~` of two `-mc` frequencies with no signal into its left inlet: Pd's output has one channel per "
+        "frequency, and pdlang's signals have one (the descriptor's `multiout` line)"),
 }
 # The rows of a class whose inlets and outlets a creation value sets (the descriptor's `letvalues` line) or the number
 # of its creation arguments (a `variadic table` row of other lets): pdlang builds only the lets of the descriptor's
@@ -384,10 +433,7 @@ REFUSED_OWN["pel_z_xfade_refused_2p5"] = (
 # whose trace holds posts pdlang does not make; judged `exact` and `trace-except`, with a deviations line.
 # HELD_OUT: row -> why, for a row that is not exact against its golden, left out of the family (named in its row
 # file) until pdlang gives Pd's behaviour.
-TRACE_EXCEPT = {
-    "pel_s_trig_delay2": ("is deprecated", "Pd posts trig.delay2~'s creation-time `error: [trig.delay2]: is deprecated, "
-                          "use just [trig.delay~] now`; pdlang's build of the class posts nothing"),
-}
+TRACE_EXCEPT = {}
 HELD_OUT = {}
 # EXT_LIB_TRACE_EXTRA: row -> (the regex of the post its `-extlib` row's trace leaves out, why), for an EXT_LIB_PD row
 # whose library build drops a message its `-pdlang` row, allocating from libc, serves: pdlang's argument of that name.

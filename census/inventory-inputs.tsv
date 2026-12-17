@@ -423,7 +423,6 @@ refused	canvas.pos	does not compile: canvas.pos.c:14:29: error: invalid use of u
 refused	canvas.vis	does not compile: canvas.vis.c:56:33: error: invalid use of undefined type ‘struct _glist’
 refused	canvas.zoom	does not compile: canvas.zoom.c:23:62: error: invalid use of undefined type ‘struct _glist’
 refused	colors	does not compile: colors.c:312:14: fatal error: ../Extra/else_tcl_utils.h: No such file or directory
-refused	conv.filt~	calls garray_class
 refused	conv~	does not compile: conv~.c:9:10: fatal error: kiss_fft/kiss_fft.h: No such file or directory
 refused	ctl.in	calls pd_bind
 refused	ctl.out	does not compile: ctl.out.c:4:10: fatal error: s_stuff.h: No such file or directory
@@ -501,23 +500,18 @@ refused	routetype	calls class_addpointer
 refused	scope~	does not compile: scope~.c:113:45: error: ‘THISGUI’ undeclared (first use in this function)
 refused	sfinfo	does not compile: sfinfo.c:4:10: fatal error: libavcodec/avcodec.h: No such file or directory
 refused	sfload	does not compile: sfload.c:3:10: fatal error: libavcodec/avcodec.h: No such file or directory
-refused	shaper~	calls garray_class
 refused	slice	outlet 1 is a list outlet whose length is 2/8 atoms, not one constant of 1..64 atoms
 refused	spread	outlet 0 is a list outlet whose length is never sent, not one constant of 1..64 atoms
 refused	spread.mc~	dsp method failed
 refused	streamin~	does not compile: streamin~.c:3:10: fatal error: libavcodec/avcodec.h: No such file or directory
 refused	streamout~	does not compile: streamout~.c:25:10: fatal error: vorbis/codec.h: No such file or directory
 refused	tabplayer~	calls garray_class
-refused	tabreader	calls garray_class
-refused	tabreader~	calls garray_class
 refused	tabwriter~	calls garray_class
 refused	touch.in	calls pd_bind
 refused	touch.out	does not compile: touch.out.c:4:10: fatal error: s_stuff.h: No such file or directory
 refused	unique	outlet 1 is a list outlet whose length is never sent, not one constant of 1..64 atoms
 refused	voices	outlet 1 is a list outlet whose length is 0/2/3/9 atoms, not one constant of 1..64 atoms
-refused	wavetable~	calls garray_class
 refused	wt2d~	calls garray_class
-refused	wt~	calls garray_class
 refused	xgate2.mc~	dsp method failed
 refused	xgate~	a list outlet on a class whose lets the `sends` measurement does not cover
 refused	xmod~	crashed under the externals runtime (exit -11)

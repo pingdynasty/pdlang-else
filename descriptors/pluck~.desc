@@ -1,3 +1,4 @@
+format             4
 class              pluck~
 setup              pluck_tilde_setup
 library            else ea4610c  Source/Audio/pluck~.c  sha256 886b714d920bba3111b2440e1dbf4715c15ecb2ec8b2509115bd52b09b82fc98  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           table [-] in s s s s out s ; [0 400 3000] in s s s s out s ; [-in] in s s s s s out s
 inlet_scalars      0=ctor 1=ctor 2=ctor 3=ctor
+heap_sr            384000

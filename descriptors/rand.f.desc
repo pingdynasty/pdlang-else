@@ -1,3 +1,4 @@
+format             2
 class              rand.f
 setup              setup_rand0x2ef
 library            else ea4610c  Source/Control/rand.f.c  sha256 6b0eec60e661c4ff66a6c0bc37afaab97ed2ecf467fd8cca79e9e299031cbfc3  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 sends              bang=0:1 seed=none n=none
+flags              -n refused
