@@ -661,7 +661,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "row; each table registered where Pd makes it among the constructors, with 2 rows of a reader made "
                  "before its table", 0.55),
                 ("each table placed among the constructors by its own `#X array` record (several arrays of a graph, a "
-                 "graph beside an empty sub-patch, two canvases deep or in an abstraction), with 6 rows", 0.45))
+                 "graph beside an empty sub-patch, two canvases deep or in an abstraction), with 6 rows", 0.45),
+                ("shaper~, wavetable~ and wt~ described over the table registry (a `tables` line's channel, `ch` for "
+                 "tabreader~ and tabreader, and the `multiout` line's `f:-mc` entry) with 17 rows, 3 of them refused "
+                 "by name, and a tests/lib row of shaper~", 0.65))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
