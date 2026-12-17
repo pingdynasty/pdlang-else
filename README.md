@@ -233,10 +233,17 @@ build would define that clock a second time.
 A class that reads a Pd table it names at creation is listed on a manifest `tables` line (`tables tabreader~`): the
 generator then lets it reach pdlang's table calls (`garray_class`, `pd_findbyclass`, `garray_getfloatwords`, ...), which
 it measures over a probe table, and writes the descriptor's `tables creation` line (descriptor format 5); every other
-class calling them stays refused (`calls garray_class`). pdlang builds such a box over a table of the patch that
-nothing writes at run time, refusing by name a name no table has and a `set` or `channel` message. `tabreader~`,
-`tabreader` and `conv.filt~` are the three: rows `pel_tb_*` and `pel_cf_*`, and `pel_tb_lib_reader` and
-`pel_cf_lib_ir` in tests/lib. A box Pd makes before its table (a box above the table's `#X array` in the file) misses
+class calling them stays refused (`calls garray_class`). A class that passes buffer.c the channel its creation atoms
+give (`-ch 3`, or a float after the name: `tabreader~ t 2` reads `1-t`) is listed `tables <class> ch`, its line
+`tables creation ch`; every other one passes channel 0, so a float after its name is its own parameter
+(`wavetable~ t 220 0.25`, a frequency and a phase). pdlang builds such a box over a table of the patch that nothing
+writes at run time, refusing by name a name no table has and a message that renames the table: a method of one symbol
+(`set`, `wavetable~`'s `table`) and, with `ch`, `channel`. `tabreader~`, `tabreader`, `conv.filt~`, `shaper~`,
+`wavetable~` and its alias `wt~` are the six: rows `pel_tb_*`, `pel_cf_*`, `pel_shp_*` and `pel_wt_*`, and
+`pel_tb_lib_reader`, `pel_cf_lib_ir` and `pel_shp_lib_tf` in tests/lib. `wavetable~`'s `set 1 330` (a frequency of
+its list) is a call (`pel_wt_set`); its four signal inlets are rows (`pel_wt_inlets`), and a list of two frequencies
+or `-mc 220 330` makes Pd's output two channels, refused by name (`pel_wt_refused_mc`; its `multiout` line's `f:-mc`
+entry, measured from its `ctorflag -mc` line). A box Pd makes before its table (a box above the table's `#X array` in the file) misses
 the table in its constructor, as in Pd, and finds it when DSP starts or at its next lookup: `tabreader~` and
 `tabreader` then post Pd's `no such array` (rows `pel_tb_pre_*`), `conv.filt~` posts nothing (`pel_cf_pre`). Each
 array is placed in that order by its own record, whatever canvas holds it: the rows `pel_tb_ord_*` read the arrays of

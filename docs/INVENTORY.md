@@ -9,9 +9,9 @@ function, role and outcome); this page is its summary, written by `python3 censu
 
 | Outcome | Classes |
 |---|---:|
-| described | 256 |
+| described | 259 |
 | lowered by pdlang | 14 |
-| refused | 112 |
+| refused | 109 |
 | not tried | 26 |
 | all | 408 |
 
@@ -22,7 +22,7 @@ with no box of their own).
 
 Each has its row in `manifest.txt` and its descriptor in `descriptors/`:
 
-`above~`, `add~`, `adsr~`, `allpass.2nd~`, `allpass.filt~`, `allpass.rev~`, `asr~`, `atan2~`, `autofade.mc~`, `autofade2.mc~`, `autofade2~`, `autofade~`, `balance~`, `bandpass~`, `bandstop~`, `biquads~`, `bitnormal~`, `bl.imp2~`, `bl.imp~`, `bl.saw2~`, `bl.saw~`, `bl.square~`, `bl.tri~`, `bl.vsaw~`, `brown~`, `car2pol~`, `cartopol~`, `ceil~`, `cents2ratio~`, `chance~`, `changed2~`, `changed~`, `comb.filt~`, `comb.rev~`, `conv.filt~`, `cosine~`, `crackle~`, `crossover~`, `cusp~`, `db2lin~`, `dbgain~`, `dcblock~`, `decay~`, `detect~`, `downsample~`, `drive~`, `dust2~`, `dust~`, `envgen~`, `eq~`, `fader~`, `fbdelay2~`, `fbdelay~`, `fbsine2~`, `fbsine~`, `ffdelay~`, `filterdelay~`, `floor~`, `fm~`, `fold~`, `follow~`, `formant~`, `formlet~`, `freq.shift~`, `function~`, `gate2imp~`, `gatedelay~`, `gaussian~`, `gbman~`, `gendyn~`, `get~`, `giga.rev~`, `glide2~`, `glide~`, `gray~`, `group~`, `henon~`, `highpass~`, `highshelf~`, `hip2~`, `ikeda~`, `impseq~`, `impulse2~`, `impulse~`, `lag2~`, `lag~`, `lastvalue~`, `latoocarfian~`, `lfnoise~`, `limit~`, `lin2db~`, `lincong~`, `logistic~`, `lop2~`, `lop3~`, `lorenz~`, `lowpass~`, `lowshelf~`, `match~`, `median~`, `mix~`, `moog~`, `mov.avg~`, `mov.rms~`, `mtx.mc~`, `mtx~`, `op~`, `paf~`, `pan.stereo~`, `pan2~`, `pan4~`, `pan~`, `parabolic~`, `peak~`, `phaseseq~`, `pick~`, `pimpmul~`, `pimp~`, `pink~`, `pluck~`, `pm2~`, `pm4~`, `pm6~`, `pm~`, `pol2car~`, `poltocar~`, `power~`, `pulsecount~`, `pulsediv~`, `pulse~`, `quad~`, `quantizer~`, `rampnoise~`, `ramp~`, `rand.f~`, `rand.i~`, `randpulse2~`, `randpulse~`, `range~`, `ratio2cents~`, `repeat~`, `rescale~`, `resonant~`, `resonator2~`, `resonator~`, `rint~`, `rms~`, `rotate.mc~`, `rotate~`, `saw2~`, `saw~`, `schmitt~`, `select~`, `sequencer~`, `sh~`, `sig2float~`, `s2f~`, `sign~`, `sine~`, `sin~`, `slew2~`, `slew~`, `slice~`, `smooth2~`, `smooth~`, `spread~`, `square~`, `standard~`, `status~`, `stepnoise~`, `sum~`, `susloop~`, `svfilter2~`, `svfilter~`, `tabreader~`, `tanh~`, `tempo~`, `timed.gate~`, `toggleff~`, `trig.delay~`, `trighold~`, `tri~`, `trunc~`, `unmerge~`, `velvet~`, `vosim~`, `vsaw~`, `vu~`, `white~`, `width~`, `wrap2~`, `xfade.mc~`, `xfade~`, `xgate.mc~`, `xgate2~`, `xmod2~`, `xselect.mc~`, `xselect2.mc~`, `xselect2~`, `zerocross~`, `bicoeff2`, `break`, `car2pol`, `cartopol`, `ceil`, `cents2ratio`, `chance`, `changed`, `delace`, `elapsed`, `factor`, `float2bits`, `floor`, `fold`, `gcd`, `hz2rad`, `initmess`, `limit`, `listspread`, `loadbanger`, `loop`, `noteinfo`, `op`, `order`, `pack2`, `panic`, `pol2car`, `poltocar`, `quantizer`, `rad2hz`, `rand.f`, `rand.hist`, `rand.i`, `rand.u`, `ratio2cents`, `rescale`, `rint`, `robin`, `routeall`, `router`, `selector`, `separate`, `shift`, `sign`, `suspedal`, `symbol2any`, `tabreader`, `tanh`, `tempo`, `trunc`, `unmerge`, `wrap2`, `imp2~`, `imp~`, `lb`, `trig.delay2~`
+`above~`, `add~`, `adsr~`, `allpass.2nd~`, `allpass.filt~`, `allpass.rev~`, `asr~`, `atan2~`, `autofade.mc~`, `autofade2.mc~`, `autofade2~`, `autofade~`, `balance~`, `bandpass~`, `bandstop~`, `biquads~`, `bitnormal~`, `bl.imp2~`, `bl.imp~`, `bl.saw2~`, `bl.saw~`, `bl.square~`, `bl.tri~`, `bl.vsaw~`, `brown~`, `car2pol~`, `cartopol~`, `ceil~`, `cents2ratio~`, `chance~`, `changed2~`, `changed~`, `comb.filt~`, `comb.rev~`, `conv.filt~`, `cosine~`, `crackle~`, `crossover~`, `cusp~`, `db2lin~`, `dbgain~`, `dcblock~`, `decay~`, `detect~`, `downsample~`, `drive~`, `dust2~`, `dust~`, `envgen~`, `eq~`, `fader~`, `fbdelay2~`, `fbdelay~`, `fbsine2~`, `fbsine~`, `ffdelay~`, `filterdelay~`, `floor~`, `fm~`, `fold~`, `follow~`, `formant~`, `formlet~`, `freq.shift~`, `function~`, `gate2imp~`, `gatedelay~`, `gaussian~`, `gbman~`, `gendyn~`, `get~`, `giga.rev~`, `glide2~`, `glide~`, `gray~`, `group~`, `henon~`, `highpass~`, `highshelf~`, `hip2~`, `ikeda~`, `impseq~`, `impulse2~`, `impulse~`, `lag2~`, `lag~`, `lastvalue~`, `latoocarfian~`, `lfnoise~`, `limit~`, `lin2db~`, `lincong~`, `logistic~`, `lop2~`, `lop3~`, `lorenz~`, `lowpass~`, `lowshelf~`, `match~`, `median~`, `mix~`, `moog~`, `mov.avg~`, `mov.rms~`, `mtx.mc~`, `mtx~`, `op~`, `paf~`, `pan.stereo~`, `pan2~`, `pan4~`, `pan~`, `parabolic~`, `peak~`, `phaseseq~`, `pick~`, `pimpmul~`, `pimp~`, `pink~`, `pluck~`, `pm2~`, `pm4~`, `pm6~`, `pm~`, `pol2car~`, `poltocar~`, `power~`, `pulsecount~`, `pulsediv~`, `pulse~`, `quad~`, `quantizer~`, `rampnoise~`, `ramp~`, `rand.f~`, `rand.i~`, `randpulse2~`, `randpulse~`, `range~`, `ratio2cents~`, `repeat~`, `rescale~`, `resonant~`, `resonator2~`, `resonator~`, `rint~`, `rms~`, `rotate.mc~`, `rotate~`, `saw2~`, `saw~`, `schmitt~`, `select~`, `sequencer~`, `shaper~`, `sh~`, `sig2float~`, `s2f~`, `sign~`, `sine~`, `sin~`, `slew2~`, `slew~`, `slice~`, `smooth2~`, `smooth~`, `spread~`, `square~`, `standard~`, `status~`, `stepnoise~`, `sum~`, `susloop~`, `svfilter2~`, `svfilter~`, `tabreader~`, `tanh~`, `tempo~`, `timed.gate~`, `toggleff~`, `trig.delay~`, `trighold~`, `tri~`, `trunc~`, `unmerge~`, `velvet~`, `vosim~`, `vsaw~`, `vu~`, `wavetable~`, `white~`, `width~`, `wrap2~`, `xfade.mc~`, `xfade~`, `xgate.mc~`, `xgate2~`, `xmod2~`, `xselect.mc~`, `xselect2.mc~`, `xselect2~`, `zerocross~`, `bicoeff2`, `break`, `car2pol`, `cartopol`, `ceil`, `cents2ratio`, `chance`, `changed`, `delace`, `elapsed`, `factor`, `float2bits`, `floor`, `fold`, `gcd`, `hz2rad`, `initmess`, `limit`, `listspread`, `loadbanger`, `loop`, `noteinfo`, `op`, `order`, `pack2`, `panic`, `pol2car`, `poltocar`, `quantizer`, `rad2hz`, `rand.f`, `rand.hist`, `rand.i`, `rand.u`, `ratio2cents`, `rescale`, `rint`, `robin`, `routeall`, `router`, `selector`, `separate`, `shift`, `sign`, `suspedal`, `symbol2any`, `tabreader`, `tanh`, `tempo`, `trunc`, `unmerge`, `wrap2`, `imp2~`, `imp~`, `lb`, `trig.delay2~`, `wt~`
 
 ## Refusals
 
@@ -33,13 +33,13 @@ The generator's reasons, grouped (a compile error by the header it lacks), most 
 | calls pd_bind | 9 | `nchs~`, `bend.in`, `ctl.in`, `keycode` |
 | a list outlet whose length is not one constant | 8 | `lace`, `merge`, `osc.route`, `route2` |
 | does not compile: needs s_stuff.h | 7 | `blocksize~`, `bend.out`, `ctl.out`, `note.out` |
-| calls garray_class | 6 | `shaper~`, `tabplayer~`, `tabwriter~`, `wavetable~` |
 | dsp method failed | 6 | `delace~`, `lace~`, `merge~`, `pan.mc~` |
 | calls binbuf_add | 5 | `dict.define`, `dict`, `midi`, `nlist.define` |
 | calls cJSONUtils_GetPointerCaseSensitive | 5 | `dict.add`, `dict.delete`, `dict.get`, `dict.has` |
 | calls canvas_getrootfor | 5 | `del.in~`, `del.out~`, `fonts`, `metronome` |
 | calls nlist_get | 4 | `nlist.depth`, `nlist.iter`, `nlist.len`, `nlist.traverse` |
 | does not compile: needs libavcodec/avcodec.h | 4 | `play.file~`, `streamin~`, `sfinfo`, `sfload` |
+| calls garray_class | 3 | `tabplayer~`, `tabwriter~`, `wt2d~` |
 | calls nlist_dirty | 3 | `nlist.append`, `nlist.insert`, `nlist.prepend` |
 | a list outlet on a class whose lets the `sends` measurement does not cover | 2 | `xgate~`, `xselect~` |
 | calls atom_string | 2 | `osc.format`, `pipe2` |
@@ -99,6 +99,12 @@ Reading them:
   `Source/Shared/buffer.c` also calls Pd's array functions (`garray_*`), which the runtime does not define, and
   `Source/Shared/random.c`'s `get_seed` reads the wall clock (`time`).
 - `calls free`, `malloc`, `realloc`: memory outside Pd's `getbytes`, which the runtime meters.
+- `calls garray_class`: a class that reads a Pd table, which the runtime lets reach its table calls only when the
+  manifest lists it on a `tables` line (README.md, "The tests"). `wt2d~` is `wavetable~` with a fifth signal
+  inlet, its table named at creation and read at channel 0, its frequency list multichannel: it needs its row, a
+  `tables` line, `multiout` and `ctorflag -mc` lines as `wavetable~`'s, and its rows. `tabplayer~` and
+  `tabwriter~` need more: a bound name and `value_getfloat`, a writer at perform time (pdlang's
+  docs/DESIGN-extrt-tables.md).
 - The rest are the generator's own measurements: a crash or a failed constructor or `dsp` method under the runtime with
   no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain. Four of them,
   read in their sources:
@@ -123,8 +129,8 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 
 | Header | Outcome | Classes |
 |---|---|---|
-| `m_imp.h` | described, its row exact | `allpass.2nd~`, `allpass.filt~`, `bandpass~`, `bandstop~`, `bl.imp2~`, `bl.imp~`, `bl.saw2~`, `bl.saw~`, `bl.square~`, `bl.tri~`, `bl.vsaw~`, `cosine~`, `cusp~`, `dust~`, `eq~`, `fbsine2~`, `fbsine~`, `ffdelay~`, `formant~`, `formlet~`, `gaussian~`, `gbman~`, `gendyn~`, `henon~`, `highpass~`, `highshelf~`, `ikeda~`, `impulse2~`, `impulse~`, `latoocarfian~`, `lfnoise~`, `lincong~`, `logistic~`, `lorenz~`, `lowpass~`, `lowshelf~`, `mix~`, `moog~`, `op~`, `paf~`, `pan.stereo~`, `pan2~`, `pan~`, `parabolic~`, `pimp~`, `pluck~`, `pulse~`, `quad~`, `rampnoise~`, `randpulse2~`, `randpulse~`, `resonant~`, `saw2~`, `saw~`, `sine~`, `square~`, `standard~`, `stepnoise~`, `tempo~`, `tri~`, `vosim~`, `vsaw~`, `width~`, `imp2~`, `imp~` |
-| `m_imp.h` | refused: calls garray_class | `tabplayer~`, `tabwriter~`, `wavetable~`, `wt2d~`, `wt~` |
+| `m_imp.h` | described, its row exact | `allpass.2nd~`, `allpass.filt~`, `bandpass~`, `bandstop~`, `bl.imp2~`, `bl.imp~`, `bl.saw2~`, `bl.saw~`, `bl.square~`, `bl.tri~`, `bl.vsaw~`, `cosine~`, `cusp~`, `dust~`, `eq~`, `fbsine2~`, `fbsine~`, `ffdelay~`, `formant~`, `formlet~`, `gaussian~`, `gbman~`, `gendyn~`, `henon~`, `highpass~`, `highshelf~`, `ikeda~`, `impulse2~`, `impulse~`, `latoocarfian~`, `lfnoise~`, `lincong~`, `logistic~`, `lorenz~`, `lowpass~`, `lowshelf~`, `mix~`, `moog~`, `op~`, `paf~`, `pan.stereo~`, `pan2~`, `pan~`, `parabolic~`, `pimp~`, `pluck~`, `pulse~`, `quad~`, `rampnoise~`, `randpulse2~`, `randpulse~`, `resonant~`, `saw2~`, `saw~`, `sine~`, `square~`, `standard~`, `stepnoise~`, `tempo~`, `tri~`, `vosim~`, `vsaw~`, `wavetable~`, `width~`, `imp2~`, `imp~`, `wt~` |
+| `m_imp.h` | refused: calls garray_class | `tabplayer~`, `tabwriter~`, `wt2d~` |
 | `m_imp.h` | refused: does not compile: bicoeff.c:128:29: error: ‘THISGUI’ undeclared (first use in this function) | `bicoeff` |
 | `m_imp.h` | refused: does not compile: else.c:30:44: error: invalid use of undefined type ‘struct _class’ | `else` |
 | `m_imp.h` | refused: does not compile: needs ../Extra/else_tcl_utils.h | `colors` |
@@ -192,8 +198,8 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 them the `else` family of pdlang's compliance suite (`tests/suite/`; README.md, "The tests"): each row's `-libpd` and
 `-pdlang` builds are judged exact, audio and trace, against vanilla Pd running the class's C.
 
-Of the 256 described classes, 243 have a row; the family has 513 rows (with `tests/lib`'s). The manifest's kind of a
-class whose row is in the family is the one pdlang derives from its descriptor: 190 `signal`, 5 `mixed`, 45 `control`; the class of a row held out
+Of the 259 described classes, 246 have a row; the family has 530 rows (with `tests/lib`'s). The manifest's kind of a
+class whose row is in the family is the one pdlang derives from its descriptor: 193 `signal`, 5 `mixed`, 45 `control`; the class of a row held out
 and a class with no row are `described`.
 
 The family's rows beside the classes' own are the method rows (`scripts/gen_probes.py` `METHOD_ROWS`), which drive
@@ -330,6 +336,8 @@ the 1,024 measured with no flag). A flag that gives the instance other outlet me
 - `rand.f`: `-n`
 - `rand.hist`: `-size`, `-eq`
 - `rand.i`: `-n`
+- `wavetable~`: `-mc`
+- `wt~`: `-mc`
 
 A float creation atom that sizes the heap (`mov.avg~ 5000`, `comb.rev~ 2000`) is measured from the class's
 manifest vectors, the empty one and vectors that differ at that atom alone: the descriptor's `heap_ctor` is the
