@@ -345,6 +345,22 @@ REFUSED_OWN = {
         "an `allpass.filt~ 200000`: its order sizes the heap, capped at 64 sections in the C, which no one rule over "
         "the atom follows, so its descriptor holds the largest heap measured up to an order of 100,000 (its "
         "`heap_args` entry's `upto`) and pdlang refuses a larger one by name"),
+    "pel_tb_refused_noname": (
+        "which no table of the patch is",
+        "a `tabreader~` naming a table the patch has none of: Pd reads it from a table found by name at run time, "
+        "and pdlang reads only a table of the patch it names at creation (the descriptor's `tables` line)"),
+    "pel_tb_refused_written": (
+        "writes at run time: it writes the table",
+        "a `tabreader~` over a table a `tabwrite` writes: pdlang hands the C a copy of the table's saved contents, "
+        "which a write at run time does not reach"),
+    "pel_tb_refused_set": (
+        "a `set` message into `tabreader~` names its table at run time",
+        "a `set` message into a `tabreader~`: it names another table at run time, and pdlang binds the table the "
+        "class names at creation"),
+    "pel_tb_refused_channel": (
+        "a `channel` message into `tabreader` names its table at run time",
+        "a `channel` message into a `tabreader`: it picks the table of another channel at run time, and pdlang binds "
+        "the table the class names at creation"),
 }
 # The rows of a class whose inlets and outlets a creation value sets (the descriptor's `letvalues` line) or the number
 # of its creation arguments (a `variadic table` row of other lets): pdlang builds only the lets of the descriptor's

@@ -2648,6 +2648,58 @@ EXT_PATH.pel_t_refused_wired := descriptors
 pel_t_refused_wired-libpd pel_t_refused_wired-pdlang:
 	refused $@ $^ 'its `name`, `depth` and `mode` methods re-bind the canvas name while the patch runs'
 
+EXT_PATH.pel_tb_abs := descriptors
+ORACLE_C.pel_tb_abs := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_abs := src/shared/buffer.c
+pel_tb_abs-libpd pel_tb_abs-pdlang: golden/libpd-c/pel_tb_abs.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_arr := descriptors
+ORACLE_C.pel_tb_arr := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_arr := src/shared/buffer.c
+pel_tb_arr-libpd pel_tb_arr-pdlang: golden/libpd-c/pel_tb_arr.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_ch := descriptors
+ORACLE_C.pel_tb_ch := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_ch := src/shared/buffer.c
+pel_tb_ch-libpd pel_tb_ch-pdlang: golden/libpd-c/pel_tb_ch.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_ctl := descriptors
+ORACLE_C.pel_tb_ctl := tabreader_setup=src/control/tabreader.c
+ORACLE_SHARED.pel_tb_ctl := src/shared/buffer.c
+pel_tb_ctl-libpd pel_tb_ctl-pdlang: golden/libpd-c/pel_tb_ctl.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_lib_reader := descriptors
+ORACLE_C.pel_tb_lib_reader := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_lib_reader := src/shared/buffer.c
+EXT_LIB.pel_tb_lib_reader := 1
+pel_tb_lib_reader-libpd pel_tb_lib_reader-pdlang: golden/libpd-c/pel_tb_lib_reader.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_refused_channel := descriptors
+pel_tb_refused_channel-libpd pel_tb_refused_channel-pdlang:
+	refused $@ $^ 'a `channel` message into `tabreader` names its table at run time'
+
+EXT_PATH.pel_tb_refused_noname := descriptors
+pel_tb_refused_noname-libpd pel_tb_refused_noname-pdlang:
+	refused $@ $^ 'which no table of the patch is'
+
+EXT_PATH.pel_tb_refused_set := descriptors
+pel_tb_refused_set-libpd pel_tb_refused_set-pdlang:
+	refused $@ $^ 'a `set` message into `tabreader~` names its table at run time'
+
+EXT_PATH.pel_tb_refused_written := descriptors
+pel_tb_refused_written-libpd pel_tb_refused_written-pdlang:
+	refused $@ $^ 'writes at run time: it writes the table'
+
 EXT_PATH.pel_u_pluck_clear := descriptors
 ORACLE_C.pel_u_pluck_clear := pluck_tilde_setup=src/audio/pluck~.c
 ORACLE_SHARED.pel_u_pluck_clear := src/shared/random.c src/shared/magic.c

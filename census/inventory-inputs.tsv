@@ -508,8 +508,6 @@ refused	spread.mc~	dsp method failed
 refused	streamin~	does not compile: streamin~.c:3:10: fatal error: libavcodec/avcodec.h: No such file or directory
 refused	streamout~	does not compile: streamout~.c:25:10: fatal error: vorbis/codec.h: No such file or directory
 refused	tabplayer~	calls garray_class
-refused	tabreader	calls garray_class
-refused	tabreader~	calls garray_class
 refused	tabwriter~	calls garray_class
 refused	touch.in	calls pd_bind
 refused	touch.out	does not compile: touch.out.c:4:10: fatal error: s_stuff.h: No such file or directory

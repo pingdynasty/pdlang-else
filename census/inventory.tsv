@@ -197,7 +197,7 @@ susloop~	Source/Audio/susloop~.c	susloop_tilde_setup	class	described	-
 svfilter2~	Source/Audio/svfilter2~.c	svfilter2_tilde_setup	class	described	-
 svfilter~	Source/Audio/svfilter~.c	svfilter_tilde_setup	class	described	-
 tabplayer~	Source/Audio/tabplayer~.c	tabplayer_tilde_setup	class	refused	calls garray_class
-tabreader~	Source/Audio/tabreader~.c	tabreader_tilde_setup	class	refused	calls garray_class
+tabreader~	Source/Audio/tabreader~.c	tabreader_tilde_setup	class	described	-
 tabwriter~	Source/Audio/tabwriter~.c	tabwriter_tilde_setup	class	refused	calls garray_class
 tanh~	Source/Audio/tanh~.c	tanh_tilde_setup	class	described	-
 tempo~	Source/Audio/tempo~.c	tempo_tilde_setup	class	described	-
@@ -382,7 +382,7 @@ sort	Source/Control/sort.c	sort_setup	class	not tried	described by the probe run
 spread	Source/Control/spread.c	spread_setup	class	refused	outlet 0 is a list outlet whose length is never sent, not one constant of 1..64 atoms
 suspedal	Source/Control/suspedal.c	suspedal_setup	class	described	-
 symbol2any	Source/Control/symbol2any.c	symbol2any_setup	class	described	-
-tabreader	Source/Control/tabreader.c	tabreader_setup	class	refused	calls garray_class
+tabreader	Source/Control/tabreader.c	tabreader_setup	class	described	-
 tanh	Source/Control/tanh.c	tanh_setup	class	described	-
 tempo	Source/Control/tempo.c	tempo_setup	class	described	-
 touch.in	Source/Control/touch.in.c	setup_touch0x2ein	class	refused	calls pd_bind
