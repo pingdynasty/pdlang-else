@@ -234,8 +234,11 @@ A class that reads a Pd table it names at creation is listed on a manifest `tabl
 generator then lets it reach pdlang's table calls (`garray_class`, `pd_findbyclass`, `garray_getfloatwords`, ...), which
 it measures over a probe table, and writes the descriptor's `tables creation` line (descriptor format 5); every other
 class calling them stays refused (`calls garray_class`). pdlang builds such a box over a table of the patch that
-nothing writes at run time, refusing by name a name no table has and a `set` or `channel` message. `tabreader~` and
-`tabreader` are the two: rows `pel_tb_*`, and `pel_tb_lib_reader` in tests/lib.
+nothing writes at run time, refusing by name a name no table has and a `set` or `channel` message. `tabreader~`,
+`tabreader` and `conv.filt~` are the three: rows `pel_tb_*` and `pel_cf_*`, and `pel_tb_lib_reader` and
+`pel_cf_lib_ir` in tests/lib. A box Pd makes before its table (a box above the table's `#X array` in the file) misses
+the table in its constructor, as in Pd, and finds it when DSP starts or at its next lookup: `tabreader~` and
+`tabreader` then post Pd's `no such array` (rows `pel_tb_pre_*`), `conv.filt~` posts nothing (`pel_cf_pre`).
 
 A creation flag whose float sizes the constructor's heap is measured by the generator from the manifest's `ctorflag`
 lines (`ctorflag rand.hist -size 100;1000;3000`): it makes the instance with the flag and each value alone, and the
