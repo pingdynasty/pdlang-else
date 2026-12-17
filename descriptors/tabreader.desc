@@ -15,4 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 sends              float=0:1 set=none channel=none index=none loop=none none=none lin=none lagrange=none cubic=none spline=none cos=none hermite=none
-tables             creation
+tables             creation ch

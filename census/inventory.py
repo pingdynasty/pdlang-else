@@ -463,6 +463,12 @@ def doc():
     w("  `Source/Shared/buffer.c` also calls Pd's array functions (`garray_*`), which the runtime does not define, and")
     w("  `Source/Shared/random.c`'s `get_seed` reads the wall clock (`time`).")
     w("- `calls free`, `malloc`, `realloc`: memory outside Pd's `getbytes`, which the runtime meters.")
+    w("- `calls garray_class`: a class that reads a Pd table, which the runtime lets reach its table calls only when the")
+    w("  manifest lists it on a `tables` line (README.md, \"The tests\"). `wt2d~` is `wavetable~` with a fifth signal")
+    w("  inlet, its table named at creation and read at channel 0, its frequency list multichannel: it needs its row, a")
+    w("  `tables` line, `multiout` and `ctorflag -mc` lines as `wavetable~`'s, and its rows. `tabplayer~` and")
+    w("  `tabwriter~` need more: a bound name and `value_getfloat`, a writer at perform time (pdlang's")
+    w("  docs/DESIGN-extrt-tables.md).")
     w("- The rest are the generator's own measurements: a crash or a failed constructor or `dsp` method under the runtime with")
     w("  no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain. Four of them,")
     w("  read in their sources:")
@@ -655,7 +661,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "row; each table registered where Pd makes it among the constructors, with 2 rows of a reader made "
                  "before its table", 0.55),
                 ("each table placed among the constructors by its own `#X array` record (several arrays of a graph, a "
-                 "graph beside an empty sub-patch, two canvases deep or in an abstraction), with 6 rows", 0.45))
+                 "graph beside an empty sub-patch, two canvases deep or in an abstraction), with 6 rows", 0.45),
+                ("shaper~, wavetable~ and wt~ described over the table registry (a `tables` line's channel, `ch` for "
+                 "tabreader~ and tabreader, and the `multiout` line's `f:-mc` entry) with 17 rows, 3 of them refused "
+                 "by name, and a tests/lib row of shaper~", 0.65))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",

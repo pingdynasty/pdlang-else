@@ -14,7 +14,8 @@
 #                 (the descriptor's `multiout` line; docs/DESIGN-externals.md 2.3 in pdlang): the float atoms counted
 #                 (`ffdelay~ 10 20`, a `list` of two frequencies) and one atom's value (`repeat~ 4`, `white~`'s `ch 2`,
 #                 `group~`'s `n 2`, `mtx.mc~`'s `outs 2`: one above 1, or one only the running patch knows, is refused;
-#                 a value of 1 builds; docs/INVENTORY.md, "The tests")
+#                 a value of 1 builds; docs/INVENTORY.md, "The tests"), and, with no float count of the creation
+#                 atoms, the floats after each of the class's `ctorflag` flags (`wavetable~ -mc 220 330`)
 #   letvalues     a class whose inlets and outlets a creation value sets (repeatable): the generator probes each of
 #                 its first three float creation atoms at a grid of values (the integers -2..8, each +- 2^-8, and
 #                 -100), and the descriptor's `letvalues` line lists, per atom, the ranges of values that give the
@@ -51,9 +52,12 @@
 #   tables        a class that reads the Pd tables its creation atoms name through the shared buffer.c (repeatable):
 #                 the generator lets it call the runtime's table calls (`pd_findbyclass`, `garray_getfloatwords`, ...),
 #                 which every other class that names a table stays refused for, and its descriptor has the line
-#                 `tables creation`; pdlang registers each table of the patch such a name reaches and refuses by name
-#                 a name no table has, a table written at run time and a `set` / `channel` message
-#                 (docs/DESIGN-extrt-tables.md in pdlang)
+#                 `tables creation`; `tables <class> ch` for a class that passes buffer.c the channel its creation
+#                 atoms give (`tabreader~ t 2` reads `1-t`), the line `tables creation ch` (every other class passes
+#                 channel 0: a float after `shaper~`'s or `wavetable~`'s name is a parameter); pdlang registers each
+#                 table of the patch such a name reaches and refuses by name a name no table has, a table written at
+#                 run time and a message that renames the table (a method of one symbol, `set` or `table`, and
+#                 `channel` with `ch`; docs/DESIGN-extrt-tables.md in pdlang)
 #
 # A class row: the class name; its setup function; its source; the source's path upstream; its licence (the word the
 # descriptor records); the kind (`signal` a unit of pdlang's signal seam, `control` a call target of its run-time queue,
@@ -144,6 +148,8 @@ multiout      group~
 multiout      xgate.mc~
 multiout      xselect.mc~
 multiout      repeat~
+multiout      wavetable~
+multiout      wt~
 letvalues     mtx~
 letvalues     select~
 letvalues     unmerge~
@@ -181,9 +187,14 @@ ctorflag      rand.hist -size 100;1000;3000
 ctorflag      rand.hist -eq 1;2;5
 ctorflag      rand.f -n 1;3
 ctorflag      rand.i -n 1;3
-tables        tabreader~
-tables        tabreader
+ctorflag      wavetable~ -mc 220;440
+ctorflag      wt~ -mc 220;440
+tables        tabreader~ ch
+tables        tabreader ch
 tables        conv.filt~
+tables        shaper~
+tables        wavetable~
+tables        wt~
 
 add~                 | add_tilde_setup                | src/audio/add~.c                   | Source/Audio/add~.c                    | WTFPL | signal    | 0 | -
 adsr~                | adsr_tilde_setup               | src/audio/adsr~.c                  | Source/Audio/adsr~.c                   | WTFPL | described | 0 | -
@@ -441,4 +452,7 @@ selector             | selector_setup                 | src/control/selector.c  
 tabreader~           | tabreader_tilde_setup          | src/audio/tabreader~.c             | Source/Audio/tabreader~.c              | WTFPL | signal    | 0 | -
 tabreader            | tabreader_setup                | src/control/tabreader.c            | Source/Control/tabreader.c             | WTFPL | control   | 0 | -
 conv.filt~           | setup_conv0x2efilt_tilde       | src/audio/conv.filt~.c             | Source/Audio/conv.filt~.c              | WTFPL | signal    | 0 | -
+shaper~              | shaper_tilde_setup             | src/audio/shaper~.c                | Source/Audio/shaper~.c                 | WTFPL | signal    | 0 | -
+wavetable~           | wavetable_tilde_setup          | src/audio/wavetable~.c             | Source/Audio/wavetable~.c              | WTFPL | signal    | 0 | -
+wt~                  | wt_tilde_setup                 | src/aliases/wt~.c                  | Source/Extra/Aliases/wt~.c             | WTFPL | signal    | 0 | -
 

@@ -1,0 +1,14 @@
+#N canvas 0 50 450 300 12;
+#N canvas 0 0 450 250 (subpatch) 0;
+#X array pel_wt_s 16 float 3;
+#A 0 0 0.38 0.7 0.92 1 0.92 0.7 0.38 0 -0.38 -0.7 -0.92 -1 -0.92 -0.7 -0.38;
+#X coords 0 1 15 -1 200 140 1 0 0;
+#X restore 230 150 graph;
+#X obj 30 70 wavetable~ pel_wt_s 220;
+#X obj 160 10 loadbang;
+#X msg 160 40 set 1 330;
+#X obj 30 110 dac~;
+#X connect 2 0 3 0;
+#X connect 3 0 1 0;
+#X connect 1 0 4 0;
+#X connect 1 0 4 1;
