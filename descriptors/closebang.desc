@@ -1,3 +1,4 @@
+format             6
 class              closebang
 setup              closebang_setup
 library            else ea4610c  Source/Control/closebang.c  sha256 81c37464efc1f77d3d57d0c4b189c648ecc64de85e8027fc2de770a2da5113ce  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 sends              loadbang=none
+close_sends        loadbang=0:1

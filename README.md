@@ -294,6 +294,11 @@ symbol position no `argI` rule. `pluck~ -in`'s fifth inlet is a row of its descr
 follow argument 0's value, are lowered by the desugaring, not by their table. docs/INVENTORY.md ("The tests") lists
 those vectors and the ones left out (`initmess`'s messages whose first atom is a symbol, `order 3`), with the reasons.
 
+`closebang` bangs when Pd calls its `loadbang` method with `LB_CLOSE`, which Pd does for a box of a sub-patch or an
+abstraction when the patch closes, never on the top level. Its descriptor's `close_sends` line records that call (pdlang's
+generator measures it); pdlang builds no close-time call, so a `closebang` builds on the top level (`pel_cb_bare`,
+`pel_cb_else`) and is refused by name in a sub-patch (`pel_cb_sub`) or an abstraction (`pel_cb_abs`).
+
 ## The inventory
 
 `census/inventory.tsv` lists every class ELSE's C makes at the manifest's commit: each `class_new` with a name and each

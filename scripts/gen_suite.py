@@ -31,7 +31,7 @@ What it writes:
   be a second `pdlang_ext_time`). A row that creates no manifest class has neither argument and is judged against
   libpd's own golden, golden/libpd/<row>.out. A box written with the manifest's library prefix, `else/<class>`, is the
   class `<class>`, as pdlang and Pd read it; the row's `ORACLE_C` argument then also names tests/suite/prefix.c (written
-  here, `prefix_source`), whose setup gives the oracle the creators `else/<class>` of those classes. A `_refused_` row has `EXT_PATH` only and the check `refused` with the refusal's text, no golden (that text, and a
+  here, `prefix_source`), whose setup gives the oracle the creators `else/<class>` of those classes. A `_refused_` row (a patch whose name holds `_refused_`, or one of REFUSED_WHERE) has `EXT_PATH` only and the check `refused` with the refusal's text, no golden (that text, and a
   `trace-except` post's, quoted so neither make nor the shell expands it: `recipe_arg`). A tests/lib row has
   `EXT_LIB.<row> := 1`: its `-pdlang` row also derives `-extlib` (natively, linked with a library of its `ORACLE_C`
   classes alone; a patch object built with `-fextrt=external` also links pdlang's externals runtime,
@@ -402,7 +402,26 @@ REFUSED_OWN = {
         "a connection into inlet 0 of `closebang`, a C external with no inlet",
         "a `loadbang` wired into a `closebang`: the class has no inlet (CLASS_NOINLET), so Pd's `canvas_connect` "
         "fails (\"connection failed\") and loads the patch without the connection, which pdlang refuses"),
+    "pel_cb_sub": (
+        "`closebang` in a sub-patch or an abstraction: Pd calls the `loadbang` method of the C external with "
+        "`LB_CLOSE` when the patch closes, and pdlang builds no close-time call",
+        "a `closebang` in a `[pd sub]` (beside two on the top level, which Pd never calls): Pd calls its `loadbang` "
+        "method with LB_CLOSE when the sub-patch is deleted as the patch closes, and it bangs; pdlang builds no "
+        "close-time call (the descriptor's `close_sends` line)"),
+    "pel_cb_abs": (
+        "`closebang` in a sub-patch or an abstraction: Pd calls the `loadbang` method of the C external with "
+        "`LB_CLOSE` when the patch closes, and pdlang builds no close-time call",
+        "a `closebang` in an abstraction: Pd calls its `loadbang` method with LB_CLOSE when the instance is deleted "
+        "as the patch closes, and it bangs; pdlang builds no close-time call (the descriptor's `close_sends` line)"),
 }
+# REFUSED_WHERE: rows of REFUSED_OWN refused for where a box stands, not for what it is sent: their names hold no
+# `_refused_`, and they are `_refused_` rows in every other respect.
+REFUSED_WHERE = ("pel_cb_sub", "pel_cb_abs")
+
+
+def refused(row):
+    """Is `row` a `_refused_` row (its name, or REFUSED_WHERE)?"""
+    return REFUSED in row or row in REFUSED_WHERE
 # The rows of a class whose inlets and outlets a creation value sets (the descriptor's `letvalues` line) or the number
 # of its creation arguments (a `variadic table` row of other lets): pdlang builds only the lets of the descriptor's
 # `inlets` / `outlets` lines, and Pd's box of that shape has others. Row -> (box, the atom and value named or None for
@@ -622,7 +641,7 @@ def uncovered(found, classes):
     """The lowered manifest classes no row of `found` creates, a `_refused_` row aside."""
     used = set()
     for row, kind, path in found:
-        if REFUSED not in row:
+        if not refused(row):
             used |= boxes(row_text(kind, path))[0]
     return [c for c, _, _, kind in classes if kind in LOWERED and c not in used]
 
@@ -655,7 +674,7 @@ def generate():
         used, prefixed = boxes(row_text(kind, path))
         items = [f"{setup}={src}" for name, setup, src, _ in classes if name in used]
         items += [f"{setup}={src}" for name, (setup, src) in sorted(LOWERED_BY_PDLANG.items()) if name in used]
-        if prefixed and REFUSED not in row:
+        if prefixed and not refused(row):
             prefixed_all |= prefixed
             items.append(f"{PREFIX_SETUP}={PREFIX_C}")
         srcs = [open(os.path.join(HERE, src)).read() for name, _, src, _ in classes if name in used]
@@ -663,7 +682,7 @@ def generate():
         clock = any("get_seed(" in t and SEED_METHOD not in t for t in srcs)
         clocked = clocked or clock
         mk.append("")
-        if REFUSED in row:
+        if refused(row):
             mk.append(f"EXT_PATH.{row} := {DESCRIPTORS}")
             mk.append(f"{row}-libpd {row}-pdlang:")
             text, why = REFUSED_OWN.get(row, (REFUSAL, "a message that is not a float into the class's inlet is a call "
@@ -731,7 +750,7 @@ def self_test():
         sys.exit(f"gen_suite self-test: the rows leave {uncovered(found, classes)} uncovered")
     creators = {}
     for row, kind, path in found:
-        if REFUSED not in row:
+        if not refused(row):
             for c in boxes(row_text(kind, path))[0]:
                 creators.setdefault(c, []).append(row)
     n = 0
