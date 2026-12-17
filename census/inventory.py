@@ -653,7 +653,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "refused by name, and a tests/lib row of tabreader~", 1.1),
                 ("conv.filt~ described over the table registry with 7 rows, 1 of them refused by name, and a tests/lib "
                  "row; each table registered where Pd makes it among the constructors, with 2 rows of a reader made "
-                 "before its table", 0.55))
+                 "before its table", 0.55),
+                ("each table placed among the constructors by its own `#X array` record (several arrays of a graph, a "
+                 "graph beside an empty sub-patch, two canvases deep or in an abstraction), with 6 rows", 0.45))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
