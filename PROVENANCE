@@ -275,4 +275,5 @@ src/audio/conv.filt~.c | Source/Audio/conv.filt~.c | ea4610c | 5e1a5f901c6e4c1dc
 src/audio/shaper~.c | Source/Audio/shaper~.c | ea4610c | 1645b092b805ae3a3266a9b9c4e81d20311fef63f330f7bf96215e8708a8eb23 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/wavetable~.c | Source/Audio/wavetable~.c | ea4610c | 482b78aae6f0eff98a7c5fad8242d6106b52146d67335c4cc2e8261cdeacffbd | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/aliases/wt~.c | Source/Extra/Aliases/wt~.c | ea4610c | 2a9b5f0fb57c262b5ab82007a86594d0ecb2fb9b38e9e1fdda66d55b431140e0 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
+src/audio/wt2d~.c | Source/Audio/wt2d~.c | ea4610c | b29f6003fbcbf2976e5aee5abca4fa28a9113e460223961ec3715c24663c802d | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 licenses/ELSE-LICENSE.txt | License.txt | ea4610c | fc336a96edc6f37f0734e26243346f89ec46c878a897e2ef74ec6fe2c8b7276c | WTFPL v2 (licenses/ELSE-LICENSE.txt)
