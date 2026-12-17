@@ -393,6 +393,11 @@ REFUSED_OWN = {
         "a `n` message into `wt2d~` calls a C function that reads two floats",
         "an `n 2 2` message into a `wt2d~`: its C function `wt2d_slices` reads two floats, the class registers `n` "
         "with one, so Pd calls it with one and the rows it sets are read from an argument Pd never passes"),
+    "pel_so_refused_sort_list": (
+        "a list of two or more floats into a C external that sends a list as long as the one it got",
+        "a list of three floats into a `sort`: it sends the sorted list and its indexes, each as long as the list it "
+        "got, and pdlang lowers a C external's list outlet of one length, here one float (the descriptor's "
+        "`c:list1`, measured from a float)"),
 }
 # The rows of a class whose inlets and outlets a creation value sets (the descriptor's `letvalues` line) or the number
 # of its creation arguments (a `variadic table` row of other lets): pdlang builds only the lets of the descriptor's

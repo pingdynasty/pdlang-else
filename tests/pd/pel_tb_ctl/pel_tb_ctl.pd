@@ -7,7 +7,7 @@
 #X obj 30 30 osc~ 440;
 #X obj 30 70 dac~;
 #X obj 30 110 loadbang;
-#X msg 30 150 0 \, 0.1 \, 0.25 \, 0.4 \, 0.5 \, 0.77 \, 1 \, -1 \, 2;
+#X msg 30 150 0 \, 0.1 \, 0.25 \, 0.4 \, 0.5 \, 0.77 \, 0.9 \, 0.99 \, -1;
 #X obj 30 190 tabreader pel_tbk;
 #X obj 30 230 print spline;
 #X obj 230 190 tabreader -index -none pel_tbk;

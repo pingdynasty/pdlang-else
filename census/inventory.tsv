@@ -258,7 +258,7 @@ chance	Source/Control/chance.c	chance_setup	class	described	-
 changed	Source/Control/changed.c	changed_setup	class	described	-
 changed proxy	Source/Control/changed.c	changed_setup	internal	not tried	an internal class (no box of its own)
 click	Source/Control/click.c	click_setup	class	lowered by pdlang	pdlang's desugaring drops the box with its connections and a never-fires warning: only Pd's editor sends its canvas the click it bangs on (pdlang docs/DESIGN-externals.md); its rows link click.c into the oracle
-closebang	Source/Control/closebang.c	closebang_setup	class	not tried	described by the probe run, its manifest row not checked yet
+closebang	Source/Control/closebang.c	closebang_setup	class	refused	its descriptor's `inlets` line is empty (the class has CLASS_NOINLET), which pdlang's descriptor reader refuses (`key inlets: has no value`); its one method, `loadbang` with LB_CLOSE, outputs only when Pd closes its canvas, which a render never does
 colors	Source/Control/colors.c	colors_setup	class	refused	does not compile: colors.c:312:14: fatal error: ../Extra/else_tcl_utils.h: No such file or directory
 ctl.in	Source/Control/ctl.in.c	setup_ctl0x2ein	class	refused	calls pd_bind
 ctl.out	Source/Control/ctl.out.c	setup_ctl0x2eout	class	refused	does not compile: ctl.out.c:4:10: fatal error: s_stuff.h: No such file or directory
@@ -378,7 +378,7 @@ sfload	Source/Control/sfload.c	sfload_setup	class	refused	does not compile: sflo
 shift	Source/Control/shift.c	shift_setup	class	described	-
 sign	Source/Control/sign.c	sign_setup	class	described	-
 slice	Source/Control/slice.c	slice_setup	class	refused	outlet 1 is a list outlet whose length is 2/8 atoms, not one constant of 1..64 atoms
-sort	Source/Control/sort.c	sort_setup	class	not tried	described by the probe run, its manifest row not checked yet
+sort	Source/Control/sort.c	sort_setup	class	described	-
 spread	Source/Control/spread.c	spread_setup	class	refused	outlet 0 is a list outlet whose length is never sent, not one constant of 1..64 atoms
 suspedal	Source/Control/suspedal.c	suspedal_setup	class	described	-
 symbol2any	Source/Control/symbol2any.c	symbol2any_setup	class	described	-
