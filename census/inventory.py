@@ -650,7 +650,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "the 8 classes' descriptors measured at 48, 96 and 192 kHz, 2 new rows and their -extlib rows", 1.0),
                 ("pdlang's table registry (a class's `tables creation` descriptor line, the runtime's `garray_*` over "
                  "the patch's tables and its `fprintf`): tabreader~ and tabreader described with 9 rows, 4 of them "
-                 "refused by name, and a tests/lib row of tabreader~", 1.1))
+                 "refused by name, and a tests/lib row of tabreader~", 1.1),
+                ("conv.filt~ described over the table registry with 7 rows, 1 of them refused by name, and a tests/lib "
+                 "row; each table registered where Pd makes it among the constructors, with 2 rows of a reader made "
+                 "before its table", 0.55))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
