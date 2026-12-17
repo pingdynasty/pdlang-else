@@ -2640,6 +2640,16 @@ EXT_PATH.pel_shp_refused_set := descriptors
 pel_shp_refused_set-libpd pel_shp_refused_set-pdlang:
 	refused $@ $^ 'a `set` message into `shaper~` names its table at run time'
 
+EXT_PATH.pel_so_refused_sort_list := descriptors
+pel_so_refused_sort_list-libpd pel_so_refused_sort_list-pdlang:
+	refused $@ $^ 'a list of two or more floats into a C external that sends a list as long as the one it got'
+
+EXT_PATH.pel_so_sort := descriptors
+ORACLE_C.pel_so_sort := sort_setup=src/control/sort.c
+pel_so_sort-libpd pel_so_sort-pdlang: golden/libpd-c/pel_so_sort.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_sy_abs := descriptors
 ORACLE_C.pel_sy_abs := rescale_setup=src/control/rescale.c
 pel_sy_abs-libpd pel_sy_abs-pdlang: golden/libpd-c/pel_sy_abs.out

@@ -9,10 +9,10 @@ function, role and outcome); this page is its summary, written by `python3 censu
 
 | Outcome | Classes |
 |---|---:|
-| described | 260 |
+| described | 261 |
 | lowered by pdlang | 14 |
-| refused | 108 |
-| not tried | 26 |
+| refused | 109 |
+| not tried | 24 |
 | all | 408 |
 
 By role: 388 box classes, 1 alias (a second name of a class), 19 internal classes (proxies and helper classes
@@ -22,7 +22,7 @@ with no box of their own).
 
 Each has its row in `manifest.txt` and its descriptor in `descriptors/`:
 
-`above~`, `add~`, `adsr~`, `allpass.2nd~`, `allpass.filt~`, `allpass.rev~`, `asr~`, `atan2~`, `autofade.mc~`, `autofade2.mc~`, `autofade2~`, `autofade~`, `balance~`, `bandpass~`, `bandstop~`, `biquads~`, `bitnormal~`, `bl.imp2~`, `bl.imp~`, `bl.saw2~`, `bl.saw~`, `bl.square~`, `bl.tri~`, `bl.vsaw~`, `brown~`, `car2pol~`, `cartopol~`, `ceil~`, `cents2ratio~`, `chance~`, `changed2~`, `changed~`, `comb.filt~`, `comb.rev~`, `conv.filt~`, `cosine~`, `crackle~`, `crossover~`, `cusp~`, `db2lin~`, `dbgain~`, `dcblock~`, `decay~`, `detect~`, `downsample~`, `drive~`, `dust2~`, `dust~`, `envgen~`, `eq~`, `fader~`, `fbdelay2~`, `fbdelay~`, `fbsine2~`, `fbsine~`, `ffdelay~`, `filterdelay~`, `floor~`, `fm~`, `fold~`, `follow~`, `formant~`, `formlet~`, `freq.shift~`, `function~`, `gate2imp~`, `gatedelay~`, `gaussian~`, `gbman~`, `gendyn~`, `get~`, `giga.rev~`, `glide2~`, `glide~`, `gray~`, `group~`, `henon~`, `highpass~`, `highshelf~`, `hip2~`, `ikeda~`, `impseq~`, `impulse2~`, `impulse~`, `lag2~`, `lag~`, `lastvalue~`, `latoocarfian~`, `lfnoise~`, `limit~`, `lin2db~`, `lincong~`, `logistic~`, `lop2~`, `lop3~`, `lorenz~`, `lowpass~`, `lowshelf~`, `match~`, `median~`, `mix~`, `moog~`, `mov.avg~`, `mov.rms~`, `mtx.mc~`, `mtx~`, `op~`, `paf~`, `pan.stereo~`, `pan2~`, `pan4~`, `pan~`, `parabolic~`, `peak~`, `phaseseq~`, `pick~`, `pimpmul~`, `pimp~`, `pink~`, `pluck~`, `pm2~`, `pm4~`, `pm6~`, `pm~`, `pol2car~`, `poltocar~`, `power~`, `pulsecount~`, `pulsediv~`, `pulse~`, `quad~`, `quantizer~`, `rampnoise~`, `ramp~`, `rand.f~`, `rand.i~`, `randpulse2~`, `randpulse~`, `range~`, `ratio2cents~`, `repeat~`, `rescale~`, `resonant~`, `resonator2~`, `resonator~`, `rint~`, `rms~`, `rotate.mc~`, `rotate~`, `saw2~`, `saw~`, `schmitt~`, `select~`, `sequencer~`, `shaper~`, `sh~`, `sig2float~`, `s2f~`, `sign~`, `sine~`, `sin~`, `slew2~`, `slew~`, `slice~`, `smooth2~`, `smooth~`, `spread~`, `square~`, `standard~`, `status~`, `stepnoise~`, `sum~`, `susloop~`, `svfilter2~`, `svfilter~`, `tabreader~`, `tanh~`, `tempo~`, `timed.gate~`, `toggleff~`, `trig.delay~`, `trighold~`, `tri~`, `trunc~`, `unmerge~`, `velvet~`, `vosim~`, `vsaw~`, `vu~`, `wavetable~`, `white~`, `width~`, `wrap2~`, `wt2d~`, `xfade.mc~`, `xfade~`, `xgate.mc~`, `xgate2~`, `xmod2~`, `xselect.mc~`, `xselect2.mc~`, `xselect2~`, `zerocross~`, `bicoeff2`, `break`, `car2pol`, `cartopol`, `ceil`, `cents2ratio`, `chance`, `changed`, `delace`, `elapsed`, `factor`, `float2bits`, `floor`, `fold`, `gcd`, `hz2rad`, `initmess`, `limit`, `listspread`, `loadbanger`, `loop`, `noteinfo`, `op`, `order`, `pack2`, `panic`, `pol2car`, `poltocar`, `quantizer`, `rad2hz`, `rand.f`, `rand.hist`, `rand.i`, `rand.u`, `ratio2cents`, `rescale`, `rint`, `robin`, `routeall`, `router`, `selector`, `separate`, `shift`, `sign`, `suspedal`, `symbol2any`, `tabreader`, `tanh`, `tempo`, `trunc`, `unmerge`, `wrap2`, `imp2~`, `imp~`, `lb`, `trig.delay2~`, `wt~`
+`above~`, `add~`, `adsr~`, `allpass.2nd~`, `allpass.filt~`, `allpass.rev~`, `asr~`, `atan2~`, `autofade.mc~`, `autofade2.mc~`, `autofade2~`, `autofade~`, `balance~`, `bandpass~`, `bandstop~`, `biquads~`, `bitnormal~`, `bl.imp2~`, `bl.imp~`, `bl.saw2~`, `bl.saw~`, `bl.square~`, `bl.tri~`, `bl.vsaw~`, `brown~`, `car2pol~`, `cartopol~`, `ceil~`, `cents2ratio~`, `chance~`, `changed2~`, `changed~`, `comb.filt~`, `comb.rev~`, `conv.filt~`, `cosine~`, `crackle~`, `crossover~`, `cusp~`, `db2lin~`, `dbgain~`, `dcblock~`, `decay~`, `detect~`, `downsample~`, `drive~`, `dust2~`, `dust~`, `envgen~`, `eq~`, `fader~`, `fbdelay2~`, `fbdelay~`, `fbsine2~`, `fbsine~`, `ffdelay~`, `filterdelay~`, `floor~`, `fm~`, `fold~`, `follow~`, `formant~`, `formlet~`, `freq.shift~`, `function~`, `gate2imp~`, `gatedelay~`, `gaussian~`, `gbman~`, `gendyn~`, `get~`, `giga.rev~`, `glide2~`, `glide~`, `gray~`, `group~`, `henon~`, `highpass~`, `highshelf~`, `hip2~`, `ikeda~`, `impseq~`, `impulse2~`, `impulse~`, `lag2~`, `lag~`, `lastvalue~`, `latoocarfian~`, `lfnoise~`, `limit~`, `lin2db~`, `lincong~`, `logistic~`, `lop2~`, `lop3~`, `lorenz~`, `lowpass~`, `lowshelf~`, `match~`, `median~`, `mix~`, `moog~`, `mov.avg~`, `mov.rms~`, `mtx.mc~`, `mtx~`, `op~`, `paf~`, `pan.stereo~`, `pan2~`, `pan4~`, `pan~`, `parabolic~`, `peak~`, `phaseseq~`, `pick~`, `pimpmul~`, `pimp~`, `pink~`, `pluck~`, `pm2~`, `pm4~`, `pm6~`, `pm~`, `pol2car~`, `poltocar~`, `power~`, `pulsecount~`, `pulsediv~`, `pulse~`, `quad~`, `quantizer~`, `rampnoise~`, `ramp~`, `rand.f~`, `rand.i~`, `randpulse2~`, `randpulse~`, `range~`, `ratio2cents~`, `repeat~`, `rescale~`, `resonant~`, `resonator2~`, `resonator~`, `rint~`, `rms~`, `rotate.mc~`, `rotate~`, `saw2~`, `saw~`, `schmitt~`, `select~`, `sequencer~`, `shaper~`, `sh~`, `sig2float~`, `s2f~`, `sign~`, `sine~`, `sin~`, `slew2~`, `slew~`, `slice~`, `smooth2~`, `smooth~`, `spread~`, `square~`, `standard~`, `status~`, `stepnoise~`, `sum~`, `susloop~`, `svfilter2~`, `svfilter~`, `tabreader~`, `tanh~`, `tempo~`, `timed.gate~`, `toggleff~`, `trig.delay~`, `trighold~`, `tri~`, `trunc~`, `unmerge~`, `velvet~`, `vosim~`, `vsaw~`, `vu~`, `wavetable~`, `white~`, `width~`, `wrap2~`, `wt2d~`, `xfade.mc~`, `xfade~`, `xgate.mc~`, `xgate2~`, `xmod2~`, `xselect.mc~`, `xselect2.mc~`, `xselect2~`, `zerocross~`, `bicoeff2`, `break`, `car2pol`, `cartopol`, `ceil`, `cents2ratio`, `chance`, `changed`, `delace`, `elapsed`, `factor`, `float2bits`, `floor`, `fold`, `gcd`, `hz2rad`, `initmess`, `limit`, `listspread`, `loadbanger`, `loop`, `noteinfo`, `op`, `order`, `pack2`, `panic`, `pol2car`, `poltocar`, `quantizer`, `rad2hz`, `rand.f`, `rand.hist`, `rand.i`, `rand.u`, `ratio2cents`, `rescale`, `rint`, `robin`, `routeall`, `router`, `selector`, `separate`, `shift`, `sign`, `sort`, `suspedal`, `symbol2any`, `tabreader`, `tanh`, `tempo`, `trunc`, `unmerge`, `wrap2`, `imp2~`, `imp~`, `lb`, `trig.delay2~`, `wt~`
 
 ## Refusals
 
@@ -84,6 +84,7 @@ The generator's reasons, grouped (a compile error by the header it lacks), most 
 | does not compile: popmenu.c:331:20: error: ‘IOWIDTH’ undeclared (first use in this function) | 1 | `popmenu` |
 | does not compile: properties.c:153:22: error: invalid use of undefined type ‘struct _glist’ | 1 | `properties` |
 | does not compile: scope~.c:113:45: error: ‘THISGUI’ undeclared (first use in this function) | 1 | `scope~` |
+| its descriptor's `inlets` line is empty (the class has CLASS_NOINLET), which pdlang's descriptor reader refuses (`key inlets: has no value`); its one method, `loadbang` with LB_CLOSE, outputs only when Pd closes its canvas, which a render never does | 1 | `closebang` |
 
 Reading them:
 
@@ -153,7 +154,6 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 | `g_canvas.h` | lowered by pdlang: pdlang's loader replaces a box with a free right inlet with vanilla boxes that send the stored message on a bang and pass every other message through (pdlang docs/DESIGN-externals.md); its rows link default.c into the oracle | `default` |
 | `g_canvas.h` | lowered by pdlang: pdlang's loader replaces the box with vanilla boxes that send the instance's arguments (pdlang docs/DESIGN-externals.md); its rows link args.c into the oracle | `args` |
 | `g_canvas.h` | lowered by pdlang: pdlang's loader writes the canvas environment its depth walks to into the box, whose symbols its control layer realises against it: a constant at compile time, a run-time symbol from a finite set by a lookup (pdlang docs/DESIGN-else-canvas.md); its rows link dollsym.c into the oracle | `dollsym` |
-| `g_canvas.h` | not tried: described by the probe run, its manifest row not checked yet | `closebang` |
 | `g_canvas.h` | refused: calls __strcat_chk | `messcoll` |
 | `g_canvas.h` | refused: does not compile: buffer.c:94:5: error: unknown type name ‘t_template’; did you mean ‘t_sample’? | `buffer` |
 | `g_canvas.h` | refused: does not compile: button.c:102:38: error: ‘THISGUI’ undeclared (first use in this function) | `button` |
@@ -179,6 +179,7 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 | `g_canvas.h` | refused: does not compile: popmenu.c:331:20: error: ‘IOWIDTH’ undeclared (first use in this function) | `popmenu` |
 | `g_canvas.h` | refused: does not compile: properties.c:153:22: error: invalid use of undefined type ‘struct _glist’ | `properties` |
 | `g_canvas.h` | refused: does not compile: scope~.c:113:45: error: ‘THISGUI’ undeclared (first use in this function) | `scope~` |
+| `g_canvas.h` | refused: its descriptor's `inlets` line is empty (the class has CLASS_NOINLET), which pdlang's descriptor reader refuses (`key inlets: has no value`); its one method, `loadbang` with LB_CLOSE, outputs only when Pd closes its canvas, which a render never does | `closebang` |
 
 ## Not tried
 
@@ -186,7 +187,6 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 |---|---:|
 | an internal class (no box of its own) | 19 |
 | a sub-project (C++ or many files with their own libraries) | 4 |
-| described by the probe run, its manifest row not checked yet | 2 |
 | a second name of del~, made by its setup | 1 |
 
 ## The tests
@@ -195,8 +195,8 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 them the `else` family of pdlang's compliance suite (`tests/suite/`; README.md, "The tests"): each row's `-libpd` and
 `-pdlang` builds are judged exact, audio and trace, against vanilla Pd running the class's C.
 
-Of the 260 described classes, 247 have a row; the family has 542 rows (with `tests/lib`'s). The manifest's kind of a
-class whose row is in the family is the one pdlang derives from its descriptor: 194 `signal`, 5 `mixed`, 45 `control`; the class of a row held out
+Of the 261 described classes, 248 have a row; the family has 544 rows (with `tests/lib`'s). The manifest's kind of a
+class whose row is in the family is the one pdlang derives from its descriptor: 194 `signal`, 5 `mixed`, 46 `control`; the class of a row held out
 and a class with no row are `described`.
 
 The family's rows beside the classes' own are the method rows (`scripts/gen_probes.py` `METHOD_ROWS`), which drive

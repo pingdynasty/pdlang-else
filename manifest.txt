@@ -459,4 +459,5 @@ shaper~              | shaper_tilde_setup             | src/audio/shaper~.c     
 wavetable~           | wavetable_tilde_setup          | src/audio/wavetable~.c             | Source/Audio/wavetable~.c              | WTFPL | signal    | 0 | -
 wt~                  | wt_tilde_setup                 | src/aliases/wt~.c                  | Source/Extra/Aliases/wt~.c             | WTFPL | signal    | 0 | -
 wt2d~                | wt2d_tilde_setup               | src/audio/wt2d~.c                  | Source/Audio/wt2d~.c                   | WTFPL | signal    | 0 | -
+sort                 | sort_setup                     | src/control/sort.c                 | Source/Control/sort.c                  | WTFPL | control   | 0 | -
 

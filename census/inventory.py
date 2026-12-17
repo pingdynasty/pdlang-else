@@ -9,7 +9,8 @@ the class is (a box class, an alias another class adds with `class_addcreator`, 
 proxy or a name with a space or a leading `_`), and its outcome here:
 
   described          manifest.txt has its row and descriptors/ its descriptor
-  refused            the generator refused it: its reason, as the generator prints it
+  refused            the generator refused it: its reason, as the generator prints it; or pdlang does not build the
+                     descriptor the generator wrote (REFUSED_HERE): the reason
   lowered by pdlang  pdlang lowers the box as ELSE's class itself (pdlang's docs/VANILLA-SCOPE.md)
   not tried          not run through the generator: the reason (an internal class, a C++ or multi-file source)
 
@@ -108,6 +109,11 @@ LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOP
                      "the oracle"}
 # The box classes the probe run describes that are left out of manifest.txt, with why (their outcome `not tried`).
 LEFT_OUT = {}
+# The box classes the probe run describes that pdlang does not build from that descriptor, with why (their outcome
+# `refused`; no manifest row).
+REFUSED_HERE = {"closebang": "its descriptor's `inlets` line is empty (the class has CLASS_NOINLET), which pdlang's "
+                             "descriptor reader refuses (`key inlets: has no value`); its one method, `loadbang` "
+                             "with LB_CLOSE, outputs only when Pd closes its canvas, which a render never does"}
 COLUMNS = ("class", "source", "setup", "role", "outcome", "reason")
 
 CLASS_NEW = re.compile(r"class_new\s*\(\s*gensym\s*\(\s*\"([^\"]+)\"")
@@ -305,7 +311,7 @@ def read_inputs(path):
 
 def table_text(rows, refused, wrote):
     """census/inventory.tsv from the classes (`classes`), the generator's refusals and written descriptors (`read_log`),
-    manifest.txt, LOWERED and LEFT_OUT."""
+    manifest.txt, LOWERED, REFUSED_HERE and LEFT_OUT."""
     described = set(manifest_classes(MANIFEST))
     lines = ["\t".join(COLUMNS)]
     for c in rows:
@@ -322,6 +328,8 @@ def table_text(rows, refused, wrote):
             outcome, reason = "not tried", "a sub-project (C++ or many files with their own libraries)"
         elif name in refused:
             outcome, reason = "refused", refused[name]
+        elif name in REFUSED_HERE:
+            outcome, reason = "refused", REFUSED_HERE[name]
         elif name in LEFT_OUT:
             outcome, reason = "not tried", LEFT_OUT[name]
         elif name in wrote:
