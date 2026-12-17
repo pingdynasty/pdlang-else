@@ -398,6 +398,10 @@ REFUSED_OWN = {
         "a list of three floats into a `sort`: it sends the sorted list and its indexes, each as long as the list it "
         "got, and pdlang lowers a C external's list outlet of one length, here one float (the descriptor's "
         "`c:list1`, measured from a float)"),
+    "pel_cb_refused_in": (
+        "a connection into inlet 0 of `closebang`, a C external with no inlet",
+        "a `loadbang` wired into a `closebang`: the class has no inlet (CLASS_NOINLET), so Pd's `canvas_connect` "
+        "fails (\"connection failed\") and loads the patch without the connection, which pdlang refuses"),
 }
 # The rows of a class whose inlets and outlets a creation value sets (the descriptor's `letvalues` line) or the number
 # of its creation arguments (a `variadic table` row of other lets): pdlang builds only the lets of the descriptor's

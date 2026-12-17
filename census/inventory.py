@@ -111,9 +111,7 @@ LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOP
 LEFT_OUT = {}
 # The box classes the probe run describes that pdlang does not build from that descriptor, with why (their outcome
 # `refused`; no manifest row).
-REFUSED_HERE = {"closebang": "its descriptor's `inlets` line is empty (the class has CLASS_NOINLET), which pdlang's "
-                             "descriptor reader refuses (`key inlets: has no value`); its one method, `loadbang` "
-                             "with LB_CLOSE, outputs only when Pd closes its canvas, which a render never does"}
+REFUSED_HERE = {}
 COLUMNS = ("class", "source", "setup", "role", "outcome", "reason")
 
 CLASS_NEW = re.compile(r"class_new\s*\(\s*gensym\s*\(\s*\"([^\"]+)\"")
@@ -676,7 +674,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "`EXT_LIB_WASM32_TOL`); ext_pool_check making an instance of every class", 0.75),
                 ("tabreader's control row kept to indices below its table's last point (its spline mode reads the "
                  "point after), sort described with 2 rows, 1 of them refused by name (a list of several floats), "
-                 "and closebang refused (its descriptor has no inlets)", 0.80))
+                 "and closebang refused (its descriptor has no inlets)", 0.80),
+                ("pdlang's class with no inlet (an empty `inlets` line, CLASS_NOINLET: its load-time `loadbang` call "
+                 "and a connection into it refused by name): closebang described with 3 rows, 1 of them refused, and "
+                 "tabreader's spline row kept below its table's last point", 1.00))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
