@@ -365,6 +365,19 @@ REFUSED_OWN = {
         "a `set` message into `conv.filt~` names its table at run time",
         "a `set` message into a `conv.filt~`: it names another table at run time, and pdlang binds the table the "
         "class names at creation"),
+    "pel_shp_refused_set": (
+        "a `set` message into `shaper~` names its table at run time",
+        "a `set` message into a `shaper~`: it names another table at run time, and pdlang binds the table the "
+        "class names at creation"),
+    "pel_wt_refused_table": (
+        "a `table` message into `wavetable~` names its table at run time",
+        "a `table` message into a `wavetable~`: it names another table at run time, and pdlang binds the table the "
+        "class names at creation"),
+    "pel_wt_refused_mc": (
+        "has the flag `-mc` with 2 floats after it at creation argument 1: Pd's `dsp` makes the output of "
+        "`wavetable~` multichannel",
+        "a `wavetable~` of two `-mc` frequencies with no signal into its left inlet: Pd's output has one channel per "
+        "frequency, and pdlang's signals have one (the descriptor's `multiout` line)"),
 }
 # The rows of a class whose inlets and outlets a creation value sets (the descriptor's `letvalues` line) or the number
 # of its creation arguments (a `variadic table` row of other lets): pdlang builds only the lets of the descriptor's
