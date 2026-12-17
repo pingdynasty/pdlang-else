@@ -17,6 +17,7 @@ static const char *const names[] = {
     "canvas.setname",
     "ceil~",
     "click",
+    "closebang",
     "default",
     "dollsym",
     "format",

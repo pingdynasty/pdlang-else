@@ -320,7 +320,7 @@ upstream source, its path in this tree or `-`, its setup function, its role), a 
 refused (its reason without the run's paths) and a `wrote` line per class it described. A class the probe run describes
 that the manifest lacks gets the outcome `not tried` with that reason in the table: add its row (and its source,
 `PROVENANCE` line and descriptor) to describe it, or list it in `census/inventory.py` `REFUSED_HERE` with the reason
-pdlang does not build that descriptor (its outcome `refused`: `closebang`, whose descriptor has no inlets). `table --check` fails when `census/inventory.tsv` is not what `table`
+pdlang does not build that descriptor (its outcome `refused`). `table --check` fails when `census/inventory.tsv` is not what `table`
 writes (a hand-edited row, or a manifest or `LOWERED` change without the table), naming each differing line; `doc
 --check` fails when `docs/INVENTORY.md` is not the table's or a described class lacks its manifest row or descriptor.
 `make check` runs both (`check-inventory`), so a change to the inputs, the table, the manifest or the rows is committed

@@ -319,6 +319,22 @@ pel_c_wrap2-libpd pel_c_wrap2-pdlang: golden/libpd-c/pel_c_wrap2.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_cb_bare := descriptors
+ORACLE_C.pel_cb_bare := closebang_setup=src/control/closebang.c
+pel_cb_bare-libpd pel_cb_bare-pdlang: golden/libpd-c/pel_cb_bare.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_cb_else := descriptors
+ORACLE_C.pel_cb_else := closebang_setup=src/control/closebang.c pel_prefix_setup=tests/suite/prefix.c
+pel_cb_else-libpd pel_cb_else-pdlang: golden/libpd-c/pel_cb_else.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_cb_refused_in := descriptors
+pel_cb_refused_in-libpd pel_cb_refused_in-pdlang:
+	refused $@ $^ 'a connection into inlet 0 of `closebang`, a C external with no inlet'
+
 EXT_PATH.pel_cf_abs := descriptors
 ORACLE_C.pel_cf_abs := setup_conv0x2efilt_tilde=src/audio/conv.filt~.c
 ORACLE_SHARED.pel_cf_abs := src/shared/buffer.c
