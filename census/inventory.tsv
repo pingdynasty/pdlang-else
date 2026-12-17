@@ -216,7 +216,7 @@ wavetable~	Source/Audio/wavetable~.c	wavetable_tilde_setup	class	described	-
 white~	Source/Audio/white~.c	white_tilde_setup	class	described	-
 width~	Source/Audio/width~.c	width_tilde_setup	class	described	-
 wrap2~	Source/Audio/wrap2~.c	wrap2_tilde_setup	class	described	-
-wt2d~	Source/Audio/wt2d~.c	wt2d_tilde_setup	class	refused	calls garray_class
+wt2d~	Source/Audio/wt2d~.c	wt2d_tilde_setup	class	described	-
 xfade.mc~	Source/Audio/xfade.mc~.c	setup_xfade0x2emc_tilde	class	described	-
 xfade~	Source/Audio/xfade~.c	xfade_tilde_setup	class	described	-
 xgate.mc~	Source/Audio/xgate.mc~.c	setup_xgate0x2emc_tilde	class	described	-
