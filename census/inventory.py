@@ -677,7 +677,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "and closebang refused (its descriptor has no inlets)", 0.80),
                 ("pdlang's class with no inlet (an empty `inlets` line, CLASS_NOINLET: its load-time `loadbang` call "
                  "and a connection into it refused by name): closebang described with 3 rows, 1 of them refused, and "
-                 "tabreader's spline row kept below its table's last point", 0.70))
+                 "tabreader's spline row kept below its table's last point", 0.70),
+                ("pdlang's `close_sends` descriptor line (the `loadbang` call with LB_CLOSE, measured on the object "
+                 "itself): closebang refused by name in a sub-patch or an abstraction, with 2 rows", 0.65))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",

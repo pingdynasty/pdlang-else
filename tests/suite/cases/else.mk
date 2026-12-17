@@ -319,6 +319,10 @@ pel_c_wrap2-libpd pel_c_wrap2-pdlang: golden/libpd-c/pel_c_wrap2.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_cb_abs := descriptors
+pel_cb_abs-libpd pel_cb_abs-pdlang:
+	refused $@ $^ '`closebang` in a sub-patch or an abstraction: Pd calls the `loadbang` method of the C external with `LB_CLOSE` when the patch closes, and pdlang builds no close-time call'
+
 EXT_PATH.pel_cb_bare := descriptors
 ORACLE_C.pel_cb_bare := closebang_setup=src/control/closebang.c
 pel_cb_bare-libpd pel_cb_bare-pdlang: golden/libpd-c/pel_cb_bare.out
@@ -334,6 +338,10 @@ pel_cb_else-libpd pel_cb_else-pdlang: golden/libpd-c/pel_cb_else.out
 EXT_PATH.pel_cb_refused_in := descriptors
 pel_cb_refused_in-libpd pel_cb_refused_in-pdlang:
 	refused $@ $^ 'a connection into inlet 0 of `closebang`, a C external with no inlet'
+
+EXT_PATH.pel_cb_sub := descriptors
+pel_cb_sub-libpd pel_cb_sub-pdlang:
+	refused $@ $^ '`closebang` in a sub-patch or an abstraction: Pd calls the `loadbang` method of the C external with `LB_CLOSE` when the patch closes, and pdlang builds no close-time call'
 
 EXT_PATH.pel_cf_abs := descriptors
 ORACLE_C.pel_cf_abs := setup_conv0x2efilt_tilde=src/audio/conv.filt~.c
