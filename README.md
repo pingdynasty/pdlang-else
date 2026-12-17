@@ -17,8 +17,8 @@ pdlang writes, which carries pdlang's externals runtime, is linked with this lib
 | `src/` | The vendored C, laid out as ELSE's `Source/`: `src/audio/` (`Source/Audio`), `src/control/` (`Source/Control`), `src/aliases/` (`Source/Extra/Aliases`), `src/shared/` (the `Source/Shared` headers the sources include). Verbatim copies; never edit them. |
 | `descriptors/` | `<class>.desc` for each class of the manifest: what pdlang knows of a class (its lets, methods, sizes, heap). Written by `make descriptors`, committed. |
 | `PROVENANCE`, `licenses/` | One line per vendored file (path, upstream path, commit, sha256, licence), and ELSE's licence. |
-| `census/inventory.py`, `census/inventory-inputs.tsv`, `census/inventory.tsv`, `docs/INVENTORY.md` | The inventory: what an ELSE checkout and the descriptor generator's run over every class said (the inputs), one row per class ELSE's C makes (its source, setup function, role, and its outcome: described, refused with the generator's reason, lowered by pdlang itself, or not tried and why), and its summary. "The inventory" below. |
-| `tests/signal/`, `tests/pd/<row>/`, `tests/lib/` | The test patches: one per class pdlang builds (`pel_s_<name>.pd` for a class with a signal let, `pel_c_<name>/pel_c_<name>.pd` for one without, written by `scripts/gen_probes.py`, with its method rows `pel_m_<row>/pel_m_<row>.pd`), and the patches the suite also links with the library alone (`tests/lib/pel_l_dcblock_phasor.pd`; `tests/lib/pel_l_sin_white.pd`, whose classes call the shared sources; `tests/lib/pel_l_vosim_gendyn.pd`, whose classes call `fmin` and `remainder`; `tests/lib/pel_b_lib_comb_filt.pd`, a class whose setup symbol is Pd's hex-escaped `setup_comb0x2efilt_tilde`), and the heap rows, linked with the library alone too (`tests/pd/pel_hp_<row>/`, `tests/pd/pel_hq_<row>/`: a message that resizes a class's heap). "The tests" below. |
+| `census/inventory.py`, `census/inventory-inputs.tsv`, `census/inventory.tsv`, `docs/INVENTORY.md` | The inventory: what an ELSE checkout and the descriptor generator's run over every class said (the inputs), one row per class ELSE's C makes (its source, setup function, role, and its outcome: described, refused with the generator's reason or pdlang's, lowered by pdlang itself, or not tried and why), and its summary. "The inventory" below. |
+| `tests/signal/`, `tests/pd/<row>/`, `tests/lib/` | The test patches: one per class pdlang builds (`pel_s_<name>.pd` for a class with a signal let, `pel_c_<name>/pel_c_<name>.pd` for one without, written by `scripts/gen_probes.py`, with its method rows `pel_m_<row>/pel_m_<row>.pd`), and the patches the suite also links with the library alone (`tests/lib/pel_l_dcblock_phasor.pd`; `tests/lib/pel_l_sin_white.pd`, whose classes call the shared sources; `tests/lib/pel_l_vosim_gendyn.pd`, whose classes call `fmin` and `remainder`; `tests/lib/pel_l_blsaw.pd`, whose `bl.saw~` calls `cexpf` and `__divsc3`, its wasm32 row judged within 1e-6 a sample of the native one (wasi-libc and compiler-rt round them otherwise: `EXT_LIB_WASM32_TOL` in `scripts/gen_suite.py`); `tests/lib/pel_b_lib_comb_filt.pd`, a class whose setup symbol is Pd's hex-escaped `setup_comb0x2efilt_tilde`), and the heap rows, linked with the library alone too (`tests/pd/pel_hp_<row>/`, `tests/pd/pel_hq_<row>/`: a message that resizes a class's heap). "The tests" below. |
 | `tests/suite/` | Those patches as the `else` family of pdlang's compliance suite (`cases/else.mk`, `patches/else/` links to them, `deviations.tsv`), written by `scripts/gen_suite.py`; `make suite` runs them. |
 | `tests/arm-pools-known.txt` | The pools of pdlang's arm runtime the classes are known to outgrow, with their measured use and why (read by pdlang's `externals/ext_pool_check.sh --known`). |
 | `Makefile`, `scripts/check-provenance.sh`, `scripts/check-parse.sh` | The targets below, from the pdlang-cyclone repository's Makefile; a target that reads a script of one library only runs where that script is (`check-census`, `check-inventory`, `check-classes`); `scripts/check-provenance.sh` is `make check-provenance`, `scripts/check-parse.sh` `make check-parse`. |
@@ -126,7 +126,7 @@ may be mounted read-only:
 | `make check-suite` | `tests/suite/` is what `scripts/gen_suite.py` writes, every class of kind `signal`, `mixed` or `control` is created by a row, and the script's self-test of that rule. Needs no `PDLANG`. |
 | `make check-inventory` | `census/inventory.tsv` is what `census/inventory.py table` writes from `census/inventory-inputs.tsv` and `manifest.txt`, `docs/INVENTORY.md` is what `census/inventory.py doc` writes from those, and every described row of the table has its manifest row and descriptor. Needs no `PDLANG` and no ELSE checkout. |
 | `make check BIN=<pdlang compiler>` | All of the above, `lib` for the three targets; prints `check: PASS`. |
-| `make suite BIN=<pdlang compiler> [GOLDEN_CACHE=<dir>] [ROWS=<patterns>] [-j N]` | The rows of `tests/suite/` through pdlang's compliance suite (pdlang's `tests/README.md`, "Running another repository's rows"): each row's `-libpd` and `-pdlang` build `exact` and `trace` against the golden vanilla Pd renders with the classes' C linked (`golden/libpd-c/`), and the `-extlib` rows of the `tests/lib`, `tests/pd/pel_hp_*` and `tests/pd/pel_hq_*` rows (native, wasm32 bit for bit, thumbv7em link). |
+| `make suite BIN=<pdlang compiler> [GOLDEN_CACHE=<dir>] [ROWS=<patterns>] [-j N]` | The rows of `tests/suite/` through pdlang's compliance suite (pdlang's `tests/README.md`, "Running another repository's rows"): each row's `-libpd` and `-pdlang` build `exact` and `trace` against the golden vanilla Pd renders with the classes' C linked (`golden/libpd-c/`), and the `-extlib` rows of the `tests/lib`, `tests/pd/pel_hp_*` and `tests/pd/pel_hq_*` rows (native, wasm32 bit for bit but where its `EXT_LIB_WASM32_TOL` limits stand, thumbv7em link). |
 
 The Makefile's `check-census` and `check-classes` (the census of pdlang-cyclone's classes through pdlang's externals runtime) read
 scripts this repository does not have (`census/ext_census.py`, `census/test_classes.py`); `make check` runs each only
@@ -246,11 +246,16 @@ give (`-ch 3`, or a float after the name: `tabreader~ t 2` reads `1-t`) is liste
 (`wavetable~ t 220 0.25`, a frequency and a phase). pdlang builds such a box over a table of the patch that nothing
 writes at run time, refusing by name a name no table has and a message that renames the table: a method of one symbol
 (`set`, `wavetable~`'s `table`) and, with `ch`, `channel`. `tabreader~`, `tabreader`, `conv.filt~`, `shaper~`,
-`wavetable~` and its alias `wt~` are the six: rows `pel_tb_*`, `pel_cf_*`, `pel_shp_*` and `pel_wt_*`, and
-`pel_tb_lib_reader`, `pel_cf_lib_ir` and `pel_shp_lib_tf` in tests/lib. `wavetable~`'s `set 1 330` (a frequency of
-its list) is a call (`pel_wt_set`); its four signal inlets are rows (`pel_wt_inlets`), and a list of two frequencies
-or `-mc 220 330` makes Pd's output two channels, refused by name (`pel_wt_refused_mc`; its `multiout` line's `f:-mc`
-entry, measured from its `ctorflag -mc` line). A box Pd makes before its table (a box above the table's `#X array` in the file) misses
+`wavetable~`, its alias `wt~` and `wt2d~` are the seven: rows `pel_tb_*`, `pel_cf_*`, `pel_shp_*`, `pel_wt_*` and
+`pel_w2d_*`, and `pel_tb_lib_reader`, `pel_cf_lib_ir`, `pel_shp_lib_tf` and `pel_w2d_lib_xfade` in tests/lib.
+`wavetable~`'s `set 1 330` (a frequency of its list) is a call (`pel_wt_set`); its four signal inlets are rows
+(`pel_wt_inlets`), and a list of two frequencies or `-mc 220 330` makes Pd's output two channels, refused by name
+(`pel_wt_refused_mc`; its `multiout` line's `f:-mc` entry, measured from its `ctorflag -mc` line). `wt2d~` is
+`wavetable~` with a fifth signal inlet: its table cut into `-n <columns> <rows>` frames crossfaded by its last two
+inlets (`pel_w2d_n`, `pel_w2d_inlets`, `pel_w2d_lib_xfade`), its `set`, `-mc` and `table` as `wavetable~`'s
+(`pel_w2d_set`, `pel_w2d_refused_mc`, `pel_w2d_refused_table`). Its `n` message is refused by name
+(`pel_w2d_refused_n`): its C function reads two floats, the columns and the rows, where the class registers `n` with
+one, so the rows Pd sets come from an argument Pd never passes. A box Pd makes before its table (a box above the table's `#X array` in the file) misses
 the table in its constructor, as in Pd, and finds it when DSP starts or at its next lookup: `tabreader~` and
 `tabreader` then post Pd's `no such array` (rows `pel_tb_pre_*`), `conv.filt~` posts nothing (`pel_cf_pre`). Each
 array is placed in that order by its own record, whatever canvas holds it: the rows `pel_tb_ord_*` read the arrays of
@@ -296,6 +301,11 @@ symbol position no `argI` rule. `pluck~ -in`'s fifth inlet is a row of its descr
 follow argument 0's value, are lowered by the desugaring, not by their table. docs/INVENTORY.md ("The tests") lists
 those vectors and the ones left out (`initmess`'s messages whose first atom is a symbol, `order 3`), with the reasons.
 
+`closebang` bangs when Pd calls its `loadbang` method with `LB_CLOSE`, which Pd does for a box of a sub-patch or an
+abstraction when the patch closes, never on the top level. Its descriptor's `close_sends` line records that call (pdlang's
+generator measures it); pdlang builds no close-time call, so a `closebang` builds on the top level (`pel_cb_bare`,
+`pel_cb_else`) and is refused by name in a sub-patch (`pel_cb_sub`) or an abstraction (`pel_cb_abs`).
+
 ## The inventory
 
 `census/inventory.tsv` lists every class ELSE's C makes at the manifest's commit: each `class_new` with a name and each
@@ -321,7 +331,8 @@ python3 -I census/inventory.py table --check && python3 -I census/inventory.py d
 upstream source, its path in this tree or `-`, its setup function, its role), a `refused` line per class the generator
 refused (its reason without the run's paths) and a `wrote` line per class it described. A class the probe run describes
 that the manifest lacks gets the outcome `not tried` with that reason in the table: add its row (and its source,
-`PROVENANCE` line and descriptor) to describe it. `table --check` fails when `census/inventory.tsv` is not what `table`
+`PROVENANCE` line and descriptor) to describe it, or list it in `census/inventory.py` `REFUSED_HERE` with the reason
+pdlang does not build that descriptor (its outcome `refused`). `table --check` fails when `census/inventory.tsv` is not what `table`
 writes (a hand-edited row, or a manifest or `LOWERED` change without the table), naming each differing line; `doc
 --check` fails when `docs/INVENTORY.md` is not the table's or a described class lacks its manifest row or descriptor.
 `make check` runs both (`check-inventory`), so a change to the inputs, the table, the manifest or the rows is committed

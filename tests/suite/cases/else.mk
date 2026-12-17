@@ -319,6 +319,30 @@ pel_c_wrap2-libpd pel_c_wrap2-pdlang: golden/libpd-c/pel_c_wrap2.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_cb_abs := descriptors
+pel_cb_abs-libpd pel_cb_abs-pdlang:
+	refused $@ $^ '`closebang` in a sub-patch or an abstraction: Pd calls the `loadbang` method of the C external with `LB_CLOSE` when the patch closes, and pdlang builds no close-time call'
+
+EXT_PATH.pel_cb_bare := descriptors
+ORACLE_C.pel_cb_bare := closebang_setup=src/control/closebang.c
+pel_cb_bare-libpd pel_cb_bare-pdlang: golden/libpd-c/pel_cb_bare.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_cb_else := descriptors
+ORACLE_C.pel_cb_else := closebang_setup=src/control/closebang.c pel_prefix_setup=tests/suite/prefix.c
+pel_cb_else-libpd pel_cb_else-pdlang: golden/libpd-c/pel_cb_else.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_cb_refused_in := descriptors
+pel_cb_refused_in-libpd pel_cb_refused_in-pdlang:
+	refused $@ $^ 'a connection into inlet 0 of `closebang`, a C external with no inlet'
+
+EXT_PATH.pel_cb_sub := descriptors
+pel_cb_sub-libpd pel_cb_sub-pdlang:
+	refused $@ $^ '`closebang` in a sub-patch or an abstraction: Pd calls the `loadbang` method of the C external with `LB_CLOSE` when the patch closes, and pdlang builds no close-time call'
+
 EXT_PATH.pel_cf_abs := descriptors
 ORACLE_C.pel_cf_abs := setup_conv0x2efilt_tilde=src/audio/conv.filt~.c
 ORACLE_SHARED.pel_cf_abs := src/shared/buffer.c
@@ -677,6 +701,16 @@ pel_k_msg_parts-libpd pel_k_msg_parts-pdlang: golden/libpd-c/pel_k_msg_parts.out
 EXT_PATH.pel_k_refused_msg_in := descriptors
 pel_k_refused_msg_in-libpd pel_k_refused_msg_in-pdlang:
 	refused $@ $^ 'which may send something other than a bang'
+
+EXT_PATH.pel_l_blsaw := descriptors
+ORACLE_C.pel_l_blsaw := setup_bl0x2esaw_tilde=src/audio/bl.saw~.c
+ORACLE_SHARED.pel_l_blsaw := src/shared/magic.c
+# pel_l_blsaw-pdlang-extlib-wasm32: blep.h's pole table, made by bl.saw~'s constructor, calls cexpf and divides float complex numbers (__divsc3), which wasi-libc and compiler-rt round otherwise than glibc and libgcc (15 of 1024 cexpf values and 17 of 32 quotients differ in their last bits): the wasm32 render is at most 7.15e-07 from the native one (147 dB), within 1e-6 a sample.
+EXT_LIB.pel_l_blsaw := 1
+EXT_LIB_WASM32_TOL.pel_l_blsaw := ch0:max_abs=1e-6 ch1:max_abs=1e-6
+pel_l_blsaw-libpd pel_l_blsaw-pdlang: golden/libpd-c/pel_l_blsaw.out
+	exact $@ $^
+	trace $@ $^
 
 EXT_PATH.pel_l_ce_bang := descriptors
 ORACLE_C.pel_l_ce_bang := setup_canvas0x2eedit=src/control/canvas.edit.c pel_prefix_setup=tests/suite/prefix.c
@@ -2630,6 +2664,16 @@ EXT_PATH.pel_shp_refused_set := descriptors
 pel_shp_refused_set-libpd pel_shp_refused_set-pdlang:
 	refused $@ $^ 'a `set` message into `shaper~` names its table at run time'
 
+EXT_PATH.pel_so_refused_sort_list := descriptors
+pel_so_refused_sort_list-libpd pel_so_refused_sort_list-pdlang:
+	refused $@ $^ 'a list of two or more floats into a C external that sends a list as long as the one it got'
+
+EXT_PATH.pel_so_sort := descriptors
+ORACLE_C.pel_so_sort := sort_setup=src/control/sort.c
+pel_so_sort-libpd pel_so_sort-pdlang: golden/libpd-c/pel_so_sort.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_sy_abs := descriptors
 ORACLE_C.pel_sy_abs := rescale_setup=src/control/rescale.c
 pel_sy_abs-libpd pel_sy_abs-pdlang: golden/libpd-c/pel_sy_abs.out
@@ -2931,6 +2975,75 @@ pel_v_refused_selector_main-libpd pel_v_refused_selector_main-pdlang:
 EXT_PATH.pel_v_selector := descriptors
 ORACLE_C.pel_v_selector := selector_setup=src/control/selector.c
 pel_v_selector-libpd pel_v_selector-pdlang: golden/libpd-c/pel_v_selector.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w2d_abs := descriptors
+ORACLE_C.pel_w2d_abs := wt2d_tilde_setup=src/audio/wt2d~.c
+ORACLE_SHARED.pel_w2d_abs := src/shared/buffer.c src/shared/magic.c
+pel_w2d_abs-libpd pel_w2d_abs-pdlang: golden/libpd-c/pel_w2d_abs.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w2d_arr := descriptors
+ORACLE_C.pel_w2d_arr := wt2d_tilde_setup=src/audio/wt2d~.c
+ORACLE_SHARED.pel_w2d_arr := src/shared/buffer.c src/shared/magic.c
+pel_w2d_arr-libpd pel_w2d_arr-pdlang: golden/libpd-c/pel_w2d_arr.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w2d_inlets := descriptors
+ORACLE_C.pel_w2d_inlets := wt2d_tilde_setup=src/audio/wt2d~.c
+ORACLE_SHARED.pel_w2d_inlets := src/shared/buffer.c src/shared/magic.c
+pel_w2d_inlets-libpd pel_w2d_inlets-pdlang: golden/libpd-c/pel_w2d_inlets.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w2d_lib_xfade := descriptors
+ORACLE_C.pel_w2d_lib_xfade := wt2d_tilde_setup=src/audio/wt2d~.c
+ORACLE_SHARED.pel_w2d_lib_xfade := src/shared/buffer.c src/shared/magic.c
+EXT_LIB.pel_w2d_lib_xfade := 1
+pel_w2d_lib_xfade-libpd pel_w2d_lib_xfade-pdlang: golden/libpd-c/pel_w2d_lib_xfade.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w2d_lin := descriptors
+ORACLE_C.pel_w2d_lin := wt2d_tilde_setup=src/audio/wt2d~.c
+ORACLE_SHARED.pel_w2d_lin := src/shared/buffer.c src/shared/magic.c
+pel_w2d_lin-libpd pel_w2d_lin-pdlang: golden/libpd-c/pel_w2d_lin.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w2d_n := descriptors
+ORACLE_C.pel_w2d_n := wt2d_tilde_setup=src/audio/wt2d~.c
+ORACLE_SHARED.pel_w2d_n := src/shared/buffer.c src/shared/magic.c
+pel_w2d_n-libpd pel_w2d_n-pdlang: golden/libpd-c/pel_w2d_n.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w2d_phase := descriptors
+ORACLE_C.pel_w2d_phase := wt2d_tilde_setup=src/audio/wt2d~.c
+ORACLE_SHARED.pel_w2d_phase := src/shared/buffer.c src/shared/magic.c
+pel_w2d_phase-libpd pel_w2d_phase-pdlang: golden/libpd-c/pel_w2d_phase.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_w2d_refused_mc := descriptors
+pel_w2d_refused_mc-libpd pel_w2d_refused_mc-pdlang:
+	refused $@ $^ 'has the flag `-mc` with 2 floats after it at creation argument 1: Pd'\''s `dsp` makes the output of `wt2d~` multichannel'
+
+EXT_PATH.pel_w2d_refused_n := descriptors
+pel_w2d_refused_n-libpd pel_w2d_refused_n-pdlang:
+	refused $@ $^ 'a `n` message into `wt2d~` calls a C function that reads two floats'
+
+EXT_PATH.pel_w2d_refused_table := descriptors
+pel_w2d_refused_table-libpd pel_w2d_refused_table-pdlang:
+	refused $@ $^ 'a `table` message into `wt2d~` names its table at run time'
+
+EXT_PATH.pel_w2d_set := descriptors
+ORACLE_C.pel_w2d_set := wt2d_tilde_setup=src/audio/wt2d~.c
+ORACLE_SHARED.pel_w2d_set := src/shared/buffer.c src/shared/magic.c
+pel_w2d_set-libpd pel_w2d_set-pdlang: golden/libpd-c/pel_w2d_set.out
 	exact $@ $^
 	trace $@ $^
 

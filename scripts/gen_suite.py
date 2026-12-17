@@ -31,7 +31,7 @@ What it writes:
   be a second `pdlang_ext_time`). A row that creates no manifest class has neither argument and is judged against
   libpd's own golden, golden/libpd/<row>.out. A box written with the manifest's library prefix, `else/<class>`, is the
   class `<class>`, as pdlang and Pd read it; the row's `ORACLE_C` argument then also names tests/suite/prefix.c (written
-  here, `prefix_source`), whose setup gives the oracle the creators `else/<class>` of those classes. A `_refused_` row has `EXT_PATH` only and the check `refused` with the refusal's text, no golden (that text, and a
+  here, `prefix_source`), whose setup gives the oracle the creators `else/<class>` of those classes. A `_refused_` row (a patch whose name holds `_refused_`, or one of REFUSED_WHERE) has `EXT_PATH` only and the check `refused` with the refusal's text, no golden (that text, and a
   `trace-except` post's, quoted so neither make nor the shell expands it: `recipe_arg`). A tests/lib row has
   `EXT_LIB.<row> := 1`: its `-pdlang` row also derives `-extlib` (natively, linked with a library of its `ORACLE_C`
   classes alone; a patch object built with `-fextrt=external` also links pdlang's externals runtime,
@@ -40,7 +40,9 @@ What it writes:
   tests/pd row named `pel_hp_*` or `pel_hq_*` (EXT_LIB_PD): a message that resizes a class's heap, whose `malloc` and
   `realloc` are the externals runtime's only in the library build. A row of EXT_LIB_TRACE_EXTRA (below) also has the
   argument `EXT_LIB_TRACE_EXTRA.<row>`, its `-extlib` row's trace judged with that post left out, and a comment saying
-  why; a row of HOST_HEAP has the argument `HOST_HEAP.<row>`, the bytes of C externals heap its host gives (its
+  why; a row of EXT_LIB_WASM32_TOL (below) has the argument `EXT_LIB_WASM32_TOL.<row>`, its `-extlib-wasm32` row's
+  audio judged by pdlang's `tol` within those limits, with a comment and a `tol` deviations line saying why; a row of
+  HOST_HEAP has the argument `HOST_HEAP.<row>`, the bytes of C externals heap its host gives (its
   folder's patch and events may be links to another row's, the same patch given another heap).
 - tests/suite/patches/else/<row>.pd: a relative link to the row's patch, which stays where it is (and one to each
   of its abstractions, under its own name, which must be unique in the folder), and, for a
@@ -378,7 +380,48 @@ REFUSED_OWN = {
         "`wavetable~` multichannel",
         "a `wavetable~` of two `-mc` frequencies with no signal into its left inlet: Pd's output has one channel per "
         "frequency, and pdlang's signals have one (the descriptor's `multiout` line)"),
+    "pel_w2d_refused_table": (
+        "a `table` message into `wt2d~` names its table at run time",
+        "a `table` message into a `wt2d~`: it names another table at run time, and pdlang binds the table the "
+        "class names at creation"),
+    "pel_w2d_refused_mc": (
+        "has the flag `-mc` with 2 floats after it at creation argument 1: Pd's `dsp` makes the output of "
+        "`wt2d~` multichannel",
+        "a `wt2d~` of two `-mc` frequencies with no signal into its left inlet: Pd's output has one channel per "
+        "frequency, and pdlang's signals have one (the descriptor's `multiout` line)"),
+    "pel_w2d_refused_n": (
+        "a `n` message into `wt2d~` calls a C function that reads two floats",
+        "an `n 2 2` message into a `wt2d~`: its C function `wt2d_slices` reads two floats, the class registers `n` "
+        "with one, so Pd calls it with one and the rows it sets are read from an argument Pd never passes"),
+    "pel_so_refused_sort_list": (
+        "a list of two or more floats into a C external that sends a list as long as the one it got",
+        "a list of three floats into a `sort`: it sends the sorted list and its indexes, each as long as the list it "
+        "got, and pdlang lowers a C external's list outlet of one length, here one float (the descriptor's "
+        "`c:list1`, measured from a float)"),
+    "pel_cb_refused_in": (
+        "a connection into inlet 0 of `closebang`, a C external with no inlet",
+        "a `loadbang` wired into a `closebang`: the class has no inlet (CLASS_NOINLET), so Pd's `canvas_connect` "
+        "fails (\"connection failed\") and loads the patch without the connection, which pdlang refuses"),
+    "pel_cb_sub": (
+        "`closebang` in a sub-patch or an abstraction: Pd calls the `loadbang` method of the C external with "
+        "`LB_CLOSE` when the patch closes, and pdlang builds no close-time call",
+        "a `closebang` in a `[pd sub]` (beside two on the top level, which Pd never calls): Pd calls its `loadbang` "
+        "method with LB_CLOSE when the sub-patch is deleted as the patch closes, and it bangs; pdlang builds no "
+        "close-time call (the descriptor's `close_sends` line)"),
+    "pel_cb_abs": (
+        "`closebang` in a sub-patch or an abstraction: Pd calls the `loadbang` method of the C external with "
+        "`LB_CLOSE` when the patch closes, and pdlang builds no close-time call",
+        "a `closebang` in an abstraction: Pd calls its `loadbang` method with LB_CLOSE when the instance is deleted "
+        "as the patch closes, and it bangs; pdlang builds no close-time call (the descriptor's `close_sends` line)"),
 }
+# REFUSED_WHERE: rows of REFUSED_OWN refused for where a box stands, not for what it is sent: their names hold no
+# `_refused_`, and they are `_refused_` rows in every other respect.
+REFUSED_WHERE = ("pel_cb_sub", "pel_cb_abs")
+
+
+def refused(row):
+    """Is `row` a `_refused_` row (its name, or REFUSED_WHERE)?"""
+    return REFUSED in row or row in REFUSED_WHERE
 # The rows of a class whose inlets and outlets a creation value sets (the descriptor's `letvalues` line) or the number
 # of its creation arguments (a `variadic table` row of other lets): pdlang builds only the lets of the descriptor's
 # `inlets` / `outlets` lines, and Pd's box of that shape has others. Row -> (box, the atom and value named or None for
@@ -443,6 +486,16 @@ EXT_LIB_TRACE_EXTRA = {
                         "which counts no run-time message: the library build drops it with one post and keeps its "
                         "buffer (the deviation ext-heap-cap, pdlang's docs/DESIGN-compat.md); the size arrives before "
                         "the first block, so the audio is exact"),
+}
+# EXT_LIB_WASM32_TOL: row -> (the `tol` limits of its `-extlib-wasm32` row's audio, why), for a tests/lib row whose
+# classes call a libm or compiler-runtime function that wasi-libc and compiler-rt round otherwise than glibc and
+# libgcc: pdlang's argument of that name.
+EXT_LIB_WASM32_TOL = {
+    "pel_l_blsaw": ("ch0:max_abs=1e-6 ch1:max_abs=1e-6",
+                    "blep.h's pole table, made by bl.saw~'s constructor, calls cexpf and divides float complex numbers "
+                    "(__divsc3), which wasi-libc and compiler-rt round otherwise than glibc and libgcc (15 of 1024 "
+                    "cexpf values and 17 of 32 quotients differ in their last bits): the wasm32 render is at most "
+                    "7.15e-07 from the native one (147 dB), within 1e-6 a sample"),
 }
 # HOST_HEAP: row -> the bytes of C externals heap its host gives (pdlang's HOST_HEAP argument); such a row's folder
 # may link another row's patch and events (`tests/pd/pel_hq_avg_size_room/`: the patch of `pel_hq_avg_size`).
@@ -561,9 +614,10 @@ def rows():
     twice = sorted({r for r in names if names.count(r) > 1})
     if twice:
         sys.exit(f"gen_suite: rows of one name in two folders: {', '.join(twice)}")
-    stale = sorted((set(HELD_OUT) | set(TRACE_EXCEPT) | set(EXT_LIB_TRACE_EXTRA) | set(HOST_HEAP)) - set(names))
+    stale = sorted((set(HELD_OUT) | set(TRACE_EXCEPT) | set(EXT_LIB_TRACE_EXTRA) | set(EXT_LIB_WASM32_TOL)
+                    | set(HOST_HEAP)) - set(names))
     if stale:
-        sys.exit(f"gen_suite: HELD_OUT / TRACE_EXCEPT / EXT_LIB_TRACE_EXTRA / HOST_HEAP name no patch: "
+        sys.exit(f"gen_suite: HELD_OUT / TRACE_EXCEPT / EXT_LIB_TRACE_EXTRA / EXT_LIB_WASM32_TOL / HOST_HEAP name no patch: "
                  f"{', '.join(stale)}")
     return sorted(r for r in found if r[0] not in HELD_OUT)
 
@@ -587,7 +641,7 @@ def uncovered(found, classes):
     """The lowered manifest classes no row of `found` creates, a `_refused_` row aside."""
     used = set()
     for row, kind, path in found:
-        if REFUSED not in row:
+        if not refused(row):
             used |= boxes(row_text(kind, path))[0]
     return [c for c, _, _, kind in classes if kind in LOWERED and c not in used]
 
@@ -611,7 +665,8 @@ def generate():
         mk += [f"# Left out: {row} ({why})." for row, why in sorted(HELD_OUT.items())]
     mk += ["", f"ORACLE_INC.{FAMILY} := {' '.join(incs)}"]
     dev = [f"# The deviations of the {FAMILY} family (pdlang's tests/deviations.tsv has the format), written by "
-           "scripts/gen_suite.py: the `_refused_` rows, TRACE_EXCEPT's and EXT_LIB_TRACE_EXTRA's; every other check "
+           "scripts/gen_suite.py: the `_refused_` rows, TRACE_EXCEPT's, EXT_LIB_TRACE_EXTRA's and EXT_LIB_WASM32_TOL's; "
+           "every other check "
            "is exact."]
     prefixed_all = set()
     clocked = False
@@ -619,7 +674,7 @@ def generate():
         used, prefixed = boxes(row_text(kind, path))
         items = [f"{setup}={src}" for name, setup, src, _ in classes if name in used]
         items += [f"{setup}={src}" for name, (setup, src) in sorted(LOWERED_BY_PDLANG.items()) if name in used]
-        if prefixed and REFUSED not in row:
+        if prefixed and not refused(row):
             prefixed_all |= prefixed
             items.append(f"{PREFIX_SETUP}={PREFIX_C}")
         srcs = [open(os.path.join(HERE, src)).read() for name, _, src, _ in classes if name in used]
@@ -627,7 +682,7 @@ def generate():
         clock = any("get_seed(" in t and SEED_METHOD not in t for t in srcs)
         clocked = clocked or clock
         mk.append("")
-        if REFUSED in row:
+        if refused(row):
             mk.append(f"EXT_PATH.{row} := {DESCRIPTORS}")
             mk.append(f"{row}-libpd {row}-pdlang:")
             text, why = REFUSED_OWN.get(row, (REFUSAL, "a message that is not a float into the class's inlet is a call "
@@ -650,6 +705,11 @@ def generate():
                 mk[-1:-1] = [f"# {row}-pdlang-extlib: {why}."]
                 mk.append(f"EXT_LIB_TRACE_EXTRA.{row} := {post}")
                 dev.append(f"{row}-pdlang-extlib\ttrace-extra\t{why}\tscripts/gen_suite.py EXT_LIB_TRACE_EXTRA")
+            if row in EXT_LIB_WASM32_TOL:
+                limits, why = EXT_LIB_WASM32_TOL[row]
+                mk[-1:-1] = [f"# {row}-pdlang-extlib-wasm32: {why}."]
+                mk.append(f"EXT_LIB_WASM32_TOL.{row} := {limits}")
+                dev.append(f"{row}-pdlang-extlib-wasm32\ttol\t{why}\tscripts/gen_suite.py EXT_LIB_WASM32_TOL")
             if row in HOST_HEAP:
                 mk.append(f"HOST_HEAP.{row} := {HOST_HEAP[row]}")
             mk.append(f"{row}-libpd {row}-pdlang: golden/libpd{'-c' if items else ''}/{row}.out")
@@ -690,7 +750,7 @@ def self_test():
         sys.exit(f"gen_suite self-test: the rows leave {uncovered(found, classes)} uncovered")
     creators = {}
     for row, kind, path in found:
-        if REFUSED not in row:
+        if not refused(row):
             for c in boxes(row_text(kind, path))[0]:
                 creators.setdefault(c, []).append(row)
     n = 0

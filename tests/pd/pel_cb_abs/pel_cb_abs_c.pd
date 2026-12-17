@@ -1,0 +1,7 @@
+#N canvas 0 0 450 300 10;
+#X obj 20 20 closebang;
+#X obj 20 60 print abs_close;
+#X obj 120 20 loadbang;
+#X obj 120 60 print abs_lb;
+#X connect 0 0 1 0;
+#X connect 2 0 3 0;

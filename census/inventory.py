@@ -9,7 +9,8 @@ the class is (a box class, an alias another class adds with `class_addcreator`, 
 proxy or a name with a space or a leading `_`), and its outcome here:
 
   described          manifest.txt has its row and descriptors/ its descriptor
-  refused            the generator refused it: its reason, as the generator prints it
+  refused            the generator refused it: its reason, as the generator prints it; or pdlang does not build the
+                     descriptor the generator wrote (REFUSED_HERE): the reason
   lowered by pdlang  pdlang lowers the box as ELSE's class itself (pdlang's docs/VANILLA-SCOPE.md)
   not tried          not run through the generator: the reason (an internal class, a C++ or multi-file source)
 
@@ -108,6 +109,9 @@ LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOP
                      "the oracle"}
 # The box classes the probe run describes that are left out of manifest.txt, with why (their outcome `not tried`).
 LEFT_OUT = {}
+# The box classes the probe run describes that pdlang does not build from that descriptor, with why (their outcome
+# `refused`; no manifest row).
+REFUSED_HERE = {}
 COLUMNS = ("class", "source", "setup", "role", "outcome", "reason")
 
 CLASS_NEW = re.compile(r"class_new\s*\(\s*gensym\s*\(\s*\"([^\"]+)\"")
@@ -305,7 +309,7 @@ def read_inputs(path):
 
 def table_text(rows, refused, wrote):
     """census/inventory.tsv from the classes (`classes`), the generator's refusals and written descriptors (`read_log`),
-    manifest.txt, LOWERED and LEFT_OUT."""
+    manifest.txt, LOWERED, REFUSED_HERE and LEFT_OUT."""
     described = set(manifest_classes(MANIFEST))
     lines = ["\t".join(COLUMNS)]
     for c in rows:
@@ -322,6 +326,8 @@ def table_text(rows, refused, wrote):
             outcome, reason = "not tried", "a sub-project (C++ or many files with their own libraries)"
         elif name in refused:
             outcome, reason = "refused", refused[name]
+        elif name in REFUSED_HERE:
+            outcome, reason = "refused", REFUSED_HERE[name]
         elif name in LEFT_OUT:
             outcome, reason = "not tried", LEFT_OUT[name]
         elif name in wrote:
@@ -464,11 +470,8 @@ def doc():
     w("  `Source/Shared/random.c`'s `get_seed` reads the wall clock (`time`).")
     w("- `calls free`, `malloc`, `realloc`: memory outside Pd's `getbytes`, which the runtime meters.")
     w("- `calls garray_class`: a class that reads a Pd table, which the runtime lets reach its table calls only when the")
-    w("  manifest lists it on a `tables` line (README.md, \"The tests\"). `wt2d~` is `wavetable~` with a fifth signal")
-    w("  inlet, its table named at creation and read at channel 0, its frequency list multichannel: it needs its row, a")
-    w("  `tables` line, `multiout` and `ctorflag -mc` lines as `wavetable~`'s, and its rows. `tabplayer~` and")
-    w("  `tabwriter~` need more: a bound name and `value_getfloat`, a writer at perform time (pdlang's")
-    w("  docs/DESIGN-extrt-tables.md).")
+    w("  manifest lists it on a `tables` line (README.md, \"The tests\"). `tabplayer~` and `tabwriter~` need more than")
+    w("  that line: a bound name and `value_getfloat`, a writer at perform time (pdlang's docs/DESIGN-extrt-tables.md).")
     w("- The rest are the generator's own measurements: a crash or a failed constructor or `dsp` method under the runtime with")
     w("  no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain. Four of them,")
     w("  read in their sources:")
@@ -664,7 +667,19 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "graph beside an empty sub-patch, two canvases deep or in an abstraction), with 6 rows", 0.45),
                 ("shaper~, wavetable~ and wt~ described over the table registry (a `tables` line's channel, `ch` for "
                  "tabreader~ and tabreader, and the `multiout` line's `f:-mc` entry) with 17 rows, 3 of them refused "
-                 "by name, and a tests/lib row of shaper~", 0.65))
+                 "by name, and a tests/lib row of shaper~", 0.65),
+                ("wt2d~ described over the table registry with 10 rows, 3 of them refused by name (its `n` by "
+                 "pdlang's refusal of a method that reads an argument Pd does not pass), and a tests/lib row; a "
+                 "tests/lib row of bl.saw~, its wasm32 row judged within a measured tolerance (pdlang's "
+                 "`EXT_LIB_WASM32_TOL`); ext_pool_check making an instance of every class", 0.75),
+                ("tabreader's control row kept to indices below its table's last point (its spline mode reads the "
+                 "point after), sort described with 2 rows, 1 of them refused by name (a list of several floats), "
+                 "and closebang refused (its descriptor has no inlets)", 0.80),
+                ("pdlang's class with no inlet (an empty `inlets` line, CLASS_NOINLET: its load-time `loadbang` call "
+                 "and a connection into it refused by name): closebang described with 3 rows, 1 of them refused, and "
+                 "tabreader's spline row kept below its table's last point", 0.70),
+                ("pdlang's `close_sends` descriptor line (the `loadbang` call with LB_CLOSE, measured on the object "
+                 "itself): closebang refused by name in a sub-patch or an abstraction, with 2 rows", 0.65))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
