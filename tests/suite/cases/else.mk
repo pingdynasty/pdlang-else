@@ -2676,6 +2676,14 @@ pel_tb_ctl-libpd pel_tb_ctl-pdlang: golden/libpd-c/pel_tb_ctl.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_tb_lib_reader := descriptors
+ORACLE_C.pel_tb_lib_reader := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_lib_reader := src/shared/buffer.c
+EXT_LIB.pel_tb_lib_reader := 1
+pel_tb_lib_reader-libpd pel_tb_lib_reader-pdlang: golden/libpd-c/pel_tb_lib_reader.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_tb_refused_channel := descriptors
 pel_tb_refused_channel-libpd pel_tb_refused_channel-pdlang:
 	refused $@ $^ 'a `channel` message into `tabreader` names its table at run time'
