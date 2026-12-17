@@ -661,7 +661,11 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "graph beside an empty sub-patch, two canvases deep or in an abstraction), with 6 rows", 0.45),
                 ("shaper~, wavetable~ and wt~ described over the table registry (a `tables` line's channel, `ch` for "
                  "tabreader~ and tabreader, and the `multiout` line's `f:-mc` entry) with 17 rows, 3 of them refused "
-                 "by name, and a tests/lib row of shaper~", 0.65))
+                 "by name, and a tests/lib row of shaper~", 0.65),
+                ("wt2d~ described over the table registry with 10 rows, 3 of them refused by name (its `n` by "
+                 "pdlang's refusal of a method that reads an argument Pd does not pass), and a tests/lib row; a "
+                 "tests/lib row of bl.saw~, its wasm32 row judged within a measured tolerance (pdlang's "
+                 "`EXT_LIB_WASM32_TOL`); ext_pool_check making an instance of every class", 0.75))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
