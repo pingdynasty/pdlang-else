@@ -1,4 +1,4 @@
-# The deviations of the else family (pdlang's tests/deviations.tsv has the format), written by scripts/gen_suite.py: the `_refused_` rows, TRACE_EXCEPT's and EXT_LIB_TRACE_EXTRA's; every other check is exact.
+# The deviations of the else family (pdlang's tests/deviations.tsv has the format), written by scripts/gen_suite.py: the `_refused_` rows, TRACE_EXCEPT's, EXT_LIB_TRACE_EXTRA's and EXT_LIB_WASM32_TOL's; every other check is exact.
 pel_cf_refused_set-libpd	refused	a `set` message into a `conv.filt~`: it names another table at run time, and pdlang binds the table the class names at creation	pdlang docs/DESIGN-externals.md
 pel_cf_refused_set-pdlang	refused	a `set` message into a `conv.filt~`: it names another table at run time, and pdlang binds the table the class names at creation	pdlang docs/DESIGN-externals.md
 pel_g_refused_open-libpd	refused	a `receiver` re-bound while the patch runs by a symbol of more than 4096 possible names (a `makefilename` of a counter): pdlang lowers a re-bind only over the names of a bounded set	pdlang docs/DESIGN-externals.md
@@ -12,6 +12,7 @@ pel_j_refused_sr_out-libpd	refused	an `sr~` inside an abstraction whose output r
 pel_j_refused_sr_out-pdlang	refused	an `sr~` inside an abstraction whose output reaches its outlet into the parent: Pd sends LB_INIT, on which it outputs, before that connection exists, which pdlang does not model	pdlang docs/DESIGN-externals.md
 pel_k_refused_msg_in-libpd	refused	a float into a `message`: its `anything` method replaces the stored message and sends it, which pdlang does not lower	pdlang docs/DESIGN-externals.md
 pel_k_refused_msg_in-pdlang	refused	a float into a `message`: its `anything` method replaces the stored message and sends it, which pdlang does not lower	pdlang docs/DESIGN-externals.md
+pel_l_blsaw-pdlang-extlib-wasm32	tol	blep.h's pole table, made by bl.saw~'s constructor, calls cexpf and divides float complex numbers (__divsc3), which wasi-libc and compiler-rt round otherwise than glibc and libgcc (15 of 1024 cexpf values and 17 of 32 quotients differ in their last bits): the wasm32 render is at most 7.15e-07 from the native one (147 dB), within 1e-6 a sample	scripts/gen_suite.py EXT_LIB_WASM32_TOL
 pel_l_refused_ce_in-libpd	refused	a float into a `canvas.edit`: it has no float method; pdlang's lowering takes bangs only	pdlang docs/DESIGN-externals.md
 pel_l_refused_ce_in-pdlang	refused	a float into a `canvas.edit`: it has no float method; pdlang's lowering takes bangs only	pdlang docs/DESIGN-externals.md
 pel_l_refused_var_noname-libpd	refused	a `var` with no argument refers to the value named by the empty symbol, which pdlang does not model	pdlang docs/DESIGN-externals.md

@@ -40,7 +40,9 @@ What it writes:
   tests/pd row named `pel_hp_*` or `pel_hq_*` (EXT_LIB_PD): a message that resizes a class's heap, whose `malloc` and
   `realloc` are the externals runtime's only in the library build. A row of EXT_LIB_TRACE_EXTRA (below) also has the
   argument `EXT_LIB_TRACE_EXTRA.<row>`, its `-extlib` row's trace judged with that post left out, and a comment saying
-  why; a row of HOST_HEAP has the argument `HOST_HEAP.<row>`, the bytes of C externals heap its host gives (its
+  why; a row of EXT_LIB_WASM32_TOL (below) has the argument `EXT_LIB_WASM32_TOL.<row>`, its `-extlib-wasm32` row's
+  audio judged by pdlang's `tol` within those limits, with a comment and a `tol` deviations line saying why; a row of
+  HOST_HEAP has the argument `HOST_HEAP.<row>`, the bytes of C externals heap its host gives (its
   folder's patch and events may be links to another row's, the same patch given another heap).
 - tests/suite/patches/else/<row>.pd: a relative link to the row's patch, which stays where it is (and one to each
   of its abstractions, under its own name, which must be unique in the folder), and, for a
@@ -457,6 +459,16 @@ EXT_LIB_TRACE_EXTRA = {
                         "buffer (the deviation ext-heap-cap, pdlang's docs/DESIGN-compat.md); the size arrives before "
                         "the first block, so the audio is exact"),
 }
+# EXT_LIB_WASM32_TOL: row -> (the `tol` limits of its `-extlib-wasm32` row's audio, why), for a tests/lib row whose
+# classes call a libm or compiler-runtime function that wasi-libc and compiler-rt round otherwise than glibc and
+# libgcc: pdlang's argument of that name.
+EXT_LIB_WASM32_TOL = {
+    "pel_l_blsaw": ("ch0:max_abs=1e-6 ch1:max_abs=1e-6",
+                    "blep.h's pole table, made by bl.saw~'s constructor, calls cexpf and divides float complex numbers "
+                    "(__divsc3), which wasi-libc and compiler-rt round otherwise than glibc and libgcc (15 of 1024 "
+                    "cexpf values and 17 of 32 quotients differ in their last bits): the wasm32 render is at most "
+                    "7.15e-07 from the native one (147 dB), within 1e-6 a sample"),
+}
 # HOST_HEAP: row -> the bytes of C externals heap its host gives (pdlang's HOST_HEAP argument); such a row's folder
 # may link another row's patch and events (`tests/pd/pel_hq_avg_size_room/`: the patch of `pel_hq_avg_size`).
 HOST_HEAP = {"pel_hq_avg_size_room": 32928}
@@ -574,9 +586,10 @@ def rows():
     twice = sorted({r for r in names if names.count(r) > 1})
     if twice:
         sys.exit(f"gen_suite: rows of one name in two folders: {', '.join(twice)}")
-    stale = sorted((set(HELD_OUT) | set(TRACE_EXCEPT) | set(EXT_LIB_TRACE_EXTRA) | set(HOST_HEAP)) - set(names))
+    stale = sorted((set(HELD_OUT) | set(TRACE_EXCEPT) | set(EXT_LIB_TRACE_EXTRA) | set(EXT_LIB_WASM32_TOL)
+                    | set(HOST_HEAP)) - set(names))
     if stale:
-        sys.exit(f"gen_suite: HELD_OUT / TRACE_EXCEPT / EXT_LIB_TRACE_EXTRA / HOST_HEAP name no patch: "
+        sys.exit(f"gen_suite: HELD_OUT / TRACE_EXCEPT / EXT_LIB_TRACE_EXTRA / EXT_LIB_WASM32_TOL / HOST_HEAP name no patch: "
                  f"{', '.join(stale)}")
     return sorted(r for r in found if r[0] not in HELD_OUT)
 
@@ -624,7 +637,8 @@ def generate():
         mk += [f"# Left out: {row} ({why})." for row, why in sorted(HELD_OUT.items())]
     mk += ["", f"ORACLE_INC.{FAMILY} := {' '.join(incs)}"]
     dev = [f"# The deviations of the {FAMILY} family (pdlang's tests/deviations.tsv has the format), written by "
-           "scripts/gen_suite.py: the `_refused_` rows, TRACE_EXCEPT's and EXT_LIB_TRACE_EXTRA's; every other check "
+           "scripts/gen_suite.py: the `_refused_` rows, TRACE_EXCEPT's, EXT_LIB_TRACE_EXTRA's and EXT_LIB_WASM32_TOL's; "
+           "every other check "
            "is exact."]
     prefixed_all = set()
     clocked = False
@@ -663,6 +677,11 @@ def generate():
                 mk[-1:-1] = [f"# {row}-pdlang-extlib: {why}."]
                 mk.append(f"EXT_LIB_TRACE_EXTRA.{row} := {post}")
                 dev.append(f"{row}-pdlang-extlib\ttrace-extra\t{why}\tscripts/gen_suite.py EXT_LIB_TRACE_EXTRA")
+            if row in EXT_LIB_WASM32_TOL:
+                limits, why = EXT_LIB_WASM32_TOL[row]
+                mk[-1:-1] = [f"# {row}-pdlang-extlib-wasm32: {why}."]
+                mk.append(f"EXT_LIB_WASM32_TOL.{row} := {limits}")
+                dev.append(f"{row}-pdlang-extlib-wasm32\ttol\t{why}\tscripts/gen_suite.py EXT_LIB_WASM32_TOL")
             if row in HOST_HEAP:
                 mk.append(f"HOST_HEAP.{row} := {HOST_HEAP[row]}")
             mk.append(f"{row}-libpd {row}-pdlang: golden/libpd{'-c' if items else ''}/{row}.out")

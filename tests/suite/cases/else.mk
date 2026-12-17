@@ -678,6 +678,16 @@ EXT_PATH.pel_k_refused_msg_in := descriptors
 pel_k_refused_msg_in-libpd pel_k_refused_msg_in-pdlang:
 	refused $@ $^ 'which may send something other than a bang'
 
+EXT_PATH.pel_l_blsaw := descriptors
+ORACLE_C.pel_l_blsaw := setup_bl0x2esaw_tilde=src/audio/bl.saw~.c
+ORACLE_SHARED.pel_l_blsaw := src/shared/magic.c
+# pel_l_blsaw-pdlang-extlib-wasm32: blep.h's pole table, made by bl.saw~'s constructor, calls cexpf and divides float complex numbers (__divsc3), which wasi-libc and compiler-rt round otherwise than glibc and libgcc (15 of 1024 cexpf values and 17 of 32 quotients differ in their last bits): the wasm32 render is at most 7.15e-07 from the native one (147 dB), within 1e-6 a sample.
+EXT_LIB.pel_l_blsaw := 1
+EXT_LIB_WASM32_TOL.pel_l_blsaw := ch0:max_abs=1e-6 ch1:max_abs=1e-6
+pel_l_blsaw-libpd pel_l_blsaw-pdlang: golden/libpd-c/pel_l_blsaw.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_l_ce_bang := descriptors
 ORACLE_C.pel_l_ce_bang := setup_canvas0x2eedit=src/control/canvas.edit.c pel_prefix_setup=tests/suite/prefix.c
 pel_l_ce_bang-libpd pel_l_ce_bang-pdlang: golden/libpd-c/pel_l_ce_bang.out
