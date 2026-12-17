@@ -238,7 +238,11 @@ nothing writes at run time, refusing by name a name no table has and a `set` or 
 `tabreader` and `conv.filt~` are the three: rows `pel_tb_*` and `pel_cf_*`, and `pel_tb_lib_reader` and
 `pel_cf_lib_ir` in tests/lib. A box Pd makes before its table (a box above the table's `#X array` in the file) misses
 the table in its constructor, as in Pd, and finds it when DSP starts or at its next lookup: `tabreader~` and
-`tabreader` then post Pd's `no such array` (rows `pel_tb_pre_*`), `conv.filt~` posts nothing (`pel_cf_pre`).
+`tabreader` then post Pd's `no such array` (rows `pel_tb_pre_*`), `conv.filt~` posts nothing (`pel_cf_pre`). Each
+array is placed in that order by its own record, whatever canvas holds it: the rows `pel_tb_ord_*` read the arrays of
+a graph holding two (`pel_tb_ord_two`, `pel_tb_ord_cf2`, and `pel_tb_ord_pre2` with a reader above the graph), a graph
+beside an empty sub-patch (`pel_tb_ord_empty`), one two canvases deep (`pel_tb_ord_deep`) and one in an abstraction
+used twice (`pel_tb_ord_abs`).
 
 A creation flag whose float sizes the constructor's heap is measured by the generator from the manifest's `ctorflag`
 lines (`ctorflag rand.hist -size 100;1000;3000`): it makes the instance with the flag and each value alone, and the

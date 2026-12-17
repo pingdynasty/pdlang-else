@@ -2738,6 +2738,48 @@ pel_tb_lib_reader-libpd pel_tb_lib_reader-pdlang: golden/libpd-c/pel_tb_lib_read
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_tb_ord_abs := descriptors
+ORACLE_C.pel_tb_ord_abs := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_ord_abs := src/shared/buffer.c
+pel_tb_ord_abs-libpd pel_tb_ord_abs-pdlang: golden/libpd-c/pel_tb_ord_abs.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_ord_cf2 := descriptors
+ORACLE_C.pel_tb_ord_cf2 := setup_conv0x2efilt_tilde=src/audio/conv.filt~.c
+ORACLE_SHARED.pel_tb_ord_cf2 := src/shared/buffer.c
+pel_tb_ord_cf2-libpd pel_tb_ord_cf2-pdlang: golden/libpd-c/pel_tb_ord_cf2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_ord_deep := descriptors
+ORACLE_C.pel_tb_ord_deep := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_ord_deep := src/shared/buffer.c
+pel_tb_ord_deep-libpd pel_tb_ord_deep-pdlang: golden/libpd-c/pel_tb_ord_deep.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_ord_empty := descriptors
+ORACLE_C.pel_tb_ord_empty := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_ord_empty := src/shared/buffer.c
+pel_tb_ord_empty-libpd pel_tb_ord_empty-pdlang: golden/libpd-c/pel_tb_ord_empty.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_ord_pre2 := descriptors
+ORACLE_C.pel_tb_ord_pre2 := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_ord_pre2 := src/shared/buffer.c
+pel_tb_ord_pre2-libpd pel_tb_ord_pre2-pdlang: golden/libpd-c/pel_tb_ord_pre2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_tb_ord_two := descriptors
+ORACLE_C.pel_tb_ord_two := tabreader_tilde_setup=src/audio/tabreader~.c
+ORACLE_SHARED.pel_tb_ord_two := src/shared/buffer.c
+pel_tb_ord_two-libpd pel_tb_ord_two-pdlang: golden/libpd-c/pel_tb_ord_two.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_tb_pre_ctl := descriptors
 ORACLE_C.pel_tb_pre_ctl := tabreader_setup=src/control/tabreader.c
 ORACLE_SHARED.pel_tb_pre_ctl := src/shared/buffer.c
