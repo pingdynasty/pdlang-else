@@ -20,8 +20,8 @@ object pool of xgate~|32872|the fade state of its 4096 channels is in the object
 object pool of xselect~|65648|the fade state of its 4096 channels is in the object
 # The symbol pools are measured with every one of the 264 classes set up and one instance of each, in one patch: a patch
 # that uses a few of the classes interns far fewer (each setup interns its class name and method selectors).
-symbols|506|the setups of all 264 classes and one instance of each intern 506 symbols; a patch of a few classes interns fewer
-symbol characters|3498|the characters of those 506 symbols
+symbols|509|the setups of all 265 classes and one instance of each intern 509 symbols; a patch of a few classes interns fewer
+symbol characters|3510|the characters of those 509 symbols
 # pm6~ (a six-operator phase-modulation synth) names 66 methods, its operators' matrix, ratio, detune, volume and pan
 # messages; the compiler sizes a patch's method table from its classes' descriptors, so the line is information only.
 methods of one class|66|pm6~'s named methods (its operators' matrix, ratio, detune, volume and pan messages)
