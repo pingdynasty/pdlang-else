@@ -433,6 +433,34 @@ pel_e_fmt-libpd pel_e_fmt-pdlang: golden/libpd-c/pel_e_fmt.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_egn_list := descriptors
+ORACLE_C.pel_egn_list := envgen_tilde_setup=src/audio/envgen~.c
+ORACLE_SHARED.pel_egn_list := src/shared/buffer.c
+pel_egn_list-libpd pel_egn_list-pdlang: golden/libpd-c/pel_egn_list.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_egn_pf := descriptors
+ORACLE_C.pel_egn_pf := envgen_tilde_setup=src/audio/envgen~.c
+ORACLE_SHARED.pel_egn_pf := src/shared/buffer.c
+pel_egn_pf-libpd pel_egn_pf-pdlang: golden/libpd-c/pel_egn_pf.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_egn_retrig := descriptors
+ORACLE_C.pel_egn_retrig := envgen_tilde_setup=src/audio/envgen~.c
+ORACLE_SHARED.pel_egn_retrig := src/shared/buffer.c
+pel_egn_retrig-libpd pel_egn_retrig-pdlang: golden/libpd-c/pel_egn_retrig.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_egn_sig := descriptors
+ORACLE_C.pel_egn_sig := envgen_tilde_setup=src/audio/envgen~.c
+ORACLE_SHARED.pel_egn_sig := src/shared/buffer.c
+pel_egn_sig-libpd pel_egn_sig-pdlang: golden/libpd-c/pel_egn_sig.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_f_before := descriptors
 ORACLE_C.pel_f_before := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
 pel_f_before-libpd pel_f_before-pdlang: golden/libpd-c/pel_f_before.out
@@ -1048,6 +1076,34 @@ pel_p_order-libpd pel_p_order-pdlang: golden/libpd-c/pel_p_order.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_pf_adsr_ctl := descriptors
+ORACLE_C.pel_pf_adsr_ctl := adsr_tilde_setup=src/audio/adsr~.c
+pel_pf_adsr_ctl-libpd pel_pf_adsr_ctl-pdlang: golden/libpd-c/pel_pf_adsr_ctl.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_pf_adsr_sig := descriptors
+ORACLE_C.pel_pf_adsr_sig := adsr_tilde_setup=src/audio/adsr~.c
+pel_pf_adsr_sig-libpd pel_pf_adsr_sig-pdlang: golden/libpd-c/pel_pf_adsr_sig.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_pf_asr := descriptors
+ORACLE_C.pel_pf_asr := asr_tilde_setup=src/audio/asr~.c
+pel_pf_asr-libpd pel_pf_asr-pdlang: golden/libpd-c/pel_pf_asr.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_pf_refused_osc := descriptors
+pel_pf_refused_osc-libpd pel_pf_refused_osc-pdlang:
+	refused $@ $^ 'sends from its perform routine reaches a box other than a print'
+
+EXT_PATH.pel_pf_susloop := descriptors
+ORACLE_C.pel_pf_susloop := susloop_tilde_setup=src/audio/susloop~.c
+pel_pf_susloop-libpd pel_pf_susloop-pdlang: golden/libpd-c/pel_pf_susloop.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_q_abs := descriptors
 ORACLE_C.pel_q_abs := format_setup=src/control/format.c pel_prefix_setup=tests/suite/prefix.c
 pel_q_abs-libpd pel_q_abs-pdlang: golden/libpd-c/pel_q_abs.out
@@ -1182,6 +1238,30 @@ pel_rl_refused_long-libpd pel_rl_refused_long-pdlang:
 EXT_PATH.pel_rl_twice := descriptors
 ORACLE_C.pel_rl_twice := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
 pel_rl_twice-libpd pel_rl_twice-pdlang: golden/libpd-c/pel_rl_twice.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rmp_clip := descriptors
+ORACLE_C.pel_rmp_clip := ramp_tilde_setup=src/audio/ramp~.c
+pel_rmp_clip-libpd pel_rmp_clip-pdlang: golden/libpd-c/pel_rmp_clip.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rmp_loop := descriptors
+ORACLE_C.pel_rmp_loop := ramp_tilde_setup=src/audio/ramp~.c
+pel_rmp_loop-libpd pel_rmp_loop-pdlang: golden/libpd-c/pel_rmp_loop.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rmp_reset := descriptors
+ORACLE_C.pel_rmp_reset := ramp_tilde_setup=src/audio/ramp~.c
+pel_rmp_reset-libpd pel_rmp_reset-pdlang: golden/libpd-c/pel_rmp_reset.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rmp_sig := descriptors
+ORACLE_C.pel_rmp_sig := ramp_tilde_setup=src/audio/ramp~.c
+pel_rmp_sig-libpd pel_rmp_sig-pdlang: golden/libpd-c/pel_rmp_sig.out
 	exact $@ $^
 	trace $@ $^
 
