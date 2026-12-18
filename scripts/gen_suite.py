@@ -461,6 +461,8 @@ LETS_REFUSED = {
     "pel_y_autofade2_refused_ch2": ("autofade2~ 10 10 2", (2, 2), "two channels, three inlets and two outlets"),
     "pel_y_xgate2_refused_3": ("xgate2~ 3", (0, 3), "three outlets"),
     "pel_y_xselect2_refused_3": ("xselect2~ 3", (0, 3), "five inlets, three inputs to choose from"),
+    "pel_xg_refused_n": ("xgate~ 2", (0, 2), "two signal outlets and the status outlet"),
+    "pel_xs_refused_n": ("xselect~ 2", (0, 2), "two signal inlets to choose from"),
     "pel_y_pan_refused_3": ("pan~ 3", (0, 3), "three outlets"),
     "pel_y_delace_refused_3": ("delace 3", (0, 3), "three outlets"),
     "pel_y_shift_refused_2": ("shift 2", (0, 2), "two outlets"),

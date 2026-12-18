@@ -3327,6 +3327,28 @@ EXT_PATH.pel_x_xselect_refused_n := descriptors
 pel_x_xselect_refused_n-libpd pel_x_xselect_refused_n-pdlang:
 	refused $@ $^ '`xselect.mc~ -n 2` has the flag `-n` with 2 after it at creation argument 0: it sets what a `n` message does, and Pd'\''s `dsp` makes the output of `xselect.mc~` multichannel after one whose first atom is above 1'
 
+EXT_PATH.pel_xg_gate := descriptors
+ORACLE_C.pel_xg_gate := xgate_tilde_setup=src/audio/xgate~.c
+ORACLE_SHARED.pel_xg_gate := src/shared/buffer.c
+pel_xg_gate-libpd pel_xg_gate-pdlang: golden/libpd-c/pel_xg_gate.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_xg_refused_n := descriptors
+pel_xg_refused_n-libpd pel_xg_refused_n-pdlang:
+	refused $@ $^ '`xgate~ 2` has creation argument 0 of 2: the constructor of `xgate~` makes other lets for it'
+
+EXT_PATH.pel_xs_refused_n := descriptors
+pel_xs_refused_n-libpd pel_xs_refused_n-pdlang:
+	refused $@ $^ '`xselect~ 2` has creation argument 0 of 2: the constructor of `xselect~` makes other lets for it'
+
+EXT_PATH.pel_xs_sel := descriptors
+ORACLE_C.pel_xs_sel := xselect_tilde_setup=src/audio/xselect~.c
+ORACLE_SHARED.pel_xs_sel := src/shared/buffer.c
+pel_xs_sel-libpd pel_xs_sel-pdlang: golden/libpd-c/pel_xs_sel.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_y_autofade2_refused_ch2 := descriptors
 pel_y_autofade2_refused_ch2-libpd pel_y_autofade2_refused_ch2-pdlang:
 	refused $@ $^ '`autofade2~ 10 10 2` has creation argument 2 of 2: the constructor of `autofade2~` makes other lets for it'

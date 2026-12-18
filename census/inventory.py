@@ -115,11 +115,14 @@ REFUSED_HERE = {}
 # The classes whose rows are their own in scripts/gen_suite.py, not `scripts/gen_probes.py`'s: `pel_pf_*`, a gate or a
 # trigger through attack, sustain and release, whose status messages come from the perform routine; `pel_egn_*`,
 # envgen~'s envelopes, its status sent from a method, from the perform routine and from its clock; `pel_egs_*`, its
-# sustain point refused by name; `pel_rmp_*`, ramp~'s three modes, its clock's bang at each wrap, clip or reset.
+# sustain point refused by name; `pel_rmp_*`, ramp~'s three modes, its clock's bang at each wrap, clip or reset;
+# `pel_xg_*` / `pel_xs_*`, xgate~'s and xselect~'s status list at the end of each fade, sent from the perform routine,
+# and their box of two channels refused by name.
 OWN_ROWS = {"adsr~": "pel_pf_adsr_sig, pel_pf_adsr_ctl", "asr~": "pel_pf_asr", "susloop~": "pel_pf_susloop",
             "envgen~": "pel_egn_list, pel_egn_pf, pel_egn_retrig, pel_egn_sig, "
                        "pel_egs_flag, pel_egs_flagm, pel_egs_msg",
-            "ramp~": "pel_rmp_clip, pel_rmp_loop, pel_rmp_reset, pel_rmp_sig"}
+            "ramp~": "pel_rmp_clip, pel_rmp_loop, pel_rmp_reset, pel_rmp_sig",
+            "xgate~": "pel_xg_gate, pel_xg_refused_n", "xselect~": "pel_xs_sel, pel_xs_refused_n"}
 
 
 def no_row(gen_probes):
@@ -488,18 +491,25 @@ def doc():
     w("  manifest lists it on a `tables` line (README.md, \"The tests\"). `tabplayer~` and `tabwriter~` need more than")
     w("  that line: a bound name and `value_getfloat`, a writer at perform time (pdlang's docs/DESIGN-extrt-tables.md).")
     w("- The rest are the generator's own measurements: a crash or a failed constructor or `dsp` method under the runtime with")
-    w("  no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain. Four of them,")
-    w("  read in their sources:")
+    w("  no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain. Two of them,")
+    w("  read in their sources and measured:")
     w("  - `fdn.rev~`'s constructor mallocs a buffer of 2^size floats, `-size 23` by default (32 MiB), past the runtime's")
-    w("    8 MiB heap, and uses it unchecked; `-size 16` (256 KiB) would fit (pdlang lowers a symbol creation argument),")
-    w("    but the generator refused the class from its probe with no creation argument.")
+    w("    8 MiB heap, and uses it unchecked: the generator refuses the bare box with the runtime's post (`heap full")
+    w("    (33554448 bytes requested)`). With `-size n` (Pd clips n to 16..30) the instance takes 28784 + 4 x 2^n bytes")
+    w("    (measured at 16, 17 and 18), so up to `-size 20` (4 MiB) would fit; the generator's heap rules are linear in")
+    w("    an atom and fit no power of two, and its `ctorflag` measurement starts from the bare box, so the class stays")
+    w("    refused until it has such a rule and pdlang refuses the bare box and a `-size` above 20 by name.")
     w("  - `xmod~`'s perform routine reads Source/Shared/buffer.c's sine table (`read_sintab`), which its setup never")
-    w("    makes (`init_sine_table`, which `fm~`, `pm~`, `rotate~` and others call in theirs): the table is NULL, and in")
-    w("    Pd too (ELSE's shared library holds one table) the class reads it only when another such class was set up")
-    w("    first, so its output depends on Pd's load order.")
-    w("  - `xgate~` and `xselect~` send their status list (2 floats, `outlet_list`) from their perform routine when a")
-    w("    channel's fade ends, which the generator's constant inputs never cause, so it cannot measure the list (pdlang")
-    w("    lowers a message sent from a perform routine, `adsr~`'s, with rows of the class's own: OWN_ROWS below).")
+    w("    makes (`init_sine_table`, which `fm~`, `pm~`, `rotate~`, `xgate~` and others call in theirs): the table is")
+    w("    NULL and the generator's probe crashes; with the table made before its setup the generator describes it")
+    w("    (four signal inlets, two signal outlets, `pm` and `fm`). ELSE's build links every class to one shared")
+    w("    library (`else_shared`, CMakeLists.txt), so in Pd the class reads a table only when a class that makes it")
+    w("    was loaded first in the process, and a lone `xmod~` crashes: it stays refused until pdlang models the shared")
+    w("    table, lowering a box beside a class that makes it and refusing one with none by name.")
+    w("  `xgate~` and `xselect~`, refused before for a list outlet the `sends` measurement does not cover, are described: their")
+    w("  status list (`<channel> 0`, sent from the perform routine when a channel's fade ends) is measured from the")
+    w("  perform routine (pdlang's docs/DESIGN-externals.md 2.7), and a box of two channels or more is refused by name")
+    w("  (their rows are their own: OWN_ROWS below).")
     w("")
     w("## Pd's internal headers")
     w("")
@@ -703,7 +713,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("pdlang's `leaks` descriptor line (format 7, measured from a manifest's `leak` lines: a call that "
                  "takes a heap block it never frees once a creation flag or a message turns that on) and the "
                  "runtime's inert instance after a call it could not undo: envgen~'s sustain point refused by name "
-                 "with 3 rows", 0.85))
+                 "with 3 rows", 0.85),
+                ("the generator's list outlet sent from a perform routine (its length measured from the routine) and "
+                 "a failed constructor's refusal holding the runtime's post: xgate~ and xselect~ described with 4 rows, "
+                 "2 of them refused by name, fdn.rev~ and xmod~ refused with their causes measured", 0.4))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",

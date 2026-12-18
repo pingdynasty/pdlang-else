@@ -302,6 +302,13 @@ refused naming it (`pel_pf_refused_osc`). Their rows are their own, not `scripts
 `census/inventory.py`): a gate through attack, sustain and release, a retrigger and a gate 0 while idle, by a signal
 (`pel_pf_adsr_sig`, `pel_pf_asr`, `pel_pf_susloop`) and by floats into the main inlet (`pel_pf_adsr_ctl`).
 
+`xgate~` and `xselect~` send a status list from their perform routine, `<channel> 0` when a channel's fade-out ends;
+the generator measures its length from the perform routine (`c:list2`, pdlang's docs/DESIGN-externals.md 2.7). Their
+creation argument 0 is their channel count (`letvalues arg0=<2`): one channel builds, two or more are refused by name.
+Their rows are their own (`OWN_ROWS`): floats open and close the channel with a fade time from the box and from a
+`time` message, the status lists printed (`pel_xg_gate`, `pel_xs_sel`), and a box of two channels refused
+(`pel_xg_refused_n`, `pel_xs_refused_n`).
+
 `ramp~` and `envgen~` have a clock beside a signal outlet and a message outlet: `ramp~`'s perform routine sets its clock
 with delay 0 at each wrap, clip or reset, and the clock bangs the message outlet; `envgen~`'s sets it when the last
 segment ends, and the clock sends the status 0. Pd fires such a clock at the start of the next tick, before its DSP;

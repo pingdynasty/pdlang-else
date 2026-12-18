@@ -1,0 +1,16 @@
+class              xselect~
+setup              xselect_tilde_setup
+library            else ea4610c  Source/Audio/xselect~.c  sha256 4c9e7ac8d8224fec5af063bb7671b1bd8f2c8b65c55495efc8a834fb3565f671  licence WTFPL
+pd                 0.56-5 f009fd8d  extrt 1
+creation           A_GIMME
+inlets             s
+outlets            s c:list2
+methods            float signal dsp(!) time(f)
+size               65648
+heap_ctor          const 16
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform yes
+variadic           none
+letvalues          arg0=<2
