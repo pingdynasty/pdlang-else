@@ -300,8 +300,24 @@ outlet's downstream and delivers each message at once, at the tick end; that dow
 computation of the tick reads (control boxes, a print, a delay), and a message reaching another box (an `osc~`) is
 refused naming it (`pel_pf_refused_osc`). Their rows are their own, not `scripts/gen_probes.py`'s (`OWN_ROWS` in
 `census/inventory.py`): a gate through attack, sustain and release, a retrigger and a gate 0 while idle, by a signal
-(`pel_pf_adsr_sig`, `pel_pf_asr`, `pel_pf_susloop`) and by floats into the main inlet (`pel_pf_adsr_ctl`). `envgen~` is
-refused as `ramp~` is, for its clock, signal outlet and message outlet (`pel_pf_refused_envgen`).
+(`pel_pf_adsr_sig`, `pel_pf_asr`, `pel_pf_susloop`) and by floats into the main inlet (`pel_pf_adsr_ctl`).
+
+`ramp~` and `envgen~` have a clock beside a signal outlet and a message outlet: `ramp~`'s perform routine sets its clock
+with delay 0 at each wrap, clip or reset, and the clock bangs the message outlet; `envgen~`'s sets it when the last
+segment ends, and the clock sends the status 0. Pd fires such a clock at the start of the next tick, before its DSP;
+pdlang queues the clock's firing there too, and the clock's messages run its outlet's downstream. Every message into
+the main inlet is a method call (`ramp~`'s float sets the phase, its bang restarts it; `envgen~`'s list sets the
+envelope, its float starts the attack). Their rows are their own (`OWN_ROWS`): `ramp~` in its three modes, the
+messages into its main inlet (`bang`, a float, `set`, `mode`, `stop`, `start`, `reset`) and signals into its trigger,
+increment and minimum with a float into its maximum (`pel_rmp_loop`, `pel_rmp_clip`, `pel_rmp_reset`, `pel_rmp_sig`);
+`envgen~` with a list envelope, gates by floats and by a signal, `attack`, `retrigger`, a signal retrigger, `pause`
+and `resume` (`pel_egn_list`, `pel_egn_retrig`, `pel_egn_pf`, `pel_egn_sig`), its status sent from a method, from its
+perform routine (a signal gate rising while idle) and from its clock. `envgen~`'s sustain point (`-suspoint N`, `suspoint N`) has no row: with one set, each attack takes
+a block of the heap for the release segments (`getbytes` in `envgen_attack`) and never frees it, so Pd's heap grows
+at every attack while pdlang's, sized for the constructor, refuses the first such block. From the perform routine
+(a signal gate) the runtime posts `envgen~ heap full (32 bytes requested), tick skipped`; from a method (a float gate)
+the call is dropped but not undone (the object is 24,872 bytes, past the runtime's 256-byte record), and the release
+that follows reads the release segments it never got: the native build crashes.
 
 `closebang` bangs when Pd calls its `loadbang` method with `LB_CLOSE`, which Pd does for a box of a sub-patch or an
 abstraction when the patch closes, never on the top level. Its descriptor's `close_sends` line records that call (pdlang's

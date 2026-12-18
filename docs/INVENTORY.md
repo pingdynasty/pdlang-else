@@ -192,8 +192,8 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 them the `else` family of pdlang's compliance suite (`tests/suite/`; README.md, "The tests"): each row's `-libpd` and
 `-pdlang` builds are judged exact, audio and trace, against vanilla Pd running the class's C.
 
-Of the 262 described classes, 252 have a row; the family has 555 rows (with `tests/lib`'s). The manifest's kind of a
-class whose row is in the family is the one pdlang derives from its descriptor: 197 `signal`, 5 `mixed`, 47 `control`; the class of a row held out
+Of the 262 described classes, 254 have a row; the family has 562 rows (with `tests/lib`'s). The manifest's kind of a
+class whose row is in the family is the one pdlang derives from its descriptor: 199 `signal`, 5 `mixed`, 47 `control`; the class of a row held out
 and a class with no row are `described`.
 
 The family's rows beside the classes' own are the method rows (`scripts/gen_probes.py` `METHOD_ROWS`), which drive
@@ -364,21 +364,26 @@ their audio is exact):
 | Row | Post left out | Why |
 |---|---|---|
 
-The classes of `NO_ROW` whose rows are their own (`OWN_ROWS`: `scripts/gen_suite.py` builds them from hand-made
-patches, a gate or a trigger through attack, sustain and release and a retrigger, their status messages sent
-from the perform routine):
+The classes whose rows are their own, not `scripts/gen_probes.py`'s (`OWN_ROWS`: `scripts/gen_suite.py` builds
+them from hand-made patches): a gate or a trigger through attack, sustain and release and a retrigger, their
+status messages sent from the perform routine (`adsr~`, `asr~`, `susloop~`); `envgen~`'s envelopes, its status
+sent from a method, from the perform routine and from its clock; `ramp~`'s three modes, its clock's bang at each
+wrap, clip or reset, messages into its main inlet and signals into its increment, minimum and maximum.
+`envgen~`'s sustain point (`-suspoint`, `suspoint`) has no row: each attack then takes a block of the heap for
+its release segments, never freed, which a heap sized for the constructor cannot serve (README.md):
 
 | Class | Rows |
 |---|---|
 | `adsr~` | `pel_pf_adsr_sig`, `pel_pf_adsr_ctl` |
 | `asr~` | `pel_pf_asr` |
 | `susloop~` | `pel_pf_susloop` |
+| `envgen~` | `pel_egn_list`, `pel_egn_pf`, `pel_egn_retrig`, `pel_egn_sig` |
+| `ramp~` | `pel_rmp_clip`, `pel_rmp_loop`, `pel_rmp_reset`, `pel_rmp_sig` |
 
 The other classes with no row (`scripts/gen_probes.py` `NO_ROW`), with pdlang's error for the patch:
 
 | Classes | pdlang's error |
 |---|---|
-| `ramp~`, `envgen~` | has a clock, a signal outlet and a message outlet, which is not lowered |
 | `robin` | a message into a C external other than a bang, a float, a list of floats or a message of one of its methods with float arguments (a symbol, `anything` or a run-time symbol: not lowered yet) is not lowered in libpd / pdlang mode (its only methods are `anything` and `set`: a float reaches it as `anything`) |
 | `router` | a message into a C external other than a bang, a float, a list of floats or a message of one of its methods with float arguments (a symbol, `anything` or a run-time symbol: not lowered yet) is not lowered in libpd / pdlang mode (its only method is `anything`: a float reaches it as `anything`) |
 | `factor`, `float2bits`, `symbol2any` | a connection from an outlet of a C external that sends neither a float, a bang nor a list of floats is not lowered in libpd / pdlang mode (its only outlet sends `anything`) |
