@@ -444,6 +444,21 @@ REFUSED_OWN = {
         "a creation argument at or after it as a float, measured with float arguments only",
         "an `xmod~ -pm 220 0.3 330 0.2`: the flag shifts the floats the constructor gives its signal inlets, which "
         "the generator measured with float arguments only (`xmod~ 220 0.3 330 0.2` builds)"),
+    "pel_fdn_refused_bare": (
+        "`fdn.rev~`: its descriptor's `heap_pow2` line gives 33583216 bytes of heap, past the 8388608 the externals "
+        "runtime measured the line in",
+        "a bare `fdn.rev~`: its constructor mallocs 2^23 floats (`-size 23` by default) and five blocks of its 1024 "
+        "delay lines, 32 MiB, past the externals runtime's 8 MiB heap (the descriptor's `heap_pow2` line)"),
+    "pel_fdn_refused_21": (
+        "`fdn.rev~ -size 21`: its descriptor's `heap_pow2` line gives 8417392 bytes of heap, past the 8388608 the "
+        "externals runtime measured the line in",
+        "an `fdn.rev~ -size 21`: a buffer of 2^21 floats beside its delay lines' blocks, past the externals runtime's "
+        "8 MiB heap (the descriptor's `heap_pow2` line); `-size 20` builds"),
+    "pel_fdn_refused_exp": (
+        "has the flag `-exp` at creation argument 2: with it the constructor of `fdn.rev~` never returns",
+        "an `fdn.rev~ -size 16 -exp`: ELSE's constructor reads the flag `-exp` without moving past it, so its loop "
+        "over the creation atoms never ends, in Pd as in the externals runtime (the descriptor's `flags` line); the "
+        "`exp` message sets the mode"),
 }
 # REFUSED_WHERE: rows of REFUSED_OWN refused for where a box stands, not for what it is sent: their names hold no
 # `_refused_`, and they are `_refused_` rows in every other respect.

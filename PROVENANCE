@@ -211,6 +211,7 @@ src/audio/eq~.c | Source/Audio/eq~.c | ea4610c | 9c372ecc58d6e96813dbd88b9d5ce9a
 src/audio/fbsine2~.c | Source/Audio/fbsine2~.c | ea4610c | 7df604eb452e458d16ecac8fa45c1e4ed239cb7d9c3f394d60062532c1ddaabe | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/fbsine~.c | Source/Audio/fbsine~.c | ea4610c | 97c6839cd0fa59509c03f9c5bcc9c229b2f4a08fbdf9e420c73a1554aed588ee | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/ffdelay~.c | Source/Audio/ffdelay~.c | ea4610c | 7372a26b68cb6fbc72d78d1a90bc8f78baa1f3117a61adfd7a311ccaa792b273 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
+src/audio/fdn.rev~.c | Source/Audio/fdn.rev~.c | ea4610c | 58509c3dda5968590a13dff325976d4abb6ec8745dcbab874f5f1a6e10415636 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/formant~.c | Source/Audio/formant~.c | ea4610c | f96025f5a31e71749eced029c0998fef528e3e5a9438a9096e77404fbbf6c38d | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/formlet~.c | Source/Audio/formlet~.c | ea4610c | c81feeae7af9f850d94145278f7015eb5747d505f918adc6c1f7b1d50f94ef06 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/gaussian~.c | Source/Audio/gaussian~.c | ea4610c | 57389643a10156102da8840dc9eb2a5023abdac022e8404f4102bc21b251ca24 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
