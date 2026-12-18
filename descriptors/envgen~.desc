@@ -1,3 +1,4 @@
+format             7
 class              envgen~
 setup              envgen_tilde_setup
 library            else ea4610c  Source/Audio/envgen~.c  sha256 336ba347c7ce18b3e6ac345035c854a009d63abfdfe773e0bbbd6b3caea6fa3e  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform yes
 variadic           none
 inlet_scalars      2=const:1
+leaks              -suspoint attack ; suspoint attack

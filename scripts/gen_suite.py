@@ -31,7 +31,7 @@ What it writes:
   be a second `pdlang_ext_time`). A row that creates no manifest class has neither argument and is judged against
   libpd's own golden, golden/libpd/<row>.out. A box written with the manifest's library prefix, `else/<class>`, is the
   class `<class>`, as pdlang and Pd read it; the row's `ORACLE_C` argument then also names tests/suite/prefix.c (written
-  here, `prefix_source`), whose setup gives the oracle the creators `else/<class>` of those classes. A `_refused_` row (a patch whose name holds `_refused_`, or one of REFUSED_WHERE) has `EXT_PATH` only and the check `refused` with the refusal's text, no golden (that text, and a
+  here, `prefix_source`), whose setup gives the oracle the creators `else/<class>` of those classes. A `_refused_` row (a patch whose name holds `_refused_`, or one of REFUSED_WHERE or REFUSED_LEAK) has `EXT_PATH` only and the check `refused` with the refusal's text, no golden (that text, and a
   `trace-except` post's, quoted so neither make nor the shell expands it: `recipe_arg`). A tests/lib row has
   `EXT_LIB.<row> := 1`: its `-pdlang` row also derives `-extlib` (natively, linked with a library of its `ORACLE_C`
   classes alone; a patch object built with `-fextrt=external` also links pdlang's externals runtime,
@@ -418,15 +418,33 @@ REFUSED_OWN = {
         "`LB_CLOSE` when the patch closes, and pdlang builds no close-time call",
         "a `closebang` in an abstraction: Pd calls its `loadbang` method with LB_CLOSE when the instance is deleted "
         "as the patch closes, and it bangs; pdlang builds no close-time call (the descriptor's `close_sends` line)"),
+    "pel_egs_flag": (
+        "has the flag `-suspoint` with 2 after it at creation argument 0: a value other than 0 turns on a heap leak "
+        "of `envgen~`, where each `attack` keeps a block the C external never frees",
+        "an `envgen~ -suspoint 2` gated by a `sig~`: with a sustain point each attack copies the release segments to "
+        "a block envgen~ never frees (the descriptor's `leaks` line), which no fixed heap serves"),
+    "pel_egs_flagm": (
+        "has the flag `-suspoint` with 2 after it at creation argument 0: a value other than 0 turns on a heap leak "
+        "of `envgen~`, where each `attack` keeps a block the C external never frees",
+        "an `envgen~ -suspoint 2` gated by `1` / `0` messages: with a sustain point each attack copies the release "
+        "segments to a block envgen~ never frees (the descriptor's `leaks` line), which no fixed heap serves"),
+    "pel_egs_msg": (
+        "a `suspoint` message into `envgen~` turns on a heap leak, where each `attack` keeps a block the C external "
+        "never frees",
+        "a `suspoint 2` message into an `envgen~`: with a sustain point each attack copies the release segments to a "
+        "block envgen~ never frees (the descriptor's `leaks` line), which no fixed heap serves"),
 }
 # REFUSED_WHERE: rows of REFUSED_OWN refused for where a box stands, not for what it is sent: their names hold no
 # `_refused_`, and they are `_refused_` rows in every other respect.
 REFUSED_WHERE = ("pel_cb_sub", "pel_cb_abs")
+# REFUSED_LEAK: rows of REFUSED_OWN refused for a box that turns on a heap leak of its class (`envgen~`'s sustain point,
+# by its creation flag or a message), named for the shape: `_refused_` rows in every other respect.
+REFUSED_LEAK = ("pel_egs_flag", "pel_egs_flagm", "pel_egs_msg")
 
 
 def refused(row):
-    """Is `row` a `_refused_` row (its name, or REFUSED_WHERE)?"""
-    return REFUSED in row or row in REFUSED_WHERE
+    """Is `row` a `_refused_` row (its name, REFUSED_WHERE or REFUSED_LEAK)?"""
+    return REFUSED in row or row in REFUSED_WHERE or row in REFUSED_LEAK
 # The rows of a class whose inlets and outlets a creation value sets (the descriptor's `letvalues` line) or the number
 # of its creation arguments (a `variadic table` row of other lets): pdlang builds only the lets of the descriptor's
 # `inlets` / `outlets` lines, and Pd's box of that shape has others. Row -> (box, the atom and value named or None for
