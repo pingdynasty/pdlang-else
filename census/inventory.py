@@ -722,7 +722,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "with 3 rows", 0.85),
                 ("the generator's list outlet sent from a perform routine (its length measured from the routine) and "
                  "a failed constructor's refusal holding the runtime's post: xgate~ and xselect~ described with 4 rows, "
-                 "2 of them refused by name, fdn.rev~ and xmod~ refused with their causes measured", 0.4))
+                 "2 of them refused by name, fdn.rev~ and xmod~ refused with their causes measured", 0.4),
+                ("pdlang's `needs` descriptor line (format 8, measured from a manifest's `needs` line: a class reading "
+                 "what only other classes' code makes): xmod~ described with 4 rows, 2 of them refused by name, and "
+                 "fdn.rev~'s heap over its two flags read from its source", 0.45))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
