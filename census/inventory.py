@@ -114,10 +114,11 @@ LEFT_OUT = {}
 REFUSED_HERE = {}
 # The classes whose rows are their own in scripts/gen_suite.py, not `scripts/gen_probes.py`'s: `pel_pf_*`, a gate or a
 # trigger through attack, sustain and release, whose status messages come from the perform routine; `pel_egn_*`,
-# envgen~'s envelopes, its status sent from a method, from the perform routine and from its clock; `pel_rmp_*`, ramp~'s
-# three modes, its clock's bang at each wrap, clip or reset.
+# envgen~'s envelopes, its status sent from a method, from the perform routine and from its clock; `pel_egs_*`, its
+# sustain point refused by name; `pel_rmp_*`, ramp~'s three modes, its clock's bang at each wrap, clip or reset.
 OWN_ROWS = {"adsr~": "pel_pf_adsr_sig, pel_pf_adsr_ctl", "asr~": "pel_pf_asr", "susloop~": "pel_pf_susloop",
-            "envgen~": "pel_egn_list, pel_egn_pf, pel_egn_retrig, pel_egn_sig",
+            "envgen~": "pel_egn_list, pel_egn_pf, pel_egn_retrig, pel_egn_sig, "
+                       "pel_egs_flag, pel_egs_flagm, pel_egs_msg",
             "ramp~": "pel_rmp_clip, pel_rmp_loop, pel_rmp_reset, pel_rmp_sig"}
 
 
@@ -1061,8 +1062,9 @@ def tests_section():
     w("status messages sent from the perform routine (`adsr~`, `asr~`, `susloop~`); `envgen~`'s envelopes, its status")
     w("sent from a method, from the perform routine and from its clock; `ramp~`'s three modes, its clock's bang at each")
     w("wrap, clip or reset, messages into its main inlet and signals into its increment, minimum and maximum.")
-    w("`envgen~`'s sustain point (`-suspoint`, `suspoint`) has no row: each attack then takes a block of the heap for")
-    w("its release segments, never freed, which a heap sized for the constructor cannot serve (README.md):")
+    w("`envgen~`'s sustain point (`-suspoint`, `suspoint`) is refused by name (`pel_egs_*`, its descriptor's `leaks`")
+    w("line): each attack then takes a block of the heap for its release segments, never freed, which a heap sized for")
+    w("the constructor cannot serve (README.md):")
     w("")
     w("| Class | Rows |")
     w("|---|---|")
