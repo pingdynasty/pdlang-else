@@ -503,6 +503,36 @@ pel_f_twice-libpd pel_f_twice-pdlang: golden/libpd-c/pel_f_twice.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_fdn_16 := descriptors
+ORACLE_C.pel_fdn_16 := setup_fdn0x2erev_tilde=src/audio/fdn.rev~.c
+pel_fdn_16-libpd pel_fdn_16-pdlang: golden/libpd-c/pel_fdn_16.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_fdn_20 := descriptors
+ORACLE_C.pel_fdn_20 := setup_fdn0x2erev_tilde=src/audio/fdn.rev~.c
+pel_fdn_20-libpd pel_fdn_20-pdlang: golden/libpd-c/pel_fdn_20.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_fdn_msg := descriptors
+ORACLE_C.pel_fdn_msg := setup_fdn0x2erev_tilde=src/audio/fdn.rev~.c
+pel_fdn_msg-libpd pel_fdn_msg-pdlang: golden/libpd-c/pel_fdn_msg.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_fdn_refused_21 := descriptors
+pel_fdn_refused_21-libpd pel_fdn_refused_21-pdlang:
+	refused $@ $^ '`fdn.rev~ -size 21`: its descriptor'\''s `heap_pow2` line gives 8417392 bytes of heap, past the 8388608 the externals runtime measured the line in'
+
+EXT_PATH.pel_fdn_refused_bare := descriptors
+pel_fdn_refused_bare-libpd pel_fdn_refused_bare-pdlang:
+	refused $@ $^ '`fdn.rev~`: its descriptor'\''s `heap_pow2` line gives 33583216 bytes of heap, past the 8388608 the externals runtime measured the line in'
+
+EXT_PATH.pel_fdn_refused_exp := descriptors
+pel_fdn_refused_exp-libpd pel_fdn_refused_exp-pdlang:
+	refused $@ $^ 'has the flag `-exp` at creation argument 2: with it the constructor of `fdn.rev~` never returns'
+
 EXT_PATH.pel_g_empty := descriptors
 ORACLE_C.pel_g_empty := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
 pel_g_empty-libpd pel_g_empty-pdlang: golden/libpd-c/pel_g_empty.out

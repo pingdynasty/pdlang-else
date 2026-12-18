@@ -1,0 +1,18 @@
+format             9
+class              fdn.rev~
+setup              setup_fdn0x2erev_tilde
+library            else ea4610c  Source/Audio/fdn.rev~.c  sha256 58509c3dda5968590a13dff325976d4abb6ec8745dcbab874f5f1a6e10415636  licence WTFPL
+pd                 0.56-5 f009fd8d  extrt 1
+creation           A_GIMME
+inlets             s c:time c:damping
+outlets            s s
+methods            list signal dsp(!) time(F) damping(F) set(FFF) exp(F) clear() print()
+size               184
+heap_ctor          const 33583216
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+flags              -exp hangs
+heap_pow2          -size pow2 4 default 23 clip 16 30 ; -max line 28 default 1024 min 4 ; const 112 ; upto 8388608

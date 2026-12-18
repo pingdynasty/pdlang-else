@@ -491,26 +491,21 @@ def doc():
     w("  manifest lists it on a `tables` line (README.md, \"The tests\"). `tabplayer~` and `tabwriter~` need more than")
     w("  that line: a bound name and `value_getfloat`, a writer at perform time (pdlang's docs/DESIGN-extrt-tables.md).")
     w("- The rest are the generator's own measurements: a crash or a failed constructor or `dsp` method under the runtime with")
-    w("  no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain. One of them,")
-    w("  read in its source and measured:")
-    w("  - `fdn.rev~`'s constructor mallocs a buffer of 2^size floats, `-size 23` by default (32 MiB), past the runtime's")
-    w("    8 MiB heap, and uses it unchecked: the generator refuses the bare box with the runtime's post (`heap full")
-    w("    (33554448 bytes requested)`). With `-size n` (Pd clips n to 16..30) the instance takes 28784 + 4 x 2^n bytes")
-    w("    (measured at 16, 17 and 18), so up to `-size 20` (4 MiB) would fit. Its source gives the rest of the heap:")
-    w("    `-max m` (default 1024, raised to 4, rounded down to a multiple of 4) sizes five more blocks, 28 x m + 112")
-    w("    bytes with the runtime's block headers (28784 at 1024), so a box's heap is 4 x 2^n + 28 x m + 112, a sum of a")
-    w("    power of two of one flag's float and a line of another's, and the bare box's flag value is a default the")
-    w("    generator never sees. Its heap rules are linear in one atom (`heap_args`, a `ctorflag` entry, a `pair` of two")
-    w("    flags' floats), its `heap_ctor` is the bare box's and a flag's rule only raises it, and its `ctorflag`")
-    w("    measurement starts from the bare box: the class stays refused until a heap rule reads a flag's float with")
-    w("    its default and clip as a power of two, summed with `-max`'s line, and pdlang refuses the bare box and a")
-    w("    `-size` above 20 by name. What that takes: a size rule of a new kind in pdlang's descriptor reader (a flag's")
-    w("    float, its default when the flag is absent and its clip, as a power of two times a factor, plus a second")
-    w("    flag's line with its default; a new descriptor format, since an older reader would build the box with too")
-    w("    small a heap), the generator describing the class from a vector that fits (`-size 16`) when the bare box's")
-    w("    constructor fails and fitting that rule over `-size` 16..18 and `-max` at three values, the rule's value for")
-    w("    the bare box written as its `heap_ctor`, which pdlang then refuses by the runtime heap it passes; and the")
-    w("    vendored source with its rows (`pel_fdn_*`).")
+    w("  no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain.")
+    w("  `fdn.rev~`, refused by the generator's run over every class with the runtime's post (`heap full (33554448 bytes")
+    w("  requested)`: its constructor mallocs 2^size floats, `-size 23` by default, 32 MiB, past the runtime's 8 MiB")
+    w("  heap), is described from the vector `-size 16`: the manifest's two `heappow2` lines give the defaults and")
+    w("  bounds its source reads (`-size n` clipped to 16..30, `-max m` raised to 4) and the values the generator")
+    w("  measures the grid of both flags at (`-size` 16, 17, 18; `-max` 16, 256, 1024), which its descriptor's")
+    w("  `heap_pow2` line (format 9) fits exactly at 48 and 96 kHz: 4 x 2^n + 28 x m + 112 bytes, with the runtime's block")
+    w("  headers. Its `heap_ctor` is the line's sum at the defaults, 33583216 bytes, and its `upto` the runtime's heap,")
+    w("  8388608 bytes: pdlang builds up to `-size 20` at the default `-max` (`pel_fdn_16`, `pel_fdn_20`, and")
+    w("  `pel_fdn_msg` with `-max 16` and floats into its `time` and `damping` inlets) and refuses the bare box and")
+    w("  `-size 21` by name (`pel_fdn_refused_bare`, `pel_fdn_refused_21`). Its constructor never moves past `-exp`, so")
+    w("  its loop over the creation atoms never ends, in Pd too: the manifest's `ctorhang` line has the generator measure")
+    w("  that (the constructor still running after 10 s), its `flags` line's `-exp hangs` entry has pdlang refuse the")
+    w("  flag by name (`pel_fdn_refused_exp`), and its `exp` message sets the mode. The native build's `t_int` is 8")
+    w("  bytes, wasm32's and thumbv7em's 4, so the rule measured natively is an upper bound there.")
     w("  `xmod~`, whose perform routine reads Source/Shared/buffer.c's sine table (`read_sintab`) and whose setup never makes")
     w("  it (`init_sine_table`, which `fm~`, `pm~`, `rotate~`, `xgate~` and others call in theirs), is described: the")
     w("  manifest's `needs xmod~ init_sine_table` line has the generator make the table before its setup, and its")
@@ -736,7 +731,11 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "fdn.rev~'s heap over its two flags read from its source", 0.45),
                 ("pdlang's unconnected main signal inlet of a C external read from its CLASS_MAINSIGNALIN field: "
                  "xmod~, fm~ and pm~ at their creation frequency with 3 rows, and what fdn.rev~'s heap rule takes "
-                 "written down", 0.20))
+                 "written down", 0.20),
+                ("pdlang's `heap_pow2` descriptor line (format 9, measured from a manifest's `heappow2` lines: a flag's "
+                 "float as a power of two beside a second flag's line, with their defaults and bounds) and the `flags` "
+                 "line's `hangs` entry (a manifest's `ctorhang` line): fdn.rev~ described with 6 rows, 3 of them "
+                 "refused by name", 1.60))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
