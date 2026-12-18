@@ -112,16 +112,18 @@ LEFT_OUT = {}
 # The box classes the probe run describes that pdlang does not build from that descriptor, with why (their outcome
 # `refused`; no manifest row).
 REFUSED_HERE = {}
-# The classes of `scripts/gen_probes.py` `NO_ROW` that have rows of their own in scripts/gen_suite.py (`pel_pf_*`: a gate
-# or a trigger through attack, sustain and release, whose status messages come from the perform routine), and the
-# NO_ROW classes whose reason pdlang now gives otherwise, with that reason.
-OWN_ROWS = {"adsr~": "pel_pf_adsr_sig, pel_pf_adsr_ctl", "asr~": "pel_pf_asr", "susloop~": "pel_pf_susloop"}
-NO_ROW_WHY = {"envgen~": "has a clock, a signal outlet and a message outlet, which is not lowered"}
+# The classes whose rows are their own in scripts/gen_suite.py, not `scripts/gen_probes.py`'s: `pel_pf_*`, a gate or a
+# trigger through attack, sustain and release, whose status messages come from the perform routine; `pel_egn_*`,
+# envgen~'s envelopes, its status sent from a method, from the perform routine and from its clock; `pel_rmp_*`, ramp~'s
+# three modes, its clock's bang at each wrap, clip or reset.
+OWN_ROWS = {"adsr~": "pel_pf_adsr_sig, pel_pf_adsr_ctl", "asr~": "pel_pf_asr", "susloop~": "pel_pf_susloop",
+            "envgen~": "pel_egn_list, pel_egn_pf, pel_egn_retrig, pel_egn_sig",
+            "ramp~": "pel_rmp_clip, pel_rmp_loop, pel_rmp_reset, pel_rmp_sig"}
 
 
 def no_row(gen_probes):
-    """The classes with no row and pdlang's error for each: `NO_ROW` less OWN_ROWS, with NO_ROW_WHY's reasons."""
-    return {c: NO_ROW_WHY.get(c, why) for c, why in gen_probes.NO_ROW.items() if c not in OWN_ROWS}
+    """The classes with no row and pdlang's error for each: `NO_ROW` less OWN_ROWS."""
+    return {c: why for c, why in gen_probes.NO_ROW.items() if c not in OWN_ROWS}
 
 
 COLUMNS =("class", "source", "setup", "role", "outcome", "reason")
@@ -693,7 +695,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "itself): closebang refused by name in a sub-patch or an abstraction, with 2 rows", 0.65),
                 ("pdlang's messages sent from a perform routine (run at the tick end through the instance's perform "
                  "target, into control boxes, a print or a delay; any other box refused by name): adsr~, asr~ and "
-                 "susloop~ with 4 rows of their own, envgen~ refused by its clock, with 2 refused rows", 1.1))
+                 "susloop~ with 4 rows of their own, envgen~ refused by its clock, with 2 refused rows", 1.1),
+                ("pdlang's clock that sends beside a signal outlet (its firing queued at the next tick start, its "
+                 "messages its outlet's downstream; the main inlet's float a call): ramp~ and envgen~ lowered with 8 "
+                 "rows of their own, envgen~'s sustain point left without a row", 0.85))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -1051,9 +1056,13 @@ def tests_section():
     for row, (text, why) in sorted(gen_suite.TRACE_EXCEPT.items()):
         w("| `%s` | `%s` | %s |" % (row, cell(text), cell(why)))
     w("")
-    w("The classes of `NO_ROW` whose rows are their own (`OWN_ROWS`: `scripts/gen_suite.py` builds them from hand-made")
-    w("patches, a gate or a trigger through attack, sustain and release and a retrigger, their status messages sent")
-    w("from the perform routine):")
+    w("The classes whose rows are their own, not `scripts/gen_probes.py`'s (`OWN_ROWS`: `scripts/gen_suite.py` builds")
+    w("them from hand-made patches): a gate or a trigger through attack, sustain and release and a retrigger, their")
+    w("status messages sent from the perform routine (`adsr~`, `asr~`, `susloop~`); `envgen~`'s envelopes, its status")
+    w("sent from a method, from the perform routine and from its clock; `ramp~`'s three modes, its clock's bang at each")
+    w("wrap, clip or reset, messages into its main inlet and signals into its increment, minimum and maximum.")
+    w("`envgen~`'s sustain point (`-suspoint`, `suspoint`) has no row: each attack then takes a block of the heap for")
+    w("its release segments, never freed, which a heap sized for the constructor cannot serve (README.md):")
     w("")
     w("| Class | Rows |")
     w("|---|---|")

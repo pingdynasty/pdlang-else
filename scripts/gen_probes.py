@@ -40,24 +40,18 @@ import sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIG_FREQS = (220, 3, 0.5, 7, 110, 2, 13)
 CTL_VALUE = "0.5"
-PERFORM_SENDS = "sends a message from its perform routine, which is not lowered"
 ANYTHING_IN = ("a message into a C external other than a bang, a float, a list of floats or a message of one of its "
                "methods with float arguments (a symbol, `anything` or a run-time symbol: not lowered yet) is not lowered "
                "in libpd / pdlang mode")
 ANYTHING_OUT = ("a connection from an outlet of a C external that sends neither a float, a bang nor a list of floats "
                 "is not lowered in libpd / pdlang mode")
 NO_ROW = {
-    "adsr~": PERFORM_SENDS,
-    "asr~": PERFORM_SENDS,
-    "susloop~": PERFORM_SENDS,
-    "ramp~": "has a clock, a signal outlet and a message outlet, which is not lowered",
     "robin": ANYTHING_IN + " (its only methods are `anything` and `set`: a float reaches it as `anything`)",
     "router": ANYTHING_IN + " (its only method is `anything`: a float reaches it as `anything`)",
     "factor": ANYTHING_OUT + " (its only outlet sends `anything`)",
     "float2bits": ANYTHING_OUT + " (its only outlet sends `anything`)",
     "symbol2any": ANYTHING_OUT + " (its only outlet sends `anything`)",
     "listspread": ANYTHING_OUT + " (its outlets send `anything`)",
-    "envgen~": PERFORM_SENDS,
     "changed": ANYTHING_IN + " (its methods are `bang` and `anything`, its proxy inlet's only `anything`: a float "
                "reaches either as `anything`; `tests/pd/pel_v_refused_changed`)",
     "selector": ANYTHING_IN + " (its main inlet's only method is `anything`; `tests/pd/pel_v_selector` drives its "
