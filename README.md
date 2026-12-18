@@ -50,6 +50,13 @@ object compiled with `-fextrt=external` imports the runtime instead and also lin
 `sh /path/to/pdlang/externals/build.sh native /tmp/extrt --extrt-only` writes `/tmp/extrt/libpdlang_extrt.a`. pdlang's `docs/USER-GUIDE.md`
 ("C externals") describes the host side, and `-emit-header` names the setup symbols the object needs.
 
+Do not compile the library with `-ffast-math` (or `-ffinite-math-only`). ELSE marks a signal inlet's scalar as unset
+with a NaN bit pattern (`src/shared/magic.c`), and under finite-math clang folds `else_magic_isnan()`, a test of a
+`t_float` argument's bits, to 0. Every class that takes a float on an unconnected signal inlet then reads the
+magic NaN as its value: `moog~` outputs NaN or silence, in the unchanged double source as in the single precision one.
+`make lib` uses pdlang's flags (`-O2`, IEEE arithmetic), which keep the test. Testing the bits through the scalar's
+address (a `const t_float *`) instead of a `t_float` value holds under `-ffast-math` too.
+
 The manifest's kind column says what the tests show of each class (pdlang's `docs/DESIGN-externals.md` 2.10): `signal`
 (a unit of pdlang's signal seam: a class with a signal let; `ffdelay~` too, whose clock only re-sorts the DSP graph;
 its shapes that Pd makes multichannel, two or more delay times as creation arguments or in a `time` message with no
@@ -370,3 +377,7 @@ with the table `table` and the page `doc` write.
 ## Copying this repository for another library
 
 pdlang-cyclone's README ("Copying this repository for another library") has the steps this repository followed.
+
+---
+
+Written by [ten thousand monkeys](https://tenkm.org).
