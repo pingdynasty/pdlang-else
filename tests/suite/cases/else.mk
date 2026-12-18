@@ -3338,6 +3338,28 @@ EXT_PATH.pel_xg_refused_n := descriptors
 pel_xg_refused_n-libpd pel_xg_refused_n-pdlang:
 	refused $@ $^ '`xgate~ 2` has creation argument 0 of 2: the constructor of `xgate~` makes other lets for it'
 
+EXT_PATH.pel_xm_args := descriptors
+ORACLE_C.pel_xm_args := xmod_tilde_setup=src/audio/xmod~.c sine_tilde_setup=src/audio/sine~.c
+ORACLE_SHARED.pel_xm_args := src/shared/buffer.c src/shared/magic.c
+pel_xm_args-libpd pel_xm_args-pdlang: golden/libpd-c/pel_xm_args.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_xm_fm := descriptors
+ORACLE_C.pel_xm_fm := xmod_tilde_setup=src/audio/xmod~.c fm_tilde_setup=src/audio/fm~.c
+ORACLE_SHARED.pel_xm_fm := src/shared/buffer.c
+pel_xm_fm-libpd pel_xm_fm-pdlang: golden/libpd-c/pel_xm_fm.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_xm_refused_alone := descriptors
+pel_xm_refused_alone-libpd pel_xm_refused_alone-pdlang:
+	refused $@ $^ '`xmod~` reads the table `init_sine_table` makes (its descriptor'\''s `needs` line), which its own code never makes, and no box of the patch is of one of the 27 classes that make it'
+
+EXT_PATH.pel_xm_refused_pm := descriptors
+pel_xm_refused_pm-libpd pel_xm_refused_pm-pdlang:
+	refused $@ $^ 'has the symbol `-pm` at creation argument 0: its descriptor'\''s `inlet_scalars` entry of inlet 1 (`arg1`) reads a creation argument at or after it as a float, measured with float arguments only'
+
 EXT_PATH.pel_xs_refused_n := descriptors
 pel_xs_refused_n-libpd pel_xs_refused_n-pdlang:
 	refused $@ $^ '`xselect~ 2` has creation argument 0 of 2: the constructor of `xselect~` makes other lets for it'

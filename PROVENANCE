@@ -78,6 +78,7 @@ src/audio/unmerge~.c | Source/Audio/unmerge~.c | ea4610c | fb130363e999e9e893ec5
 src/audio/vu~.c | Source/Audio/vu~.c | ea4610c | 033878baea19b1c418cdc1a2ab9d896780f4c3f540ef9fd46d19d4e632b32b8b | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/wrap2~.c | Source/Audio/wrap2~.c | ea4610c | 93f7199dab0d9cc96b3fe824adb7e519300cb209cf5f8f7d01eb2c0fe2c0faed | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/xmod2~.c | Source/Audio/xmod2~.c | ea4610c | 4867fb35d01fdfbbce66ef26ae3af5ca53c9714fb6f7f89ddb3fe9384731a71e | WTFPL v2 (licenses/ELSE-LICENSE.txt)
+src/audio/xmod~.c | Source/Audio/xmod~.c | ea4610c | f8c881924c87a5d1f8b1412aaba404b6e128e37a38eae8c34d8395d7400c4261 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/zerocross~.c | Source/Audio/zerocross~.c | ea4610c | 998bbacdc3328a57239a45cb4d851b8d596dc17fa92fab10879faa18976f333b | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/above~.c | Source/Audio/above~.c | ea4610c | c164eb2d26716d4563c3e28cfa41c52fdbb917fb9601572f9c3cdef8a8538637 | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/audio/allpass.rev~.c | Source/Audio/allpass.rev~.c | ea4610c | a25142a8b395ffb15ff84ca2394434e5e97b93674dd5e5b26989c3ce8e659f33 | WTFPL v2 (licenses/ELSE-LICENSE.txt)

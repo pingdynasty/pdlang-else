@@ -1,0 +1,13 @@
+#N canvas 0 50 450 300 12;
+#X obj 30 30 osc~ 330;
+#X obj 30 70 sig~ 0.4;
+#X obj 30 110 osc~ 110;
+#X obj 30 150 osc~ 0.25;
+#X obj 30 190 xmod~;
+#X obj 30 240 dac~;
+#X connect 0 0 4 0;
+#X connect 1 0 4 1;
+#X connect 2 0 4 2;
+#X connect 3 0 4 3;
+#X connect 4 0 5 0;
+#X connect 4 1 5 1;
