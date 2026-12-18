@@ -102,18 +102,25 @@ Reading them:
   manifest lists it on a `tables` line (README.md, "The tests"). `tabplayer~` and `tabwriter~` need more than
   that line: a bound name and `value_getfloat`, a writer at perform time (pdlang's docs/DESIGN-extrt-tables.md).
 - The rest are the generator's own measurements: a crash or a failed constructor or `dsp` method under the runtime with
-  no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain. Four of them,
-  read in their sources:
+  no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain. Two of them,
+  read in their sources and measured:
   - `fdn.rev~`'s constructor mallocs a buffer of 2^size floats, `-size 23` by default (32 MiB), past the runtime's
-    8 MiB heap, and uses it unchecked; `-size 16` (256 KiB) would fit (pdlang lowers a symbol creation argument),
-    but the generator refused the class from its probe with no creation argument.
+    8 MiB heap, and uses it unchecked: the generator refuses the bare box with the runtime's post (`heap full
+    (33554448 bytes requested)`). With `-size n` (Pd clips n to 16..30) the instance takes 28784 + 4 x 2^n bytes
+    (measured at 16, 17 and 18), so up to `-size 20` (4 MiB) would fit; the generator's heap rules are linear in
+    an atom and fit no power of two, and its `ctorflag` measurement starts from the bare box, so the class stays
+    refused until it has such a rule and pdlang refuses the bare box and a `-size` above 20 by name.
   - `xmod~`'s perform routine reads Source/Shared/buffer.c's sine table (`read_sintab`), which its setup never
-    makes (`init_sine_table`, which `fm~`, `pm~`, `rotate~` and others call in theirs): the table is NULL, and in
-    Pd too (ELSE's shared library holds one table) the class reads it only when another such class was set up
-    first, so its output depends on Pd's load order.
-  - `xgate~` and `xselect~` send their status list (2 floats, `outlet_list`) from their perform routine when a
-    channel's fade ends, which the generator's constant inputs never cause, so it cannot measure the list (pdlang
-    lowers a message sent from a perform routine, `adsr~`'s, with rows of the class's own: OWN_ROWS below).
+    makes (`init_sine_table`, which `fm~`, `pm~`, `rotate~`, `xgate~` and others call in theirs): the table is
+    NULL and the generator's probe crashes; with the table made before its setup the generator describes it
+    (four signal inlets, two signal outlets, `pm` and `fm`). ELSE's build links every class to one shared
+    library (`else_shared`, CMakeLists.txt), so in Pd the class reads a table only when a class that makes it
+    was loaded first in the process, and a lone `xmod~` crashes: it stays refused until pdlang models the shared
+    table, lowering a box beside a class that makes it and refusing one with none by name.
+  `xgate~` and `xselect~`, refused before for a list outlet the `sends` measurement does not cover, are described: their
+  status list (`<channel> 0`, sent from the perform routine when a channel's fade ends) is measured from the
+  perform routine (pdlang's docs/DESIGN-externals.md 2.7), and a box of two channels or more is refused by name
+  (their rows are their own: OWN_ROWS below).
 
 ## Pd's internal headers
 
@@ -379,6 +386,8 @@ the constructor cannot serve (README.md):
 | `susloop~` | `pel_pf_susloop` |
 | `envgen~` | `pel_egn_list`, `pel_egn_pf`, `pel_egn_retrig`, `pel_egn_sig`, `pel_egs_flag`, `pel_egs_flagm`, `pel_egs_msg` |
 | `ramp~` | `pel_rmp_clip`, `pel_rmp_loop`, `pel_rmp_reset`, `pel_rmp_sig` |
+| `xgate~` | `pel_xg_gate`, `pel_xg_refused_n` |
+| `xselect~` | `pel_xs_sel`, `pel_xs_refused_n` |
 
 The other classes with no row (`scripts/gen_probes.py` `NO_ROW`), with pdlang's error for the patch:
 

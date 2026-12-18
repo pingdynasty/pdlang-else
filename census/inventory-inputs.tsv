@@ -441,7 +441,7 @@ refused	dict.keys	calls cJSON_GetArraySize
 refused	dict.set	calls cJSONUtils_GetPointerCaseSensitive
 refused	dict.size	calls cJSON_GetArraySize
 refused	else	does not compile: else.c:30:44: error: invalid use of undefined type ‘struct _class’
-refused	fdn.rev~	constructor failed
+refused	fdn.rev~	constructor failed (pdlang: fdn.rev~ heap full (33554448 bytes requested), call abandoned)
 refused	fonts	calls canvas_getrootfor
 refused	fontsize	does not compile: fontsize.c:59:29: error: invalid use of undefined type ‘struct _glist’
 refused	function	does not compile: function.c:96:38: error: ‘THISGUI’ undeclared (first use in this function)

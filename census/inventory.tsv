@@ -60,7 +60,7 @@ fbdelay2~	Source/Audio/fbdelay2~.c	fbdelay2_tilde_setup	class	described	-
 fbdelay~	Source/Audio/fbdelay~.c	fbdelay_tilde_setup	class	described	-
 fbsine2~	Source/Audio/fbsine2~.c	fbsine2_tilde_setup	class	described	-
 fbsine~	Source/Audio/fbsine~.c	fbsine_tilde_setup	class	described	-
-fdn.rev~	Source/Audio/fdn.rev~.c	setup_fdn0x2erev_tilde	class	refused	constructor failed
+fdn.rev~	Source/Audio/fdn.rev~.c	setup_fdn0x2erev_tilde	class	refused	constructor failed (pdlang: fdn.rev~ heap full (33554448 bytes requested), call abandoned)
 ffdelay~	Source/Audio/ffdelay~.c	ffdelay_tilde_setup	class	described	-
 filterdelay~	Source/Audio/filterdelay~.c	filterdelay_tilde_setup	class	described	-
 floor~	Source/Audio/floor~.c	floor_tilde_setup	class	described	-
