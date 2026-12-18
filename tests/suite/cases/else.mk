@@ -1000,6 +1000,27 @@ pel_m_xfade_ctor_metro-libpd pel_m_xfade_ctor_metro-pdlang: golden/libpd-c/pel_m
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_mi_fm := descriptors
+ORACLE_C.pel_mi_fm := fm_tilde_setup=src/audio/fm~.c
+ORACLE_SHARED.pel_mi_fm := src/shared/buffer.c
+pel_mi_fm-libpd pel_mi_fm-pdlang: golden/libpd-c/pel_mi_fm.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_mi_pm := descriptors
+ORACLE_C.pel_mi_pm := pm_tilde_setup=src/audio/pm~.c
+ORACLE_SHARED.pel_mi_pm := src/shared/buffer.c
+pel_mi_pm-libpd pel_mi_pm-pdlang: golden/libpd-c/pel_mi_pm.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_mi_xmod := descriptors
+ORACLE_C.pel_mi_xmod := xmod_tilde_setup=src/audio/xmod~.c sine_tilde_setup=src/audio/sine~.c
+ORACLE_SHARED.pel_mi_xmod := src/shared/buffer.c src/shared/magic.c
+pel_mi_xmod-libpd pel_mi_xmod-pdlang: golden/libpd-c/pel_mi_xmod.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_n_d0 := descriptors
 ORACLE_C.pel_n_d0 := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
 pel_n_d0-libpd pel_n_d0-pdlang: golden/libpd-c/pel_n_d0.out
