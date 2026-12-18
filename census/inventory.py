@@ -695,7 +695,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "itself): closebang refused by name in a sub-patch or an abstraction, with 2 rows", 0.65),
                 ("pdlang's messages sent from a perform routine (run at the tick end through the instance's perform "
                  "target, into control boxes, a print or a delay; any other box refused by name): adsr~, asr~ and "
-                 "susloop~ with 4 rows of their own, envgen~ refused by its clock, with 2 refused rows", 1.1))
+                 "susloop~ with 4 rows of their own, envgen~ refused by its clock, with 2 refused rows", 1.1),
+                ("pdlang's clock that sends beside a signal outlet (its firing queued at the next tick start, its "
+                 "messages its outlet's downstream; the main inlet's float a call): ramp~ and envgen~ lowered with 8 "
+                 "rows of their own, envgen~'s sustain point left without a row", 0.85))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
