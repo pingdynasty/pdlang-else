@@ -275,6 +275,19 @@ pdlang counts in the box's heap, `sr` for a duration (`ffdelay~ -size <ms>`), an
 `pel_sz_refused_randi_n`). `comb.rev~`, `fbdelay~` and `fbdelay2~` take their `-size` only before their floats, where
 pdlang refuses any symbol since the descriptor reads argument 0 as an inlet's scalar.
 
+A heap that is a power of two of one flag's float beside a line of another's (`fdn.rev~ -size n -max m` mallocs 2^n
+floats and five blocks of m delay lines; its bare box, `-size 23` by default, takes 32 MiB, past the runtime's 8 MiB
+heap) is measured from the manifest's `heappow2` lines, one per flag with the default and the bounds the class's source
+reads and the values to measure (`heappow2 fdn.rev~ -size pow2 default 23 clip 16 30 values 16;17;18`): the
+generator describes the class from a vector that fits (`-size 16`), makes the instance at each point of the grid of
+both flags' values, and writes the descriptor's `heap_pow2` line (descriptor format 9), `-size pow2 4 default 23 clip
+16 30 ; -max line 28 default 1024 min 4 ; const 112 ; upto 8388608`, the sum pdlang takes as the box's constructor
+heap, `upto` the runtime's heap it was measured in; `heap_ctor` holds the sum at the defaults. pdlang builds
+`pel_fdn_16`, `pel_fdn_20` and `pel_fdn_msg` exactly and refuses the bare box and `-size 21` by name
+(`pel_fdn_refused_bare`, `pel_fdn_refused_21`). A `ctorhang` line names a flag with which the constructor never
+returns (`fdn.rev~`'s `-exp`, which its argument loop never moves past): the generator checks that it still runs after
+10 s, and the descriptor's `flags` line's `-exp hangs` entry has pdlang refuse the box by name (`pel_fdn_refused_exp`).
+
 A float creation atom that sizes the heap (`mov.avg~ 5000`: 40,072 bytes past the 864 of its default 100 samples) is
 measured from the class's manifest vectors, `-` and vectors that differ at that atom alone (`-;1000;3000;5000`): the
 descriptor's `heap_ctor` is the empty vector's and its `heap_args` line (descriptor format 3) the atom's rule,

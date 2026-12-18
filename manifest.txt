@@ -72,6 +72,14 @@
 #                 runs the function before the class's setup, and the descriptor's `needs` line names the function and
 #                 the classes of the rows below whose code reaches it; pdlang refuses by name a patch with a box of the
 #                 class and none of those (docs/DESIGN-externals.md 2.3 in pdlang)
+#   heappow2      `<class> <flag> pow2|line default <d> clip <lo> <hi>|min <lo> values <v>;...`: a flag whose float
+#                 sizes a buffer of 2^n (`pow2`) or n (`line`) units, its default and bounds as the class's source reads
+#                 them, and the values the generator measures the grid of the class's flags at; the descriptor's
+#                 `heap_pow2` line is their fitted sum, which replaces its `heap_ctor` rule (`fdn.rev~`; repeatable,
+#                 each flag of a class once)
+#   ctorhang      `<class> <flag>`: a flag with which the class's constructor never returns (`fdn.rev~ -exp`): the
+#                 generator checks it still runs after 10 s, and the descriptor's `flags` line has `<flag> hangs`,
+#                 which pdlang refuses by name
 #
 # A class row: the class name; its setup function; its source; the source's path upstream; its licence (the word the
 # descriptor records); the kind (`signal` a unit of pdlang's signal seam, `control` a call target of its run-time queue,
