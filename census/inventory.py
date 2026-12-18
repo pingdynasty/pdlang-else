@@ -713,7 +713,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("pdlang's `leaks` descriptor line (format 7, measured from a manifest's `leak` lines: a call that "
                  "takes a heap block it never frees once a creation flag or a message turns that on) and the "
                  "runtime's inert instance after a call it could not undo: envgen~'s sustain point refused by name "
-                 "with 3 rows", 0.85))
+                 "with 3 rows", 0.85),
+                ("the generator's list outlet sent from a perform routine (its length measured from the routine) and "
+                 "a failed constructor's refusal holding the runtime's post: xgate~ and xselect~ described with 4 rows, "
+                 "2 of them refused by name, fdn.rev~ and xmod~ refused with their causes measured", 0.4))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
