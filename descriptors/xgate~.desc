@@ -1,0 +1,16 @@
+class              xgate~
+setup              xgate_tilde_setup
+library            else ea4610c  Source/Audio/xgate~.c  sha256 3a9b972a0f9eb885bfe5c79a2d8459f6556d6ca752dd45a69b6aa222a32e6c78  licence WTFPL
+pd                 0.56-5 f009fd8d  extrt 1
+creation           A_DEFFLOAT A_DEFFLOAT A_DEFFLOAT
+inlets             s
+outlets            s c:list2
+methods            float signal dsp(!) time(f)
+size               32872
+heap_ctor          const 16
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform yes
+variadic           none
+letvalues          arg0=<2

@@ -9,9 +9,9 @@ function, role and outcome); this page is its summary, written by `python3 censu
 
 | Outcome | Classes |
 |---|---:|
-| described | 262 |
+| described | 264 |
 | lowered by pdlang | 14 |
-| refused | 108 |
+| refused | 106 |
 | not tried | 24 |
 | all | 408 |
 
@@ -22,7 +22,7 @@ with no box of their own).
 
 Each has its row in `manifest.txt` and its descriptor in `descriptors/`:
 
-`above~`, `add~`, `adsr~`, `allpass.2nd~`, `allpass.filt~`, `allpass.rev~`, `asr~`, `atan2~`, `autofade.mc~`, `autofade2.mc~`, `autofade2~`, `autofade~`, `balance~`, `bandpass~`, `bandstop~`, `biquads~`, `bitnormal~`, `bl.imp2~`, `bl.imp~`, `bl.saw2~`, `bl.saw~`, `bl.square~`, `bl.tri~`, `bl.vsaw~`, `brown~`, `car2pol~`, `cartopol~`, `ceil~`, `cents2ratio~`, `chance~`, `changed2~`, `changed~`, `comb.filt~`, `comb.rev~`, `conv.filt~`, `cosine~`, `crackle~`, `crossover~`, `cusp~`, `db2lin~`, `dbgain~`, `dcblock~`, `decay~`, `detect~`, `downsample~`, `drive~`, `dust2~`, `dust~`, `envgen~`, `eq~`, `fader~`, `fbdelay2~`, `fbdelay~`, `fbsine2~`, `fbsine~`, `ffdelay~`, `filterdelay~`, `floor~`, `fm~`, `fold~`, `follow~`, `formant~`, `formlet~`, `freq.shift~`, `function~`, `gate2imp~`, `gatedelay~`, `gaussian~`, `gbman~`, `gendyn~`, `get~`, `giga.rev~`, `glide2~`, `glide~`, `gray~`, `group~`, `henon~`, `highpass~`, `highshelf~`, `hip2~`, `ikeda~`, `impseq~`, `impulse2~`, `impulse~`, `lag2~`, `lag~`, `lastvalue~`, `latoocarfian~`, `lfnoise~`, `limit~`, `lin2db~`, `lincong~`, `logistic~`, `lop2~`, `lop3~`, `lorenz~`, `lowpass~`, `lowshelf~`, `match~`, `median~`, `mix~`, `moog~`, `mov.avg~`, `mov.rms~`, `mtx.mc~`, `mtx~`, `op~`, `paf~`, `pan.stereo~`, `pan2~`, `pan4~`, `pan~`, `parabolic~`, `peak~`, `phaseseq~`, `pick~`, `pimpmul~`, `pimp~`, `pink~`, `pluck~`, `pm2~`, `pm4~`, `pm6~`, `pm~`, `pol2car~`, `poltocar~`, `power~`, `pulsecount~`, `pulsediv~`, `pulse~`, `quad~`, `quantizer~`, `rampnoise~`, `ramp~`, `rand.f~`, `rand.i~`, `randpulse2~`, `randpulse~`, `range~`, `ratio2cents~`, `repeat~`, `rescale~`, `resonant~`, `resonator2~`, `resonator~`, `rint~`, `rms~`, `rotate.mc~`, `rotate~`, `saw2~`, `saw~`, `schmitt~`, `select~`, `sequencer~`, `shaper~`, `sh~`, `sig2float~`, `s2f~`, `sign~`, `sine~`, `sin~`, `slew2~`, `slew~`, `slice~`, `smooth2~`, `smooth~`, `spread~`, `square~`, `standard~`, `status~`, `stepnoise~`, `sum~`, `susloop~`, `svfilter2~`, `svfilter~`, `tabreader~`, `tanh~`, `tempo~`, `timed.gate~`, `toggleff~`, `trig.delay~`, `trighold~`, `tri~`, `trunc~`, `unmerge~`, `velvet~`, `vosim~`, `vsaw~`, `vu~`, `wavetable~`, `white~`, `width~`, `wrap2~`, `wt2d~`, `xfade.mc~`, `xfade~`, `xgate.mc~`, `xgate2~`, `xmod2~`, `xselect.mc~`, `xselect2.mc~`, `xselect2~`, `zerocross~`, `bicoeff2`, `break`, `car2pol`, `cartopol`, `ceil`, `cents2ratio`, `chance`, `changed`, `closebang`, `delace`, `elapsed`, `factor`, `float2bits`, `floor`, `fold`, `gcd`, `hz2rad`, `initmess`, `limit`, `listspread`, `loadbanger`, `loop`, `noteinfo`, `op`, `order`, `pack2`, `panic`, `pol2car`, `poltocar`, `quantizer`, `rad2hz`, `rand.f`, `rand.hist`, `rand.i`, `rand.u`, `ratio2cents`, `rescale`, `rint`, `robin`, `routeall`, `router`, `selector`, `separate`, `shift`, `sign`, `sort`, `suspedal`, `symbol2any`, `tabreader`, `tanh`, `tempo`, `trunc`, `unmerge`, `wrap2`, `imp2~`, `imp~`, `lb`, `trig.delay2~`, `wt~`
+`above~`, `add~`, `adsr~`, `allpass.2nd~`, `allpass.filt~`, `allpass.rev~`, `asr~`, `atan2~`, `autofade.mc~`, `autofade2.mc~`, `autofade2~`, `autofade~`, `balance~`, `bandpass~`, `bandstop~`, `biquads~`, `bitnormal~`, `bl.imp2~`, `bl.imp~`, `bl.saw2~`, `bl.saw~`, `bl.square~`, `bl.tri~`, `bl.vsaw~`, `brown~`, `car2pol~`, `cartopol~`, `ceil~`, `cents2ratio~`, `chance~`, `changed2~`, `changed~`, `comb.filt~`, `comb.rev~`, `conv.filt~`, `cosine~`, `crackle~`, `crossover~`, `cusp~`, `db2lin~`, `dbgain~`, `dcblock~`, `decay~`, `detect~`, `downsample~`, `drive~`, `dust2~`, `dust~`, `envgen~`, `eq~`, `fader~`, `fbdelay2~`, `fbdelay~`, `fbsine2~`, `fbsine~`, `ffdelay~`, `filterdelay~`, `floor~`, `fm~`, `fold~`, `follow~`, `formant~`, `formlet~`, `freq.shift~`, `function~`, `gate2imp~`, `gatedelay~`, `gaussian~`, `gbman~`, `gendyn~`, `get~`, `giga.rev~`, `glide2~`, `glide~`, `gray~`, `group~`, `henon~`, `highpass~`, `highshelf~`, `hip2~`, `ikeda~`, `impseq~`, `impulse2~`, `impulse~`, `lag2~`, `lag~`, `lastvalue~`, `latoocarfian~`, `lfnoise~`, `limit~`, `lin2db~`, `lincong~`, `logistic~`, `lop2~`, `lop3~`, `lorenz~`, `lowpass~`, `lowshelf~`, `match~`, `median~`, `mix~`, `moog~`, `mov.avg~`, `mov.rms~`, `mtx.mc~`, `mtx~`, `op~`, `paf~`, `pan.stereo~`, `pan2~`, `pan4~`, `pan~`, `parabolic~`, `peak~`, `phaseseq~`, `pick~`, `pimpmul~`, `pimp~`, `pink~`, `pluck~`, `pm2~`, `pm4~`, `pm6~`, `pm~`, `pol2car~`, `poltocar~`, `power~`, `pulsecount~`, `pulsediv~`, `pulse~`, `quad~`, `quantizer~`, `rampnoise~`, `ramp~`, `rand.f~`, `rand.i~`, `randpulse2~`, `randpulse~`, `range~`, `ratio2cents~`, `repeat~`, `rescale~`, `resonant~`, `resonator2~`, `resonator~`, `rint~`, `rms~`, `rotate.mc~`, `rotate~`, `saw2~`, `saw~`, `schmitt~`, `select~`, `sequencer~`, `shaper~`, `sh~`, `sig2float~`, `s2f~`, `sign~`, `sine~`, `sin~`, `slew2~`, `slew~`, `slice~`, `smooth2~`, `smooth~`, `spread~`, `square~`, `standard~`, `status~`, `stepnoise~`, `sum~`, `susloop~`, `svfilter2~`, `svfilter~`, `tabreader~`, `tanh~`, `tempo~`, `timed.gate~`, `toggleff~`, `trig.delay~`, `trighold~`, `tri~`, `trunc~`, `unmerge~`, `velvet~`, `vosim~`, `vsaw~`, `vu~`, `wavetable~`, `white~`, `width~`, `wrap2~`, `wt2d~`, `xfade.mc~`, `xfade~`, `xgate.mc~`, `xgate2~`, `xgate~`, `xmod2~`, `xselect.mc~`, `xselect2.mc~`, `xselect2~`, `xselect~`, `zerocross~`, `bicoeff2`, `break`, `car2pol`, `cartopol`, `ceil`, `cents2ratio`, `chance`, `changed`, `closebang`, `delace`, `elapsed`, `factor`, `float2bits`, `floor`, `fold`, `gcd`, `hz2rad`, `initmess`, `limit`, `listspread`, `loadbanger`, `loop`, `noteinfo`, `op`, `order`, `pack2`, `panic`, `pol2car`, `poltocar`, `quantizer`, `rad2hz`, `rand.f`, `rand.hist`, `rand.i`, `rand.u`, `ratio2cents`, `rescale`, `rint`, `robin`, `routeall`, `router`, `selector`, `separate`, `shift`, `sign`, `sort`, `suspedal`, `symbol2any`, `tabreader`, `tanh`, `tempo`, `trunc`, `unmerge`, `wrap2`, `imp2~`, `imp~`, `lb`, `trig.delay2~`, `wt~`
 
 ## Refusals
 
@@ -40,7 +40,6 @@ The generator's reasons, grouped (a compile error by the header it lacks), most 
 | calls nlist_get | 4 | `nlist.depth`, `nlist.iter`, `nlist.len`, `nlist.traverse` |
 | does not compile: needs libavcodec/avcodec.h | 4 | `play.file~`, `streamin~`, `sfinfo`, `sfload` |
 | calls nlist_dirty | 3 | `nlist.append`, `nlist.insert`, `nlist.prepend` |
-| a list outlet on a class whose lets the `sends` measurement does not cover | 2 | `xgate~`, `xselect~` |
 | calls atom_string | 2 | `osc.format`, `pipe2` |
 | calls cJSON_GetArraySize | 2 | `dict.keys`, `dict.size` |
 | calls class_addpointer | 2 | `hot`, `routetype` |
@@ -192,8 +191,8 @@ described class whose row is not exact, "no row" one pdlang does not build: "The
 them the `else` family of pdlang's compliance suite (`tests/suite/`; README.md, "The tests"): each row's `-libpd` and
 `-pdlang` builds are judged exact, audio and trace, against vanilla Pd running the class's C.
 
-Of the 262 described classes, 254 have a row; the family has 565 rows (with `tests/lib`'s). The manifest's kind of a
-class whose row is in the family is the one pdlang derives from its descriptor: 199 `signal`, 5 `mixed`, 47 `control`; the class of a row held out
+Of the 264 described classes, 256 have a row; the family has 569 rows (with `tests/lib`'s). The manifest's kind of a
+class whose row is in the family is the one pdlang derives from its descriptor: 201 `signal`, 5 `mixed`, 47 `control`; the class of a row held out
 and a class with no row are `described`.
 
 The family's rows beside the classes' own are the method rows (`scripts/gen_probes.py` `METHOD_ROWS`), which drive

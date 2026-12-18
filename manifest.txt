@@ -175,6 +175,8 @@ letvalues     rotate~
 letvalues     spread~
 letvalues     xfade~
 letvalues     xselect2~
+letvalues     xgate~
+letvalues     xselect~
 letvalues     pan~
 letvalues     selector
 getbytes-header limit
@@ -375,6 +377,8 @@ white~               | white_tilde_setup              | src/audio/white~.c      
 xfade.mc~            | setup_xfade0x2emc_tilde        | src/audio/xfade.mc~.c              | Source/Audio/xfade.mc~.c               | WTFPL | signal    | 0 | -
 xgate.mc~            | setup_xgate0x2emc_tilde        | src/audio/xgate.mc~.c              | Source/Audio/xgate.mc~.c               | WTFPL | signal    | 0 | -
 xgate2~              | xgate2_tilde_setup             | src/audio/xgate2~.c                | Source/Audio/xgate2~.c                 | WTFPL | signal    | 0 | -
+xgate~               | xgate_tilde_setup              | src/audio/xgate~.c                 | Source/Audio/xgate~.c                  | WTFPL | signal    | 0 | -;1 10;1 5 1
+xselect~             | xselect_tilde_setup            | src/audio/xselect~.c               | Source/Audio/xselect~.c                | WTFPL | signal    | 0 | -;1 10;1 5 1
 xselect.mc~          | setup_xselect0x2emc_tilde      | src/audio/xselect.mc~.c            | Source/Audio/xselect.mc~.c             | WTFPL | signal    | 0 | -
 xselect2.mc~         | setup_xselect20x2emc_tilde     | src/audio/xselect2.mc~.c           | Source/Audio/xselect2.mc~.c            | WTFPL | described | 0 | -
 rand.f~              | setup_rand0x2ef_tilde          | src/audio/rand.f~.c                | Source/Audio/rand.f~.c                 | WTFPL | signal    | 0 | -;-3.7 5.5

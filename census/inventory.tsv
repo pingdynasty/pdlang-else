@@ -222,13 +222,13 @@ xfade~	Source/Audio/xfade~.c	xfade_tilde_setup	class	described	-
 xgate.mc~	Source/Audio/xgate.mc~.c	setup_xgate0x2emc_tilde	class	described	-
 xgate2.mc~	Source/Audio/xgate2.mc~.c	setup_xgate20x2emc_tilde	class	refused	dsp method failed
 xgate2~	Source/Audio/xgate2~.c	xgate2_tilde_setup	class	described	-
-xgate~	Source/Audio/xgate~.c	xgate_tilde_setup	class	refused	a list outlet on a class whose lets the `sends` measurement does not cover
+xgate~	Source/Audio/xgate~.c	xgate_tilde_setup	class	described	-
 xmod2~	Source/Audio/xmod2~.c	xmod2_tilde_setup	class	described	-
 xmod~	Source/Audio/xmod~.c	xmod_tilde_setup	class	refused	crashed under the externals runtime (exit -11)
 xselect.mc~	Source/Audio/xselect.mc~.c	setup_xselect0x2emc_tilde	class	described	-
 xselect2.mc~	Source/Audio/xselect2.mc~.c	setup_xselect20x2emc_tilde	class	described	-
 xselect2~	Source/Audio/xselect2~.c	xselect2_tilde_setup	class	described	-
-xselect~	Source/Audio/xselect~.c	xselect_tilde_setup	class	refused	a list outlet on a class whose lets the `sends` measurement does not cover
+xselect~	Source/Audio/xselect~.c	xselect_tilde_setup	class	described	-
 zerocross~	Source/Audio/zerocross~.c	zerocross_tilde_setup	class	described	-
 args	Source/Control/args.c	args_setup	class	lowered by pdlang	pdlang's loader replaces the box with vanilla boxes that send the instance's arguments (pdlang docs/DESIGN-externals.md); its rows link args.c into the oracle
 bend.in	Source/Control/bend.in.c	setup_bend0x2ein	class	refused	calls pd_bind
