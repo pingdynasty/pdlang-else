@@ -504,14 +504,22 @@ def doc():
     w("    flags' floats), its `heap_ctor` is the bare box's and a flag's rule only raises it, and its `ctorflag`")
     w("    measurement starts from the bare box: the class stays refused until a heap rule reads a flag's float with")
     w("    its default and clip as a power of two, summed with `-max`'s line, and pdlang refuses the bare box and a")
-    w("    `-size` above 20 by name.")
+    w("    `-size` above 20 by name. What that takes: a size rule of a new kind in pdlang's descriptor reader (a flag's")
+    w("    float, its default when the flag is absent and its clip, as a power of two times a factor, plus a second")
+    w("    flag's line with its default; a new descriptor format, since an older reader would build the box with too")
+    w("    small a heap), the generator describing the class from a vector that fits (`-size 16`) when the bare box's")
+    w("    constructor fails and fitting that rule over `-size` 16..18 and `-max` at three values, the rule's value for")
+    w("    the bare box written as its `heap_ctor`, which pdlang then refuses by the runtime heap it passes; and the")
+    w("    vendored source with its rows (`pel_fdn_*`).")
     w("  `xmod~`, whose perform routine reads Source/Shared/buffer.c's sine table (`read_sintab`) and whose setup never makes")
     w("  it (`init_sine_table`, which `fm~`, `pm~`, `rotate~`, `xgate~` and others call in theirs), is described: the")
     w("  manifest's `needs xmod~ init_sine_table` line has the generator make the table before its setup, and its")
     w("  descriptor's `needs` line names the function and the 27 classes of the manifest whose code calls it. ELSE's build")
     w("  links every class into one library (`else_shared`, CMakeLists.txt), so in Pd a box of one of them makes the table")
     w("  for `xmod~`, and a lone `xmod~` reads a null table and crashes: pdlang builds it beside a box of such a class")
-    w("  (`pel_xm_fm`, `pel_xm_args`) and refuses a patch with none by name (`pel_xm_refused_alone`).")
+    w("  (`pel_xm_fm`, `pel_xm_args`) and refuses a patch with none by name (`pel_xm_refused_alone`). Its main inlet,")
+    w("  like `fm~`'s and `pm~`'s, is a `CLASS_MAINSIGNALIN` field the constructor sets to the first frequency: unconnected,")
+    w("  it reads that frequency in Pd and in pdlang's build (`pel_mi_xmod`, `pel_mi_fm`, `pel_mi_pm`).")
     w("  `xgate~` and `xselect~`, refused before for a list outlet the `sends` measurement does not cover, are described: their")
     w("  status list (`<channel> 0`, sent from the perform routine when a channel's fade ends) is measured from the")
     w("  perform routine (pdlang's docs/DESIGN-externals.md 2.7), and a box of two channels or more is refused by name")
@@ -725,7 +733,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "2 of them refused by name, fdn.rev~ and xmod~ refused with their causes measured", 0.4),
                 ("pdlang's `needs` descriptor line (format 8, measured from a manifest's `needs` line: a class reading "
                  "what only other classes' code makes): xmod~ described with 4 rows, 2 of them refused by name, and "
-                 "fdn.rev~'s heap over its two flags read from its source", 0.45))
+                 "fdn.rev~'s heap over its two flags read from its source", 0.45),
+                ("pdlang's unconnected main signal inlet of a C external read from its CLASS_MAINSIGNALIN field: "
+                 "xmod~, fm~ and pm~ at their creation frequency with 3 rows, and what fdn.rev~'s heap rule takes "
+                 "written down", 0.20))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
