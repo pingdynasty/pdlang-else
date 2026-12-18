@@ -1048,6 +1048,38 @@ pel_p_order-libpd pel_p_order-pdlang: golden/libpd-c/pel_p_order.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_pf_adsr_ctl := descriptors
+ORACLE_C.pel_pf_adsr_ctl := adsr_tilde_setup=src/audio/adsr~.c
+pel_pf_adsr_ctl-libpd pel_pf_adsr_ctl-pdlang: golden/libpd-c/pel_pf_adsr_ctl.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_pf_adsr_sig := descriptors
+ORACLE_C.pel_pf_adsr_sig := adsr_tilde_setup=src/audio/adsr~.c
+pel_pf_adsr_sig-libpd pel_pf_adsr_sig-pdlang: golden/libpd-c/pel_pf_adsr_sig.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_pf_asr := descriptors
+ORACLE_C.pel_pf_asr := asr_tilde_setup=src/audio/asr~.c
+pel_pf_asr-libpd pel_pf_asr-pdlang: golden/libpd-c/pel_pf_asr.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_pf_refused_envgen := descriptors
+pel_pf_refused_envgen-libpd pel_pf_refused_envgen-pdlang:
+	refused $@ $^ 'has a clock, a signal outlet and a message outlet'
+
+EXT_PATH.pel_pf_refused_osc := descriptors
+pel_pf_refused_osc-libpd pel_pf_refused_osc-pdlang:
+	refused $@ $^ 'sends from its perform routine reaches a box other than a print'
+
+EXT_PATH.pel_pf_susloop := descriptors
+ORACLE_C.pel_pf_susloop := susloop_tilde_setup=src/audio/susloop~.c
+pel_pf_susloop-libpd pel_pf_susloop-pdlang: golden/libpd-c/pel_pf_susloop.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_q_abs := descriptors
 ORACLE_C.pel_q_abs := format_setup=src/control/format.c pel_prefix_setup=tests/suite/prefix.c
 pel_q_abs-libpd pel_q_abs-pdlang: golden/libpd-c/pel_q_abs.out

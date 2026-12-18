@@ -203,6 +203,15 @@ REFUSED_OWN = {
         "posts `[receiver]: can't take float as a name argument`",
         "a list of a name and a float into a `receiver`, for which ELSE posts an error (`receiver_proxy_list`): "
         "pdlang builds no patch that makes ELSE post one"),
+    "pel_pf_refused_osc": (
+        "sends from its perform routine reaches a box other than a print",
+        "`adsr~`'s status, which it sends from its perform routine, into an `osc~`'s frequency: Pd runs that message "
+        "in the middle of the tick's DSP, before or after the `osc~`'s own perform as the DSP order falls, which "
+        "pdlang does not model"),
+    "pel_pf_refused_envgen": (
+        "has a clock, a signal outlet and a message outlet",
+        "`envgen~` sets a clock and has a signal outlet and a status outlet: the clock's callback would send its "
+        "messages beside the signal, which pdlang does not lower (its status from `perform` alone would be lowered)"),
     "pel_rl_refused_empty": (
         "posts `[receiver]: invalid symbol name`",
         "a list of the empty symbol and a name into a `receiver`, for which ELSE posts an error "

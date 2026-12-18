@@ -294,6 +294,15 @@ symbol position no `argI` rule. `pluck~ -in`'s fifth inlet is a row of its descr
 follow argument 0's value, are lowered by the desugaring, not by their table. docs/INVENTORY.md ("The tests") lists
 those vectors and the ones left out (`initmess`'s messages whose first atom is a symbol, `order 3`), with the reasons.
 
+`adsr~`, `asr~` and `susloop~` send their status (1 when the attack starts, 0 when the release ends) out of a float
+outlet from their perform routine, which Pd runs inside the tick's DSP. pdlang runs such a class's perform with its
+outlet's downstream and delivers each message at once, at the tick end; that downstream must be boxes no signal
+computation of the tick reads (control boxes, a print, a delay), and a message reaching another box (an `osc~`) is
+refused naming it (`pel_pf_refused_osc`). Their rows are their own, not `scripts/gen_probes.py`'s (`OWN_ROWS` in
+`census/inventory.py`): a gate through attack, sustain and release, a retrigger and a gate 0 while idle, by a signal
+(`pel_pf_adsr_sig`, `pel_pf_asr`, `pel_pf_susloop`) and by floats into the main inlet (`pel_pf_adsr_ctl`). `envgen~` is
+refused as `ramp~` is, for its clock, signal outlet and message outlet (`pel_pf_refused_envgen`).
+
 `closebang` bangs when Pd calls its `loadbang` method with `LB_CLOSE`, which Pd does for a box of a sub-patch or an
 abstraction when the patch closes, never on the top level. Its descriptor's `close_sends` line records that call (pdlang's
 generator measures it); pdlang builds no close-time call, so a `closebang` builds on the top level (`pel_cb_bare`,

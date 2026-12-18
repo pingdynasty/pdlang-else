@@ -112,7 +112,19 @@ LEFT_OUT = {}
 # The box classes the probe run describes that pdlang does not build from that descriptor, with why (their outcome
 # `refused`; no manifest row).
 REFUSED_HERE = {}
-COLUMNS = ("class", "source", "setup", "role", "outcome", "reason")
+# The classes of `scripts/gen_probes.py` `NO_ROW` that have rows of their own in scripts/gen_suite.py (`pel_pf_*`: a gate
+# or a trigger through attack, sustain and release, whose status messages come from the perform routine), and the
+# NO_ROW classes whose reason pdlang now gives otherwise, with that reason.
+OWN_ROWS = {"adsr~": "pel_pf_adsr_sig, pel_pf_adsr_ctl", "asr~": "pel_pf_asr", "susloop~": "pel_pf_susloop"}
+NO_ROW_WHY = {"envgen~": "has a clock, a signal outlet and a message outlet, which is not lowered"}
+
+
+def no_row(gen_probes):
+    """The classes with no row and pdlang's error for each: `NO_ROW` less OWN_ROWS, with NO_ROW_WHY's reasons."""
+    return {c: NO_ROW_WHY.get(c, why) for c, why in gen_probes.NO_ROW.items() if c not in OWN_ROWS}
+
+
+COLUMNS =("class", "source", "setup", "role", "outcome", "reason")
 
 CLASS_NEW = re.compile(r"class_new\s*\(\s*gensym\s*\(\s*\"([^\"]+)\"")
 CREATOR = re.compile(r"class_addcreator\s*\(([^;]*?)gensym\s*\(\s*\"([^\"]+)\"", re.S)
@@ -483,9 +495,8 @@ def doc():
     w("    Pd too (ELSE's shared library holds one table) the class reads it only when another such class was set up")
     w("    first, so its output depends on Pd's load order.")
     w("  - `xgate~` and `xselect~` send their status list (2 floats, `outlet_list`) from their perform routine when a")
-    w("    channel's fade ends, which the generator's constant inputs never cause, so it cannot measure the list; and")
-    w("    pdlang lowers no message sent from a perform routine (`adsr~` and the other NO_ROW classes below), so a")
-    w("    descriptor would give no row either.")
+    w("    channel's fade ends, which the generator's constant inputs never cause, so it cannot measure the list (pdlang")
+    w("    lowers a message sent from a perform routine, `adsr~`'s, with rows of the class's own: OWN_ROWS below).")
     w("")
     w("## Pd's internal headers")
     w("")
@@ -508,7 +519,7 @@ def doc():
         for c in names:
             r = by[c]
             if r["outcome"] == "described":
-                what = "no row" if c in gen_probes.NO_ROW else "held out" if c in held else "described, its row exact"
+                what = "no row" if c in no_row(gen_probes) else "held out" if c in held else "described, its row exact"
             else:
                 what = "%s: %s" % (r["outcome"], reason_group(r["reason"]))
             groups.setdefault(what, []).append(c)
@@ -679,7 +690,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "and a connection into it refused by name): closebang described with 3 rows, 1 of them refused, and "
                  "tabreader's spline row kept below its table's last point", 0.70),
                 ("pdlang's `close_sends` descriptor line (the `loadbang` call with LB_CLOSE, measured on the object "
-                 "itself): closebang refused by name in a sub-patch or an abstraction, with 2 rows", 0.65))
+                 "itself): closebang refused by name in a sub-patch or an abstraction, with 2 rows", 0.65),
+                ("pdlang's messages sent from a perform routine (run at the tick end through the instance's perform "
+                 "target, into control boxes, a print or a delay; any other box refused by name): adsr~, asr~ and "
+                 "susloop~ with 4 rows of their own, envgen~ refused by its clock, with 2 refused rows", 1.1))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -884,7 +898,7 @@ def tests_section():
             if "|" in ln and not ln.lstrip().startswith("#"):
                 c = [x.strip() for x in ln.split("|")]
                 kinds[c[0]] = c[5]
-    with_row = [c for c in kinds if c not in gen_probes.NO_ROW]
+    with_row = [c for c in kinds if c not in no_row(gen_probes)]
     by_kind = Counter(kinds[c] for c in with_row if gen_probes.row_name(c) not in gen_suite.HELD_OUT)
     rows = gen_suite.rows()
     out = []
@@ -1037,12 +1051,21 @@ def tests_section():
     for row, (text, why) in sorted(gen_suite.TRACE_EXCEPT.items()):
         w("| `%s` | `%s` | %s |" % (row, cell(text), cell(why)))
     w("")
-    w("The classes with no row (`scripts/gen_probes.py` `NO_ROW`), with pdlang's error for the patch:")
+    w("The classes of `NO_ROW` whose rows are their own (`OWN_ROWS`: `scripts/gen_suite.py` builds them from hand-made")
+    w("patches, a gate or a trigger through attack, sustain and release and a retrigger, their status messages sent")
+    w("from the perform routine):")
+    w("")
+    w("| Class | Rows |")
+    w("|---|---|")
+    for cls, rows_of in OWN_ROWS.items():
+        w("| `%s` | %s |" % (cls, ", ".join("`%s`" % r for r in rows_of.split(", "))))
+    w("")
+    w("The other classes with no row (`scripts/gen_probes.py` `NO_ROW`), with pdlang's error for the patch:")
     w("")
     w("| Classes | pdlang's error |")
     w("|---|---|")
     groups = {}
-    for cls, why in gen_probes.NO_ROW.items():
+    for cls, why in no_row(gen_probes).items():
         groups.setdefault(why, []).append(cls)
     for why, classes in groups.items():
         w("| %s | %s |" % (", ".join("`%s`" % c for c in classes), cell(why)))
