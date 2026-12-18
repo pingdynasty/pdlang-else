@@ -433,6 +433,17 @@ REFUSED_OWN = {
         "never frees",
         "a `suspoint 2` message into an `envgen~`: with a sustain point each attack copies the release segments to a "
         "block envgen~ never frees (the descriptor's `leaks` line), which no fixed heap serves"),
+    "pel_xm_refused_alone": (
+        "`xmod~` reads the table `init_sine_table` makes (its descriptor's `needs` line), which its own code never "
+        "makes, and no box of the patch is of one of the 27 classes that make it",
+        "an `xmod~` with no box of a class that makes the sine table it reads (its descriptor's `needs` line): in Pd "
+        "the table is made by the setup of `fm~`, `sine~` and the others, and alone the class reads a null table and "
+        "crashes"),
+    "pel_xm_refused_pm": (
+        "has the symbol `-pm` at creation argument 0: its descriptor's `inlet_scalars` entry of inlet 1 (`arg1`) reads "
+        "a creation argument at or after it as a float, measured with float arguments only",
+        "an `xmod~ -pm 220 0.3 330 0.2`: the flag shifts the floats the constructor gives its signal inlets, which "
+        "the generator measured with float arguments only (`xmod~ 220 0.3 330 0.2` builds)"),
 }
 # REFUSED_WHERE: rows of REFUSED_OWN refused for where a box stands, not for what it is sent: their names hold no
 # `_refused_`, and they are `_refused_` rows in every other respect.

@@ -50,6 +50,13 @@ object compiled with `-fextrt=external` imports the runtime instead and also lin
 `sh /path/to/pdlang/externals/build.sh native /tmp/extrt --extrt-only` writes `/tmp/extrt/libpdlang_extrt.a`. pdlang's `docs/USER-GUIDE.md`
 ("C externals") describes the host side, and `-emit-header` names the setup symbols the object needs.
 
+Do not compile the library with `-ffast-math` (or `-ffinite-math-only`). ELSE marks a signal inlet's scalar as unset
+with a NaN bit pattern (`src/shared/magic.c`), and under finite-math clang folds `else_magic_isnan()`, a test of a
+`t_float` argument's bits, to 0. Every class that takes a float on an unconnected signal inlet then reads the
+magic NaN as its value: `moog~` outputs NaN or silence, in the unchanged double source as in the single precision one.
+`make lib` uses pdlang's flags (`-O2`, IEEE arithmetic), which keep the test. Testing the bits through the scalar's
+address (a `const t_float *`) instead of a `t_float` value holds under `-ffast-math` too.
+
 The manifest's kind column says what the tests show of each class (pdlang's `docs/DESIGN-externals.md` 2.10): `signal`
 (a unit of pdlang's signal seam: a class with a signal let; `ffdelay~` too, whose clock only re-sorts the DSP graph;
 its shapes that Pd makes multichannel, two or more delay times as creation arguments or in a `time` message with no
@@ -335,6 +342,17 @@ abstraction when the patch closes, never on the top level. Its descriptor's `clo
 generator measures it); pdlang builds no close-time call, so a `closebang` builds on the top level (`pel_cb_bare`,
 `pel_cb_else`) and is refused by name in a sub-patch (`pel_cb_sub`) or an abstraction (`pel_cb_abs`).
 
+`xmod~` reads buffer.c's sine table, which its own setup never makes: `init_sine_table` makes it in the setups of `fm~`,
+`sine~`, `pm~` and others, and in Pd one of them loaded makes it for every class of the library. The manifest's `needs
+xmod~ init_sine_table` line has the generator make the table before `xmod~`'s setup and write the descriptor's `needs`
+line (format 8): the function and the 27 classes of the manifest whose code calls it. pdlang builds `xmod~` beside a box
+of one of them (`pel_xm_fm`, `pel_xm_args`, exact in both pd modes) and refuses by name a patch with none
+(`pel_xm_refused_alone`), where Pd's `xmod~` reads a null table and crashes. Its `-pm` flag before its floats is refused
+by name (`pel_xm_refused_pm`): the floats it gives its signal inlets were measured without the flag. An `xmod~ 220 0.3
+330 0.2` whose main inlet nothing reaches is not exact: Pd's output is a 220 Hz sine, pdlang's a 0.2 Hz one (its first
+sample sin(2 pi 0.2 / 48000), the float the constructor gives its last signal inlet), not yet explained; the rows drive
+that inlet with a signal (`pel_xm_args`).
+
 ## The inventory
 
 `census/inventory.tsv` lists every class ELSE's C makes at the manifest's commit: each `class_new` with a name and each
@@ -370,3 +388,7 @@ with the table `table` and the page `doc` write.
 ## Copying this repository for another library
 
 pdlang-cyclone's README ("Copying this repository for another library") has the steps this repository followed.
+
+---
+
+Written by [ten thousand monkeys](https://tenkm.org).
