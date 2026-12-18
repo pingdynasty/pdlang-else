@@ -699,7 +699,11 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "susloop~ with 4 rows of their own, envgen~ refused by its clock, with 2 refused rows", 1.1),
                 ("pdlang's clock that sends beside a signal outlet (its firing queued at the next tick start, its "
                  "messages its outlet's downstream; the main inlet's float a call): ramp~ and envgen~ lowered with 8 "
-                 "rows of their own, envgen~'s sustain point left without a row", 0.85))
+                 "rows of their own, envgen~'s sustain point left without a row", 0.85),
+                ("pdlang's `leaks` descriptor line (format 7, measured from a manifest's `leak` lines: a call that "
+                 "takes a heap block it never frees once a creation flag or a message turns that on) and the "
+                 "runtime's inert instance after a call it could not undo: envgen~'s sustain point refused by name "
+                 "with 3 rows", 0.85))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
