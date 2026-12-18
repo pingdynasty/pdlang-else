@@ -342,6 +342,17 @@ abstraction when the patch closes, never on the top level. Its descriptor's `clo
 generator measures it); pdlang builds no close-time call, so a `closebang` builds on the top level (`pel_cb_bare`,
 `pel_cb_else`) and is refused by name in a sub-patch (`pel_cb_sub`) or an abstraction (`pel_cb_abs`).
 
+`xmod~` reads buffer.c's sine table, which its own setup never makes: `init_sine_table` makes it in the setups of `fm~`,
+`sine~`, `pm~` and others, and in Pd one of them loaded makes it for every class of the library. The manifest's `needs
+xmod~ init_sine_table` line has the generator make the table before `xmod~`'s setup and write the descriptor's `needs`
+line (format 8): the function and the 27 classes of the manifest whose code calls it. pdlang builds `xmod~` beside a box
+of one of them (`pel_xm_fm`, `pel_xm_args`, exact in both pd modes) and refuses by name a patch with none
+(`pel_xm_refused_alone`), where Pd's `xmod~` reads a null table and crashes. Its `-pm` flag before its floats is refused
+by name (`pel_xm_refused_pm`): the floats it gives its signal inlets were measured without the flag. An `xmod~ 220 0.3
+330 0.2` whose main inlet nothing reaches is not exact: Pd's output is a 220 Hz sine, pdlang's a 0.2 Hz one (its first
+sample sin(2 pi 0.2 / 48000), the float the constructor gives its last signal inlet), not yet explained; the rows drive
+that inlet with a signal (`pel_xm_args`).
+
 ## The inventory
 
 `census/inventory.tsv` lists every class ELSE's C makes at the manifest's commit: each `class_new` with a name and each
