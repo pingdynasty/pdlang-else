@@ -461,6 +461,18 @@ pel_egn_sig-libpd pel_egn_sig-pdlang: golden/libpd-c/pel_egn_sig.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_egs_flag := descriptors
+pel_egs_flag-libpd pel_egs_flag-pdlang:
+	refused $@ $^ 'has the flag `-suspoint` with 2 after it at creation argument 0: a value other than 0 turns on a heap leak of `envgen~`, where each `attack` keeps a block the C external never frees'
+
+EXT_PATH.pel_egs_flagm := descriptors
+pel_egs_flagm-libpd pel_egs_flagm-pdlang:
+	refused $@ $^ 'has the flag `-suspoint` with 2 after it at creation argument 0: a value other than 0 turns on a heap leak of `envgen~`, where each `attack` keeps a block the C external never frees'
+
+EXT_PATH.pel_egs_msg := descriptors
+pel_egs_msg-libpd pel_egs_msg-pdlang:
+	refused $@ $^ 'a `suspoint` message into `envgen~` turns on a heap leak, where each `attack` keeps a block the C external never frees'
+
 EXT_PATH.pel_f_before := descriptors
 ORACLE_C.pel_f_before := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
 pel_f_before-libpd pel_f_before-pdlang: golden/libpd-c/pel_f_before.out

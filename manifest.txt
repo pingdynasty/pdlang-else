@@ -58,6 +58,14 @@
 #                 table of the patch such a name reaches and refuses by name a name no table has, a table written at
 #                 run time and a message that renames the table (a method of one symbol, `set` or `table`, and
 #                 `channel` with `ch`; docs/DESIGN-extrt-tables.md in pdlang)
+#   leak          `<class> <trigger> <value> , <message> ... , <call>`: a creation flag or a method that turns on a heap
+#                 leak (repeatable, each trigger of a class once): the generator makes the instance with `<trigger>
+#                 <value>` (a flag, added to its first vector) or sends it that message first (a method), then the
+#                 lead-in messages, then the call three times, and checks that each call keeps the same bytes again,
+#                 that without the trigger (and, for a flag, at 0) no call takes any; the descriptor's `leaks` line
+#                 holds `<trigger> <call>`. `envgen~` with a sustain point (`-suspoint 2`, or a `suspoint` message)
+#                 copies its release segments to a fresh block on each attack and never frees one: pdlang refuses
+#                 such a box by name (docs/DESIGN-externals.md 2.3 in pdlang)
 #
 # A class row: the class name; its setup function; its source; the source's path upstream; its licence (the word the
 # descriptor records); the kind (`signal` a unit of pdlang's signal seam, `control` a call target of its run-time queue,
@@ -191,6 +199,8 @@ ctorflag      rand.i -n 1;3
 ctorflag      wavetable~ -mc 220;440
 ctorflag      wt~ -mc 220;440
 ctorflag      wt2d~ -mc 220;440
+leak          envgen~ -suspoint 2 , list 0 20 1 50 0.6 100 0 , attack
+leak          envgen~ suspoint 2 , list 0 20 1 50 0.6 100 0 , attack
 tables        tabreader~ ch
 tables        tabreader ch
 tables        conv.filt~

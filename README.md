@@ -319,12 +319,16 @@ messages into its main inlet (`bang`, a float, `set`, `mode`, `stop`, `start`, `
 increment and minimum with a float into its maximum (`pel_rmp_loop`, `pel_rmp_clip`, `pel_rmp_reset`, `pel_rmp_sig`);
 `envgen~` with a list envelope, gates by floats and by a signal, `attack`, `retrigger`, a signal retrigger, `pause`
 and `resume` (`pel_egn_list`, `pel_egn_retrig`, `pel_egn_pf`, `pel_egn_sig`), its status sent from a method, from its
-perform routine (a signal gate rising while idle) and from its clock. `envgen~`'s sustain point (`-suspoint N`, `suspoint N`) has no row: with one set, each attack takes
-a block of the heap for the release segments (`getbytes` in `envgen_attack`) and never frees it, so Pd's heap grows
-at every attack while pdlang's, sized for the constructor, refuses the first such block. From the perform routine
-(a signal gate) the runtime posts `envgen~ heap full (32 bytes requested), tick skipped`; from a method (a float gate)
-the call is dropped but not undone (the object is 24,872 bytes, past the runtime's 256-byte record), and the release
-that follows reads the release segments it never got: the native build crashes.
+perform routine (a signal gate rising while idle) and from its clock. `envgen~`'s sustain point (`-suspoint N`,
+`suspoint N`) is refused by name: with one set, each attack takes a block of the heap for the release segments
+(`getbytes` in `envgen_attack`) and never frees it, so Pd's heap grows at every attack while pdlang's, sized for the
+constructor, cannot serve it. The manifest's two `leak` lines have the generator measure that block per attack with
+the flag and with the message, and write them as the descriptor's `leaks` line (format 7: `-suspoint attack ;
+suspoint attack`); pdlang refuses a box with `-suspoint` other than 0 among its creation arguments and a `suspoint`
+message into it (`pel_egs_flag`, `pel_egs_flagm`, `pel_egs_msg`, refused in both pd modes). Built without that line,
+the first attack's dropped call (the object is 24,872 bytes, past the runtime's 256-byte record, so it is not undone)
+leaves the instance inert with one post, `envgen~ heap full (32 bytes requested), message dropped (not undone: the
+object passes 256 bytes); the instance is inert from now on`: its output stays 0, where Pd's releases.
 
 `closebang` bangs when Pd calls its `loadbang` method with `LB_CLOSE`, which Pd does for a box of a sub-patch or an
 abstraction when the patch closes, never on the top level. Its descriptor's `close_sends` line records that call (pdlang's
