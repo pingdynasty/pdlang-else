@@ -185,6 +185,11 @@ other than a bang, a float, a list of floats or a message of one of its methods 
 bangs, `chance`'s and `tempo`'s). So `separate`'s row sends it
 floats only, which it answers with its `needs a symbol input` error and nothing from its outlet.
 
+The `pel_mf_*` rows (`tests/pd/`) store what a C external sends into a box's cold inlet (`rescale` into a `[f]`, `ceil`
+into a `[+ ]`), at load and on each `metro` tick, beside a nameless `s` named at load by `makefilename`: pdlang's run-time
+queue folds that name while the external's outlet writes its state. An outlet that starts a `del` there stays refused by
+name (`pel_mf_refused_del`).
+
 The heap rows (`tests/pd/pel_hp_*` and `pel_hq_*`) send a class a message that resizes the heap its constructor took. pdlang's suite
 builds a row's `-libpd` and `-pdlang` rows with the C library's `malloc` and `realloc`; only the library build gives a
 class the externals runtime's, sized by its descriptor as on a target, so `scripts/gen_suite.py` gives these rows
