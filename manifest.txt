@@ -66,6 +66,20 @@
 #                 holds `<trigger> <call>`. `envgen~` with a sustain point (`-suspoint 2`, or a `suspoint` message)
 #                 copies its release segments to a fresh block on each attack and never frees one: pdlang refuses
 #                 such a box by name (docs/DESIGN-externals.md 2.3 in pdlang)
+#   needs         `<class> <function>`: a class that reads what a function of a shared source makes and its setup
+#                 does not make (`xmod~` reads buffer.c's sine table, which `init_sine_table` makes in the setups of
+#                 `fm~`, `pm~` and others; one library, so in Pd one class's setup makes it for all): the generator
+#                 runs the function before the class's setup, and the descriptor's `needs` line names the function and
+#                 the classes of the rows below whose code reaches it; pdlang refuses by name a patch with a box of the
+#                 class and none of those (docs/DESIGN-externals.md 2.3 in pdlang)
+#   heappow2      `<class> <flag> pow2|line default <d> clip <lo> <hi>|min <lo> values <v>;...`: a flag whose float
+#                 sizes a buffer of 2^n (`pow2`) or n (`line`) units, its default and bounds as the class's source reads
+#                 them, and the values the generator measures the grid of the class's flags at; the descriptor's
+#                 `heap_pow2` line is their fitted sum, which replaces its `heap_ctor` rule (`fdn.rev~`; repeatable,
+#                 each flag of a class once)
+#   ctorhang      `<class> <flag>`: a flag with which the class's constructor never returns (`fdn.rev~ -exp`): the
+#                 generator checks it still runs after 10 s, and the descriptor's `flags` line has `<flag> hangs`,
+#                 which pdlang refuses by name
 #
 # A class row: the class name; its setup function; its source; the source's path upstream; its licence (the word the
 # descriptor records); the kind (`signal` a unit of pdlang's signal seam, `control` a call target of its run-time queue,
@@ -175,6 +189,8 @@ letvalues     rotate~
 letvalues     spread~
 letvalues     xfade~
 letvalues     xselect2~
+letvalues     xgate~
+letvalues     xselect~
 letvalues     pan~
 letvalues     selector
 getbytes-header limit
@@ -208,6 +224,10 @@ tables        shaper~
 tables        wavetable~
 tables        wt~
 tables        wt2d~
+needs         xmod~ init_sine_table
+heappow2      fdn.rev~ -size pow2 default 23 clip 16 30 values 16;17;18
+heappow2      fdn.rev~ -max line default 1024 min 4 values 16;256;1024
+ctorhang      fdn.rev~ -exp
 
 add~                 | add_tilde_setup                | src/audio/add~.c                   | Source/Audio/add~.c                    | WTFPL | signal    | 0 | -
 adsr~                | adsr_tilde_setup               | src/audio/adsr~.c                  | Source/Audio/adsr~.c                   | WTFPL | signal | 0 | -
@@ -288,6 +308,7 @@ unmerge~             | unmerge_tilde_setup            | src/audio/unmerge~.c    
 vu~                  | vu_tilde_setup                 | src/audio/vu~.c                    | Source/Audio/vu~.c                     | WTFPL | mixed     | 0 | -;2000;3000;5000
 wrap2~               | wrap2_tilde_setup              | src/audio/wrap2~.c                 | Source/Audio/wrap2~.c                  | WTFPL | signal    | 0 | -;-0.3 0.4
 xmod2~               | xmod2_tilde_setup              | src/audio/xmod2~.c                 | Source/Audio/xmod2~.c                  | WTFPL | signal    | 0 | -
+xmod~                | xmod_tilde_setup               | src/audio/xmod~.c                  | Source/Audio/xmod~.c                   | WTFPL | signal    | 0 | -
 zerocross~           | zerocross_tilde_setup          | src/audio/zerocross~.c             | Source/Audio/zerocross~.c              | WTFPL | signal    | 0 | -
 above~               | above_tilde_setup              | src/audio/above~.c                 | Source/Audio/above~.c                  | WTFPL | signal    | 0 | -
 allpass.rev~         | setup_allpass0x2erev_tilde     | src/audio/allpass.rev~.c           | Source/Audio/allpass.rev~.c            | WTFPL | signal    | 0 | -;1000;2000;4000
@@ -357,7 +378,8 @@ envgen~              | envgen_tilde_setup             | src/audio/envgen~.c     
 fader~               | fader_tilde_setup              | src/audio/fader~.c                 | Source/Audio/fader~.c                  | WTFPL | signal    | 0 | -
 fbdelay2~            | fbdelay2_tilde_setup           | src/audio/fbdelay2~.c              | Source/Audio/fbdelay2~.c               | WTFPL | signal    | 0 | -;1000;2000;4000
 fbdelay~             | fbdelay_tilde_setup            | src/audio/fbdelay~.c               | Source/Audio/fbdelay~.c                | WTFPL | signal    | 0 | -;1000;2000;4000
-filterdelay~         | filterdelay_tilde_setup        | src/audio/filterdelay~.c           | Source/Audio/filterdelay~.c            | WTFPL | signal    | 0 | -
+fdn.rev~             | setup_fdn0x2erev_tilde         | src/audio/fdn.rev~.c               | Source/Audio/fdn.rev~.c                | WTFPL | signal    | 0 | -size 16
+filterdelay~         | filterdelay_tilde_setup       | src/audio/filterdelay~.c           | Source/Audio/filterdelay~.c            | WTFPL | signal    | 0 | -
 fm~                  | fm_tilde_setup                 | src/audio/fm~.c                    | Source/Audio/fm~.c                     | WTFPL | signal    | 0 | -
 function~            | function_tilde_setup           | src/audio/function~.c              | Source/Audio/function~.c               | WTFPL | signal    | 0 | -
 giga.rev~            | setup_giga0x2erev_tilde        | src/audio/giga.rev~.c              | Source/Audio/giga.rev~.c               | WTFPL | signal    | 0 | -
@@ -375,6 +397,8 @@ white~               | white_tilde_setup              | src/audio/white~.c      
 xfade.mc~            | setup_xfade0x2emc_tilde        | src/audio/xfade.mc~.c              | Source/Audio/xfade.mc~.c               | WTFPL | signal    | 0 | -
 xgate.mc~            | setup_xgate0x2emc_tilde        | src/audio/xgate.mc~.c              | Source/Audio/xgate.mc~.c               | WTFPL | signal    | 0 | -
 xgate2~              | xgate2_tilde_setup             | src/audio/xgate2~.c                | Source/Audio/xgate2~.c                 | WTFPL | signal    | 0 | -
+xgate~               | xgate_tilde_setup              | src/audio/xgate~.c                 | Source/Audio/xgate~.c                  | WTFPL | signal    | 0 | -;1 10;1 5 1
+xselect~             | xselect_tilde_setup            | src/audio/xselect~.c               | Source/Audio/xselect~.c                | WTFPL | signal    | 0 | -;1 10;1 5 1
 xselect.mc~          | setup_xselect0x2emc_tilde      | src/audio/xselect.mc~.c            | Source/Audio/xselect.mc~.c             | WTFPL | signal    | 0 | -
 xselect2.mc~         | setup_xselect20x2emc_tilde     | src/audio/xselect2.mc~.c           | Source/Audio/xselect2.mc~.c            | WTFPL | described | 0 | -
 rand.f~              | setup_rand0x2ef_tilde          | src/audio/rand.f~.c                | Source/Audio/rand.f~.c                 | WTFPL | signal    | 0 | -;-3.7 5.5

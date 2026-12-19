@@ -115,11 +115,14 @@ REFUSED_HERE = {}
 # The classes whose rows are their own in scripts/gen_suite.py, not `scripts/gen_probes.py`'s: `pel_pf_*`, a gate or a
 # trigger through attack, sustain and release, whose status messages come from the perform routine; `pel_egn_*`,
 # envgen~'s envelopes, its status sent from a method, from the perform routine and from its clock; `pel_egs_*`, its
-# sustain point refused by name; `pel_rmp_*`, ramp~'s three modes, its clock's bang at each wrap, clip or reset.
+# sustain point refused by name; `pel_rmp_*`, ramp~'s three modes, its clock's bang at each wrap, clip or reset;
+# `pel_xg_*` / `pel_xs_*`, xgate~'s and xselect~'s status list at the end of each fade, sent from the perform routine,
+# and their box of two channels refused by name.
 OWN_ROWS = {"adsr~": "pel_pf_adsr_sig, pel_pf_adsr_ctl", "asr~": "pel_pf_asr", "susloop~": "pel_pf_susloop",
             "envgen~": "pel_egn_list, pel_egn_pf, pel_egn_retrig, pel_egn_sig, "
                        "pel_egs_flag, pel_egs_flagm, pel_egs_msg",
-            "ramp~": "pel_rmp_clip, pel_rmp_loop, pel_rmp_reset, pel_rmp_sig"}
+            "ramp~": "pel_rmp_clip, pel_rmp_loop, pel_rmp_reset, pel_rmp_sig",
+            "xgate~": "pel_xg_gate, pel_xg_refused_n", "xselect~": "pel_xs_sel, pel_xs_refused_n"}
 
 
 def no_row(gen_probes):
@@ -488,18 +491,34 @@ def doc():
     w("  manifest lists it on a `tables` line (README.md, \"The tests\"). `tabplayer~` and `tabwriter~` need more than")
     w("  that line: a bound name and `value_getfloat`, a writer at perform time (pdlang's docs/DESIGN-extrt-tables.md).")
     w("- The rest are the generator's own measurements: a crash or a failed constructor or `dsp` method under the runtime with")
-    w("  no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain. Four of them,")
-    w("  read in their sources:")
-    w("  - `fdn.rev~`'s constructor mallocs a buffer of 2^size floats, `-size 23` by default (32 MiB), past the runtime's")
-    w("    8 MiB heap, and uses it unchecked; `-size 16` (256 KiB) would fit (pdlang lowers a symbol creation argument),")
-    w("    but the generator refused the class from its probe with no creation argument.")
-    w("  - `xmod~`'s perform routine reads Source/Shared/buffer.c's sine table (`read_sintab`), which its setup never")
-    w("    makes (`init_sine_table`, which `fm~`, `pm~`, `rotate~` and others call in theirs): the table is NULL, and in")
-    w("    Pd too (ELSE's shared library holds one table) the class reads it only when another such class was set up")
-    w("    first, so its output depends on Pd's load order.")
-    w("  - `xgate~` and `xselect~` send their status list (2 floats, `outlet_list`) from their perform routine when a")
-    w("    channel's fade ends, which the generator's constant inputs never cause, so it cannot measure the list (pdlang")
-    w("    lowers a message sent from a perform routine, `adsr~`'s, with rows of the class's own: OWN_ROWS below).")
+    w("  no creation argument, a list outlet of several lengths, a signal inlet's scalar it cannot explain.")
+    w("  `fdn.rev~`, refused by the generator's run over every class with the runtime's post (`heap full (33554448 bytes")
+    w("  requested)`: its constructor mallocs 2^size floats, `-size 23` by default, 32 MiB, past the runtime's 8 MiB")
+    w("  heap), is described from the vector `-size 16`: the manifest's two `heappow2` lines give the defaults and")
+    w("  bounds its source reads (`-size n` clipped to 16..30, `-max m` raised to 4) and the values the generator")
+    w("  measures the grid of both flags at (`-size` 16, 17, 18; `-max` 16, 256, 1024), which its descriptor's")
+    w("  `heap_pow2` line (format 9) fits exactly at 48 and 96 kHz: 4 x 2^n + 28 x m + 112 bytes, with the runtime's block")
+    w("  headers. Its `heap_ctor` is the line's sum at the defaults, 33583216 bytes, and its `upto` the runtime's heap,")
+    w("  8388608 bytes: pdlang builds up to `-size 20` at the default `-max` (`pel_fdn_16`, `pel_fdn_20`, and")
+    w("  `pel_fdn_msg` with `-max 16` and floats into its `time` and `damping` inlets) and refuses the bare box and")
+    w("  `-size 21` by name (`pel_fdn_refused_bare`, `pel_fdn_refused_21`). Its constructor never moves past `-exp`, so")
+    w("  its loop over the creation atoms never ends, in Pd too: the manifest's `ctorhang` line has the generator measure")
+    w("  that (the constructor still running after 10 s), its `flags` line's `-exp hangs` entry has pdlang refuse the")
+    w("  flag by name (`pel_fdn_refused_exp`), and its `exp` message sets the mode. The native build's `t_int` is 8")
+    w("  bytes, wasm32's and thumbv7em's 4, so the rule measured natively is an upper bound there.")
+    w("  `xmod~`, whose perform routine reads Source/Shared/buffer.c's sine table (`read_sintab`) and whose setup never makes")
+    w("  it (`init_sine_table`, which `fm~`, `pm~`, `rotate~`, `xgate~` and others call in theirs), is described: the")
+    w("  manifest's `needs xmod~ init_sine_table` line has the generator make the table before its setup, and its")
+    w("  descriptor's `needs` line names the function and the 27 classes of the manifest whose code calls it. ELSE's build")
+    w("  links every class into one library (`else_shared`, CMakeLists.txt), so in Pd a box of one of them makes the table")
+    w("  for `xmod~`, and a lone `xmod~` reads a null table and crashes: pdlang builds it beside a box of such a class")
+    w("  (`pel_xm_fm`, `pel_xm_args`) and refuses a patch with none by name (`pel_xm_refused_alone`). Its main inlet,")
+    w("  like `fm~`'s and `pm~`'s, is a `CLASS_MAINSIGNALIN` field the constructor sets to the first frequency: unconnected,")
+    w("  it reads that frequency in Pd and in pdlang's build (`pel_mi_xmod`, `pel_mi_fm`, `pel_mi_pm`).")
+    w("  `xgate~` and `xselect~`, refused before for a list outlet the `sends` measurement does not cover, are described: their")
+    w("  status list (`<channel> 0`, sent from the perform routine when a channel's fade ends) is measured from the")
+    w("  perform routine (pdlang's docs/DESIGN-externals.md 2.7), and a box of two channels or more is refused by name")
+    w("  (their rows are their own: OWN_ROWS below).")
     w("")
     w("## Pd's internal headers")
     w("")
@@ -703,7 +722,27 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("pdlang's `leaks` descriptor line (format 7, measured from a manifest's `leak` lines: a call that "
                  "takes a heap block it never frees once a creation flag or a message turns that on) and the "
                  "runtime's inert instance after a call it could not undo: envgen~'s sustain point refused by name "
-                 "with 3 rows", 0.85))
+                 "with 3 rows", 0.85),
+                ("the generator's list outlet sent from a perform routine (its length measured from the routine) and "
+                 "a failed constructor's refusal holding the runtime's post: xgate~ and xselect~ described with 4 rows, "
+                 "2 of them refused by name, fdn.rev~ and xmod~ refused with their causes measured", 0.4),
+                ("pdlang's `needs` descriptor line (format 8, measured from a manifest's `needs` line: a class reading "
+                 "what only other classes' code makes): xmod~ described with 4 rows, 2 of them refused by name, and "
+                 "fdn.rev~'s heap over its two flags read from its source", 0.45),
+                ("pdlang's unconnected main signal inlet of a C external read from its CLASS_MAINSIGNALIN field: "
+                 "xmod~, fm~ and pm~ at their creation frequency with 3 rows, and what fdn.rev~'s heap rule takes "
+                 "written down", 0.20),
+                ("pdlang's `heap_pow2` descriptor line (format 9, measured from a manifest's `heappow2` lines: a flag's "
+                 "float as a power of two beside a second flag's line, with their defaults and bounds) and the `flags` "
+                 "line's `hangs` entry (a manifest's `ctorhang` line): fdn.rev~ described with 6 rows, 3 of them "
+                 "refused by name", 1.60),
+                ("an `lb -init` inside an abstraction whose bang ends in an inlet that only stores, inside the "
+                 "instance, lowered by pdlang's desugaring (insert.pd's init into `list split $1` and `list prepend`), "
+                 "with 4 rows, 1 of them refused (a hot inlet)", 0.95),
+                ("a C external's outlet that stores into a cold inlet beside a nameless `s` named at load by "
+                 "`makefilename`, lowered by pdlang's run-time queue (the state the outlet writes is any value to "
+                 "the names' interval analysis), with 3 rows, 1 of them refused (an outlet that starts a `del`)",
+                 0.45))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -711,10 +750,13 @@ LB_FORMS = (
      "`pel_i_args_lb2` (into `args`); a connection from an outlet past N is dropped with a `dropped-connection` warning"),
     ("`-init`, `-init N` in the root file and its sub-patches", "exact: `pel_i_init_root`"),
     ("`-init` inside an abstraction, its bang staying inside the instance", "exact: `pel_i_init_abs`"),
+    ("`-init` inside an abstraction, its bang ending in an inlet inside the instance that only stores (the right "
+     "inlet of `f`, `list split`, `list prepend`, ...), read later by the parent's message",
+     "exact: `pel_ic_f`, `pel_ic_lsplit`, `pel_ic_insert` (`insert.pd`'s init: `else/lb -init` into `else/args`)"),
     ("`-init` inside an abstraction, its bang reaching a box outside the instance (an outlet into the parent) or a "
      "send to a receiver outside it, or a send named at run time",
      "refused: Pd sends LB_INIT before the parent's connections and later boxes exist, which pdlang does not model "
-     "(`pel_i_refused_init_out`)"),
+     "(`pel_i_refused_init_out`; through a `[f]`'s hot inlet, `pel_ic_refused_hot`)"),
     ("`-fin`, `-fin N`", "exact: `pel_i_fin` (beside `[loadbang]`s and a `[del 0]`)"),
     ("a third argument, a symbol after the count, a symbol other than `-init` / `-fin`",
      "refused: ELSE's constructor posts \"[loadbanger]: improper args\" and creates no box"),

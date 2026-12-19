@@ -185,6 +185,11 @@ other than a bang, a float, a list of floats or a message of one of its methods 
 bangs, `chance`'s and `tempo`'s). So `separate`'s row sends it
 floats only, which it answers with its `needs a symbol input` error and nothing from its outlet.
 
+The `pel_mf_*` rows (`tests/pd/`) store what a C external sends into a box's cold inlet (`rescale` into a `[f]`, `ceil`
+into a `[+ ]`), at load and on each `metro` tick, beside a nameless `s` named at load by `makefilename`: pdlang's run-time
+queue folds that name while the external's outlet writes its state. An outlet that starts a `del` there stays refused by
+name (`pel_mf_refused_del`).
+
 The heap rows (`tests/pd/pel_hp_*` and `pel_hq_*`) send a class a message that resizes the heap its constructor took. pdlang's suite
 builds a row's `-libpd` and `-pdlang` rows with the C library's `malloc` and `realloc`; only the library build gives a
 class the externals runtime's, sized by its descriptor as on a target, so `scripts/gen_suite.py` gives these rows
@@ -275,6 +280,19 @@ pdlang counts in the box's heap, `sr` for a duration (`ffdelay~ -size <ms>`), an
 `pel_sz_refused_randi_n`). `comb.rev~`, `fbdelay~` and `fbdelay2~` take their `-size` only before their floats, where
 pdlang refuses any symbol since the descriptor reads argument 0 as an inlet's scalar.
 
+A heap that is a power of two of one flag's float beside a line of another's (`fdn.rev~ -size n -max m` mallocs 2^n
+floats and five blocks of m delay lines; its bare box, `-size 23` by default, takes 32 MiB, past the runtime's 8 MiB
+heap) is measured from the manifest's `heappow2` lines, one per flag with the default and the bounds the class's source
+reads and the values to measure (`heappow2 fdn.rev~ -size pow2 default 23 clip 16 30 values 16;17;18`): the
+generator describes the class from a vector that fits (`-size 16`), makes the instance at each point of the grid of
+both flags' values, and writes the descriptor's `heap_pow2` line (descriptor format 9), `-size pow2 4 default 23 clip
+16 30 ; -max line 28 default 1024 min 4 ; const 112 ; upto 8388608`, the sum pdlang takes as the box's constructor
+heap, `upto` the runtime's heap it was measured in; `heap_ctor` holds the sum at the defaults. pdlang builds
+`pel_fdn_16`, `pel_fdn_20` and `pel_fdn_msg` exactly and refuses the bare box and `-size 21` by name
+(`pel_fdn_refused_bare`, `pel_fdn_refused_21`). A `ctorhang` line names a flag with which the constructor never
+returns (`fdn.rev~`'s `-exp`, which its argument loop never moves past): the generator checks that it still runs after
+10 s, and the descriptor's `flags` line's `-exp hangs` entry has pdlang refuse the box by name (`pel_fdn_refused_exp`).
+
 A float creation atom that sizes the heap (`mov.avg~ 5000`: 40,072 bytes past the 864 of its default 100 samples) is
 measured from the class's manifest vectors, `-` and vectors that differ at that atom alone (`-;1000;3000;5000`): the
 descriptor's `heap_ctor` is the empty vector's and its `heap_args` line (descriptor format 3) the atom's rule,
@@ -309,6 +327,13 @@ refused naming it (`pel_pf_refused_osc`). Their rows are their own, not `scripts
 `census/inventory.py`): a gate through attack, sustain and release, a retrigger and a gate 0 while idle, by a signal
 (`pel_pf_adsr_sig`, `pel_pf_asr`, `pel_pf_susloop`) and by floats into the main inlet (`pel_pf_adsr_ctl`).
 
+`xgate~` and `xselect~` send a status list from their perform routine, `<channel> 0` when a channel's fade-out ends;
+the generator measures its length from the perform routine (`c:list2`, pdlang's docs/DESIGN-externals.md 2.7). Their
+creation argument 0 is their channel count (`letvalues arg0=<2`): one channel builds, two or more are refused by name.
+Their rows are their own (`OWN_ROWS`): floats open and close the channel with a fade time from the box and from a
+`time` message, the status lists printed (`pel_xg_gate`, `pel_xs_sel`), and a box of two channels refused
+(`pel_xg_refused_n`, `pel_xs_refused_n`).
+
 `ramp~` and `envgen~` have a clock beside a signal outlet and a message outlet: `ramp~`'s perform routine sets its clock
 with delay 0 at each wrap, clip or reset, and the clock bangs the message outlet; `envgen~`'s sets it when the last
 segment ends, and the clock sends the status 0. Pd fires such a clock at the start of the next tick, before its DSP;
@@ -334,6 +359,17 @@ object passes 256 bytes); the instance is inert from now on`: its output stays 0
 abstraction when the patch closes, never on the top level. Its descriptor's `close_sends` line records that call (pdlang's
 generator measures it); pdlang builds no close-time call, so a `closebang` builds on the top level (`pel_cb_bare`,
 `pel_cb_else`) and is refused by name in a sub-patch (`pel_cb_sub`) or an abstraction (`pel_cb_abs`).
+
+`xmod~` reads buffer.c's sine table, which its own setup never makes: `init_sine_table` makes it in the setups of `fm~`,
+`sine~`, `pm~` and others, and in Pd one of them loaded makes it for every class of the library. The manifest's `needs
+xmod~ init_sine_table` line has the generator make the table before `xmod~`'s setup and write the descriptor's `needs`
+line (format 8): the function and the 27 classes of the manifest whose code calls it. pdlang builds `xmod~` beside a box
+of one of them (`pel_xm_fm`, `pel_xm_args`, exact in both pd modes) and refuses by name a patch with none
+(`pel_xm_refused_alone`), where Pd's `xmod~` reads a null table and crashes. Its `-pm` flag before its floats is refused
+by name (`pel_xm_refused_pm`): the floats it gives its signal inlets were measured without the flag. An `xmod~ 220 0.3
+330 0.2` whose main inlet nothing reaches is not exact: Pd's output is a 220 Hz sine, pdlang's a 0.2 Hz one (its first
+sample sin(2 pi 0.2 / 48000), the float the constructor gives its last signal inlet), not yet explained; the rows drive
+that inlet with a signal (`pel_xm_args`).
 
 ## The inventory
 

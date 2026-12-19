@@ -161,6 +161,16 @@ REFUSED_OWN = {
         "an `lb -init` inside an abstraction whose bang reaches its outlet into the parent and a send to receivers "
         "outside it: Pd sends LB_INIT before those connections and the later receivers exist, which pdlang does not "
         "model"),
+    "pel_ic_refused_hot": (
+        "its bang reaches `print` (",
+        "an `lb -init` inside an abstraction whose value goes into a `[f]`'s hot inlet, which outputs it through the "
+        "abstraction's outlet into the parent: Pd sends LB_INIT before that connection exists, which pdlang does not "
+        "model (into the right inlet, which only stores, it is lowered: `pel_ic_f`)"),
+    "pel_mf_refused_del": (
+        "this C external's outlet reaches a statement enqueuing a message",
+        "a `rescale` whose outlet starts a `del` beside a nameless `send` named at load by `makefilename`: the "
+        "interval analysis of the names does not follow a message an external's outlet schedules, which pdlang "
+        "does not lower (an outlet that only stores into a `[f]` is lowered: `pel_mf_rescale`)"),
     "pel_j_refused_sr_out": (
         "box inside an abstraction bangs when Pd has read the abstraction's file",
         "an `sr~` inside an abstraction whose output reaches its outlet into the parent: Pd sends LB_INIT, on which "
@@ -433,6 +443,32 @@ REFUSED_OWN = {
         "never frees",
         "a `suspoint 2` message into an `envgen~`: with a sustain point each attack copies the release segments to a "
         "block envgen~ never frees (the descriptor's `leaks` line), which no fixed heap serves"),
+    "pel_xm_refused_alone": (
+        "`xmod~` reads the table `init_sine_table` makes (its descriptor's `needs` line), which its own code never "
+        "makes, and no box of the patch is of one of the 27 classes that make it",
+        "an `xmod~` with no box of a class that makes the sine table it reads (its descriptor's `needs` line): in Pd "
+        "the table is made by the setup of `fm~`, `sine~` and the others, and alone the class reads a null table and "
+        "crashes"),
+    "pel_xm_refused_pm": (
+        "has the symbol `-pm` at creation argument 0: its descriptor's `inlet_scalars` entry of inlet 1 (`arg1`) reads "
+        "a creation argument at or after it as a float, measured with float arguments only",
+        "an `xmod~ -pm 220 0.3 330 0.2`: the flag shifts the floats the constructor gives its signal inlets, which "
+        "the generator measured with float arguments only (`xmod~ 220 0.3 330 0.2` builds)"),
+    "pel_fdn_refused_bare": (
+        "`fdn.rev~`: its descriptor's `heap_pow2` line gives 33583216 bytes of heap, past the 8388608 the externals "
+        "runtime measured the line in",
+        "a bare `fdn.rev~`: its constructor mallocs 2^23 floats (`-size 23` by default) and five blocks of its 1024 "
+        "delay lines, 32 MiB, past the externals runtime's 8 MiB heap (the descriptor's `heap_pow2` line)"),
+    "pel_fdn_refused_21": (
+        "`fdn.rev~ -size 21`: its descriptor's `heap_pow2` line gives 8417392 bytes of heap, past the 8388608 the "
+        "externals runtime measured the line in",
+        "an `fdn.rev~ -size 21`: a buffer of 2^21 floats beside its delay lines' blocks, past the externals runtime's "
+        "8 MiB heap (the descriptor's `heap_pow2` line); `-size 20` builds"),
+    "pel_fdn_refused_exp": (
+        "has the flag `-exp` at creation argument 2: with it the constructor of `fdn.rev~` never returns",
+        "an `fdn.rev~ -size 16 -exp`: ELSE's constructor reads the flag `-exp` without moving past it, so its loop "
+        "over the creation atoms never ends, in Pd as in the externals runtime (the descriptor's `flags` line); the "
+        "`exp` message sets the mode"),
 }
 # REFUSED_WHERE: rows of REFUSED_OWN refused for where a box stands, not for what it is sent: their names hold no
 # `_refused_`, and they are `_refused_` rows in every other respect.
@@ -461,6 +497,8 @@ LETS_REFUSED = {
     "pel_y_autofade2_refused_ch2": ("autofade2~ 10 10 2", (2, 2), "two channels, three inlets and two outlets"),
     "pel_y_xgate2_refused_3": ("xgate2~ 3", (0, 3), "three outlets"),
     "pel_y_xselect2_refused_3": ("xselect2~ 3", (0, 3), "five inlets, three inputs to choose from"),
+    "pel_xg_refused_n": ("xgate~ 2", (0, 2), "two signal outlets and the status outlet"),
+    "pel_xs_refused_n": ("xselect~ 2", (0, 2), "two signal inlets to choose from"),
     "pel_y_pan_refused_3": ("pan~ 3", (0, 3), "three outlets"),
     "pel_y_delace_refused_3": ("delace 3", (0, 3), "three outlets"),
     "pel_y_shift_refused_2": ("shift 2", (0, 2), "two outlets"),

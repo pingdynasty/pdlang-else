@@ -1,0 +1,18 @@
+format             8
+class              xmod~
+setup              xmod_tilde_setup
+library            else ea4610c  Source/Audio/xmod~.c  sha256 f8c881924c87a5d1f8b1412aaba404b6e128e37a38eae8c34d8395d7400c4261  licence WTFPL
+pd                 0.56-5 f009fd8d  extrt 1
+creation           A_GIMME
+inlets             s s s s
+outlets            s s
+methods            dsp(!) pm() fm()
+size               152
+heap_ctor          const 64
+heap_msg           0
+clocks             0
+alloc_in_perform   no
+emits_from_perform no
+variadic           none
+inlet_scalars      1=arg1:0 2=arg2:0 3=arg3:0
+needs              init_sine_table balance~ fbsine~ fm~ formant~ mix~ pan2~ pan4~ pan~ pm2~ pm4~ pm6~ pm~ rotate.mc~ rotate~ sine~ sin~ spread~ width~ xfade.mc~ xfade~ xgate.mc~ xgate2~ xgate~ xselect.mc~ xselect2.mc~ xselect2~ xselect~

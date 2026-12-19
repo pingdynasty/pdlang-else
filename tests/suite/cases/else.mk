@@ -503,6 +503,36 @@ pel_f_twice-libpd pel_f_twice-pdlang: golden/libpd-c/pel_f_twice.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_fdn_16 := descriptors
+ORACLE_C.pel_fdn_16 := setup_fdn0x2erev_tilde=src/audio/fdn.rev~.c
+pel_fdn_16-libpd pel_fdn_16-pdlang: golden/libpd-c/pel_fdn_16.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_fdn_20 := descriptors
+ORACLE_C.pel_fdn_20 := setup_fdn0x2erev_tilde=src/audio/fdn.rev~.c
+pel_fdn_20-libpd pel_fdn_20-pdlang: golden/libpd-c/pel_fdn_20.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_fdn_msg := descriptors
+ORACLE_C.pel_fdn_msg := setup_fdn0x2erev_tilde=src/audio/fdn.rev~.c
+pel_fdn_msg-libpd pel_fdn_msg-pdlang: golden/libpd-c/pel_fdn_msg.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_fdn_refused_21 := descriptors
+pel_fdn_refused_21-libpd pel_fdn_refused_21-pdlang:
+	refused $@ $^ '`fdn.rev~ -size 21`: its descriptor'\''s `heap_pow2` line gives 8417392 bytes of heap, past the 8388608 the externals runtime measured the line in'
+
+EXT_PATH.pel_fdn_refused_bare := descriptors
+pel_fdn_refused_bare-libpd pel_fdn_refused_bare-pdlang:
+	refused $@ $^ '`fdn.rev~`: its descriptor'\''s `heap_pow2` line gives 33583216 bytes of heap, past the 8388608 the externals runtime measured the line in'
+
+EXT_PATH.pel_fdn_refused_exp := descriptors
+pel_fdn_refused_exp-libpd pel_fdn_refused_exp-pdlang:
+	refused $@ $^ 'has the flag `-exp` at creation argument 2: with it the constructor of `fdn.rev~` never returns'
+
 EXT_PATH.pel_g_empty := descriptors
 ORACLE_C.pel_g_empty := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
 pel_g_empty-libpd pel_g_empty-pdlang: golden/libpd-c/pel_g_empty.out
@@ -667,6 +697,28 @@ pel_i_loadbanger_n-libpd pel_i_loadbanger_n-pdlang: golden/libpd-c/pel_i_loadban
 EXT_PATH.pel_i_refused_init_out := descriptors
 pel_i_refused_init_out-libpd pel_i_refused_init_out-pdlang:
 	refused $@ $^ 'box inside an abstraction bangs when Pd has read the abstraction'\''s file'
+
+EXT_PATH.pel_ic_f := descriptors
+ORACLE_C.pel_ic_f := lb_setup=src/aliases/lb.c args_setup=src/control/args.c pel_prefix_setup=tests/suite/prefix.c
+pel_ic_f-libpd pel_ic_f-pdlang: golden/libpd-c/pel_ic_f.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ic_insert := descriptors
+ORACLE_C.pel_ic_insert := lb_setup=src/aliases/lb.c args_setup=src/control/args.c pel_prefix_setup=tests/suite/prefix.c
+pel_ic_insert-libpd pel_ic_insert-pdlang: golden/libpd-c/pel_ic_insert.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ic_lsplit := descriptors
+ORACLE_C.pel_ic_lsplit := lb_setup=src/aliases/lb.c args_setup=src/control/args.c pel_prefix_setup=tests/suite/prefix.c
+pel_ic_lsplit-libpd pel_ic_lsplit-pdlang: golden/libpd-c/pel_ic_lsplit.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ic_refused_hot := descriptors
+pel_ic_refused_hot-libpd pel_ic_refused_hot-pdlang:
+	refused $@ $^ 'its bang reaches `print` ('
 
 EXT_PATH.pel_j_im_abs := descriptors
 ORACLE_C.pel_j_im_abs := initmess_setup=src/control/initmess.c
@@ -997,6 +1049,43 @@ EXT_PATH.pel_m_xfade_ctor_metro := descriptors
 ORACLE_C.pel_m_xfade_ctor_metro := xfade_tilde_setup=src/audio/xfade~.c
 ORACLE_SHARED.pel_m_xfade_ctor_metro := src/shared/buffer.c
 pel_m_xfade_ctor_metro-libpd pel_m_xfade_ctor_metro-pdlang: golden/libpd-c/pel_m_xfade_ctor_metro.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_mf_ceil := descriptors
+ORACLE_C.pel_mf_ceil := ceil_setup=src/control/ceil.c
+pel_mf_ceil-libpd pel_mf_ceil-pdlang: golden/libpd-c/pel_mf_ceil.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_mf_refused_del := descriptors
+pel_mf_refused_del-libpd pel_mf_refused_del-pdlang:
+	refused $@ $^ 'this C external'\''s outlet reaches a statement enqueuing a message'
+
+EXT_PATH.pel_mf_rescale := descriptors
+ORACLE_C.pel_mf_rescale := rescale_setup=src/control/rescale.c
+pel_mf_rescale-libpd pel_mf_rescale-pdlang: golden/libpd-c/pel_mf_rescale.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_mi_fm := descriptors
+ORACLE_C.pel_mi_fm := fm_tilde_setup=src/audio/fm~.c
+ORACLE_SHARED.pel_mi_fm := src/shared/buffer.c
+pel_mi_fm-libpd pel_mi_fm-pdlang: golden/libpd-c/pel_mi_fm.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_mi_pm := descriptors
+ORACLE_C.pel_mi_pm := pm_tilde_setup=src/audio/pm~.c
+ORACLE_SHARED.pel_mi_pm := src/shared/buffer.c
+pel_mi_pm-libpd pel_mi_pm-pdlang: golden/libpd-c/pel_mi_pm.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_mi_xmod := descriptors
+ORACLE_C.pel_mi_xmod := xmod_tilde_setup=src/audio/xmod~.c sine_tilde_setup=src/audio/sine~.c
+ORACLE_SHARED.pel_mi_xmod := src/shared/buffer.c src/shared/magic.c
+pel_mi_xmod-libpd pel_mi_xmod-pdlang: golden/libpd-c/pel_mi_xmod.out
 	exact $@ $^
 	trace $@ $^
 
@@ -3326,6 +3415,50 @@ pel_x_white_refused_rtch-libpd pel_x_white_refused_rtch-pdlang:
 EXT_PATH.pel_x_xselect_refused_n := descriptors
 pel_x_xselect_refused_n-libpd pel_x_xselect_refused_n-pdlang:
 	refused $@ $^ '`xselect.mc~ -n 2` has the flag `-n` with 2 after it at creation argument 0: it sets what a `n` message does, and Pd'\''s `dsp` makes the output of `xselect.mc~` multichannel after one whose first atom is above 1'
+
+EXT_PATH.pel_xg_gate := descriptors
+ORACLE_C.pel_xg_gate := xgate_tilde_setup=src/audio/xgate~.c
+ORACLE_SHARED.pel_xg_gate := src/shared/buffer.c
+pel_xg_gate-libpd pel_xg_gate-pdlang: golden/libpd-c/pel_xg_gate.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_xg_refused_n := descriptors
+pel_xg_refused_n-libpd pel_xg_refused_n-pdlang:
+	refused $@ $^ '`xgate~ 2` has creation argument 0 of 2: the constructor of `xgate~` makes other lets for it'
+
+EXT_PATH.pel_xm_args := descriptors
+ORACLE_C.pel_xm_args := xmod_tilde_setup=src/audio/xmod~.c sine_tilde_setup=src/audio/sine~.c
+ORACLE_SHARED.pel_xm_args := src/shared/buffer.c src/shared/magic.c
+pel_xm_args-libpd pel_xm_args-pdlang: golden/libpd-c/pel_xm_args.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_xm_fm := descriptors
+ORACLE_C.pel_xm_fm := xmod_tilde_setup=src/audio/xmod~.c fm_tilde_setup=src/audio/fm~.c
+ORACLE_SHARED.pel_xm_fm := src/shared/buffer.c
+pel_xm_fm-libpd pel_xm_fm-pdlang: golden/libpd-c/pel_xm_fm.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_xm_refused_alone := descriptors
+pel_xm_refused_alone-libpd pel_xm_refused_alone-pdlang:
+	refused $@ $^ '`xmod~` reads the table `init_sine_table` makes (its descriptor'\''s `needs` line), which its own code never makes, and no box of the patch is of one of the 27 classes that make it'
+
+EXT_PATH.pel_xm_refused_pm := descriptors
+pel_xm_refused_pm-libpd pel_xm_refused_pm-pdlang:
+	refused $@ $^ 'has the symbol `-pm` at creation argument 0: its descriptor'\''s `inlet_scalars` entry of inlet 1 (`arg1`) reads a creation argument at or after it as a float, measured with float arguments only'
+
+EXT_PATH.pel_xs_refused_n := descriptors
+pel_xs_refused_n-libpd pel_xs_refused_n-pdlang:
+	refused $@ $^ '`xselect~ 2` has creation argument 0 of 2: the constructor of `xselect~` makes other lets for it'
+
+EXT_PATH.pel_xs_sel := descriptors
+ORACLE_C.pel_xs_sel := xselect_tilde_setup=src/audio/xselect~.c
+ORACLE_SHARED.pel_xs_sel := src/shared/buffer.c
+pel_xs_sel-libpd pel_xs_sel-pdlang: golden/libpd-c/pel_xs_sel.out
+	exact $@ $^
+	trace $@ $^
 
 EXT_PATH.pel_y_autofade2_refused_ch2 := descriptors
 pel_y_autofade2_refused_ch2-libpd pel_y_autofade2_refused_ch2-pdlang:
