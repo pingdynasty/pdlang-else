@@ -735,7 +735,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("pdlang's `heap_pow2` descriptor line (format 9, measured from a manifest's `heappow2` lines: a flag's "
                  "float as a power of two beside a second flag's line, with their defaults and bounds) and the `flags` "
                  "line's `hangs` entry (a manifest's `ctorhang` line): fdn.rev~ described with 6 rows, 3 of them "
-                 "refused by name", 1.60))
+                 "refused by name", 1.60),
+                ("an `lb -init` inside an abstraction whose bang ends in an inlet that only stores, inside the "
+                 "instance, lowered by pdlang's desugaring (insert.pd's init into `list split $1` and `list prepend`), "
+                 "with 4 rows, 1 of them refused (a hot inlet)", 0.95))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
