@@ -161,6 +161,11 @@ REFUSED_OWN = {
         "an `lb -init` inside an abstraction whose bang reaches its outlet into the parent and a send to receivers "
         "outside it: Pd sends LB_INIT before those connections and the later receivers exist, which pdlang does not "
         "model"),
+    "pel_ic_refused_hot": (
+        "its bang reaches `print` (",
+        "an `lb -init` inside an abstraction whose value goes into a `[f]`'s hot inlet, which outputs it through the "
+        "abstraction's outlet into the parent: Pd sends LB_INIT before that connection exists, which pdlang does not "
+        "model (into the right inlet, which only stores, it is lowered: `pel_ic_f`)"),
     "pel_j_refused_sr_out": (
         "box inside an abstraction bangs when Pd has read the abstraction's file",
         "an `sr~` inside an abstraction whose output reaches its outlet into the parent: Pd sends LB_INIT, on which "

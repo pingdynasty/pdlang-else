@@ -743,10 +743,13 @@ LB_FORMS = (
      "`pel_i_args_lb2` (into `args`); a connection from an outlet past N is dropped with a `dropped-connection` warning"),
     ("`-init`, `-init N` in the root file and its sub-patches", "exact: `pel_i_init_root`"),
     ("`-init` inside an abstraction, its bang staying inside the instance", "exact: `pel_i_init_abs`"),
+    ("`-init` inside an abstraction, its bang ending in an inlet inside the instance that only stores (the right "
+     "inlet of `f`, `list split`, `list prepend`, ...), read later by the parent's message",
+     "exact: `pel_ic_f`, `pel_ic_lsplit`, `pel_ic_insert` (`insert.pd`'s init: `else/lb -init` into `else/args`)"),
     ("`-init` inside an abstraction, its bang reaching a box outside the instance (an outlet into the parent) or a "
      "send to a receiver outside it, or a send named at run time",
      "refused: Pd sends LB_INIT before the parent's connections and later boxes exist, which pdlang does not model "
-     "(`pel_i_refused_init_out`)"),
+     "(`pel_i_refused_init_out`; through a `[f]`'s hot inlet, `pel_ic_refused_hot`)"),
     ("`-fin`, `-fin N`", "exact: `pel_i_fin` (beside `[loadbang]`s and a `[del 0]`)"),
     ("a third argument, a symbol after the count, a symbol other than `-init` / `-fin`",
      "refused: ELSE's constructor posts \"[loadbanger]: improper args\" and creates no box"),
