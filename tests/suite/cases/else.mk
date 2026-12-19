@@ -1052,6 +1052,22 @@ pel_m_xfade_ctor_metro-libpd pel_m_xfade_ctor_metro-pdlang: golden/libpd-c/pel_m
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_mf_ceil := descriptors
+ORACLE_C.pel_mf_ceil := ceil_setup=src/control/ceil.c
+pel_mf_ceil-libpd pel_mf_ceil-pdlang: golden/libpd-c/pel_mf_ceil.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_mf_refused_del := descriptors
+pel_mf_refused_del-libpd pel_mf_refused_del-pdlang:
+	refused $@ $^ 'this C external'\''s outlet reaches a statement enqueuing a message'
+
+EXT_PATH.pel_mf_rescale := descriptors
+ORACLE_C.pel_mf_rescale := rescale_setup=src/control/rescale.c
+pel_mf_rescale-libpd pel_mf_rescale-pdlang: golden/libpd-c/pel_mf_rescale.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_mi_fm := descriptors
 ORACLE_C.pel_mi_fm := fm_tilde_setup=src/audio/fm~.c
 ORACLE_SHARED.pel_mi_fm := src/shared/buffer.c
