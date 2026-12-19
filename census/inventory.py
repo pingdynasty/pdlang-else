@@ -738,7 +738,11 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "refused by name", 1.60),
                 ("an `lb -init` inside an abstraction whose bang ends in an inlet that only stores, inside the "
                  "instance, lowered by pdlang's desugaring (insert.pd's init into `list split $1` and `list prepend`), "
-                 "with 4 rows, 1 of them refused (a hot inlet)", 0.95))
+                 "with 4 rows, 1 of them refused (a hot inlet)", 0.95),
+                ("a C external's outlet that stores into a cold inlet beside a nameless `s` named at load by "
+                 "`makefilename`, lowered by pdlang's run-time queue (the state the outlet writes is any value to "
+                 "the names' interval analysis), with 3 rows, 1 of them refused (an outlet that starts a `del`)",
+                 0.45))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
