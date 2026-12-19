@@ -735,7 +735,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("pdlang's `heap_pow2` descriptor line (format 9, measured from a manifest's `heappow2` lines: a flag's "
                  "float as a power of two beside a second flag's line, with their defaults and bounds) and the `flags` "
                  "line's `hangs` entry (a manifest's `ctorhang` line): fdn.rev~ described with 6 rows, 3 of them "
-                 "refused by name", 1.60))
+                 "refused by name", 1.60),
+                ("an `lb -init` inside an abstraction whose bang ends in an inlet that only stores, inside the "
+                 "instance, lowered by pdlang's desugaring (insert.pd's init into `list split $1` and `list prepend`), "
+                 "with 4 rows, 1 of them refused (a hot inlet)", 0.95))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -743,10 +746,13 @@ LB_FORMS = (
      "`pel_i_args_lb2` (into `args`); a connection from an outlet past N is dropped with a `dropped-connection` warning"),
     ("`-init`, `-init N` in the root file and its sub-patches", "exact: `pel_i_init_root`"),
     ("`-init` inside an abstraction, its bang staying inside the instance", "exact: `pel_i_init_abs`"),
+    ("`-init` inside an abstraction, its bang ending in an inlet inside the instance that only stores (the right "
+     "inlet of `f`, `list split`, `list prepend`, ...), read later by the parent's message",
+     "exact: `pel_ic_f`, `pel_ic_lsplit`, `pel_ic_insert` (`insert.pd`'s init: `else/lb -init` into `else/args`)"),
     ("`-init` inside an abstraction, its bang reaching a box outside the instance (an outlet into the parent) or a "
      "send to a receiver outside it, or a send named at run time",
      "refused: Pd sends LB_INIT before the parent's connections and later boxes exist, which pdlang does not model "
-     "(`pel_i_refused_init_out`)"),
+     "(`pel_i_refused_init_out`; through a `[f]`'s hot inlet, `pel_ic_refused_hot`)"),
     ("`-fin`, `-fin N`", "exact: `pel_i_fin` (beside `[loadbang]`s and a `[del 0]`)"),
     ("a third argument, a symbol after the count, a symbol other than `-init` / `-fin`",
      "refused: ELSE's constructor posts \"[loadbanger]: improper args\" and creates no box"),

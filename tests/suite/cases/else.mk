@@ -698,6 +698,28 @@ EXT_PATH.pel_i_refused_init_out := descriptors
 pel_i_refused_init_out-libpd pel_i_refused_init_out-pdlang:
 	refused $@ $^ 'box inside an abstraction bangs when Pd has read the abstraction'\''s file'
 
+EXT_PATH.pel_ic_f := descriptors
+ORACLE_C.pel_ic_f := lb_setup=src/aliases/lb.c args_setup=src/control/args.c pel_prefix_setup=tests/suite/prefix.c
+pel_ic_f-libpd pel_ic_f-pdlang: golden/libpd-c/pel_ic_f.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ic_insert := descriptors
+ORACLE_C.pel_ic_insert := lb_setup=src/aliases/lb.c args_setup=src/control/args.c pel_prefix_setup=tests/suite/prefix.c
+pel_ic_insert-libpd pel_ic_insert-pdlang: golden/libpd-c/pel_ic_insert.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ic_lsplit := descriptors
+ORACLE_C.pel_ic_lsplit := lb_setup=src/aliases/lb.c args_setup=src/control/args.c pel_prefix_setup=tests/suite/prefix.c
+pel_ic_lsplit-libpd pel_ic_lsplit-pdlang: golden/libpd-c/pel_ic_lsplit.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ic_refused_hot := descriptors
+pel_ic_refused_hot-libpd pel_ic_refused_hot-pdlang:
+	refused $@ $^ 'its bang reaches `print` ('
+
 EXT_PATH.pel_j_im_abs := descriptors
 ORACLE_C.pel_j_im_abs := initmess_setup=src/control/initmess.c
 pel_j_im_abs-libpd pel_j_im_abs-pdlang: golden/libpd-c/pel_j_im_abs.out
