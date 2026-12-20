@@ -1,3 +1,4 @@
+format             13
 class              op
 setup              op_setup
 library            else ea4610c  Source/Control/op.c  sha256 a31a608eac17defd9a652529cd2e04ddd9c0a66c1abf1e0770f6db5896071894  licence WTFPL
@@ -15,3 +16,5 @@ emits_from_perform no
 variadic           none
 proxy_inlets       1=op\x20proxy:float,list
 sends              float=0:1 list=0:1 <=none >=none <\x3d=none >\x3d=none !\x3d=none \x3d\x3d=none &&=none ||=none !=none &=none |=none ~=none ^=none <<=none >>=none %=none *=none /=none +=none -=none !-=none !/=none min=none max=none pow=none log=none 1:float=none 1:list=none
+listsends          float=widest:0 list=widest:0
+msgheap            list count * 16 + 32 peak
