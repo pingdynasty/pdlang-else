@@ -69,7 +69,11 @@ docs/INVENTORY.md, "The tests"; the 18 classes whose inlets and outlets a creati
 line lists the ranges of values that give its lets, `xfade~`'s `arg0=<2`, so `xfade~ 0` and `xfade~ 1.5` build
 and `xfade~ 2.5` is refused), and the 6 whose argument count
 sets them, a `variadic table` (`chance~ 50 50`, `match~ 1 2`, `pack2 5`), build only at the shapes that give the
-descriptor's `inlets` / `outlets` lines' lets and stay refused by name at the others),
+descriptor's `inlets` / `outlets` lines' lets and stay refused by name at the others; but the seven control classes
+the manifest also lists under `letshapes` (`shift`, `robin`, `router`, `selector`, `listspread`, `delace`,
+`unmerge`), whose descriptors' `letshapes` line has the lets, heap, proxies and sends of each other value up to 8,
+build at those values too (`router 5`, `selector 6`: the `tests/pd/pel_yl_*` rows) and stay refused by name above
+8 (`router 9`),
 `mixed` (one of those with no signal outlet, a clock or a message outlet sending what reaches the patch: `peak~`,
 `rms~`, `vu~`), `control` (no signal let: a call target of pdlang's run-time queue) for a class whose
 row of `tests/` is exact against vanilla Pd running the class's C, and `described` for the others: pdlang has the

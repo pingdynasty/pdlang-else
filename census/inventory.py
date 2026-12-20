@@ -742,7 +742,11 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("a C external's outlet that stores into a cold inlet beside a nameless `s` named at load by "
                  "`makefilename`, lowered by pdlang's run-time queue (the state the outlet writes is any value to "
                  "the names' interval analysis), with 3 rows, 1 of them refused (an outlet that starts a `del`)",
-                 0.45))
+                 0.45),
+                ("the seven control classes of one `letvalues` entry listed under `letshapes` (pdlang's per-value "
+                 "lets: shift, robin, router, selector, listspread, delace and unmerge built at the values of their "
+                 "descriptors' rows), with 12 rows, 2 of them refused (a list into `unmerge 3`, `router 9`), and 4 "
+                 "refused rows built", 0.50))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -907,11 +911,21 @@ LETVALUES_FORMS = (
      "integers -2 to 8, each +- 2^-8, and -100; a range ends at 8, past which nothing was measured"),
     ("`delace`, `shift`, `unmerge`, `selector` with no creation argument or one that gives the descriptor's lets "
      "(`delace 2`, `selector 2`)", "exact: `pel_c_delace`, `pel_c_shift`, `pel_c_unmerge`, `pel_v_selector`"),
-    ("`delace <n>`, `unmerge <n>`, `selector <n>` (`arg0=<3`), `shift <n>` (`arg0=<2`) with another value; "
-     "`router <n>` (`arg0=<3`), `robin <n>` (`arg0=<2`), `listspread <n>` (`arg0=<1,2..<3`: 1 makes one outlet), "
-     "classes pdlang only describes",
-     "refused (`letvalues`; `pel_y_delace_refused_3`, `pel_y_shift_refused_2`, `pel_y_unmerge_refused_3`, "
-     "`pel_y_selector_refused_3`)"),
+    ("`delace <n>`, `unmerge <n>`, `selector <n>` (`arg0=<3`), `shift <n>` (`arg0=<2`), `router <n>` (`arg0=<3`), "
+     "`robin <n>` (`arg0=<2`), `listspread <n>` (`arg0=<1,2..<3`: 1 makes one outlet) with another value up to 8: "
+     "the manifest lists the seven under `letshapes`, and each descriptor's `letshapes` line has the lets, heap, "
+     "proxies and sends of each other value of the grid (`router 5`: five outlets; `selector 6`: six proxy inlets, "
+     "the last the control one)",
+     "exact: `pel_yl_shift_2`, `pel_yl_delace_3` and `pel_yl_unmerge_3` (floats into them), `pel_yl_selector_3`, "
+     "`pel_yl_selector_6`, and `pel_yl_robin_3`, `pel_yl_router_3`, `pel_yl_router_5`, `pel_yl_listspread_1`, "
+     "`pel_yl_listspread_4`, which print nothing of the class: `robin`'s and `router`'s only data method is "
+     "`anything` (their rows send `robin` a `set`, `router` its right inlet's float) and `listspread`'s outlets "
+     "send `anything` (its row's lists go to unconnected outlets), which pdlang does not lower"),
+    ("a list of two or more floats into `unmerge <n>` or `delace <n>`, at any value",
+     "refused: its first outlet sends a list as long as the list and the group size give, and pdlang lowers a list "
+     "outlet of one length (`pel_yl_unmerge_refused_list`)"),
+    ("one of those seven with a value above 8",
+     "refused: the grid ends at 8, past which nothing was measured (`pel_yl_router_refused_9`)"),
     ("`chance~`, `match~`, `chance`, `routeall`, `limit` with no or one creation argument, `pack2` with none or two",
      "exact: `pel_s_chance`, `pel_s_match`, `pel_c_chance`, `pel_c_routeall`, `pel_c_limit`, `pel_c_pack2`, "
      "`pel_v_pack2`"),
