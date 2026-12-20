@@ -746,7 +746,11 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("the seven control classes of one `letvalues` entry listed under `letshapes` (pdlang's per-value "
                  "lets: shift, robin, router, selector, listspread, delace and unmerge built at the values of their "
                  "descriptors' rows), with 12 rows, 2 of them refused (a list into `unmerge 3`, `router 9`), and 4 "
-                 "refused rows built", 0.50))
+                 "refused rows built", 0.50),
+                ("the eleven signal classes of one `letvalues` entry listed under `letshapes` (pdlang's per-value "
+                 "lets for units: xfade~, rotate~, select~, unmerge~, xgate2~, xselect2~, pan~, autofade~, "
+                 "autofade2~, xgate~ and xselect~ built at the values of their descriptors' rows), with 16 rows, 1 of "
+                 "them refused (`select~ 9`), and 12 refused rows built", 0.50))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
