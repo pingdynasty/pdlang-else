@@ -1,3 +1,4 @@
+format             13
 class              routeall
 setup              routeall_setup
 library            else ea4610c  Source/Control/routeall.c  sha256 d3e7f1504bee79d8d2e107fa7e612403638080aec593e3d550464a4a466d39e3  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           table [-] in c c:float out c:anything c:list1 ; [1] in c c:float out c:anything c:list1 ; [1 2] in c c:float out c:anything c:anything c:anything ; [1 2 3] in c c:float out c:anything c:anything c:anything c:anything
 sends              list=0:1,1:1 anything=0:1,1:1
+listsends          list=one:0|1|2|3

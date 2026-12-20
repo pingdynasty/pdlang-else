@@ -1,3 +1,4 @@
+format             13
 class              sort
 setup              sort_setup
 library            else ea4610c  Source/Control/sort.c  sha256 1dcdc036d03c2a88997b68d8d97dfb7a460799da71eddffff9334cce280f3f8e  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 sends              list=0:1,1:1 anything=0:1,1:1
+listsends          list=each:1,0

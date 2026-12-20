@@ -1,3 +1,4 @@
+format             13
 class              hz2rad
 setup              hz2rad_setup
 library            else ea4610c  Source/Control/hz2rad.c  sha256 a3cdeb6f30bd3e6d5da799161a54ada14e3da20d44250b738836a74f7e3c0cfa  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 sends              list=0:1
+listsends          list=each:0
