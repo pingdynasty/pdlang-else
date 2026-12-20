@@ -1,3 +1,4 @@
+format             12
 class              autofade~
 setup              autofade_tilde_setup
 library            else ea4610c  Source/Audio/autofade~.c  sha256 66f73ab8ba15dd4f78d86e19e6d9a169476a00862059c89af632134196cbc6fc  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 letvalues          arg1=<2
+letshapes          arg1=2..<3 in s s s out s s heap 544 ; arg1=3..<4 in s s s s out s s s heap 832 ; arg1=4..<5 in s s s s s out s s s s heap 1088 ; arg1=5..<6 in s s s s s s out s s s s s heap 1376 ; arg1=6..<7 in s s s s s s s out s s s s s s heap 1632 ; arg1=7..<8 in s s s s s s s s out s s s s s s s heap 1920 ; arg1=8 in s s s s s s s s s out s s s s s s s s heap 2176

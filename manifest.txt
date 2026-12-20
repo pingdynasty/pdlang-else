@@ -30,8 +30,8 @@
 #   letshapes     a class of a `letvalues` line of one entry whose lets at the grid's other values the generator
 #                 measures (repeatable): the descriptor's `letshapes` line has a row per run of values that give the
 #                 same other lets, with their heap, proxies and sends (docs/DESIGN-externals.md 2.11 in pdlang);
-#                 pdlang builds a control class at a value of a row (`router 5`, `selector 6`) and still refuses a
-#                 value above 8, the grid's last integer
+#                 pdlang builds a box at a value of a row (`router 5`, `selector 6`, `xfade~ 2`, `select~ 3`) and
+#                 still refuses a value above 8, the grid's last integer
 #   getbytes-header  a class whose C reallocs or frees a block it took with getbytes, as Pd's libc build lets it
 #                 (repeatable; `limit` reallocs its message block): the generator, `make lib` (externals/build.sh) and
 #                 pdlang's suite rows compile it with the runtime's getbytes that writes malloc's header, so its
@@ -205,6 +205,17 @@ letshapes     selector
 letshapes     listspread
 letshapes     delace
 letshapes     unmerge
+letshapes     xfade~
+letshapes     rotate~
+letshapes     select~
+letshapes     unmerge~
+letshapes     xgate2~
+letshapes     xselect2~
+letshapes     pan~
+letshapes     autofade~
+letshapes     autofade2~
+letshapes     xgate~
+letshapes     xselect~
 getbytes-header limit
 msgheap       mov.avg~ size 200;400;1000
 msgheap       mov.rms~ size 2000;4000;8000

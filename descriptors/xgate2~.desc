@@ -1,3 +1,4 @@
+format             12
 class              xgate2~
 setup              xgate2_tilde_setup
 library            else ea4610c  Source/Audio/xgate2~.c  sha256 31965216b73bf09f7dbac527b44e27941fed79f12d51bb89264224ced5f41849  licence WTFPL
@@ -15,3 +16,4 @@ emits_from_perform no
 variadic           none
 inlet_scalars      2=arg1:1
 letvalues          arg0=<=2
+letshapes          arg0=2<..<=3 in s s s out s s s heap 32 scalars 2=ctor ; arg0=3<..<=4 in s s s out s s s s heap 32 scalars 2=ctor ; arg0=4<..<=5 in s s s out s s s s s heap 48 scalars 2=ctor ; arg0=5<..<=6 in s s s out s s s s s s heap 48 scalars 2=ctor ; arg0=6<..<=7 in s s s out s s s s s s s heap 64 scalars 2=ctor ; arg0=7<..<=8 in s s s out s s s s s s s s heap 64 scalars 2=ctor

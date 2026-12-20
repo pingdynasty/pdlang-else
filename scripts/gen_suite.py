@@ -486,20 +486,9 @@ def refused(row):
 # `inlets` / `outlets` lines, and Pd's box of that shape has others. Row -> (box, the atom and value named or None for
 # an argument-count row, what Pd's box has).
 LETS_REFUSED = {
-    "pel_y_xfade_refused_2": ("xfade~ 2", (0, 2), "five signal inlets and two outlets, a pair of inputs per channel"),
-    "pel_y_rotate_refused_3": ("rotate~ 3", (0, 3), "four inlets and three outlets"),
     "pel_y_spread_refused_3_2": ("spread~ 3 2", (0, 3), "four inlets, three inputs and the spread"),
     "pel_y_spread_refused_2_3": ("spread~ 2 3", (1, 3), "three outlets"),
-    "pel_y_select_refused_3_2": ("select~ 3 2", (0, 3), "three signal inlets to choose from"),
     "pel_y_mtx_refused_2": ("mtx~ 2", (0, 2), "two signal inlets"),
-    "pel_y_unmergesig_refused_3": ("unmerge~ 3", (0, 3), "four outlets"),
-    "pel_y_autofade_refused_ch2": ("autofade~ 10 2", (1, 2), "two channels, three inlets and two outlets"),
-    "pel_y_autofade2_refused_ch2": ("autofade2~ 10 10 2", (2, 2), "two channels, three inlets and two outlets"),
-    "pel_y_xgate2_refused_3": ("xgate2~ 3", (0, 3), "three outlets"),
-    "pel_y_xselect2_refused_3": ("xselect2~ 3", (0, 3), "five inlets, three inputs to choose from"),
-    "pel_xg_refused_n": ("xgate~ 2", (0, 2), "two signal outlets and the status outlet"),
-    "pel_xs_refused_n": ("xselect~ 2", (0, 2), "two signal inlets to choose from"),
-    "pel_y_pan_refused_3": ("pan~ 3", (0, 3), "three outlets"),
     "pel_y_match_refused_2": ("match~ 1 2", None, "an outlet per value and one more"),
     "pel_y_chance_t_refused_2": ("chance~ 50 50", None, "an outlet per probability and no float inlet"),
     "pel_y_routeall_refused_2": ("routeall 1 2", None, "an outlet per value and one more"),
@@ -521,14 +510,15 @@ for _row, (_box, _at, _pd) in LETS_REFUSED.items():
             f"a `{_box}`: its creation argument {_at[0]} sets its lets (Pd's box has {_pd}), and pdlang builds only the "
             "lets of the descriptor's `inlets` / `outlets` lines (its `letvalues` line lists the ranges of values that "
             "give them)")
-# A value between two of a range's integers that Pd truncates out of it: the row pins the range the refusal names.
-REFUSED_OWN["pel_z_xfade_refused_2p5"] = (
-    "`xfade~ 2.5` has creation argument 0 of 2.5: the constructor of `xfade~` makes other lets for it than its "
-    "`inlets` / `outlets` lines (`in s s s out s`), and its descriptor's `letvalues` line (`arg0=<2`) lists only "
-    "values below 2 there",
-    "a `xfade~ 2.5`: Pd truncates its creation argument 0 to two channels (five signal inlets and two outlets), and "
-    "pdlang builds only the lets of the descriptor's `inlets` / `outlets` lines, which its `letvalues` line gives "
-    "values below 2 (`xfade~ 0` and `xfade~ 1.5` build)")
+# A signal class built at the values of its descriptor's `letshapes` rows (`select~ 7`, `xfade~ 2.5`): a value above
+# the grid's last integer, 8, is in no row.
+REFUSED_OWN["pel_ys_select_refused_9"] = (
+    "`select~ 9 9` has creation argument 0 of 9: the constructor of `select~` makes other lets for it than its "
+    "`inlets` / `outlets` lines (`in s s out s`), and its descriptor's `letvalues` line (`arg0=2..<3`) lists only "
+    "values from 2 to below 3 there",
+    "a `select~ 9 9`: its creation argument 0 sets its signal inlets (Pd's box has nine), and pdlang builds the lets "
+    "of the descriptor's `inlets` / `outlets` lines and of its `letshapes` rows, measured up to 8, the generator's "
+    "last value (`select~ 1`, `select~ 3` and `select~ 7` build)")
 # A control class built at the values of its descriptor's `letshapes` rows (`router 5`): a value above the grid's last
 # integer, 8, is in no row, and a list into `unmerge 3` is refused as into `unmerge`.
 REFUSED_OWN["pel_yl_router_refused_9"] = (

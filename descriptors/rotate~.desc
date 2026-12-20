@@ -1,3 +1,4 @@
+format             12
 class              rotate~
 setup              rotate_tilde_setup
 library            else ea4610c  Source/Audio/rotate~.c  sha256 68ec741eba2034105a90cbe7ededd876839c651475aa13d9733f70c3360343fa  licence WTFPL
@@ -15,3 +16,4 @@ emits_from_perform no
 variadic           none
 inlet_scalars      2=ctor
 letvalues          arg0=<3
+letshapes          arg0=3..<4 in s s s s out s s s heap 131264 scalars 3=ctor ; arg0=4..<5 in s s s s s out s s s s heap 164080 scalars 4=ctor ; arg0=5..<6 in s s s s s s out s s s s s heap 196880 scalars 5=ctor ; arg0=6..<7 in s s s s s s s out s s s s s s heap 229680 scalars 6=ctor ; arg0=7..<8 in s s s s s s s s out s s s s s s s heap 262480 scalars 7=ctor ; arg0=8 in s s s s s s s s s out s s s s s s s s heap 295296 scalars 8=ctor
