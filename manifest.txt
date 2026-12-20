@@ -91,7 +91,8 @@
 #                 every call of the method (`unmerge`'s `list=groups:1:1`, `delace`'s `list=deal`, `ceil`'s
 #                 `list=each:0`, `sort`'s `list=each:1,0`, `routeall`'s `list=one:0|1|2|3`, `fold`'s
 #                 `list=each:0@0=0:1`: its empty list sends one float, `quantizer`'s `list=each:0@0=0:0`: its empty
-#                 list sends the empty list), or no line when none does (`loop`); pdlang
+#                 list sends the empty list, `op`'s `float=widest:0 list=widest:0`: max(L, k) atoms, k its right
+#                 operand's floats), or no line when none does (`loop`); pdlang
 #                 builds a list of two or more floats into such a box, which it refuses by name without the line
 #                 (docs/DESIGN-externals.md 2.11 in pdlang)
 #
@@ -231,6 +232,7 @@ listsends     delace
 listsends     floor
 listsends     fold
 listsends     hz2rad
+listsends     op
 listsends     quantizer
 listsends     rad2hz
 listsends     ratio2cents

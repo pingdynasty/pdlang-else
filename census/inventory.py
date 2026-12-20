@@ -755,7 +755,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "from the descriptor's rule: unmerge, delace, sort, routeall and 13 one-outlet classes), with 15 "
                  "rows, 2 of them refused (a fed group size, `loop`), and 2 refused rows built", 0.30),
                 ("`quantizer` listed under `listsends` (its empty list sends the empty list) and pdlang's post of an "
-                 "outlet message no arm takes, with 2 rows (`quantizer`'s bang, `sort`'s bang after a list)", 0.65))
+                 "outlet message no arm takes, with 2 rows (`quantizer`'s bang, `sort`'s bang after a list)", 0.65),
+                ("`op` listed under `listsends` (a float or a list sends max(L, k) atoms) and pdlang's heap of the "
+                 "buffer it grows, with 4 rows, 1 of them refused (its right inlet fed)", 0.45))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -948,14 +950,21 @@ LETVALUES_FORMS = (
      "floats), `pel_ll_ceil`, `pel_ll_rescale`, `pel_ll_fold` (its empty list too), `pel_ll_sort`, "
      "`pel_ll_routeall` (its unmatched outlet), `pel_ll_quantizer_bang` (a bang and the empty list, each the "
      "empty list on)"),
+    ("a float or a list of floats into `op` whose right inlet is not fed: it sends max(L, k) atoms, k its right "
+     "operand's floats (`op + 10 20` given a float sends two): the manifest lists it under `listsends`, and its "
+     "descriptor's `listsends` line has that rule (`float=widest:0 list=widest:0`) and its `msgheap` line the "
+     "buffer it grows to the message it sends",
+     "exact: `pel_ll_op_2_float` (floats into `op + 10 20`), `pel_ll_op_1` and `pel_ll_op_3` (the empty list, a "
+     "float and lists of 1 to 6 floats into `op * 10` and `op - 10 20 30`)"),
     ("a bang into `sort` after a list of two or more floats: it sends that list again, whose length the queue "
      "does not keep across calls",
      "dropped with one post (`ext-outlet-shape`, pdlang's docs/DESIGN-compat.md): `pel_ll_sort_drop`, its trace "
      "judged with the post left out (`trace-extra`) and its audio exact"),
-    ("a list of two or more floats into `unmerge` whose group-size inlet is fed, or into `loop` or `op`",
-     "refused: the lengths `unmerge` then sends are known only at run time (`pel_ll_unmerge_refused_rin`); `loop` "
-     "sends as many messages as its values say, which no rule gives (`pel_ll_loop_refused_list`); `op` is not "
-     "listed under `listsends` yet"),
+    ("a list of two or more floats into `unmerge` whose group-size inlet is fed, into `op` whose right inlet is "
+     "fed, or into `loop`",
+     "refused: the lengths `unmerge` and `op` then send are known only at run time (`pel_ll_unmerge_refused_rin`, "
+     "`pel_ll_op_refused_rin`); `loop` sends as many messages as its values say, which no rule gives "
+     "(`pel_ll_loop_refused_list`)"),
     ("one of those seven, or of the eleven signal classes above, with a value above 8",
      "refused: the grid ends at 8, past which nothing was measured (`pel_yl_router_refused_9`, "
      "`pel_ys_select_refused_9`)"),

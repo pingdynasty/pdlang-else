@@ -76,11 +76,12 @@ descriptor's `inlets` / `outlets` lines' lets and stay refused by name at the ot
 `letshapes` line has the lets, heap, inlet scalars, proxies and sends of each other value up to 8, build at those
 values too (`router 5`, `selector 6`: the `tests/pd/pel_yl_*` rows; `xfade~ 2`, `xfade~ 2.5`, `select~ 7`: the
 `tests/pd/pel_ys_*` rows, each a signal into its last inlet and its last outlet read) and stay refused by name
-above 8 (`router 9`, `select~ 9`); `mtx~` and `spread~`, of two atoms, stay refused outside their ranges; the 18
-classes the manifest lists under `listsends` (`unmerge`, `delace`, `sort`, `routeall` and 14 one-outlet classes
-such as `ceil`, `fold` and `quantizer`), whose descriptors' `listsends` line has the rule of what each outlet sends
-for a list of every length, build a list of two or more floats (the `tests/pd/pel_ll_*` rows), which the other
-classes that send the list they got (`loop`, `op`) stay refused for by name,
+above 8 (`router 9`, `select~ 9`); `mtx~` and `spread~`, of two atoms, stay refused outside their ranges; the 19
+classes the manifest lists under `listsends` (`unmerge`, `delace`, `sort`, `routeall`, `op` and 14 one-outlet
+classes such as `ceil`, `fold` and `quantizer`), whose descriptors' `listsends` line has the rule of what each outlet
+sends for a list of every length (`op`'s for a float too: `op + 10 20` given a float sends two), build a list of two
+or more floats (the `tests/pd/pel_ll_*` rows) unless the length is set at run time (`unmerge`'s group-size inlet or
+`op`'s right inlet fed), which the other class that sends the list it got (`loop`) stays refused for by name,
 `mixed` (one of those with no signal outlet, a clock or a message outlet sending what reaches the patch: `peak~`,
 `rms~`, `vu~`), `control` (no signal let: a call target of pdlang's run-time queue) for a class whose
 row of `tests/` is exact against vanilla Pd running the class's C, and `described` for the others: pdlang has the

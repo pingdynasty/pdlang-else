@@ -913,6 +913,28 @@ EXT_PATH.pel_ll_loop_refused_list := descriptors
 pel_ll_loop_refused_list-libpd pel_ll_loop_refused_list-pdlang:
 	refused $@ $^ 'a list of two or more floats into a C external that sends a list as long as the one it got'
 
+EXT_PATH.pel_ll_op_1 := descriptors
+ORACLE_C.pel_ll_op_1 := op_setup=src/control/op.c
+pel_ll_op_1-libpd pel_ll_op_1-pdlang: golden/libpd-c/pel_ll_op_1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ll_op_2_float := descriptors
+ORACLE_C.pel_ll_op_2_float := op_setup=src/control/op.c
+pel_ll_op_2_float-libpd pel_ll_op_2_float-pdlang: golden/libpd-c/pel_ll_op_2_float.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ll_op_3 := descriptors
+ORACLE_C.pel_ll_op_3 := op_setup=src/control/op.c
+pel_ll_op_3-libpd pel_ll_op_3-pdlang: golden/libpd-c/pel_ll_op_3.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ll_op_refused_rin := descriptors
+pel_ll_op_refused_rin-libpd pel_ll_op_refused_rin-pdlang:
+	refused $@ $^ 'a list of two or more floats into a C external whose outlets send lists of a length set by a message into another of its inlets'
+
 EXT_PATH.pel_ll_quantizer_bang := descriptors
 ORACLE_C.pel_ll_quantizer_bang := quantizer_setup=src/control/quantizer.c
 pel_ll_quantizer_bang-libpd pel_ll_quantizer_bang-pdlang: golden/libpd-c/pel_ll_quantizer_bang.out
