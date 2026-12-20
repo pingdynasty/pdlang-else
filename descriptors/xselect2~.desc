@@ -1,3 +1,4 @@
+format             12
 class              xselect2~
 setup              xselect2_tilde_setup
 library            else ea4610c  Source/Audio/xselect2~.c  sha256 3b3f7d3ab3e3dd39e3efc09be7d62fa0bcba5a7c63d8cd1df70950e1fd8cdac9  licence WTFPL
@@ -15,3 +16,4 @@ emits_from_perform no
 variadic           none
 inlet_scalars      3=ctor
 letvalues          arg0=<3
+letshapes          arg0=3..<4 in s s s s s out s heap 32 scalars 4=ctor ; arg0=4..<5 in s s s s s s out s heap 32 scalars 5=ctor ; arg0=5..<6 in s s s s s s s out s heap 48 scalars 6=ctor ; arg0=6..<7 in s s s s s s s s out s heap 48 scalars 7=ctor ; arg0=7..<8 in s s s s s s s s s out s heap 64 scalars 8=ctor ; arg0=8 in s s s s s s s s s s out s heap 64 scalars 9=ctor

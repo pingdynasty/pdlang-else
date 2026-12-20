@@ -1,3 +1,4 @@
+format             12
 class              pan~
 setup              pan_tilde_setup
 library            else ea4610c  Source/Audio/pan~.c  sha256 c1137496df0f34090c9ea24bfb3e69d9c9c6d8f48af1467cf94b7478baef2654  licence WTFPL
@@ -15,3 +16,4 @@ emits_from_perform no
 variadic           none
 inlet_scalars      0=ctor 1=ctor 2=ctor 3=ctor
 letvalues          arg0=<=2
+letshapes          arg0=2<..<=3 in s s s s out s s s heap 49264 scalars 1=ctor 2=ctor 3=ctor ; arg0=3<..<=4 in s s s s out s s s s heap 49264 scalars 1=ctor 2=ctor 3=ctor ; arg0=4<..<=5 in s s s s out s s s s s heap 49280 scalars 1=ctor 2=ctor 3=ctor ; arg0=5<..<=6 in s s s s out s s s s s s heap 49280 scalars 1=ctor 2=ctor 3=ctor ; arg0=6<..<=7 in s s s s out s s s s s s s heap 49296 scalars 1=ctor 2=ctor 3=ctor ; arg0=7<..<=8 in s s s s out s s s s s s s s heap 49296 scalars 1=ctor 2=ctor 3=ctor

@@ -1,3 +1,4 @@
+format             12
 class              xselect~
 setup              xselect_tilde_setup
 library            else ea4610c  Source/Audio/xselect~.c  sha256 4c9e7ac8d8224fec5af063bb7671b1bd8f2c8b65c55495efc8a834fb3565f671  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform yes
 variadic           none
 letvalues          arg0=<2
+letshapes          arg0=2..<3 in s s out s c:list2 heap 16 ; arg0=3..<4 in s s s out s c:list2 heap 32 ; arg0=4..<5 in s s s s out s c:list2 heap 32 ; arg0=5..<6 in s s s s s out s c:list2 heap 48 ; arg0=6..<7 in s s s s s s out s c:list2 heap 48 ; arg0=7..<8 in s s s s s s s out s c:list2 heap 64 ; arg0=8 in s s s s s s s s out s c:list2 heap 64

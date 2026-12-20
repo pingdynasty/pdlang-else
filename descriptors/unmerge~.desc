@@ -1,3 +1,4 @@
+format             12
 class              unmerge~
 setup              unmerge_tilde_setup
 library            else ea4610c  Source/Audio/unmerge~.c  sha256 fb130363e999e9e893ec51f5e1959a8e98d4a808ac37b1f3e2ba21bb60b8323a  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 letvalues          arg0=<3
+letshapes          arg0=3..<4 in s out s s s s heap 0 ; arg0=4..<5 in s out s s s s s heap 0 ; arg0=5..<6 in s out s s s s s s heap 0 ; arg0=6..<7 in s out s s s s s s s heap 0 ; arg0=7..<8 in s out s s s s s s s s heap 0 ; arg0=8 in s out s s s s s s s s s heap 0

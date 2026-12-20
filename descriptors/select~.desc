@@ -1,3 +1,4 @@
+format             12
 class              select~
 setup              select_tilde_setup
 library            else ea4610c  Source/Audio/select~.c  sha256 3874a2f6b2e09a78284c2dbe85ed34054b7750e4397f30d532843f07ff9066ea  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 letvalues          arg0=2..<3
+letshapes          arg0=<2 in s out s heap 0 ; arg0=3..<4 in s s s out s heap 0 ; arg0=4..<5 in s s s s out s heap 0 ; arg0=5..<6 in s s s s s out s heap 0 ; arg0=6..<7 in s s s s s s out s heap 0 ; arg0=7..<8 in s s s s s s s out s heap 0 ; arg0=8 in s s s s s s s s out s heap 0
