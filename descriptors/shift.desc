@@ -1,3 +1,4 @@
+format             12
 class              shift
 setup              shift_setup
 library            else ea4610c  Source/Control/shift.c  sha256 64287f3c5963ce618e63655eb80a90b694e025e2004b14eb6cbaf65bebd4733e  licence WTFPL
@@ -15,3 +16,4 @@ emits_from_perform no
 variadic           none
 sends              bang=0:1 float=0:1 rev=none freeze=none shift=0:1 set=none
 letvalues          arg0=<2
+letshapes          arg0=2..<3 in c out c:float c:float heap 32 sends bang=0:1,1:1 float=0:1,1:1 rev=none freeze=none shift=0:1,1:1 set=none ; arg0=3..<4 in c out c:float c:float c:float heap 48 sends bang=0:1,1:1,2:1 float=0:1,1:1,2:1 rev=none freeze=none shift=0:1,1:1,2:1 set=none ; arg0=4..<5 in c out c:float c:float c:float c:float heap 48 sends bang=0:1,1:1,2:1,3:1 float=0:1,1:1,2:1,3:1 rev=none freeze=none shift=0:1,1:1,2:1,3:1 set=none ; arg0=5..<6 in c out c:float c:float c:float c:float c:float heap 80 sends bang=0:1,1:1,2:1,3:1,4:1 float=0:1,1:1,2:1,3:1,4:1 rev=none freeze=none shift=0:1,1:1,2:1,3:1,4:1 set=none ; arg0=6..<7 in c out c:float c:float c:float c:float c:float c:float heap 80 sends bang=0:1,1:1,2:1,3:1,4:1,5:1 float=0:1,1:1,2:1,3:1,4:1,5:1 rev=none freeze=none shift=0:1,1:1,2:1,3:1,4:1,5:1 set=none ; arg0=7..<8 in c out c:float c:float c:float c:float c:float c:float c:float heap 96 sends bang=0:1,1:1,2:1,3:1,4:1,5:1,6:1 float=0:1,1:1,2:1,3:1,4:1,5:1,6:1 rev=none freeze=none shift=0:1,1:1,2:1,3:1,4:1,5:1,6:1 set=none ; arg0=8 in c out c:float c:float c:float c:float c:float c:float c:float c:float heap 96 sends bang=0:1,1:1,2:1,3:1,4:1,5:1,6:1,7:1 float=0:1,1:1,2:1,3:1,4:1,5:1,6:1,7:1 rev=none freeze=none shift=0:1,1:1,2:1,3:1,4:1,5:1,6:1,7:1 set=none
