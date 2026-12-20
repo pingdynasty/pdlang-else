@@ -1,3 +1,4 @@
+format             13
 class              wrap2
 setup              wrap2_setup
 library            else ea4610c  Source/Control/wrap2.c  sha256 e853226d1aceea2c9a16564aeacc2ced9ba7788589f11527bc617cf682813f83  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 sends              list=0:1 set=none
+listsends          list=each:0@0=0:1

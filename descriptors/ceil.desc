@@ -1,3 +1,4 @@
+format             13
 class              ceil
 setup              ceil_setup
 library            else ea4610c  Source/Control/ceil.c  sha256 7f45032b9d301737d9713a86beb244dab1da4759c03e8e6dd542edf5d151b101  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 sends              list=0:1
+listsends          list=each:0

@@ -408,11 +408,6 @@ REFUSED_OWN = {
         "a `n` message into `wt2d~` calls a C function that reads two floats",
         "an `n 2 2` message into a `wt2d~`: its C function `wt2d_slices` reads two floats, the class registers `n` "
         "with one, so Pd calls it with one and the rows it sets are read from an argument Pd never passes"),
-    "pel_so_refused_sort_list": (
-        "a list of two or more floats into a C external that sends a list as long as the one it got",
-        "a list of three floats into a `sort`: it sends the sorted list and its indexes, each as long as the list it "
-        "got, and pdlang lowers a C external's list outlet of one length, here one float (the descriptor's "
-        "`c:list1`, measured from a float)"),
     "pel_cb_refused_in": (
         "a connection into inlet 0 of `closebang`, a C external with no inlet",
         "a `loadbang` wired into a `closebang`: the class has no inlet (CLASS_NOINLET), so Pd's `canvas_connect` "
@@ -520,7 +515,7 @@ REFUSED_OWN["pel_ys_select_refused_9"] = (
     "of the descriptor's `inlets` / `outlets` lines and of its `letshapes` rows, measured up to 8, the generator's "
     "last value (`select~ 1`, `select~ 3` and `select~ 7` build)")
 # A control class built at the values of its descriptor's `letshapes` rows (`router 5`): a value above the grid's last
-# integer, 8, is in no row, and a list into `unmerge 3` is refused as into `unmerge`.
+# integer, 8, is in no row.
 REFUSED_OWN["pel_yl_router_refused_9"] = (
     "`router 9` has creation argument 0 of 9: the constructor of `router` makes other lets for it than its `inlets` / "
     "`outlets` lines (`in c c:float out c:list1 c:list1`), and its descriptor's `letvalues` line (`arg0=<3`) lists "
@@ -528,11 +523,19 @@ REFUSED_OWN["pel_yl_router_refused_9"] = (
     "a `router 9`: its creation argument 0 sets its outlets (Pd's box has nine), and pdlang builds the lets of the "
     "descriptor's `inlets` / `outlets` lines and of its `letshapes` rows, measured up to 8, the generator's last value "
     "(`router 3` and `router 5` build)")
-REFUSED_OWN["pel_yl_unmerge_refused_list"] = (
+# A list into a class of the descriptor's `listsends` line builds (`pel_ll_unmerge_3`, `pel_ll_sort`): its rule gives
+# the lengths each outlet sends. Refused: a length set at run time, and a list into a class of no such line.
+REFUSED_OWN["pel_ll_unmerge_refused_rin"] = (
+    "a list of two or more floats into a C external whose outlets send lists of a length set by a message into "
+    "another of its inlets",
+    "a list of six floats into an `unmerge 2` whose group size inlet a counter feeds: the lengths its outlets send "
+    "are known only at run time, and pdlang builds an outlet's message of a length known when it compiles the call "
+    "(its creation group size builds: `pel_ll_unmerge_3_1`)")
+REFUSED_OWN["pel_ll_loop_refused_list"] = (
     "a list of two or more floats into a C external that sends a list as long as the one it got",
-    "a list of three floats into an `unmerge 3`: its first outlet sends a list of a length the list it got and its "
-    "group size give, and pdlang lowers a C external's list outlet of one length, here one float (the descriptor's "
-    "`c:list1`); a float into it is lowered (`pel_yl_unmerge_3`)")
+    "a list of two floats into a `loop`: it counts from the first to the second, so the number of messages it sends "
+    "is its values', which no rule of the descriptor's `listsends` line gives (the class has none), and pdlang lowers "
+    "its list outlet of one length, here one float (the descriptor's `c:list1`)")
 # TRACE_EXCEPT: row -> (the text of the Pd posts its trace check leaves out, why), for a row whose audio is exact but
 # whose trace holds posts pdlang does not make; judged `exact` and `trace-except`, with a deviations line.
 # HELD_OUT: row -> why, for a row that is not exact against its golden, left out of the family (named in its row

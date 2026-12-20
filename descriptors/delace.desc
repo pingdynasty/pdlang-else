@@ -1,4 +1,4 @@
-format             12
+format             13
 class              delace
 setup              delace_setup
 library            else ea4610c  Source/Control/delace.c  sha256 456bb1631c5090dd7cd3887a06abc2b1f706a232586e1dc56ed5d00f5d31a649  licence WTFPL
@@ -17,3 +17,4 @@ variadic           none
 sends              list=0:1,1:1
 letvalues          arg0=<3
 letshapes          arg0=3..<4 in c out c:list1 c:anything c:anything heap 32 sends list=0:1,1:1,2:1 ; arg0=4..<5 in c out c:list1 c:anything c:anything c:anything heap 32 sends list=0:1,1:1,2:1,3:1 ; arg0=5..<6 in c out c:list1 c:anything c:anything c:anything c:anything heap 48 sends list=0:1,1:1,2:1,3:1,4:1 ; arg0=6..<7 in c out c:list1 c:anything c:anything c:anything c:anything c:anything heap 48 sends list=0:1,1:1,2:1,3:1,4:1,5:1 ; arg0=7..<8 in c out c:list1 c:anything c:anything c:anything c:anything c:anything c:anything heap 64 sends list=0:1,1:1,2:1,3:1,4:1,5:1,6:1 ; arg0=8 in c out c:list1 c:anything c:anything c:anything c:anything c:anything c:anything c:anything heap 64 sends list=0:1,1:1,2:1,3:1,4:1,5:1,6:1,7:1
+listsends          list=deal

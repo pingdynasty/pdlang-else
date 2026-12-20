@@ -879,6 +879,92 @@ pel_l_vosim_gendyn-libpd pel_l_vosim_gendyn-pdlang: golden/libpd-c/pel_l_vosim_g
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_ll_ceil := descriptors
+ORACLE_C.pel_ll_ceil := ceil_setup=src/control/ceil.c
+pel_ll_ceil-libpd pel_ll_ceil-pdlang: golden/libpd-c/pel_ll_ceil.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ll_delace_2 := descriptors
+ORACLE_C.pel_ll_delace_2 := delace_setup=src/control/delace.c
+pel_ll_delace_2-libpd pel_ll_delace_2-pdlang: golden/libpd-c/pel_ll_delace_2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ll_delace_3 := descriptors
+ORACLE_C.pel_ll_delace_3 := delace_setup=src/control/delace.c
+pel_ll_delace_3-libpd pel_ll_delace_3-pdlang: golden/libpd-c/pel_ll_delace_3.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ll_delace_4 := descriptors
+ORACLE_C.pel_ll_delace_4 := delace_setup=src/control/delace.c
+pel_ll_delace_4-libpd pel_ll_delace_4-pdlang: golden/libpd-c/pel_ll_delace_4.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ll_fold := descriptors
+ORACLE_C.pel_ll_fold := fold_setup=src/control/fold.c
+pel_ll_fold-libpd pel_ll_fold-pdlang: golden/libpd-c/pel_ll_fold.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ll_loop_refused_list := descriptors
+pel_ll_loop_refused_list-libpd pel_ll_loop_refused_list-pdlang:
+	refused $@ $^ 'a list of two or more floats into a C external that sends a list as long as the one it got'
+
+EXT_PATH.pel_ll_rescale := descriptors
+ORACLE_C.pel_ll_rescale := rescale_setup=src/control/rescale.c
+pel_ll_rescale-libpd pel_ll_rescale-pdlang: golden/libpd-c/pel_ll_rescale.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ll_routeall := descriptors
+ORACLE_C.pel_ll_routeall := routeall_setup=src/control/routeall.c
+pel_ll_routeall-libpd pel_ll_routeall-pdlang: golden/libpd-c/pel_ll_routeall.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ll_sort := descriptors
+ORACLE_C.pel_ll_sort := sort_setup=src/control/sort.c
+pel_ll_sort-libpd pel_ll_sort-pdlang: golden/libpd-c/pel_ll_sort.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ll_unmerge_2_0 := descriptors
+ORACLE_C.pel_ll_unmerge_2_0 := unmerge_setup=src/control/unmerge.c
+pel_ll_unmerge_2_0-libpd pel_ll_unmerge_2_0-pdlang: golden/libpd-c/pel_ll_unmerge_2_0.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ll_unmerge_3 := descriptors
+ORACLE_C.pel_ll_unmerge_3 := unmerge_setup=src/control/unmerge.c
+pel_ll_unmerge_3-libpd pel_ll_unmerge_3-pdlang: golden/libpd-c/pel_ll_unmerge_3.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ll_unmerge_3_1 := descriptors
+ORACLE_C.pel_ll_unmerge_3_1 := unmerge_setup=src/control/unmerge.c
+pel_ll_unmerge_3_1-libpd pel_ll_unmerge_3_1-pdlang: golden/libpd-c/pel_ll_unmerge_3_1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ll_unmerge_4_3 := descriptors
+ORACLE_C.pel_ll_unmerge_4_3 := unmerge_setup=src/control/unmerge.c
+pel_ll_unmerge_4_3-libpd pel_ll_unmerge_4_3-pdlang: golden/libpd-c/pel_ll_unmerge_4_3.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ll_unmerge_bare := descriptors
+ORACLE_C.pel_ll_unmerge_bare := unmerge_setup=src/control/unmerge.c
+pel_ll_unmerge_bare-libpd pel_ll_unmerge_bare-pdlang: golden/libpd-c/pel_ll_unmerge_bare.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_ll_unmerge_refused_rin := descriptors
+pel_ll_unmerge_refused_rin-libpd pel_ll_unmerge_refused_rin-pdlang:
+	refused $@ $^ 'a list of two or more floats into a C external whose outlets send lists of a length set by a message into another of its inlets'
+
 EXT_PATH.pel_lr_deact := descriptors
 ORACLE_C.pel_lr_deact := receiver_setup=src/control/receiver.c sender_setup=src/control/sender.c pel_prefix_setup=tests/suite/prefix.c
 pel_lr_deact-libpd pel_lr_deact-pdlang: golden/libpd-c/pel_lr_deact.out
@@ -2845,10 +2931,6 @@ EXT_PATH.pel_shp_refused_set := descriptors
 pel_shp_refused_set-libpd pel_shp_refused_set-pdlang:
 	refused $@ $^ 'a `set` message into `shaper~` names its table at run time'
 
-EXT_PATH.pel_so_refused_sort_list := descriptors
-pel_so_refused_sort_list-libpd pel_so_refused_sort_list-pdlang:
-	refused $@ $^ 'a list of two or more floats into a C external that sends a list as long as the one it got'
-
 EXT_PATH.pel_so_sort := descriptors
 ORACLE_C.pel_so_sort := sort_setup=src/control/sort.c
 pel_so_sort-libpd pel_so_sort-pdlang: golden/libpd-c/pel_so_sort.out
@@ -3551,10 +3633,6 @@ ORACLE_C.pel_yl_unmerge_3 := unmerge_setup=src/control/unmerge.c
 pel_yl_unmerge_3-libpd pel_yl_unmerge_3-pdlang: golden/libpd-c/pel_yl_unmerge_3.out
 	exact $@ $^
 	trace $@ $^
-
-EXT_PATH.pel_yl_unmerge_refused_list := descriptors
-pel_yl_unmerge_refused_list-libpd pel_yl_unmerge_refused_list-pdlang:
-	refused $@ $^ 'a list of two or more floats into a C external that sends a list as long as the one it got'
 
 EXT_PATH.pel_ys_autofade2_2 := descriptors
 ORACLE_C.pel_ys_autofade2_2 := autofade2_tilde_setup=src/audio/autofade2~.c
