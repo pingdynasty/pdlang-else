@@ -500,10 +500,6 @@ LETS_REFUSED = {
     "pel_xg_refused_n": ("xgate~ 2", (0, 2), "two signal outlets and the status outlet"),
     "pel_xs_refused_n": ("xselect~ 2", (0, 2), "two signal inlets to choose from"),
     "pel_y_pan_refused_3": ("pan~ 3", (0, 3), "three outlets"),
-    "pel_y_delace_refused_3": ("delace 3", (0, 3), "three outlets"),
-    "pel_y_shift_refused_2": ("shift 2", (0, 2), "two outlets"),
-    "pel_y_unmerge_refused_3": ("unmerge 3", (0, 3), "four outlets"),
-    "pel_y_selector_refused_3": ("selector 3", (0, 3), "four inlets, three inputs to choose from"),
     "pel_y_match_refused_2": ("match~ 1 2", None, "an outlet per value and one more"),
     "pel_y_chance_t_refused_2": ("chance~ 50 50", None, "an outlet per probability and no float inlet"),
     "pel_y_routeall_refused_2": ("routeall 1 2", None, "an outlet per value and one more"),
@@ -533,6 +529,20 @@ REFUSED_OWN["pel_z_xfade_refused_2p5"] = (
     "a `xfade~ 2.5`: Pd truncates its creation argument 0 to two channels (five signal inlets and two outlets), and "
     "pdlang builds only the lets of the descriptor's `inlets` / `outlets` lines, which its `letvalues` line gives "
     "values below 2 (`xfade~ 0` and `xfade~ 1.5` build)")
+# A control class built at the values of its descriptor's `letshapes` rows (`router 5`): a value above the grid's last
+# integer, 8, is in no row, and a list into `unmerge 3` is refused as into `unmerge`.
+REFUSED_OWN["pel_yl_router_refused_9"] = (
+    "`router 9` has creation argument 0 of 9: the constructor of `router` makes other lets for it than its `inlets` / "
+    "`outlets` lines (`in c c:float out c:list1 c:list1`), and its descriptor's `letvalues` line (`arg0=<3`) lists "
+    "only values below 3 there",
+    "a `router 9`: its creation argument 0 sets its outlets (Pd's box has nine), and pdlang builds the lets of the "
+    "descriptor's `inlets` / `outlets` lines and of its `letshapes` rows, measured up to 8, the generator's last value "
+    "(`router 3` and `router 5` build)")
+REFUSED_OWN["pel_yl_unmerge_refused_list"] = (
+    "a list of two or more floats into a C external that sends a list as long as the one it got",
+    "a list of three floats into an `unmerge 3`: its first outlet sends a list of a length the list it got and its "
+    "group size give, and pdlang lowers a C external's list outlet of one length, here one float (the descriptor's "
+    "`c:list1`); a float into it is lowered (`pel_yl_unmerge_3`)")
 # TRACE_EXCEPT: row -> (the text of the Pd posts its trace check leaves out, why), for a row whose audio is exact but
 # whose trace holds posts pdlang does not make; judged `exact` and `trace-except`, with a deviations line.
 # HELD_OUT: row -> why, for a row that is not exact against its golden, left out of the family (named in its row

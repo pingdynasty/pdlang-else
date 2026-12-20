@@ -27,6 +27,11 @@
 #                 whose lets the NUMBER of its arguments sets (`chance~ 50 50`, `pack2 5`) has vectors of 0..3 atoms
 #                 instead, which make its
 #                 descriptor's `variadic table`: an instance whose row has other lets is refused the same way
+#   letshapes     a class of a `letvalues` line of one entry whose lets at the grid's other values the generator
+#                 measures (repeatable): the descriptor's `letshapes` line has a row per run of values that give the
+#                 same other lets, with their heap, proxies and sends (docs/DESIGN-externals.md 2.11 in pdlang);
+#                 pdlang builds a control class at a value of a row (`router 5`, `selector 6`) and still refuses a
+#                 value above 8, the grid's last integer
 #   getbytes-header  a class whose C reallocs or frees a block it took with getbytes, as Pd's libc build lets it
 #                 (repeatable; `limit` reallocs its message block): the generator, `make lib` (externals/build.sh) and
 #                 pdlang's suite rows compile it with the runtime's getbytes that writes malloc's header, so its
@@ -193,6 +198,13 @@ letvalues     xgate~
 letvalues     xselect~
 letvalues     pan~
 letvalues     selector
+letshapes     shift
+letshapes     robin
+letshapes     router
+letshapes     selector
+letshapes     listspread
+letshapes     delace
+letshapes     unmerge
 getbytes-header limit
 msgheap       mov.avg~ size 200;400;1000
 msgheap       mov.rms~ size 2000;4000;8000

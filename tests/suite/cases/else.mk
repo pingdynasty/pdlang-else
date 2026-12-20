@@ -3476,10 +3476,6 @@ EXT_PATH.pel_y_chance_t_refused_2 := descriptors
 pel_y_chance_t_refused_2-libpd pel_y_chance_t_refused_2-pdlang:
 	refused $@ $^ 'creation arguments (2) give `chance~ 50 50` the lets'
 
-EXT_PATH.pel_y_delace_refused_3 := descriptors
-pel_y_delace_refused_3-libpd pel_y_delace_refused_3-pdlang:
-	refused $@ $^ '`delace 3` has creation argument 0 of 3: the constructor of `delace` makes other lets for it'
-
 EXT_PATH.pel_y_limit_refused_2 := descriptors
 pel_y_limit_refused_2-libpd pel_y_limit_refused_2-pdlang:
 	refused $@ $^ 'creation arguments (2) give `limit 100 1` the lets'
@@ -3512,14 +3508,6 @@ EXT_PATH.pel_y_select_refused_3_2 := descriptors
 pel_y_select_refused_3_2-libpd pel_y_select_refused_3_2-pdlang:
 	refused $@ $^ '`select~ 3 2` has creation argument 0 of 3: the constructor of `select~` makes other lets for it'
 
-EXT_PATH.pel_y_selector_refused_3 := descriptors
-pel_y_selector_refused_3-libpd pel_y_selector_refused_3-pdlang:
-	refused $@ $^ '`selector 3` has creation argument 0 of 3: the constructor of `selector` makes other lets for it'
-
-EXT_PATH.pel_y_shift_refused_2 := descriptors
-pel_y_shift_refused_2-libpd pel_y_shift_refused_2-pdlang:
-	refused $@ $^ '`shift 2` has creation argument 0 of 2: the constructor of `shift` makes other lets for it'
-
 EXT_PATH.pel_y_spread_refused_2_3 := descriptors
 pel_y_spread_refused_2_3-libpd pel_y_spread_refused_2_3-pdlang:
 	refused $@ $^ '`spread~ 2 3` has creation argument 1 of 3: the constructor of `spread~` makes other lets for it'
@@ -3527,10 +3515,6 @@ pel_y_spread_refused_2_3-libpd pel_y_spread_refused_2_3-pdlang:
 EXT_PATH.pel_y_spread_refused_3_2 := descriptors
 pel_y_spread_refused_3_2-libpd pel_y_spread_refused_3_2-pdlang:
 	refused $@ $^ '`spread~ 3 2` has creation argument 0 of 3: the constructor of `spread~` makes other lets for it'
-
-EXT_PATH.pel_y_unmerge_refused_3 := descriptors
-pel_y_unmerge_refused_3-libpd pel_y_unmerge_refused_3-pdlang:
-	refused $@ $^ '`unmerge 3` has creation argument 0 of 3: the constructor of `unmerge` makes other lets for it'
 
 EXT_PATH.pel_y_unmergesig_refused_3 := descriptors
 pel_y_unmergesig_refused_3-libpd pel_y_unmergesig_refused_3-pdlang:
@@ -3547,6 +3531,74 @@ pel_y_xgate2_refused_3-libpd pel_y_xgate2_refused_3-pdlang:
 EXT_PATH.pel_y_xselect2_refused_3 := descriptors
 pel_y_xselect2_refused_3-libpd pel_y_xselect2_refused_3-pdlang:
 	refused $@ $^ '`xselect2~ 3` has creation argument 0 of 3: the constructor of `xselect2~` makes other lets for it'
+
+EXT_PATH.pel_yl_delace_3 := descriptors
+ORACLE_C.pel_yl_delace_3 := delace_setup=src/control/delace.c
+pel_yl_delace_3-libpd pel_yl_delace_3-pdlang: golden/libpd-c/pel_yl_delace_3.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_yl_listspread_1 := descriptors
+ORACLE_C.pel_yl_listspread_1 := listspread_setup=src/control/listspread.c
+pel_yl_listspread_1-libpd pel_yl_listspread_1-pdlang: golden/libpd-c/pel_yl_listspread_1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_yl_listspread_4 := descriptors
+ORACLE_C.pel_yl_listspread_4 := listspread_setup=src/control/listspread.c
+pel_yl_listspread_4-libpd pel_yl_listspread_4-pdlang: golden/libpd-c/pel_yl_listspread_4.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_yl_robin_3 := descriptors
+ORACLE_C.pel_yl_robin_3 := robin_setup=src/control/robin.c
+pel_yl_robin_3-libpd pel_yl_robin_3-pdlang: golden/libpd-c/pel_yl_robin_3.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_yl_router_3 := descriptors
+ORACLE_C.pel_yl_router_3 := router_setup=src/control/router.c
+pel_yl_router_3-libpd pel_yl_router_3-pdlang: golden/libpd-c/pel_yl_router_3.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_yl_router_5 := descriptors
+ORACLE_C.pel_yl_router_5 := router_setup=src/control/router.c
+pel_yl_router_5-libpd pel_yl_router_5-pdlang: golden/libpd-c/pel_yl_router_5.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_yl_router_refused_9 := descriptors
+pel_yl_router_refused_9-libpd pel_yl_router_refused_9-pdlang:
+	refused $@ $^ '`router 9` has creation argument 0 of 9: the constructor of `router` makes other lets for it than its `inlets` / `outlets` lines (`in c c:float out c:list1 c:list1`), and its descriptor'\''s `letvalues` line (`arg0=<3`) lists only values below 3 there'
+
+EXT_PATH.pel_yl_selector_3 := descriptors
+ORACLE_C.pel_yl_selector_3 := selector_setup=src/control/selector.c
+pel_yl_selector_3-libpd pel_yl_selector_3-pdlang: golden/libpd-c/pel_yl_selector_3.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_yl_selector_6 := descriptors
+ORACLE_C.pel_yl_selector_6 := selector_setup=src/control/selector.c
+pel_yl_selector_6-libpd pel_yl_selector_6-pdlang: golden/libpd-c/pel_yl_selector_6.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_yl_shift_2 := descriptors
+ORACLE_C.pel_yl_shift_2 := shift_setup=src/control/shift.c
+pel_yl_shift_2-libpd pel_yl_shift_2-pdlang: golden/libpd-c/pel_yl_shift_2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_yl_unmerge_3 := descriptors
+ORACLE_C.pel_yl_unmerge_3 := unmerge_setup=src/control/unmerge.c
+pel_yl_unmerge_3-libpd pel_yl_unmerge_3-pdlang: golden/libpd-c/pel_yl_unmerge_3.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_yl_unmerge_refused_list := descriptors
+pel_yl_unmerge_refused_list-libpd pel_yl_unmerge_refused_list-pdlang:
+	refused $@ $^ 'a list of two or more floats into a C external that sends a list as long as the one it got'
 
 EXT_PATH.pel_z_rotate_m1 := descriptors
 ORACLE_C.pel_z_rotate_m1 := rotate_tilde_setup=src/audio/rotate~.c
