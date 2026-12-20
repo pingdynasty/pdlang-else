@@ -50,7 +50,8 @@ What it writes:
   `process 512` blocks) in the suite's form (pdlang's tests/events.h): `<frame> float <name> <value>` or
   `<frame> bang <name>`, the frame 512 times the blocks before it.
 - tests/suite/deviations.tsv: a `refused` line for each row of a `_refused_` patch, a `trace-except` line for each
-  row of TRACE_EXCEPT (below) and a `trace-extra` line naming the `<row>-pdlang-extlib` row of each row of
+  row of TRACE_EXCEPT (below), a `trace-extra` line for each row of TRACE_EXTRA (below), naming its reference, and a
+  `trace-extra` line naming the `<row>-pdlang-extlib` row of each row of
   EXT_LIB_TRACE_EXTRA (a derived row judged below its row, which pdlang's validate step holds to its own line); every
   other check is exact. The patches of HELD_OUT have no row.
 
@@ -541,6 +542,17 @@ REFUSED_OWN["pel_ll_loop_refused_list"] = (
 # HELD_OUT: row -> why, for a row that is not exact against its golden, left out of the family (named in its row
 # file) until pdlang gives Pd's behaviour.
 TRACE_EXCEPT = {}
+# TRACE_EXTRA: row -> (the regex of the post its trace check leaves out of pdlang's lines, why, the reference), for a
+# row whose audio is exact but whose trace holds a post of pdlang's own that Pd does not make (a documented
+# deviation); judged `exact` and `trace-extra`, with a deviations line.
+TRACE_EXTRA = {
+    "pel_ll_sort_drop": (
+        r"^pdlang: sort outlet 1 emitted a message of an undeclared shape, dropped$",
+        "`sort`'s bang sends its last list again, three floats out of each outlet, where the queue built the bang's "
+        "call with the outlets' arms of one float (the last list's length is not tracked across calls): the hook drops "
+        "both messages, the first with one post; the outlets feed closed spigots, so Pd prints nothing of them either",
+        "pdlang docs/DESIGN-compat.md (ext-outlet-shape)"),
+}
 HELD_OUT = {}
 # EXT_LIB_TRACE_EXTRA: row -> (the regex of the post its `-extlib` row's trace leaves out, why), for an EXT_LIB_PD row
 # whose library build drops a message its `-pdlang` row, allocating from libc, serves: pdlang's argument of that name.
@@ -678,11 +690,11 @@ def rows():
     twice = sorted({r for r in names if names.count(r) > 1})
     if twice:
         sys.exit(f"gen_suite: rows of one name in two folders: {', '.join(twice)}")
-    stale = sorted((set(HELD_OUT) | set(TRACE_EXCEPT) | set(EXT_LIB_TRACE_EXTRA) | set(EXT_LIB_WASM32_TOL)
-                    | set(HOST_HEAP)) - set(names))
+    stale = sorted((set(HELD_OUT) | set(TRACE_EXCEPT) | set(TRACE_EXTRA) | set(EXT_LIB_TRACE_EXTRA)
+                    | set(EXT_LIB_WASM32_TOL) | set(HOST_HEAP)) - set(names))
     if stale:
-        sys.exit(f"gen_suite: HELD_OUT / TRACE_EXCEPT / EXT_LIB_TRACE_EXTRA / EXT_LIB_WASM32_TOL / HOST_HEAP name no patch: "
-                 f"{', '.join(stale)}")
+        sys.exit(f"gen_suite: HELD_OUT / TRACE_EXCEPT / TRACE_EXTRA / EXT_LIB_TRACE_EXTRA / EXT_LIB_WASM32_TOL / HOST_HEAP "
+                 f"name no patch: {', '.join(stale)}")
     return sorted(r for r in found if r[0] not in HELD_OUT)
 
 
@@ -729,7 +741,8 @@ def generate():
         mk += [f"# Left out: {row} ({why})." for row, why in sorted(HELD_OUT.items())]
     mk += ["", f"ORACLE_INC.{FAMILY} := {' '.join(incs)}"]
     dev = [f"# The deviations of the {FAMILY} family (pdlang's tests/deviations.tsv has the format), written by "
-           "scripts/gen_suite.py: the `_refused_` rows, TRACE_EXCEPT's, EXT_LIB_TRACE_EXTRA's and EXT_LIB_WASM32_TOL's; "
+           "scripts/gen_suite.py: the `_refused_` rows, TRACE_EXCEPT's, TRACE_EXTRA's, EXT_LIB_TRACE_EXTRA's and "
+           "EXT_LIB_WASM32_TOL's; "
            "every other check "
            "is exact."]
     prefixed_all = set()
@@ -783,6 +796,11 @@ def generate():
                 mk.append(f"\ttrace-except $@ $^ {recipe_arg(row, post)}")
                 for mode in ("libpd", "pdlang"):
                     dev.append(f"{row}-{mode}\ttrace-except\t{why} (the same audio)\tscripts/gen_suite.py TRACE_EXCEPT")
+            elif row in TRACE_EXTRA:
+                post, why, ref = TRACE_EXTRA[row]
+                mk.append(f"\ttrace-extra $@ $^ {recipe_arg(row, post)}")
+                for mode in ("libpd", "pdlang"):
+                    dev.append(f"{row}-{mode}\ttrace-extra\t{why} (the same audio)\t{ref}")
             else:
                 mk.append("\ttrace $@ $^")
         links[os.path.join(PATCHES, row + ".pd")] = os.path.relpath(path, PATCHES)

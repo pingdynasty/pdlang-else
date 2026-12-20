@@ -1,3 +1,4 @@
+format             13
 class              quantizer
 setup              quantizer_setup
 library            else ea4610c  Source/Control/quantizer.c  sha256 bdcf10d555f7d550bc7930ecf70d60f5358a6ab29db0125e9f7292edc45f98b5  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 sends              list=0:1 mode=none
+listsends          list=each:0@0=0:0

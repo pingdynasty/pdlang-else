@@ -913,6 +913,12 @@ EXT_PATH.pel_ll_loop_refused_list := descriptors
 pel_ll_loop_refused_list-libpd pel_ll_loop_refused_list-pdlang:
 	refused $@ $^ 'a list of two or more floats into a C external that sends a list as long as the one it got'
 
+EXT_PATH.pel_ll_quantizer_bang := descriptors
+ORACLE_C.pel_ll_quantizer_bang := quantizer_setup=src/control/quantizer.c
+pel_ll_quantizer_bang-libpd pel_ll_quantizer_bang-pdlang: golden/libpd-c/pel_ll_quantizer_bang.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_ll_rescale := descriptors
 ORACLE_C.pel_ll_rescale := rescale_setup=src/control/rescale.c
 pel_ll_rescale-libpd pel_ll_rescale-pdlang: golden/libpd-c/pel_ll_rescale.out
@@ -930,6 +936,12 @@ ORACLE_C.pel_ll_sort := sort_setup=src/control/sort.c
 pel_ll_sort-libpd pel_ll_sort-pdlang: golden/libpd-c/pel_ll_sort.out
 	exact $@ $^
 	trace $@ $^
+
+EXT_PATH.pel_ll_sort_drop := descriptors
+ORACLE_C.pel_ll_sort_drop := sort_setup=src/control/sort.c
+pel_ll_sort_drop-libpd pel_ll_sort_drop-pdlang: golden/libpd-c/pel_ll_sort_drop.out
+	exact $@ $^
+	trace-extra $@ $^ '^pdlang: sort outlet 1 emitted a message of an undeclared shape, dropped$$'
 
 EXT_PATH.pel_ll_unmerge_2_0 := descriptors
 ORACLE_C.pel_ll_unmerge_2_0 := unmerge_setup=src/control/unmerge.c
