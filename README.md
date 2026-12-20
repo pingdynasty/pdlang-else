@@ -67,13 +67,16 @@ the 19 classes' shapes whose channel count is one atom's value above 1 or one on
 docs/INVENTORY.md, "The tests"; the 18 classes whose inlets and outlets a creation value sets, the manifest's
 `letvalues` (`xfade~ 2`, `rotate~ 3`, `spread~ 3 2`, `select~ 3`, `autofade~ 10 2`; each descriptor's `letvalues`
 line lists the ranges of values that give its lets, `xfade~`'s `arg0=<2`, so `xfade~ 0` and `xfade~ 1.5` build
-and `xfade~ 2.5` is refused), and the 6 whose argument count
+with those lets), and the 6 whose argument count
 sets them, a `variadic table` (`chance~ 50 50`, `match~ 1 2`, `pack2 5`), build only at the shapes that give the
-descriptor's `inlets` / `outlets` lines' lets and stay refused by name at the others; but the seven control classes
-the manifest also lists under `letshapes` (`shift`, `robin`, `router`, `selector`, `listspread`, `delace`,
-`unmerge`), whose descriptors' `letshapes` line has the lets, heap, proxies and sends of each other value up to 8,
-build at those values too (`router 5`, `selector 6`: the `tests/pd/pel_yl_*` rows) and stay refused by name above
-8 (`router 9`),
+descriptor's `inlets` / `outlets` lines' lets and stay refused by name at the others; but the 18 classes of one
+`letvalues` atom the manifest also lists under `letshapes` (the seven control classes `shift`, `robin`, `router`,
+`selector`, `listspread`, `delace` and `unmerge`, and the eleven signal classes `xfade~`, `rotate~`, `select~`,
+`unmerge~`, `xgate2~`, `xselect2~`, `pan~`, `autofade~`, `autofade2~`, `xgate~` and `xselect~`), whose descriptors'
+`letshapes` line has the lets, heap, inlet scalars, proxies and sends of each other value up to 8, build at those
+values too (`router 5`, `selector 6`: the `tests/pd/pel_yl_*` rows; `xfade~ 2`, `xfade~ 2.5`, `select~ 7`: the
+`tests/pd/pel_ys_*` rows, each a signal into its last inlet and its last outlet read) and stay refused by name
+above 8 (`router 9`, `select~ 9`); `mtx~` and `spread~`, of two atoms, stay refused outside their ranges,
 `mixed` (one of those with no signal outlet, a clock or a message outlet sending what reaches the patch: `peak~`,
 `rms~`, `vu~`), `control` (no signal let: a call target of pdlang's run-time queue) for a class whose
 row of `tests/` is exact against vanilla Pd running the class's C, and `described` for the others: pdlang has the
@@ -333,10 +336,10 @@ refused naming it (`pel_pf_refused_osc`). Their rows are their own, not `scripts
 
 `xgate~` and `xselect~` send a status list from their perform routine, `<channel> 0` when a channel's fade-out ends;
 the generator measures its length from the perform routine (`c:list2`, pdlang's docs/DESIGN-externals.md 2.7). Their
-creation argument 0 is their channel count (`letvalues arg0=<2`): one channel builds, two or more are refused by name.
-Their rows are their own (`OWN_ROWS`): floats open and close the channel with a fade time from the box and from a
-`time` message, the status lists printed (`pel_xg_gate`, `pel_xs_sel`), and a box of two channels refused
-(`pel_xg_refused_n`, `pel_xs_refused_n`).
+creation argument 0 is their channel count (`letvalues arg0=<2`, and a `letshapes` row for each count up to 8).
+Their rows are their own (`OWN_ROWS`): floats open and close a channel with a fade time from the box and from a
+`time` message, the status lists printed, on one channel (`pel_xg_gate`, `pel_xs_sel`) and on two, the last
+channel's signal read (`pel_ys_xgate_2`, `pel_ys_xselect_2`).
 
 `ramp~` and `envgen~` have a clock beside a signal outlet and a message outlet: `ramp~`'s perform routine sets its clock
 with delay 0 at each wrap, clip or reset, and the clock bangs the message outlet; `envgen~`'s sets it when the last

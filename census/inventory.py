@@ -117,12 +117,12 @@ REFUSED_HERE = {}
 # envgen~'s envelopes, its status sent from a method, from the perform routine and from its clock; `pel_egs_*`, its
 # sustain point refused by name; `pel_rmp_*`, ramp~'s three modes, its clock's bang at each wrap, clip or reset;
 # `pel_xg_*` / `pel_xs_*`, xgate~'s and xselect~'s status list at the end of each fade, sent from the perform routine,
-# and their box of two channels refused by name.
+# and `pel_ys_xgate_2` / `pel_ys_xselect_2`, the same on a box of two channels (a `letshapes` row).
 OWN_ROWS = {"adsr~": "pel_pf_adsr_sig, pel_pf_adsr_ctl", "asr~": "pel_pf_asr", "susloop~": "pel_pf_susloop",
             "envgen~": "pel_egn_list, pel_egn_pf, pel_egn_retrig, pel_egn_sig, "
                        "pel_egs_flag, pel_egs_flagm, pel_egs_msg",
             "ramp~": "pel_rmp_clip, pel_rmp_loop, pel_rmp_reset, pel_rmp_sig",
-            "xgate~": "pel_xg_gate, pel_xg_refused_n", "xselect~": "pel_xs_sel, pel_xs_refused_n"}
+            "xgate~": "pel_xg_gate, pel_ys_xgate_2", "xselect~": "pel_xs_sel, pel_ys_xselect_2"}
 
 
 def no_row(gen_probes):
@@ -902,13 +902,19 @@ LETVALUES_FORMS = (
      "values below 2 are 2), `spread~ <ins> <outs>` (`arg0=<3 arg1=<3`), `mtx~ <ins> <outs>` (`arg0=<2 arg1=<2`), "
      "`select~ <n>` (`arg0=2..<3`: n signal inlets, below 1 one), `unmerge~ <n>`, `xselect2~ <n>` (`arg0=<3`), "
      "`xgate2~ <n>`, `pan~ <n>` (`arg0=<=2`: the float itself counts the outlets, so 2.5 makes three), "
-     "`autofade~ <ms> <ch>` (`arg1=<2`), `autofade2~ <in> <out> <ch>` (`arg2=<2`), with a value outside the ranges",
+     "`autofade~ <ms> <ch>` (`arg1=<2`), `autofade2~ <in> <out> <ch>` (`arg2=<2`), `xgate~ <n>`, `xselect~ <n>` "
+     "(`arg0=<2`), with another value up to 8: the manifest lists the eleven of one atom under `letshapes`, and each "
+     "descriptor's `letshapes` line has the lets, heap and inlet scalars of each other value of the grid "
+     "(`xfade~ 2`: five signal inlets, the mix's scalar on inlet 4, two outlets)",
+     "exact, a signal into the last inlet and the last outlet read: `pel_ys_xfade_2`, `pel_ys_xfade_2p5`, "
+     "`pel_ys_rotate_3`, `pel_ys_select_1`, `pel_ys_select_3`, `pel_ys_select_7`, `pel_ys_lib_select_3` (also "
+     "linked with the classes' library), `pel_ys_unmergesig_3`, `pel_ys_xgate2_3`, `pel_ys_xselect2_3`, "
+     "`pel_ys_pan_3`, `pel_ys_autofade_2`, `pel_ys_autofade2_2`, `pel_ys_xgate_2`, `pel_ys_xselect_2`"),
+    ("`spread~ <ins> <outs>`, `mtx~ <ins> <outs>` with a value outside the ranges",
      "refused: Pd's box has other inlets and outlets than the descriptor's, which pdlang builds (the descriptor's "
-     "`letvalues` line; `pel_y_xfade_refused_2`, `pel_z_xfade_refused_2p5`, `pel_y_rotate_refused_3`, "
-     "`pel_y_spread_refused_3_2`, `pel_y_spread_refused_2_3`, `pel_y_mtx_refused_2`, `pel_y_select_refused_3_2`, "
-     "`pel_y_unmergesig_refused_3`, `pel_y_xgate2_refused_3`, `pel_y_xselect2_refused_3`, `pel_y_pan_refused_3`, "
-     "`pel_y_autofade_refused_ch2`, `pel_y_autofade2_refused_ch2`). The ranges were measured on a grid, the "
-     "integers -2 to 8, each +- 2^-8, and -100; a range ends at 8, past which nothing was measured"),
+     "`letvalues` line, of two atoms, has no `letshapes` rows: their joint heap is not measured; "
+     "`pel_y_spread_refused_3_2`, `pel_y_spread_refused_2_3`, `pel_y_mtx_refused_2`). The ranges were measured on a "
+     "grid, the integers -2 to 8, each +- 2^-8, and -100; a range ends at 8, past which nothing was measured"),
     ("`delace`, `shift`, `unmerge`, `selector` with no creation argument or one that gives the descriptor's lets "
      "(`delace 2`, `selector 2`)", "exact: `pel_c_delace`, `pel_c_shift`, `pel_c_unmerge`, `pel_v_selector`"),
     ("`delace <n>`, `unmerge <n>`, `selector <n>` (`arg0=<3`), `shift <n>` (`arg0=<2`), `router <n>` (`arg0=<3`), "
@@ -924,8 +930,9 @@ LETVALUES_FORMS = (
     ("a list of two or more floats into `unmerge <n>` or `delace <n>`, at any value",
      "refused: its first outlet sends a list as long as the list and the group size give, and pdlang lowers a list "
      "outlet of one length (`pel_yl_unmerge_refused_list`)"),
-    ("one of those seven with a value above 8",
-     "refused: the grid ends at 8, past which nothing was measured (`pel_yl_router_refused_9`)"),
+    ("one of those seven, or of the eleven signal classes above, with a value above 8",
+     "refused: the grid ends at 8, past which nothing was measured (`pel_yl_router_refused_9`, "
+     "`pel_ys_select_refused_9`)"),
     ("`chance~`, `match~`, `chance`, `routeall`, `limit` with no or one creation argument, `pack2` with none or two",
      "exact: `pel_s_chance`, `pel_s_match`, `pel_c_chance`, `pel_c_routeall`, `pel_c_limit`, `pel_c_pack2`, "
      "`pel_v_pack2`"),
