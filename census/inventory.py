@@ -750,7 +750,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("the eleven signal classes of one `letvalues` entry listed under `letshapes` (pdlang's per-value "
                  "lets for units: xfade~, rotate~, select~, unmerge~, xgate2~, xselect2~, pan~, autofade~, "
                  "autofade2~, xgate~ and xselect~ built at the values of their descriptors' rows), with 16 rows, 1 of "
-                 "them refused (`select~ 9`), and 12 refused rows built", 0.50))
+                 "them refused (`select~ 9`), and 12 refused rows built", 0.50),
+                ("the 17 classes that send the list they got listed under `listsends` (pdlang's arms of a list call "
+                 "from the descriptor's rule: unmerge, delace, sort, routeall and 13 one-outlet classes), with 15 "
+                 "rows, 2 of them refused (a fed group size, `loop`), and 2 refused rows built", 0.30))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -931,9 +934,21 @@ LETVALUES_FORMS = (
      "`pel_yl_listspread_4`, which print nothing of the class: `robin`'s and `router`'s only data method is "
      "`anything` (their rows send `robin` a `set`, `router` its right inlet's float) and `listspread`'s outlets "
      "send `anything` (its row's lists go to unconnected outlets), which pdlang does not lower"),
-    ("a list of two or more floats into `unmerge <n>` or `delace <n>`, at any value",
-     "refused: its first outlet sends a list as long as the list and the group size give, and pdlang lowers a list "
-     "outlet of one length (`pel_yl_unmerge_refused_list`)"),
+    ("a list of two or more floats into `unmerge`, `delace`, `sort`, `routeall` with no creation argument or one, or "
+     "a one-outlet class that sends each float of the list it got changed (`ceil`, `floor`, `rint`, `trunc`, "
+     "`sign`, `tanh`, `hz2rad`, `rad2hz`, `rescale`, `cents2ratio`, `ratio2cents`, `fold`, `wrap2`; the last four's "
+     "empty list sends one float): the manifest lists the 17 under `listsends`, and each descriptor's `listsends` "
+     "line has the rule that gives what each outlet sends for a list of every length (`unmerge`'s groups, "
+     "`delace`'s deal, `sort`'s indexes then the sorted list, `routeall`'s one outlet)",
+     "exact: `pel_ll_unmerge_3`, `pel_ll_unmerge_2_0`, `pel_ll_unmerge_3_1`, `pel_ll_unmerge_4_3`, "
+     "`pel_ll_unmerge_bare`, `pel_ll_delace_2`, `pel_ll_delace_3`, `pel_ll_delace_4` (lists of 2 to 12 or 14 "
+     "floats), `pel_ll_ceil`, `pel_ll_rescale`, `pel_ll_fold` (its empty list too), `pel_ll_sort`, "
+     "`pel_ll_routeall` (its unmatched outlet)"),
+    ("a list of two or more floats into `unmerge` whose group-size inlet is fed, or into `loop`, `op` or "
+     "`quantizer`",
+     "refused: the lengths `unmerge` then sends are known only at run time (`pel_ll_unmerge_refused_rin`); `loop` "
+     "sends as many messages as its values say, which no rule gives (`pel_ll_loop_refused_list`); `op` and "
+     "`quantizer` are not listed under `listsends` yet"),
     ("one of those seven, or of the eleven signal classes above, with a value above 8",
      "refused: the grid ends at 8, past which nothing was measured (`pel_yl_router_refused_9`, "
      "`pel_ys_select_refused_9`)"),
