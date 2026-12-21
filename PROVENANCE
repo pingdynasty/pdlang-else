@@ -282,4 +282,5 @@ src/aliases/wt~.c | Source/Extra/Aliases/wt~.c | ea4610c | 2a9b5f0fb57c262b5ab82
 src/audio/wt2d~.c | Source/Audio/wt2d~.c | ea4610c | b29f6003fbcbf2976e5aee5abca4fa28a9113e460223961ec3715c24663c802d | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/control/sort.c | Source/Control/sort.c | ea4610c | 1dcdc036d03c2a88997b68d8d97dfb7a460799da71eddffff9334cce280f3f8e | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 src/control/closebang.c | Source/Control/closebang.c | ea4610c | 81c37464efc1f77d3d57d0c4b189c648ecc64de85e8027fc2de770a2da5113ce | WTFPL v2 (licenses/ELSE-LICENSE.txt)
+src/control/slice.c | Source/Control/slice.c | ea4610c | 7a810493c1947b801dd4cbd0720ab8509c4d268465aa7e7f9c860005893e2d3a | WTFPL v2 (licenses/ELSE-LICENSE.txt)
 licenses/ELSE-LICENSE.txt | License.txt | ea4610c | fc336a96edc6f37f0734e26243346f89ec46c878a897e2ef74ec6fe2c8b7276c | WTFPL v2 (licenses/ELSE-LICENSE.txt)

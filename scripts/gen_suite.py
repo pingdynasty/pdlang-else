@@ -538,6 +538,12 @@ REFUSED_OWN["pel_ll_op_refused_rin"] = (
     "a list of two floats into the right inlet of an `op + 10`: it becomes the right operand, whose length the lists "
     "`op` sends take when they are shorter, so those lengths are known only at run time (its creation operand "
     "builds: `pel_ll_op_3`)")
+REFUSED_OWN["pel_sl_refused_rin"] = (
+    "a list of two or more floats into a C external whose outlets send lists of a length set by a message into "
+    "another of its inlets",
+    "a list of three floats into a `slice 2` whose count inlet a float feeds: the count sets where the list is cut, "
+    "so the lengths its outlets send are known only at run time (its creation count builds: `pel_sl_pos`; a float "
+    "with the count fed builds: `pel_sl_rin_float`)")
 REFUSED_OWN["pel_ll_loop_refused_list"] = (
     "a list of two or more floats into a C external that sends a list as long as the one it got",
     "a list of two floats into a `loop`: it counts from the first to the second, so the number of messages it sends "

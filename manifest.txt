@@ -92,7 +92,8 @@
 #                 `list=each:0`, `sort`'s `list=each:1,0`, `routeall`'s `list=one:0|1|2|3`, `fold`'s
 #                 `list=each:0@0=0:1`: its empty list sends one float, `quantizer`'s `list=each:0@0=0:0`: its empty
 #                 list sends the empty list, `op`'s `float=widest:0 list=widest:0`: max(L, k) atoms, k its right
-#                 operand's floats), or no line when none does (`loop`); pdlang
+#                 operand's floats, `slice`'s `list=split:0:1`: the list cut in two at its count, creation atom 0 or
+#                 its inlet 1's float), or no line when none does (`loop`); pdlang
 #                 builds a list of two or more floats into such a box, which it refuses by name without the line
 #                 (docs/DESIGN-externals.md 2.11 in pdlang)
 #
@@ -240,6 +241,7 @@ listsends     rescale
 listsends     rint
 listsends     routeall
 listsends     sign
+listsends     slice
 listsends     sort
 listsends     tanh
 listsends     trunc
@@ -547,4 +549,5 @@ wt~                  | wt_tilde_setup                 | src/aliases/wt~.c       
 wt2d~                | wt2d_tilde_setup               | src/audio/wt2d~.c                  | Source/Audio/wt2d~.c                   | WTFPL | signal    | 0 | -
 sort                 | sort_setup                     | src/control/sort.c                 | Source/Control/sort.c                  | WTFPL | control   | 0 | -
 closebang            | closebang_setup                | src/control/closebang.c            | Source/Control/closebang.c             | WTFPL | control   | 0 | -
+slice                | slice_setup                    | src/control/slice.c                | Source/Control/slice.c                 | WTFPL | control   | 0 | -
 
