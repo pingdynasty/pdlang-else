@@ -2965,6 +2965,34 @@ EXT_PATH.pel_shp_refused_set := descriptors
 pel_shp_refused_set-libpd pel_shp_refused_set-pdlang:
 	refused $@ $^ 'a `set` message into `shaper~` names its table at run time'
 
+EXT_PATH.pel_sl_neg := descriptors
+ORACLE_C.pel_sl_neg := slice_setup=src/control/slice.c
+pel_sl_neg-libpd pel_sl_neg-pdlang: golden/libpd-c/pel_sl_neg.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sl_pos := descriptors
+ORACLE_C.pel_sl_pos := slice_setup=src/control/slice.c
+pel_sl_pos-libpd pel_sl_pos-pdlang: golden/libpd-c/pel_sl_pos.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sl_refused_rin := descriptors
+pel_sl_refused_rin-libpd pel_sl_refused_rin-pdlang:
+	refused $@ $^ 'a list of two or more floats into a C external whose outlets send lists of a length set by a message into another of its inlets'
+
+EXT_PATH.pel_sl_rin_float := descriptors
+ORACLE_C.pel_sl_rin_float := slice_setup=src/control/slice.c
+pel_sl_rin_float-libpd pel_sl_rin_float-pdlang: golden/libpd-c/pel_sl_rin_float.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sl_zero := descriptors
+ORACLE_C.pel_sl_zero := slice_setup=src/control/slice.c
+pel_sl_zero-libpd pel_sl_zero-pdlang: golden/libpd-c/pel_sl_zero.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_so_sort := descriptors
 ORACLE_C.pel_so_sort := sort_setup=src/control/sort.c
 pel_so_sort-libpd pel_so_sort-pdlang: golden/libpd-c/pel_so_sort.out

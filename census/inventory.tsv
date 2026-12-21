@@ -377,7 +377,7 @@ sfinfo	Source/Control/sfinfo.c	sfinfo_setup	class	refused	does not compile: sfin
 sfload	Source/Control/sfload.c	sfload_setup	class	refused	does not compile: sfload.c:3:10: fatal error: libavcodec/avcodec.h: No such file or directory
 shift	Source/Control/shift.c	shift_setup	class	described	-
 sign	Source/Control/sign.c	sign_setup	class	described	-
-slice	Source/Control/slice.c	slice_setup	class	refused	outlet 1 is a list outlet whose length is 2/8 atoms, not one constant of 1..64 atoms
+slice	Source/Control/slice.c	slice_setup	class	described	-
 sort	Source/Control/sort.c	sort_setup	class	described	-
 spread	Source/Control/spread.c	spread_setup	class	refused	outlet 0 is a list outlet whose length is never sent, not one constant of 1..64 atoms
 suspedal	Source/Control/suspedal.c	suspedal_setup	class	described	-

@@ -757,7 +757,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("`quantizer` listed under `listsends` (its empty list sends the empty list) and pdlang's post of an "
                  "outlet message no arm takes, with 2 rows (`quantizer`'s bang, `sort`'s bang after a list)", 0.65),
                 ("`op` listed under `listsends` (a float or a list sends max(L, k) atoms) and pdlang's heap of the "
-                 "buffer it grows, with 4 rows, 1 of them refused (its right inlet fed)", 0.45))
+                 "buffer it grows, with 4 rows, 1 of them refused (its right inlet fed)", 0.45),
+                ("`slice` vendored and listed under `listsends` (pdlang's rule `split`: a list cut in two at a count, "
+                 "the generator's negative counts), with 5 rows, 1 of them refused (its count inlet fed)", 0.4))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -956,15 +958,23 @@ LETVALUES_FORMS = (
      "buffer it grows to the message it sends",
      "exact: `pel_ll_op_2_float` (floats into `op + 10 20`), `pel_ll_op_1` and `pel_ll_op_3` (the empty list, a "
      "float and lists of 1 to 6 floats into `op * 10` and `op - 10 20 30`)"),
+    ("a float or a list of floats into `slice`: it cuts the list in two at its count n (creation atom 0 or its "
+     "inlet 1's float, truncated), the atoms past n out of outlet 1 and then the first n out of outlet 0 (the last "
+     "-n atoms out of outlet 1 for a negative n), all of it out of one outlet when n is 0 or not below the list's "
+     "length, a float out of outlet 0 at n >= 0 and outlet 1 below: the manifest lists it under `listsends`, and "
+     "its descriptor's `listsends` line has that rule (`list=split:0:1`)",
+     "exact: `pel_sl_pos`, `pel_sl_neg` (the empty list, a float and lists of 1 to 6 floats into `slice 2` and "
+     "`slice -2`), `pel_sl_zero` (a float and a list into a bare `slice`), `pel_sl_rin_float` (floats with the "
+     "count inlet fed, the count's sign picking the outlet)"),
     ("a bang into `sort` after a list of two or more floats: it sends that list again, whose length the queue "
      "does not keep across calls",
      "dropped with one post (`ext-outlet-shape`, pdlang's docs/DESIGN-compat.md): `pel_ll_sort_drop`, its trace "
      "judged with the post left out (`trace-extra`) and its audio exact"),
     ("a list of two or more floats into `unmerge` whose group-size inlet is fed, into `op` whose right inlet is "
-     "fed, or into `loop`",
-     "refused: the lengths `unmerge` and `op` then send are known only at run time (`pel_ll_unmerge_refused_rin`, "
-     "`pel_ll_op_refused_rin`); `loop` sends as many messages as its values say, which no rule gives "
-     "(`pel_ll_loop_refused_list`)"),
+     "fed, into `slice` whose count inlet is fed, or into `loop`",
+     "refused: the lengths `unmerge`, `op` and `slice` then send are known only at run time "
+     "(`pel_ll_unmerge_refused_rin`, `pel_ll_op_refused_rin`, `pel_sl_refused_rin`); `loop` sends as many "
+     "messages as its values say, which no rule gives (`pel_ll_loop_refused_list`)"),
     ("one of those seven, or of the eleven signal classes above, with a value above 8",
      "refused: the grid ends at 8, past which nothing was measured (`pel_yl_router_refused_9`, "
      "`pel_ys_select_refused_9`)"),
