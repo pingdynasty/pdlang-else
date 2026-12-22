@@ -101,7 +101,15 @@
 #                 selector and atom types under the `sends` probes, and the descriptor's `outshapes` line has them
 #                 (`0=list:f32,mantissa:f23,exponent:f8,sign:f1`); pdlang builds a connection from such an outlet, one
 #                 arm per shape, which it refuses by name without the line (docs/DESIGN-externals.md 2.13 in pdlang);
-#                 a class of a `letshapes` line has the line in each row too, measured at the row's values
+#                 a class of a `letshapes` line has the line in each row too, measured at the row's values; a
+#                 selector that is the name the probe gave is written `(s)` (`symbol2any`'s `0=bang:-,(s):-`, format
+#                 17): pdlang sends it on as the name it gave the box
+#   symatoms      a control class whose `symbol` and `anything` slots the generator probes with a name at atom 0
+#                 (repeatable): its descriptor's `symatoms` line (format 15) names each slot whose probes send only
+#                 the floats, bangs or `outshapes` shapes of its outlets and take no heap but the row's `heap_msg`,
+#                 given back before the call returns, so pdlang calls it with a constant `symbol <name>`:
+#                 `symbol2any`, which sends a plain name on as its selector (its copy of the name, at most 256
+#                 bytes, its `heap_msg`)
 #   outprobes     `<class> <selector> <vector>;<vector>...`: messages into the first inlet of an `outshapes` class
 #                 that the generator also sends when it records the shapes, for those no `sends` probe reaches
 #                 (repeatable, each selector of a class once; the vectors as `msgheap` writes them): `factor`'s
@@ -260,6 +268,8 @@ listsends     wrap2
 outshapes     float2bits
 outshapes     factor
 outshapes     listspread
+outshapes     symbol2any
+symatoms      symbol2any
 outprobes     factor float 1;2;4;8;16;32;64;128;256;512;1024;2048;4096;8192;16384;32768;65536;131072;262144;524288;1048576;2097152;4194304;8388608;16777216
 outprobes     listspread float 1;2;3;4;5;6;7;8
 getbytes-header limit
@@ -425,7 +435,7 @@ router               | router_setup                   | src/control/router.c    
 separate             | separate_setup                 | src/control/separate.c             | Source/Control/separate.c              | WTFPL | control   | 0 | -
 shift                | shift_setup                    | src/control/shift.c                | Source/Control/shift.c                 | WTFPL | control   | 0 | -
 sign                 | sign_setup                     | src/control/sign.c                 | Source/Control/sign.c                  | WTFPL | control   | 0 | -
-symbol2any           | symbol2any_setup               | src/control/symbol2any.c           | Source/Control/symbol2any.c            | WTFPL | described | 0 | -
+symbol2any           | symbol2any_setup               | src/control/symbol2any.c           | Source/Control/symbol2any.c            | WTFPL | control   | 256 | -
 tanh                 | tanh_setup                     | src/control/tanh.c                 | Source/Control/tanh.c                  | WTFPL | control   | 0 | -
 trunc                | trunc_setup                    | src/control/trunc.c                | Source/Control/trunc.c                 | WTFPL | control   | 0 | -
 unmerge              | unmerge_setup                  | src/control/unmerge.c              | Source/Control/unmerge.c               | WTFPL | control   | 0 | -

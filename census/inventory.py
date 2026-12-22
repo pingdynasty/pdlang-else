@@ -764,7 +764,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "runtime's atom hook `pdlang_ext_call_a`, the generator's measured shapes), with 4 rows", 1.75),
                 ("`factor` and `listspread` listed under `outshapes` (the manifest's `outprobes` floats measuring "
                  "factor's lists of each length and a bang from each of listspread's outlets, a `letshapes` row's own "
-                 "`outshapes`, pdlang's shape arms of a box's row), with 6 rows", 0.65))
+                 "`outshapes`, pdlang's shape arms of a box's row), with 6 rows", 0.65),
+                ("`symbol2any` listed under `outshapes` and `symatoms` (the generator's `(s)` selector, a slot "
+                 "admitted by its outlet's shapes, pdlang's given-selector arm and sorted symbol index, plain names "
+                 "echoed), with 7 rows, 3 of them refused (a space, `float`, `inf`)", 0.95))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
