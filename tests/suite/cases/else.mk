@@ -503,6 +503,32 @@ pel_f_twice-libpd pel_f_twice-pdlang: golden/libpd-c/pel_f_twice.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_fb_rin := descriptors
+ORACLE_C.pel_fb_rin := float2bits_setup=src/control/float2bits.c
+pel_fb_rin-libpd pel_fb_rin-pdlang: golden/libpd-c/pel_fb_rin.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_fb_route := descriptors
+ORACLE_C.pel_fb_route := float2bits_setup=src/control/float2bits.c
+EXT_LIB.pel_fb_route := 1
+pel_fb_route-libpd pel_fb_route-pdlang: golden/libpd-c/pel_fb_route.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_fb_set := descriptors
+ORACLE_C.pel_fb_set := float2bits_setup=src/control/float2bits.c
+pel_fb_set-libpd pel_fb_set-pdlang: golden/libpd-c/pel_fb_set.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_fb_split := descriptors
+ORACLE_C.pel_fb_split := float2bits_setup=src/control/float2bits.c
+EXT_LIB.pel_fb_split := 1
+pel_fb_split-libpd pel_fb_split-pdlang: golden/libpd-c/pel_fb_split.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_fdn_16 := descriptors
 ORACLE_C.pel_fdn_16 := setup_fdn0x2erev_tilde=src/audio/fdn.rev~.c
 pel_fdn_16-libpd pel_fdn_16-pdlang: golden/libpd-c/pel_fdn_16.out

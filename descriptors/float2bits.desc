@@ -1,3 +1,4 @@
+format             16
 class              float2bits
 setup              float2bits_setup
 library            else ea4610c  Source/Control/float2bits.c  sha256 a1935352c60132199a07218c34b9b01b723d3bc940f8f203d6c2e1ce1195ad01  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 sends              bang=0:1 float=0:1 split=0:3 set=none
+outshapes          0=list:f32,mantissa:f23,exponent:f8,sign:f1

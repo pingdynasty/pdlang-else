@@ -759,7 +759,9 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("`op` listed under `listsends` (a float or a list sends max(L, k) atoms) and pdlang's heap of the "
                  "buffer it grows, with 4 rows, 1 of them refused (its right inlet fed)", 0.45),
                 ("`slice` vendored and listed under `listsends` (pdlang's rule `split`: a list cut in two at a count, "
-                 "the generator's negative counts), with 5 rows, 1 of them refused (its count inlet fed)", 0.4))
+                 "the generator's negative counts), with 5 rows, 1 of them refused (its count inlet fed)", 0.4),
+                ("`float2bits` listed under `outshapes` (pdlang's shape arms matching each message's selector, the "
+                 "runtime's atom hook `pdlang_ext_call_a`, the generator's measured shapes), with 4 rows", 1.75))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
