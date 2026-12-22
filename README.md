@@ -83,10 +83,14 @@ each outlet sends for a list of every length (`op`'s for a float too: `op + 10 2
 `slice`'s cut at its count), build a list of two or more floats (the `tests/pd/pel_ll_*` and `tests/pd/pel_sl_*`
 rows) unless the length is set at run time (`unmerge`'s group-size inlet, `op`'s right inlet or `slice`'s count
 inlet fed; a float into `slice` builds with it fed), which the other class that sends the list it got (`loop`) stays refused for by name;
-the class the manifest lists under `outshapes` (`float2bits`), whose descriptor's `outshapes` line has the messages
-its outlet sends under selectors of its own C (`list` of 32 bits, or `mantissa`, `exponent` and `sign` after a
-`split`), builds with pdlang's queue matching each message's selector (the `tests/pd/pel_fb_*` rows: `split` printed
-and through a `route mantissa exponent sign`, `set` and a bang, a float into its right inlet),
+the three classes the manifest lists under `outshapes` (`float2bits`, `factor`, `listspread`), whose descriptor's
+`outshapes` line has the messages each outlet sends (`float2bits`' under selectors of its own C: `list` of 32 bits,
+or `mantissa`, `exponent` and `sign` after a `split`; `factor`'s float or list of 1 to 24 prime factors, measured
+with the manifest's `outprobes` powers of two; a bang or a float from each outlet of `listspread`, its `letshapes`
+rows each with their own), build with pdlang's queue matching each message's selector and length (the
+`tests/pd/pel_fb_*` rows: `split` printed and through a `route mantissa exponent sign`, `set` and a bang, a float
+into its right inlet; the `tests/pd/pel_fac_*` rows: 1, primes, 12, 2^16 and 2^24; the `tests/pd/pel_lsp_*` rows:
+`listspread 3`, `listspread` and `listspread 1`),
 `mixed` (one of those with no signal outlet, a clock or a message outlet sending what reaches the patch: `peak~`,
 `rms~`, `vu~`), `control` (no signal let: a call target of pdlang's run-time queue) for a class whose
 row of `tests/` is exact against vanilla Pd running the class's C, and `described` for the others: pdlang has the
