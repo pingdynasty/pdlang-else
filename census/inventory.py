@@ -761,7 +761,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("`slice` vendored and listed under `listsends` (pdlang's rule `split`: a list cut in two at a count, "
                  "the generator's negative counts), with 5 rows, 1 of them refused (its count inlet fed)", 0.4),
                 ("`float2bits` listed under `outshapes` (pdlang's shape arms matching each message's selector, the "
-                 "runtime's atom hook `pdlang_ext_call_a`, the generator's measured shapes), with 4 rows", 1.75))
+                 "runtime's atom hook `pdlang_ext_call_a`, the generator's measured shapes), with 4 rows", 1.75),
+                ("`factor` and `listspread` listed under `outshapes` (the manifest's `outprobes` floats measuring "
+                 "factor's lists of each length and a bang from each of listspread's outlets, a `letshapes` row's own "
+                 "`outshapes`, pdlang's shape arms of a box's row), with 6 rows", 0.65))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -940,8 +943,8 @@ LETVALUES_FORMS = (
      "exact: `pel_yl_shift_2`, `pel_yl_delace_3` and `pel_yl_unmerge_3` (floats into them), `pel_yl_selector_3`, "
      "`pel_yl_selector_6`, and `pel_yl_robin_3`, `pel_yl_router_3`, `pel_yl_router_5`, `pel_yl_listspread_1`, "
      "`pel_yl_listspread_4`, which print nothing of the class: `robin`'s and `router`'s only data method is "
-     "`anything` (their rows send `robin` a `set`, `router` its right inlet's float) and `listspread`'s outlets "
-     "send `anything` (its row's lists go to unconnected outlets), which pdlang does not lower"),
+     "`anything` (their rows send `robin` a `set`, `router` its right inlet's float), which pdlang does not lower, "
+     "and the two `listspread` rows leave its outlets unconnected (the `pel_lsp_*` rows print them)"),
     ("a list of two or more floats into `unmerge`, `delace`, `sort`, `routeall` with no creation argument or one, or "
      "a one-outlet class that sends each float of the list it got changed (`ceil`, `floor`, `rint`, `trunc`, "
      "`sign`, `tanh`, `hz2rad`, `rad2hz`, `rescale`, `cents2ratio`, `ratio2cents`, `fold`, `wrap2`, `quantizer`; "
