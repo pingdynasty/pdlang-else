@@ -96,6 +96,11 @@
 #                 its inlet 1's float), or no line when none does (`loop`); pdlang
 #                 builds a list of two or more floats into such a box, which it refuses by name without the line
 #                 (docs/DESIGN-externals.md 2.11 in pdlang)
+#   outshapes     a control class whose outlet sends messages under selectors of its own C (`float2bits`'s
+#                 `mantissa`, `exponent` and `sign`) (repeatable): the generator records each outlet's messages by
+#                 selector and atom types under the `sends` probes, and the descriptor's `outshapes` line has them
+#                 (`0=list:f32,mantissa:f23,exponent:f8,sign:f1`); pdlang builds a connection from such an outlet, one
+#                 arm per shape, which it refuses by name without the line (docs/DESIGN-externals.md 2.13 in pdlang)
 #
 # A class row: the class name; its setup function; its source; the source's path upstream; its licence (the word the
 # descriptor records); the kind (`signal` a unit of pdlang's signal seam, `control` a call target of its run-time queue,
@@ -247,6 +252,7 @@ listsends     tanh
 listsends     trunc
 listsends     unmerge
 listsends     wrap2
+outshapes     float2bits
 getbytes-header limit
 msgheap       mov.avg~ size 200;400;1000
 msgheap       mov.rms~ size 2000;4000;8000
@@ -388,7 +394,7 @@ cents2ratio          | cents2ratio_setup              | src/control/cents2ratio.
 delace               | delace_setup                   | src/control/delace.c               | Source/Control/delace.c                | WTFPL | control   | 0 | -
 elapsed              | elapsed_setup                  | src/control/elapsed.c              | Source/Control/elapsed.c               | WTFPL | control   | 0 | -
 factor               | factor_setup                   | src/control/factor.c               | Source/Control/factor.c                | WTFPL | described | 0 | -
-float2bits           | float2bits_setup               | src/control/float2bits.c           | Source/Control/float2bits.c            | WTFPL | described | 0 | -
+float2bits           | float2bits_setup               | src/control/float2bits.c           | Source/Control/float2bits.c            | WTFPL | control   | 0 | -
 floor                | floor_setup                    | src/control/floor.c                | Source/Control/floor.c                 | WTFPL | control   | 0 | -
 fold                 | fold_setup                     | src/control/fold.c                 | Source/Control/fold.c                  | WTFPL | control   | 0 | -
 gcd                  | gcd_setup                      | src/control/gcd.c                  | Source/Control/gcd.c                   | WTFPL | control   | 0 | -
