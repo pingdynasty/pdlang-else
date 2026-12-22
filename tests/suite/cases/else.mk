@@ -503,6 +503,25 @@ pel_f_twice-libpd pel_f_twice-pdlang: golden/libpd-c/pel_f_twice.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_fac_24 := descriptors
+ORACLE_C.pel_fac_24 := factor_setup=src/control/factor.c
+pel_fac_24-libpd pel_fac_24-pdlang: golden/libpd-c/pel_fac_24.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_fac_a := descriptors
+ORACLE_C.pel_fac_a := factor_setup=src/control/factor.c
+EXT_LIB.pel_fac_a := 1
+pel_fac_a-libpd pel_fac_a-pdlang: golden/libpd-c/pel_fac_a.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_fac_prime := descriptors
+ORACLE_C.pel_fac_prime := factor_setup=src/control/factor.c
+pel_fac_prime-libpd pel_fac_prime-pdlang: golden/libpd-c/pel_fac_prime.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_fb_rin := descriptors
 ORACLE_C.pel_fb_rin := float2bits_setup=src/control/float2bits.c
 pel_fb_rin-libpd pel_fb_rin-pdlang: golden/libpd-c/pel_fb_rin.out
@@ -1082,6 +1101,25 @@ pel_lr_refused_relearn-libpd pel_lr_refused_relearn-pdlang:
 EXT_PATH.pel_lr_refused_two := descriptors
 pel_lr_refused_two-libpd pel_lr_refused_two-pdlang:
 	refused $@ $^ 'as another `receiver` of the patch does'
+
+EXT_PATH.pel_lsp_1 := descriptors
+ORACLE_C.pel_lsp_1 := listspread_setup=src/control/listspread.c
+pel_lsp_1-libpd pel_lsp_1-pdlang: golden/libpd-c/pel_lsp_1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lsp_a := descriptors
+ORACLE_C.pel_lsp_a := listspread_setup=src/control/listspread.c
+EXT_LIB.pel_lsp_a := 1
+pel_lsp_a-libpd pel_lsp_a-pdlang: golden/libpd-c/pel_lsp_a.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lsp_d := descriptors
+ORACLE_C.pel_lsp_d := listspread_setup=src/control/listspread.c
+pel_lsp_d-libpd pel_lsp_d-pdlang: golden/libpd-c/pel_lsp_d.out
+	exact $@ $^
+	trace $@ $^
 
 EXT_PATH.pel_m_ffdelay_freeze_clear := descriptors
 ORACLE_C.pel_m_ffdelay_freeze_clear := ffdelay_tilde_setup=src/audio/ffdelay~.c

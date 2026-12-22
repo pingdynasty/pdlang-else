@@ -1,3 +1,4 @@
+format             16
 class              factor
 setup              factor_setup
 library            else ea4610c  Source/Control/factor.c  sha256 e8751e77a4634706ab18ed9fc1a64f089496001b737fb4e7cf5143ae33aa8d43  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 sends              float=0:1
+outshapes          0=list:f4,list:f6,float:f1,list:f10,list:f1,list:f2,list:f3,list:f5,list:f7,list:f8,list:f9,list:f11,list:f12,list:f13,list:f14,list:f15,list:f16,list:f17,list:f18,list:f19,list:f20,list:f21,list:f22,list:f23,list:f24

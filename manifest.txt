@@ -100,7 +100,12 @@
 #                 `mantissa`, `exponent` and `sign`) (repeatable): the generator records each outlet's messages by
 #                 selector and atom types under the `sends` probes, and the descriptor's `outshapes` line has them
 #                 (`0=list:f32,mantissa:f23,exponent:f8,sign:f1`); pdlang builds a connection from such an outlet, one
-#                 arm per shape, which it refuses by name without the line (docs/DESIGN-externals.md 2.13 in pdlang)
+#                 arm per shape, which it refuses by name without the line (docs/DESIGN-externals.md 2.13 in pdlang);
+#                 a class of a `letshapes` line has the line in each row too, measured at the row's values
+#   outprobes     `<class> <selector> <vector>;<vector>...`: messages into the first inlet of an `outshapes` class
+#                 that the generator also sends when it records the shapes, for those no `sends` probe reaches
+#                 (repeatable, each selector of a class once; the vectors as `msgheap` writes them): `factor`'s
+#                 powers of two give each list length 1 to 24, `listspread`'s floats 1..8 a bang from each outlet
 #
 # A class row: the class name; its setup function; its source; the source's path upstream; its licence (the word the
 # descriptor records); the kind (`signal` a unit of pdlang's signal seam, `control` a call target of its run-time queue,
@@ -253,6 +258,10 @@ listsends     trunc
 listsends     unmerge
 listsends     wrap2
 outshapes     float2bits
+outshapes     factor
+outshapes     listspread
+outprobes     factor float 1;2;4;8;16;32;64;128;256;512;1024;2048;4096;8192;16384;32768;65536;131072;262144;524288;1048576;2097152;4194304;8388608;16777216
+outprobes     listspread float 1;2;3;4;5;6;7;8
 getbytes-header limit
 msgheap       mov.avg~ size 200;400;1000
 msgheap       mov.rms~ size 2000;4000;8000
@@ -393,7 +402,7 @@ ceil                 | ceil_setup                     | src/control/ceil.c      
 cents2ratio          | cents2ratio_setup              | src/control/cents2ratio.c          | Source/Control/cents2ratio.c           | WTFPL | control   | 0 | -
 delace               | delace_setup                   | src/control/delace.c               | Source/Control/delace.c                | WTFPL | control   | 0 | -
 elapsed              | elapsed_setup                  | src/control/elapsed.c              | Source/Control/elapsed.c               | WTFPL | control   | 0 | -
-factor               | factor_setup                   | src/control/factor.c               | Source/Control/factor.c                | WTFPL | described | 0 | -
+factor               | factor_setup                   | src/control/factor.c               | Source/Control/factor.c                | WTFPL | control   | 0 | -
 float2bits           | float2bits_setup               | src/control/float2bits.c           | Source/Control/float2bits.c            | WTFPL | control   | 0 | -
 floor                | floor_setup                    | src/control/floor.c                | Source/Control/floor.c                 | WTFPL | control   | 0 | -
 fold                 | fold_setup                     | src/control/fold.c                 | Source/Control/fold.c                  | WTFPL | control   | 0 | -
@@ -422,7 +431,7 @@ trunc                | trunc_setup                    | src/control/trunc.c     
 unmerge              | unmerge_setup                  | src/control/unmerge.c              | Source/Control/unmerge.c               | WTFPL | control   | 0 | -
 wrap2                | wrap2_setup                    | src/control/wrap2.c                | Source/Control/wrap2.c                 | WTFPL | control   | 0 | -
 limit                | limit_setup                    | src/control/limit.c                | Source/Control/limit.c                 | WTFPL | control   | 1024 | -;1;1 2
-listspread           | listspread_setup               | src/control/listspread.c           | Source/Control/listspread.c            | WTFPL | described | 0 | -
+listspread           | listspread_setup               | src/control/listspread.c           | Source/Control/listspread.c            | WTFPL | control   | 0 | -
 suspedal             | suspedal_setup                 | src/control/suspedal.c             | Source/Control/suspedal.c              | WTFPL | control   | 0 | -
 trig.delay2~         | setup_trig0x2edelay2_tilde     | src/aliases/trig.delay2~.c         | Source/Extra/Aliases/trig.delay2~.c    | WTFPL | signal    | 0 | -
 autofade.mc~         | setup_autofade0x2emc_tilde     | src/audio/autofade.mc~.c           | Source/Audio/autofade.mc~.c            | WTFPL | signal    | 0 | -
