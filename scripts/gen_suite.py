@@ -41,7 +41,9 @@ What it writes:
   `realloc` are the externals runtime's only in the library build; and `pel_fb_split` / `pel_fb_route`, float2bits'
   messages under selectors of its own C (its descriptor's `outshapes` line), sent through the runtime's atom hook,
   `pdlang_ext_call_a`, which the library build links from libpdlang_extrt.a; and `pel_fac_a` / `pel_lsp_a`, factor's
-  lists of each length and listspread's bangs and floats, the same hook's float shapes. A row of EXT_LIB_TRACE_EXTRA (below) also has the
+  lists of each length and listspread's bangs and floats, the same hook's float shapes; and `pel_s2a_sym`,
+  symbol2any's echo of the name it was given, the hook's selector looked up in the patch's symbol table. A row of
+  EXT_LIB_TRACE_EXTRA (below) also has the
   argument `EXT_LIB_TRACE_EXTRA.<row>`, its `-extlib` row's trace judged with that post left out, and a comment saying
   why; a row of EXT_LIB_WASM32_TOL (below) has the argument `EXT_LIB_WASM32_TOL.<row>`, its `-extlib-wasm32` row's
   audio judged by pdlang's `tol` within those limits, with a comment and a `tol` deviations line saying why; a row of
@@ -80,7 +82,7 @@ PD_ROWS = os.path.join("tests", "pd")
 SIGNAL_ROWS = os.path.join("tests", "signal")
 LIB_ROWS = os.path.join("tests", "lib")
 # the tests/pd rows that also build linked with the classes' library (the docstring)
-EXT_LIB_PD = ("pel_hp_", "pel_hq_", "pel_fb_split", "pel_fb_route", "pel_fac_a", "pel_lsp_a")
+EXT_LIB_PD = ("pel_hp_", "pel_hq_", "pel_fb_split", "pel_fb_route", "pel_fac_a", "pel_lsp_a", "pel_s2a_sym")
 DESCRIPTORS = "descriptors"
 # the oracle's creators of the prefixed boxes (prefix_source), linked into the golden of each row that has one
 PREFIX_C = os.path.join(SUITE, "prefix.c")
@@ -468,6 +470,19 @@ REFUSED_OWN = {
         "an `fdn.rev~ -size 16 -exp`: ELSE's constructor reads the flag `-exp` without moving past it, so its loop "
         "over the creation atoms never ends, in Pd as in the externals runtime (the descriptor's `flags` line); the "
         "`exp` message sets the mode"),
+    "pel_s2a_refused_space": (
+        "a C external that makes a symbol at run time and sends it out of an outlet",
+        "`symbol foo\\ 1` into a `symbol2any`: it splits the name at its space and sends `foo 1`, a name its C makes, "
+        "which pdlang's symbol table does not hold (it sends on only a plain name it was given, its descriptor's "
+        "`(s)` shape)"),
+    "pel_s2a_refused_kw": (
+        "a C external that makes a symbol at run time and sends it out of an outlet",
+        "`symbol float` into a `symbol2any`: it sends `float` on as its selector, which Pd's `pd_typedmess` takes "
+        "as a float message (`float 0`), and pdlang builds only a plain name that is none of Pd's selectors"),
+    "pel_s2a_refused_num": (
+        "a C external that makes a symbol at run time and sends it out of an outlet",
+        "`symbol inf` into a `symbol2any`: `strtod` reads the name whole, so it sends the float `inf`, a message "
+        "its C makes from the name's text, and pdlang builds only a plain name `strtod` does not read"),
 }
 # REFUSED_WHERE: rows of REFUSED_OWN refused for where a box stands, not for what it is sent: their names hold no
 # `_refused_`, and they are `_refused_` rows in every other respect.

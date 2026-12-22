@@ -48,7 +48,6 @@ ANYTHING_OUT = ("a connection from an outlet of a C external that sends neither 
 NO_ROW = {
     "robin": ANYTHING_IN + " (its only methods are `anything` and `set`: a float reaches it as `anything`)",
     "router": ANYTHING_IN + " (its only method is `anything`: a float reaches it as `anything`)",
-    "symbol2any": ANYTHING_OUT + " (its only outlet sends `anything`)",
     "changed": ANYTHING_IN + " (its methods are `bang` and `anything`, its proxy inlet's only `anything`: a float "
                "reaches either as `anything`; `tests/pd/pel_v_refused_changed`)",
     "selector": ANYTHING_IN + " (its main inlet's only method is `anything`; `tests/pd/pel_v_selector` drives its "

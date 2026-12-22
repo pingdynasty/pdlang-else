@@ -1576,6 +1576,43 @@ pel_rs_two-libpd pel_rs_two-pdlang: golden/libpd-c/pel_rs_two.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_s2a_empty := descriptors
+ORACLE_C.pel_s2a_empty := symbol2any_setup=src/control/symbol2any.c
+pel_s2a_empty-libpd pel_s2a_empty-pdlang: golden/libpd-c/pel_s2a_empty.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s2a_refused_kw := descriptors
+pel_s2a_refused_kw-libpd pel_s2a_refused_kw-pdlang:
+	refused $@ $^ 'a C external that makes a symbol at run time and sends it out of an outlet'
+
+EXT_PATH.pel_s2a_refused_num := descriptors
+pel_s2a_refused_num-libpd pel_s2a_refused_num-pdlang:
+	refused $@ $^ 'a C external that makes a symbol at run time and sends it out of an outlet'
+
+EXT_PATH.pel_s2a_refused_space := descriptors
+pel_s2a_refused_space-libpd pel_s2a_refused_space-pdlang:
+	refused $@ $^ 'a C external that makes a symbol at run time and sends it out of an outlet'
+
+EXT_PATH.pel_s2a_route := descriptors
+ORACLE_C.pel_s2a_route := symbol2any_setup=src/control/symbol2any.c
+pel_s2a_route-libpd pel_s2a_route-pdlang: golden/libpd-c/pel_s2a_route.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s2a_sym := descriptors
+ORACLE_C.pel_s2a_sym := symbol2any_setup=src/control/symbol2any.c
+EXT_LIB.pel_s2a_sym := 1
+pel_s2a_sym-libpd pel_s2a_sym-pdlang: golden/libpd-c/pel_s2a_sym.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_s2a_t := descriptors
+ORACLE_C.pel_s2a_t := symbol2any_setup=src/control/symbol2any.c
+pel_s2a_t-libpd pel_s2a_t-pdlang: golden/libpd-c/pel_s2a_t.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_s_above := descriptors
 ORACLE_C.pel_s_above := above_tilde_setup=src/audio/above~.c
 pel_s_above-libpd pel_s_above-pdlang: golden/libpd-c/pel_s_above.out
