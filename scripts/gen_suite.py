@@ -38,7 +38,9 @@ What it writes:
   libpdlang_extrt.a), `-extlib-wasm32` (the same on wasm32, bit for bit the native render) and
   `-extlib-thumbv7em` (linked for the Cortex-M4, its header naming each class as loaded from --ext-path). So does a
   tests/pd row named `pel_hp_*` or `pel_hq_*` (EXT_LIB_PD): a message that resizes a class's heap, whose `malloc` and
-  `realloc` are the externals runtime's only in the library build. A row of EXT_LIB_TRACE_EXTRA (below) also has the
+  `realloc` are the externals runtime's only in the library build; and `pel_fb_split` / `pel_fb_route`, float2bits'
+  messages under selectors of its own C (its descriptor's `outshapes` line), sent through the runtime's atom hook,
+  `pdlang_ext_call_a`, which the library build links from libpdlang_extrt.a. A row of EXT_LIB_TRACE_EXTRA (below) also has the
   argument `EXT_LIB_TRACE_EXTRA.<row>`, its `-extlib` row's trace judged with that post left out, and a comment saying
   why; a row of EXT_LIB_WASM32_TOL (below) has the argument `EXT_LIB_WASM32_TOL.<row>`, its `-extlib-wasm32` row's
   audio judged by pdlang's `tol` within those limits, with a comment and a `tol` deviations line saying why; a row of
@@ -77,7 +79,7 @@ PD_ROWS = os.path.join("tests", "pd")
 SIGNAL_ROWS = os.path.join("tests", "signal")
 LIB_ROWS = os.path.join("tests", "lib")
 # the tests/pd rows that also build linked with the classes' library (the docstring)
-EXT_LIB_PD = ("pel_hp_", "pel_hq_")
+EXT_LIB_PD = ("pel_hp_", "pel_hq_", "pel_fb_split", "pel_fb_route")
 DESCRIPTORS = "descriptors"
 # the oracle's creators of the prefixed boxes (prefix_source), linked into the golden of each row that has one
 PREFIX_C = os.path.join(SUITE, "prefix.c")
