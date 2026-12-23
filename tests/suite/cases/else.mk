@@ -137,6 +137,12 @@ pel_c_chance-libpd pel_c_chance-pdlang: golden/libpd-c/pel_c_chance.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_c_changed := descriptors
+ORACLE_C.pel_c_changed := changed_setup=src/control/changed.c
+pel_c_changed-libpd pel_c_changed-pdlang: golden/libpd-c/pel_c_changed.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_c_delace := descriptors
 ORACLE_C.pel_c_delace := delace_setup=src/control/delace.c
 pel_c_delace-libpd pel_c_delace-pdlang: golden/libpd-c/pel_c_delace.out
@@ -303,9 +309,21 @@ pel_c_rint-libpd pel_c_rint-pdlang: golden/libpd-c/pel_c_rint.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_c_robin := descriptors
+ORACLE_C.pel_c_robin := robin_setup=src/control/robin.c
+pel_c_robin-libpd pel_c_robin-pdlang: golden/libpd-c/pel_c_robin.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_c_routeall := descriptors
 ORACLE_C.pel_c_routeall := routeall_setup=src/control/routeall.c
 pel_c_routeall-libpd pel_c_routeall-pdlang: golden/libpd-c/pel_c_routeall.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_c_router := descriptors
+ORACLE_C.pel_c_router := router_setup=src/control/router.c
+pel_c_router-libpd pel_c_router-pdlang: golden/libpd-c/pel_c_router.out
 	exact $@ $^
 	trace $@ $^
 
@@ -441,6 +459,61 @@ pel_cf_pre-libpd pel_cf_pre-pdlang: golden/libpd-c/pel_cf_pre.out
 EXT_PATH.pel_cf_refused_set := descriptors
 pel_cf_refused_set-libpd pel_cf_refused_set-pdlang:
 	refused $@ $^ 'a `set` message into `conv.filt~` names its table at run time'
+
+EXT_PATH.pel_chg_chain := descriptors
+ORACLE_C.pel_chg_chain := router_setup=src/control/router.c changed_setup=src/control/changed.c
+pel_chg_chain-libpd pel_chg_chain-pdlang: golden/libpd-c/pel_chg_chain.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_chg_f := descriptors
+ORACLE_C.pel_chg_f := changed_setup=src/control/changed.c
+pel_chg_f-libpd pel_chg_f-pdlang: golden/libpd-c/pel_chg_f.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_chg_fresh := descriptors
+ORACLE_C.pel_chg_fresh := changed_setup=src/control/changed.c
+pel_chg_fresh-libpd pel_chg_fresh-pdlang: golden/libpd-c/pel_chg_fresh.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_chg_init := descriptors
+ORACLE_C.pel_chg_init := changed_setup=src/control/changed.c
+pel_chg_init-libpd pel_chg_init-pdlang: golden/libpd-c/pel_chg_init.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_chg_mix := descriptors
+ORACLE_C.pel_chg_mix := changed_setup=src/control/changed.c
+EXT_LIB.pel_chg_mix := 1
+pel_chg_mix-libpd pel_chg_mix-pdlang: golden/libpd-c/pel_chg_mix.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_chg_one := descriptors
+ORACLE_C.pel_chg_one := changed_setup=src/control/changed.c
+pel_chg_one-libpd pel_chg_one-pdlang: golden/libpd-c/pel_chg_one.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_chg_rin := descriptors
+ORACLE_C.pel_chg_rin := changed_setup=src/control/changed.c
+pel_chg_rin-libpd pel_chg_rin-pdlang: golden/libpd-c/pel_chg_rin.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_chg_rkinds := descriptors
+ORACLE_C.pel_chg_rkinds := changed_setup=src/control/changed.c
+pel_chg_rkinds-libpd pel_chg_rkinds-pdlang: golden/libpd-c/pel_chg_rkinds.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_chg_twice := descriptors
+ORACLE_C.pel_chg_twice := changed_setup=src/control/changed.c
+pel_chg_twice-libpd pel_chg_twice-pdlang: golden/libpd-c/pel_chg_twice.out
+	exact $@ $^
+	trace $@ $^
 
 EXT_PATH.pel_d_default_args := descriptors
 ORACLE_C.pel_d_default_args := args_setup=src/control/args.c default_setup=src/control/default.c pel_prefix_setup=tests/suite/prefix.c
@@ -1663,6 +1736,83 @@ pel_rmp_reset-libpd pel_rmp_reset-pdlang: golden/libpd-c/pel_rmp_reset.out
 EXT_PATH.pel_rmp_sig := descriptors
 ORACLE_C.pel_rmp_sig := ramp_tilde_setup=src/audio/ramp~.c
 pel_rmp_sig-libpd pel_rmp_sig-pdlang: golden/libpd-c/pel_rmp_sig.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rob_f := descriptors
+ORACLE_C.pel_rob_f := robin_setup=src/control/robin.c
+pel_rob_f-libpd pel_rob_f-pdlang: golden/libpd-c/pel_rob_f.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rob_mix := descriptors
+ORACLE_C.pel_rob_mix := robin_setup=src/control/robin.c
+EXT_LIB.pel_rob_mix := 1
+pel_rob_mix-libpd pel_rob_mix-pdlang: golden/libpd-c/pel_rob_mix.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rob_names := descriptors
+ORACLE_C.pel_rob_names := robin_setup=src/control/robin.c
+pel_rob_names-libpd pel_rob_names-pdlang: golden/libpd-c/pel_rob_names.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rob_one := descriptors
+ORACLE_C.pel_rob_one := robin_setup=src/control/robin.c
+pel_rob_one-libpd pel_rob_one-pdlang: golden/libpd-c/pel_rob_one.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rob_refused_runsym := descriptors
+pel_rob_refused_runsym-libpd pel_rob_refused_runsym-pdlang:
+	refused $@ $^ 'into this object is not lowered by the run-time queue'
+
+EXT_PATH.pel_rob_set := descriptors
+ORACLE_C.pel_rob_set := robin_setup=src/control/robin.c
+pel_rob_set-libpd pel_rob_set-pdlang: golden/libpd-c/pel_rob_set.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rob_six := descriptors
+ORACLE_C.pel_rob_six := robin_setup=src/control/robin.c
+pel_rob_six-libpd pel_rob_six-pdlang: golden/libpd-c/pel_rob_six.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rob_type := descriptors
+ORACLE_C.pel_rob_type := robin_setup=src/control/robin.c
+pel_rob_type-libpd pel_rob_type-pdlang: golden/libpd-c/pel_rob_type.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rou_f := descriptors
+ORACLE_C.pel_rou_f := router_setup=src/control/router.c
+pel_rou_f-libpd pel_rou_f-pdlang: golden/libpd-c/pel_rou_f.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rou_mix := descriptors
+ORACLE_C.pel_rou_mix := router_setup=src/control/router.c
+pel_rou_mix-libpd pel_rou_mix-pdlang: golden/libpd-c/pel_rou_mix.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rou_off := descriptors
+ORACLE_C.pel_rou_off := router_setup=src/control/router.c
+pel_rou_off-libpd pel_rou_off-pdlang: golden/libpd-c/pel_rou_off.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rou_one := descriptors
+ORACLE_C.pel_rou_one := router_setup=src/control/router.c
+pel_rou_one-libpd pel_rou_one-pdlang: golden/libpd-c/pel_rou_one.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rou_six := descriptors
+ORACLE_C.pel_rou_six := router_setup=src/control/router.c
+pel_rou_six-libpd pel_rou_six-pdlang: golden/libpd-c/pel_rou_six.out
 	exact $@ $^
 	trace $@ $^
 
@@ -3478,9 +3628,17 @@ pel_u_pluck_midi-libpd pel_u_pluck_midi-pdlang: golden/libpd-c/pel_u_pluck_midi.
 	exact $@ $^
 	trace $@ $^
 
-EXT_PATH.pel_v_chg_refused_out1 := descriptors
-pel_v_chg_refused_out1-libpd pel_v_chg_refused_out1-pdlang:
-	refused $@ $^ 'a connection from an outlet of a C external that sends neither a float, a bang nor a list of floats'
+EXT_PATH.pel_v_changed := descriptors
+ORACLE_C.pel_v_changed := changed_setup=src/control/changed.c
+pel_v_changed-libpd pel_v_changed-pdlang: golden/libpd-c/pel_v_changed.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_v_chg_out1 := descriptors
+ORACLE_C.pel_v_chg_out1 := changed_setup=src/control/changed.c
+pel_v_chg_out1-libpd pel_v_chg_out1-pdlang: golden/libpd-c/pel_v_chg_out1.out
+	exact $@ $^
+	trace $@ $^
 
 EXT_PATH.pel_v_op := descriptors
 ORACLE_C.pel_v_op := op_setup=src/control/op.c
@@ -3505,10 +3663,6 @@ ORACLE_C.pel_v_pack2_bang := pack2_setup=src/control/pack2.c
 pel_v_pack2_bang-libpd pel_v_pack2_bang-pdlang: golden/libpd-c/pel_v_pack2_bang.out
 	exact $@ $^
 	trace $@ $^
-
-EXT_PATH.pel_v_refused_changed := descriptors
-pel_v_refused_changed-libpd pel_v_refused_changed-pdlang:
-	refused $@ $^ 'a message into a C external other than a bang, a float, a list of floats'
 
 EXT_PATH.pel_v_refused_selector_main := descriptors
 pel_v_refused_selector_main-libpd pel_v_refused_selector_main-pdlang:
