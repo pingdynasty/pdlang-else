@@ -46,9 +46,9 @@ What it writes:
   `pel_brk_a`, break's parts of a message with names, each name compared by the hook; and `pel_hot_mix`, hot's
   messages with names kept in one call and sent by a later one; and `pel_rob_mix` / `pel_chg_mix`, robin's and
   changed's messages sent on whole; and `pel_del_mix` / `pel_unm_mix`, the names of a list delace deals and unmerge
-  cuts in groups, and `pel_lsp_sym`, listspread's names, a symbol each. A row of
-  EXT_LIB_TRACE_EXTRA (below) also has the
-  argument `EXT_LIB_TRACE_EXTRA.<row>`, its `-extlib` row's trace judged with that post left out, and a comment saying
+  cuts in groups, and `pel_lsp_sym`, listspread's names, a symbol each; and `pel_sl_mix`, the names of a list slice
+  cuts in two, and `pel_rta_mix`, routeall's messages sent on whole from the outlet its C picks. A row of
+  EXT_LIB_TRACE_EXTRA (below) also has the argument `EXT_LIB_TRACE_EXTRA.<row>`, its `-extlib` row's trace judged with that post left out, and a comment saying
   why; a row of EXT_LIB_WASM32_TOL (below) has the argument `EXT_LIB_WASM32_TOL.<row>`, its `-extlib-wasm32` row's
   audio judged by pdlang's `tol` within those limits, with a comment and a `tol` deviations line saying why; a row of
   HOST_HEAP has the argument `HOST_HEAP.<row>`, the bytes of C externals heap its host gives (its
@@ -88,7 +88,7 @@ LIB_ROWS = os.path.join("tests", "lib")
 # the tests/pd rows that also build linked with the classes' library (the docstring)
 EXT_LIB_PD = ("pel_hp_", "pel_hq_", "pel_fb_split", "pel_fb_route", "pel_fac_a", "pel_lsp_a", "pel_s2a_sym",
               "pel_brk_a", "pel_hot_mix", "pel_rob_mix", "pel_chg_mix", "pel_del_mix", "pel_unm_mix",
-              "pel_lsp_sym")
+              "pel_lsp_sym", "pel_sl_mix", "pel_rta_mix")
 DESCRIPTORS = "descriptors"
 # the oracle's creators of the prefixed boxes (prefix_source), linked into the golden of each row that has one
 PREFIX_C = os.path.join(SUITE, "prefix.c")
@@ -494,6 +494,11 @@ REFUSED_OWN = {
         "into this object is not lowered by the run-time queue",
         "a name a `makefilename` makes at run time, into `delace`: pdlang deals only the names a message gives as "
         "constants (the descriptor's `symatoms` and `listsends` lines), and the queue refuses a run-time symbol into "
+        "the box first"),
+    "pel_rta_refused_runsym": (
+        "into this object is not lowered by the run-time queue",
+        "a name a `makefilename` makes at run time, into `routeall`: pdlang sends on only the names a message gives as "
+        "constants (the descriptor's `symatoms` and `echoparts` lines), and the queue refuses a run-time symbol into "
         "the box first"),
     "pel_brk_refused_parts": (
         "for which an outlet would need more than 64 arms, is not lowered in libpd / pdlang mode",

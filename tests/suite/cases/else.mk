@@ -406,6 +406,12 @@ EXT_PATH.pel_cb_sub := descriptors
 pel_cb_sub-libpd pel_cb_sub-pdlang:
 	refused $@ $^ '`closebang` in a sub-patch or an abstraction: Pd calls the `loadbang` method of the C external with `LB_CLOSE` when the patch closes, and pdlang builds no close-time call'
 
+EXT_PATH.pel_ceil_word := descriptors
+ORACLE_C.pel_ceil_word := ceil_setup=src/control/ceil.c
+pel_ceil_word-libpd pel_ceil_word-pdlang: golden/libpd-c/pel_ceil_word.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_cf_abs := descriptors
 ORACLE_C.pel_cf_abs := setup_conv0x2efilt_tilde=src/audio/conv.filt~.c
 ORACLE_SHARED.pel_cf_abs := src/shared/buffer.c
@@ -571,6 +577,12 @@ pel_del_refused_runsym-libpd pel_del_refused_runsym-pdlang:
 EXT_PATH.pel_del_run := descriptors
 ORACLE_C.pel_del_run := delace_setup=src/control/delace.c
 pel_del_run-libpd pel_del_run-pdlang: golden/libpd-c/pel_del_run.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_del_word := descriptors
+ORACLE_C.pel_del_word := delace_setup=src/control/delace.c
+pel_del_word-libpd pel_del_word-pdlang: golden/libpd-c/pel_del_word.out
 	exact $@ $^
 	trace $@ $^
 
@@ -1370,6 +1382,12 @@ pel_lsp_sym-libpd pel_lsp_sym-pdlang: golden/libpd-c/pel_lsp_sym.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_lsp_word := descriptors
+ORACLE_C.pel_lsp_word := listspread_setup=src/control/listspread.c
+pel_lsp_word-libpd pel_lsp_word-pdlang: golden/libpd-c/pel_lsp_word.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_m_ffdelay_freeze_clear := descriptors
 ORACLE_C.pel_m_ffdelay_freeze_clear := ffdelay_tilde_setup=src/audio/ffdelay~.c
 ORACLE_SHARED.pel_m_ffdelay_freeze_clear := src/shared/buffer.c src/shared/magic.c
@@ -1899,6 +1917,47 @@ pel_rs_refused_value-libpd pel_rs_refused_value-pdlang:
 EXT_PATH.pel_rs_two := descriptors
 ORACLE_C.pel_rs_two := receiver_setup=src/control/receiver.c pel_prefix_setup=tests/suite/prefix.c
 pel_rs_two-libpd pel_rs_two-pdlang: golden/libpd-c/pel_rs_two.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rta_chain := descriptors
+ORACLE_C.pel_rta_chain := routeall_setup=src/control/routeall.c changed_setup=src/control/changed.c
+pel_rta_chain-libpd pel_rta_chain-pdlang: golden/libpd-c/pel_rta_chain.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rta_index := descriptors
+ORACLE_C.pel_rta_index := routeall_setup=src/control/routeall.c
+pel_rta_index-libpd pel_rta_index-pdlang: golden/libpd-c/pel_rta_index.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rta_mix := descriptors
+ORACLE_C.pel_rta_mix := routeall_setup=src/control/routeall.c
+EXT_LIB.pel_rta_mix := 1
+pel_rta_mix-libpd pel_rta_mix-pdlang: golden/libpd-c/pel_rta_mix.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rta_one := descriptors
+ORACLE_C.pel_rta_one := routeall_setup=src/control/routeall.c
+pel_rta_one-libpd pel_rta_one-pdlang: golden/libpd-c/pel_rta_one.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rta_refused_runsym := descriptors
+pel_rta_refused_runsym-libpd pel_rta_refused_runsym-pdlang:
+	refused $@ $^ 'into this object is not lowered by the run-time queue'
+
+EXT_PATH.pel_rta_run := descriptors
+ORACLE_C.pel_rta_run := routeall_setup=src/control/routeall.c
+pel_rta_run-libpd pel_rta_run-pdlang: golden/libpd-c/pel_rta_run.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_rta_types := descriptors
+ORACLE_C.pel_rta_types := routeall_setup=src/control/routeall.c
+pel_rta_types-libpd pel_rta_types-pdlang: golden/libpd-c/pel_rta_types.out
 	exact $@ $^
 	trace $@ $^
 
@@ -3392,15 +3451,52 @@ EXT_PATH.pel_shp_refused_set := descriptors
 pel_shp_refused_set-libpd pel_shp_refused_set-pdlang:
 	refused $@ $^ 'a `set` message into `shaper~` names its table at run time'
 
+EXT_PATH.pel_sl_chain := descriptors
+ORACLE_C.pel_sl_chain := changed_setup=src/control/changed.c slice_setup=src/control/slice.c
+pel_sl_chain-libpd pel_sl_chain-pdlang: golden/libpd-c/pel_sl_chain.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sl_mix := descriptors
+ORACLE_C.pel_sl_mix := slice_setup=src/control/slice.c
+EXT_LIB.pel_sl_mix := 1
+pel_sl_mix-libpd pel_sl_mix-pdlang: golden/libpd-c/pel_sl_mix.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sl_names_neg := descriptors
+ORACLE_C.pel_sl_names_neg := slice_setup=src/control/slice.c
+pel_sl_names_neg-libpd pel_sl_names_neg-pdlang: golden/libpd-c/pel_sl_names_neg.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sl_names_zero := descriptors
+ORACLE_C.pel_sl_names_zero := slice_setup=src/control/slice.c
+pel_sl_names_zero-libpd pel_sl_names_zero-pdlang: golden/libpd-c/pel_sl_names_zero.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_sl_neg := descriptors
 ORACLE_C.pel_sl_neg := slice_setup=src/control/slice.c
 pel_sl_neg-libpd pel_sl_neg-pdlang: golden/libpd-c/pel_sl_neg.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_sl_one := descriptors
+ORACLE_C.pel_sl_one := slice_setup=src/control/slice.c
+pel_sl_one-libpd pel_sl_one-pdlang: golden/libpd-c/pel_sl_one.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_sl_pos := descriptors
 ORACLE_C.pel_sl_pos := slice_setup=src/control/slice.c
 pel_sl_pos-libpd pel_sl_pos-pdlang: golden/libpd-c/pel_sl_pos.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sl_post := descriptors
+ORACLE_C.pel_sl_post := slice_setup=src/control/slice.c
+pel_sl_post-libpd pel_sl_post-pdlang: golden/libpd-c/pel_sl_post.out
 	exact $@ $^
 	trace $@ $^
 
@@ -3411,6 +3507,18 @@ pel_sl_refused_rin-libpd pel_sl_refused_rin-pdlang:
 EXT_PATH.pel_sl_rin_float := descriptors
 ORACLE_C.pel_sl_rin_float := slice_setup=src/control/slice.c
 pel_sl_rin_float-libpd pel_sl_rin_float-pdlang: golden/libpd-c/pel_sl_rin_float.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sl_rin_sym := descriptors
+ORACLE_C.pel_sl_rin_sym := slice_setup=src/control/slice.c
+pel_sl_rin_sym-libpd pel_sl_rin_sym-pdlang: golden/libpd-c/pel_sl_rin_sym.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_sl_run := descriptors
+ORACLE_C.pel_sl_run := slice_setup=src/control/slice.c
+pel_sl_run-libpd pel_sl_run-pdlang: golden/libpd-c/pel_sl_run.out
 	exact $@ $^
 	trace $@ $^
 
