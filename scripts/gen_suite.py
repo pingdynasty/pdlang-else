@@ -88,7 +88,7 @@ LIB_ROWS = os.path.join("tests", "lib")
 # the tests/pd rows that also build linked with the classes' library (the docstring)
 EXT_LIB_PD = ("pel_hp_", "pel_hq_", "pel_fb_split", "pel_fb_route", "pel_fac_a", "pel_lsp_a", "pel_s2a_sym",
               "pel_brk_a", "pel_hot_mix", "pel_rob_mix", "pel_chg_mix", "pel_del_mix", "pel_unm_mix",
-              "pel_lsp_sym", "pel_sl_mix", "pel_rta_mix")
+              "pel_lsp_sym", "pel_sl_mix", "pel_rta_mix", "p392t_rta_mix", "p392t_match_3")
 DESCRIPTORS = "descriptors"
 # the oracle's creators of the prefixed boxes (prefix_source), linked into the golden of each row that has one
 PREFIX_C = os.path.join(SUITE, "prefix.c")
@@ -521,27 +521,30 @@ def refused(row):
     """Is `row` a `_refused_` row (its name, REFUSED_WHERE or REFUSED_LEAK)?"""
     return REFUSED in row or row in REFUSED_WHERE or row in REFUSED_LEAK
 # The rows of a class whose inlets and outlets a creation value sets (the descriptor's `letvalues` line) or the number
-# of its creation arguments (a `variadic table` row of other lets): pdlang builds only the lets of the descriptor's
-# `inlets` / `outlets` lines, and Pd's box of that shape has others. Row -> (box, the atom and value named or None for
-# an argument-count row, what Pd's box has).
+# of its creation arguments (the rows of its `variadic table`): pdlang builds the lets the descriptor gives, and Pd's box
+# of that shape has others. Row -> (box, the atom and value named or None for an argument count past the table's rows,
+# what Pd's box has).
 LETS_REFUSED = {
     "pel_y_spread_refused_3_2": ("spread~ 3 2", (0, 3), "four inlets, three inputs and the spread"),
     "pel_y_spread_refused_2_3": ("spread~ 2 3", (1, 3), "three outlets"),
     "pel_y_mtx_refused_2": ("mtx~ 2", (0, 2), "two signal inlets"),
-    "pel_y_match_refused_2": ("match~ 1 2", None, "an outlet per value and one more"),
-    "pel_y_chance_t_refused_2": ("chance~ 50 50", None, "an outlet per probability and no float inlet"),
-    "pel_y_routeall_refused_2": ("routeall 1 2", None, "an outlet per value and one more"),
-    "pel_y_limit_refused_2": ("limit 100 1", None, "two outlets"),
-    "pel_y_chance_refused_2": ("chance 50 50", None, "an outlet per probability and no float inlet"),
-    "pel_y_pack2_refused_1": ("pack2 5", None, "one inlet"),
+    "pel_y_match_refused_6": ("match~ 1 2 3 4 5 6", None, "an outlet per value and one more"),
+    "pel_y_chance_t_refused_6": ("chance~ 1 2 3 4 5 6", None, "an outlet per probability and no float inlet"),
+    "pel_y_routeall_refused_6": ("routeall a b c d e f", None, "an outlet per value and one more"),
+    "pel_y_chance_refused_6": ("chance 1 2 3 4 5 6", None, "an outlet per probability and no float inlet"),
+    "pel_y_pack2_refused_9": ("pack2 1 2 3 4 5 6 7 8 9", None, "nine inlets"),
 }
+REFUSED_OWN["pel_y_limit_refused_2"] = (
+    "creation arguments (2) give `limit 100 1` the lets",
+    "a `limit 100 1`: the value of its second creation argument sets its lets (Pd's box has two outlets, `limit 100 0` "
+    "one), which a `variadic table` row, matched by the number and the kinds of the arguments, does not tell apart, so "
+    "pdlang builds only the lets of the descriptor's `inlets` / `outlets` lines")
 for _row, (_box, _at, _pd) in LETS_REFUSED.items():
     if _at is None:
         REFUSED_OWN[_row] = (
-            f"creation arguments ({len(_box.split()) - 1}) give `{_box}` the lets",
-            f"a `{_box}`: its number of creation arguments sets its lets (Pd's box has {_pd}), and pdlang builds only "
-            "the lets of the descriptor's `inlets` / `outlets` lines (its `variadic table` row of these arguments has "
-            "others)")
+            f"creation arguments ({len(_box.split()) - 1}) are not covered by the descriptor of `{_box.split()[0]}`",
+            f"a `{_box}`: its number of creation arguments sets its lets (Pd's box has {_pd}), and pdlang builds the "
+            "rows of the descriptor's `variadic table`, which has none of so many")
     else:
         _cls = _box.split()[0]
         REFUSED_OWN[_row] = (

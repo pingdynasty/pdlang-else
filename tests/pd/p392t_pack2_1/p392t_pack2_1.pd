@@ -1,0 +1,13 @@
+#N canvas 0 0 900 700 10;
+#X obj 20 20 osc~ 440;
+#X obj 20 50 dac~;
+#X obj 20 80 loadbang;
+#X msg 20 110 bang \, 5 \, 7 8 9 \, set 4 \, bang;
+#X obj 20 140 pack2 1;
+#X obj 20 170 t b b;
+#X obj 20 200 print po0;
+#X connect 0 0 1 0;
+#X connect 2 0 5 0;
+#X connect 5 0 3 0;
+#X connect 3 0 4 0;
+#X connect 4 0 6 0;
