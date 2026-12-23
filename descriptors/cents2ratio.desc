@@ -1,3 +1,4 @@
+format             13
 class              cents2ratio
 setup              cents2ratio_setup
 library            else ea4610c  Source/Control/cents2ratio.c  sha256 f8ba7d4a8436d59c0668ef96e23ec13e2c59b1de60a7c9eab8e739e0c85df148  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 sends              list=0:1 set=none
+listsends          list=each:0@0=0:1

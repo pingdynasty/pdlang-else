@@ -1,3 +1,4 @@
+format             12
 class              xfade~
 setup              xfade_tilde_setup
 library            else ea4610c  Source/Audio/xfade~.c  sha256 c02a972f68b20ded38e30716e360e2cbd81f783f427214c6c32cb0a468fa793e  licence WTFPL
@@ -15,3 +16,4 @@ emits_from_perform no
 variadic           none
 inlet_scalars      2=ctor
 letvalues          arg0=<2
+letshapes          arg0=2..<3 in s s s s s out s s heap 80 scalars 4=ctor ; arg0=3..<4 in s s s s s s s out s s s heap 128 scalars 6=ctor ; arg0=4..<5 in s s s s s s s s s out s s s s heap 160 scalars 8=ctor ; arg0=5..<6 in s s s s s s s s s s s out s s s s s heap 208 scalars 10=ctor ; arg0=6..<7 in s s s s s s s s s s s s s out s s s s s s heap 240 scalars 12=ctor ; arg0=7..<8 in s s s s s s s s s s s s s s s out s s s s s s s heap 288 scalars 14=ctor ; arg0=8 in s s s s s s s s s s s s s s s s s out s s s s s s s s heap 320 scalars 16=ctor

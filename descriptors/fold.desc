@@ -1,3 +1,4 @@
+format             13
 class              fold
 setup              fold_setup
 library            else ea4610c  Source/Control/fold.c  sha256 bd427b97fb51e85082cae661ed53afdcc1ecf35c7ef58420be73084e8f787b88  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 sends              list=0:1 set=none
+listsends          list=each:0@0=0:1

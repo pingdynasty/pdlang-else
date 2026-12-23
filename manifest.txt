@@ -27,6 +27,11 @@
 #                 whose lets the NUMBER of its arguments sets (`chance~ 50 50`, `pack2 5`) has vectors of 0..3 atoms
 #                 instead, which make its
 #                 descriptor's `variadic table`: an instance whose row has other lets is refused the same way
+#   letshapes     a class of a `letvalues` line of one entry whose lets at the grid's other values the generator
+#                 measures (repeatable): the descriptor's `letshapes` line has a row per run of values that give the
+#                 same other lets, with their heap, proxies and sends (docs/DESIGN-externals.md 2.11 in pdlang);
+#                 pdlang builds a box at a value of a row (`router 5`, `selector 6`, `xfade~ 2`, `select~ 3`) and
+#                 still refuses a value above 8, the grid's last integer
 #   getbytes-header  a class whose C reallocs or frees a block it took with getbytes, as Pd's libc build lets it
 #                 (repeatable; `limit` reallocs its message block): the generator, `make lib` (externals/build.sh) and
 #                 pdlang's suite rows compile it with the runtime's getbytes that writes malloc's header, so its
@@ -41,7 +46,8 @@
 #                 (`allpass.rev~`'s `size <ms>`; docs/DESIGN-externals.md 2.3 in pdlang)
 #   msgheap-state `<class> <atoms> , <message> ...`: the instance those measurements make, its creation atoms (`-` for
 #                 none) and the messages it gets first (`limit 10 , bang`: a first message closes it for 10 ms, and
-#                 only a closed `limit` stores, and grows for, the next one)
+#                 only a closed `limit` stores, and grows for, the next one; `unmerge 8`: the box of the most outlets
+#                 pdlang builds, whose constructor's heap the copy of a message comes on top of)
 #   ctorflag      `<class> <flag> <value>;<value>...`: a creation flag the generator measures (repeatable, each flag of a
 #                 class once), making the instance with `<flag> <value>` alone at each value; the descriptor's `flags`
 #                 line holds what it found: `heap <rule>` when the flag's float sizes the heap (`rand.hist -size 1000`,
@@ -80,6 +86,54 @@
 #   ctorhang      `<class> <flag>`: a flag with which the class's constructor never returns (`fdn.rev~ -exp`): the
 #                 generator checks it still runs after 10 s, and the descriptor's `flags` line has `<flag> hangs`,
 #                 which pdlang refuses by name
+#   listsends     a class that sends the list it got (a `list` method and a `c:list1` outlet) whose lists the
+#                 generator measures (repeatable): it sends each creation vector's instance the empty list and lists
+#                 of 1..16 floats, and the descriptor's `listsends` line has the rule of a closed set that predicts
+#                 every call of the method (`unmerge`'s `list=groups:1:1`, `delace`'s `list=deal`, `ceil`'s
+#                 `list=each:0`, `sort`'s `list=each:1,0`, `routeall`'s `list=one:0|1|2|3`, `fold`'s
+#                 `list=each:0@0=0:1`: its empty list sends one float, `quantizer`'s `list=each:0@0=0:0`: its empty
+#                 list sends the empty list, `op`'s `float=widest:0 list=widest:0`: max(L, k) atoms, k its right
+#                 operand's floats, `slice`'s `list=split:0:1`: the list cut in two at its count, creation atom 0 or
+#                 its inlet 1's float), or no line when none does (`loop`); pdlang
+#                 builds a list of two or more floats into such a box, which it refuses by name without the line
+#                 (docs/DESIGN-externals.md 2.11 in pdlang)
+#   outshapes     a control class whose outlet sends messages under selectors of its own C (`float2bits`'s
+#                 `mantissa`, `exponent` and `sign`) (repeatable): the generator records each outlet's messages by
+#                 selector and atom types under the `sends` probes, and the descriptor's `outshapes` line has them
+#                 (`0=list:f32,mantissa:f23,exponent:f8,sign:f1`); pdlang builds a connection from such an outlet, one
+#                 arm per shape, which it refuses by name without the line (docs/DESIGN-externals.md 2.13 in pdlang);
+#                 a class of a `letshapes` line has the line in each row too, measured at the row's values; a
+#                 selector that is the name the probe gave is written `(s)` (`symbol2any`'s `0=bang:-,(s):-`, format
+#                 17): pdlang sends it on as the name it gave the box
+#   symatoms      a control class whose `symbol` and `anything` slots the generator probes with a name at atom 0
+#                 (repeatable): its descriptor's `symatoms` line (format 15) names each slot whose probes send only
+#                 the floats, bangs or `outshapes` shapes of its outlets and take no heap but the row's `heap_msg`,
+#                 given back before the call returns, so pdlang calls it with a constant `symbol <name>`:
+#                 `symbol2any`, which sends a plain name on as its selector (its copy of the name, at most 256
+#                 bytes, its `heap_msg`); `<slot>=*` (format 18) is a name at every atom of the slot's messages, for a
+#                 class of an `outshapes` or `echoparts` line (`break`'s `anything=*`), its `list` slot's too
+#                 (`listspread`), and for one whose `listsends` rule says where each atom of a list leaves (`delace`,
+#                 `unmerge`), a name among them (format 22)
+#   echoparts     a control class whose outlets send parts of the message a call got, each a run of its atoms led by
+#                 a name (repeatable): `break -` sends `-a 1 2`, `-b x 3` and `-c` for `-a 1 2 -b x 3 -c`. The
+#                 descriptor's `echoparts` line (format 19) has the outlets whose every probed message is such a part;
+#                 pdlang builds one arm per part of the call's message (docs/DESIGN-externals.md 2.13 in pdlang).
+#                 `whole` after them (format 21): each message is the call's message whole, one arm; `*` for the
+#                 outlets: every outlet of every box, for a class whose outlets its creation atoms count (`robin`,
+#                 `router`)
+#   stored        a control class that keeps the last message an inlet got and sends it on a later call (`hot`) or from
+#                 its clock (repeatable). The descriptor's `stored` line (format 20) says when, which outlet sends
+#                 which inlet's message, and what a bang, `set` and an inlet that got nothing do; the generator writes
+#                 it, with the `symatoms` line, only when it predicts every message of its probes. pdlang builds an arm
+#                 per message the box can get (docs/DESIGN-externals.md 2.13 in pdlang). `stored bang` (format 21): a
+#                 bang sends the last message any inlet got, any other message into the first inlet is sent itself or
+#                 not at all, and one into another inlet is only kept (`changed`, whose `echoparts` line has the outlet
+#                 for a message like the one before)
+#   outprobes     `<class> <selector> <vector>;<vector>...`: messages into the first inlet of an `outshapes` or
+#                 `echoparts` class that the generator also sends when it measures that line, for those no `sends`
+#                 probe reaches (repeatable, each selector of a class once; the vectors as `msgheap` writes them):
+#                 `factor`'s powers of two give each list length 1 to 24, `listspread`'s floats 1..8 a bang from each
+#                 outlet, `break`'s messages the cuts at its creation symbols `x` and `xy` and a list's empty first part
 #
 # A class row: the class name; its setup function; its source; the source's path upstream; its licence (the word the
 # descriptor records); the kind (`signal` a unit of pdlang's signal seam, `control` a call target of its run-time queue,
@@ -193,6 +247,69 @@ letvalues     xgate~
 letvalues     xselect~
 letvalues     pan~
 letvalues     selector
+letvalues     hot
+letshapes     shift
+letshapes     robin
+letshapes     router
+letshapes     selector
+letshapes     listspread
+letshapes     delace
+letshapes     unmerge
+letshapes     xfade~
+letshapes     rotate~
+letshapes     select~
+letshapes     unmerge~
+letshapes     xgate2~
+letshapes     xselect2~
+letshapes     pan~
+letshapes     autofade~
+letshapes     autofade2~
+letshapes     xgate~
+letshapes     xselect~
+letshapes     hot
+listsends     ceil
+listsends     cents2ratio
+listsends     delace
+listsends     floor
+listsends     fold
+listsends     hz2rad
+listsends     op
+listsends     quantizer
+listsends     rad2hz
+listsends     ratio2cents
+listsends     rescale
+listsends     rint
+listsends     routeall
+listsends     sign
+listsends     slice
+listsends     sort
+listsends     tanh
+listsends     trunc
+listsends     unmerge
+listsends     wrap2
+outshapes     float2bits
+outshapes     factor
+outshapes     listspread
+outshapes     symbol2any
+echoparts     break
+echoparts     robin
+echoparts     router
+echoparts     changed
+stored        hot
+stored        limit
+stored        changed
+symatoms      symbol2any
+symatoms      break
+symatoms      robin
+symatoms      router
+symatoms      listspread
+symatoms      delace
+symatoms      unmerge
+outprobes     factor float 1;2;4;8;16;32;64;128;256;512;1024;2048;4096;8192;16384;32768;65536;131072;262144;524288;1048576;2097152;4194304;8388608;16777216
+outprobes     listspread float 1;2;3;4;5;6;7;8
+outprobes     listspread list 1 a;1 a b c d e f g h
+outprobes     break y 1 x 2 xa 3 b;x;1 x;x x
+outprobes     break list 1 2 x 3;x 3
 getbytes-header limit
 msgheap       mov.avg~ size 200;400;1000
 msgheap       mov.rms~ size 2000;4000;8000
@@ -202,6 +319,8 @@ msgheap       impseq~ set 1 0 1;1;-
 msgheap       limit list 40*1;48*1;64*1
 msgheap       limit anything 40*1;48*1;64*1
 msgheap-state limit 10 , bang
+msgheap       unmerge anything 1;1 2 3;8*1
+msgheap-state unmerge 8
 ctorflag      comb.rev~ -size 1000;2000;4000
 ctorflag      fbdelay~ -size 1000;2000;4000
 ctorflag      fbdelay2~ -size 1000;2000;4000
@@ -326,18 +445,19 @@ power~               | power_tilde_setup              | src/audio/power~.c      
 sequencer~           | sequencer_tilde_setup          | src/audio/sequencer~.c             | Source/Audio/sequencer~.c              | WTFPL | signal    | 0 | -
 smooth~              | smooth_tilde_setup             | src/audio/smooth~.c                | Source/Audio/smooth~.c                 | WTFPL | signal    | 0 | -
 bicoeff2             | bicoeff2_setup                 | src/control/bicoeff2.c             | Source/Control/bicoeff2.c              | WTFPL | control   | 0 | -
-break                | break_setup                    | src/control/break.c                | Source/Control/break.c                 | WTFPL | control   | 0 | -
+break                | break_setup                    | src/control/break.c                | Source/Control/break.c                 | WTFPL | control   | 0 | -;x;xy
 car2pol              | car2pol_setup                  | src/control/car2pol.c              | Source/Control/car2pol.c               | WTFPL | control   | 0 | -
 cartopol             | cartopol_setup                 | src/control/car2pol.c              | Source/Control/car2pol.c               | WTFPL | control   | 0 | -
 ceil                 | ceil_setup                     | src/control/ceil.c                 | Source/Control/ceil.c                  | WTFPL | control   | 0 | -
 cents2ratio          | cents2ratio_setup              | src/control/cents2ratio.c          | Source/Control/cents2ratio.c           | WTFPL | control   | 0 | -
 delace               | delace_setup                   | src/control/delace.c               | Source/Control/delace.c                | WTFPL | control   | 0 | -
 elapsed              | elapsed_setup                  | src/control/elapsed.c              | Source/Control/elapsed.c               | WTFPL | control   | 0 | -
-factor               | factor_setup                   | src/control/factor.c               | Source/Control/factor.c                | WTFPL | described | 0 | -
-float2bits           | float2bits_setup               | src/control/float2bits.c           | Source/Control/float2bits.c            | WTFPL | described | 0 | -
+factor               | factor_setup                   | src/control/factor.c               | Source/Control/factor.c                | WTFPL | control   | 0 | -
+float2bits           | float2bits_setup               | src/control/float2bits.c           | Source/Control/float2bits.c            | WTFPL | control   | 0 | -
 floor                | floor_setup                    | src/control/floor.c                | Source/Control/floor.c                 | WTFPL | control   | 0 | -
 fold                 | fold_setup                     | src/control/fold.c                 | Source/Control/fold.c                  | WTFPL | control   | 0 | -
 gcd                  | gcd_setup                      | src/control/gcd.c                  | Source/Control/gcd.c                   | WTFPL | control   | 0 | -
+hot                  | hot_setup                      | src/control/hot.c                  | Source/Control/hot.c                   | WTFPL | control   | 0 | -
 hz2rad               | hz2rad_setup                   | src/control/hz2rad.c               | Source/Control/hz2rad.c                | WTFPL | control   | 0 | -
 loop                 | loop_setup                     | src/control/loop.c                 | Source/Control/loop.c                  | WTFPL | control   | 0 | -
 noteinfo             | noteinfo_setup                 | src/control/noteinfo.c             | Source/Control/noteinfo.c              | WTFPL | control   | 0 | -
@@ -350,19 +470,19 @@ rad2hz               | rad2hz_setup                   | src/control/rad2hz.c    
 ratio2cents          | ratio2cents_setup              | src/control/ratio2cents.c          | Source/Control/ratio2cents.c           | WTFPL | control   | 0 | -
 rescale              | rescale_setup                  | src/control/rescale.c              | Source/Control/rescale.c               | WTFPL | control   | 0 | -
 rint                 | rint_setup                     | src/control/rint.c                 | Source/Control/rint.c                  | WTFPL | control   | 0 | -
-robin                | robin_setup                    | src/control/robin.c                | Source/Control/robin.c                 | WTFPL | described | 0 | -
+robin                | robin_setup                    | src/control/robin.c                | Source/Control/robin.c                 | WTFPL | control   | 0 | -
 routeall             | routeall_setup                 | src/control/routeall.c             | Source/Control/routeall.c              | WTFPL | control   | 0 | -;1;1 2;1 2 3
-router               | router_setup                   | src/control/router.c               | Source/Control/router.c                | WTFPL | described | 0 | -
+router               | router_setup                   | src/control/router.c               | Source/Control/router.c                | WTFPL | control   | 0 | -
 separate             | separate_setup                 | src/control/separate.c             | Source/Control/separate.c              | WTFPL | control   | 0 | -
 shift                | shift_setup                    | src/control/shift.c                | Source/Control/shift.c                 | WTFPL | control   | 0 | -
 sign                 | sign_setup                     | src/control/sign.c                 | Source/Control/sign.c                  | WTFPL | control   | 0 | -
-symbol2any           | symbol2any_setup               | src/control/symbol2any.c           | Source/Control/symbol2any.c            | WTFPL | described | 0 | -
+symbol2any           | symbol2any_setup               | src/control/symbol2any.c           | Source/Control/symbol2any.c            | WTFPL | control   | 256 | -
 tanh                 | tanh_setup                     | src/control/tanh.c                 | Source/Control/tanh.c                  | WTFPL | control   | 0 | -
 trunc                | trunc_setup                    | src/control/trunc.c                | Source/Control/trunc.c                 | WTFPL | control   | 0 | -
 unmerge              | unmerge_setup                  | src/control/unmerge.c              | Source/Control/unmerge.c               | WTFPL | control   | 0 | -
 wrap2                | wrap2_setup                    | src/control/wrap2.c                | Source/Control/wrap2.c                 | WTFPL | control   | 0 | -
 limit                | limit_setup                    | src/control/limit.c                | Source/Control/limit.c                 | WTFPL | control   | 1024 | -;1;1 2
-listspread           | listspread_setup               | src/control/listspread.c           | Source/Control/listspread.c            | WTFPL | described | 0 | -
+listspread           | listspread_setup               | src/control/listspread.c           | Source/Control/listspread.c            | WTFPL | control   | 0 | -
 suspedal             | suspedal_setup                 | src/control/suspedal.c             | Source/Control/suspedal.c              | WTFPL | control   | 0 | -
 trig.delay2~         | setup_trig0x2edelay2_tilde     | src/aliases/trig.delay2~.c         | Source/Extra/Aliases/trig.delay2~.c    | WTFPL | signal    | 0 | -
 autofade.mc~         | setup_autofade0x2emc_tilde     | src/audio/autofade.mc~.c           | Source/Audio/autofade.mc~.c            | WTFPL | signal    | 0 | -
@@ -482,7 +602,7 @@ imp~                 | imp_tilde_setup                | src/aliases/imp~.c      
 lb                   | lb_setup                       | src/aliases/lb.c                   | Source/Extra/Aliases/lb.c              | WTFPL | control   | 0 | -;2;-init;-init 2
 loadbanger           | loadbanger_setup               | src/control/loadbanger.c           | Source/Control/loadbanger.c            | WTFPL | control   | 0 | -;2;-init;-fin 2
 initmess             | initmess_setup                 | src/control/initmess.c             | Source/Control/initmess.c              | WTFPL | control   | 1040 | -;5;1 2;1 2 3;-2.5 foo
-changed              | changed_setup                  | src/control/changed.c              | Source/Control/changed.c               | WTFPL | described | 0 | -
+changed              | changed_setup                  | src/control/changed.c              | Source/Control/changed.c               | WTFPL | control   | 0 | -;5;foo;foo 1;1 2;1 a 2
 op                   | op_setup                       | src/control/op.c                   | Source/Control/op.c                    | WTFPL | control   | 0 | -;5
 pack2                | pack2_setup                    | src/control/pack2.c                | Source/Control/pack2.c                 | WTFPL | control   | 0 | -;1 2;1;1 2 3
 selector             | selector_setup                 | src/control/selector.c             | Source/Control/selector.c              | WTFPL | control   | 0 | -
@@ -495,4 +615,5 @@ wt~                  | wt_tilde_setup                 | src/aliases/wt~.c       
 wt2d~                | wt2d_tilde_setup               | src/audio/wt2d~.c                  | Source/Audio/wt2d~.c                   | WTFPL | signal    | 0 | -
 sort                 | sort_setup                     | src/control/sort.c                 | Source/Control/sort.c                  | WTFPL | control   | 0 | -
 closebang            | closebang_setup                | src/control/closebang.c            | Source/Control/closebang.c             | WTFPL | control   | 0 | -
+slice                | slice_setup                    | src/control/slice.c                | Source/Control/slice.c                 | WTFPL | control   | 0 | -
 

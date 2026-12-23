@@ -1,3 +1,4 @@
+format             13
 class              tanh
 setup              tanh_setup
 library            else ea4610c  Source/Control/tanh.c  sha256 2369085f760eeb92d3e2abb53c0541be0649790fe6118756cf0bacfc87695ad4  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 sends              bang=0:1 list=0:1
+listsends          list=each:0

@@ -1,9 +1,0 @@
-#N canvas 0 0 900 700 10;
-#X obj 20 20 osc~ 330;
-#X obj 20 50 xgate~ 2;
-#X obj 20 80 dac~;
-#X obj 20 110 print xg;
-#X connect 0 0 1 0;
-#X connect 1 0 2 0;
-#X connect 1 1 2 1;
-#X connect 1 2 3 0;

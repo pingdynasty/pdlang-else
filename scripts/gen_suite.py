@@ -38,7 +38,16 @@ What it writes:
   libpdlang_extrt.a), `-extlib-wasm32` (the same on wasm32, bit for bit the native render) and
   `-extlib-thumbv7em` (linked for the Cortex-M4, its header naming each class as loaded from --ext-path). So does a
   tests/pd row named `pel_hp_*` or `pel_hq_*` (EXT_LIB_PD): a message that resizes a class's heap, whose `malloc` and
-  `realloc` are the externals runtime's only in the library build. A row of EXT_LIB_TRACE_EXTRA (below) also has the
+  `realloc` are the externals runtime's only in the library build; and `pel_fb_split` / `pel_fb_route`, float2bits'
+  messages under selectors of its own C (its descriptor's `outshapes` line), sent through the runtime's atom hook,
+  `pdlang_ext_call_a`, which the library build links from libpdlang_extrt.a; and `pel_fac_a` / `pel_lsp_a`, factor's
+  lists of each length and listspread's bangs and floats, the same hook's float shapes; and `pel_s2a_sym`,
+  symbol2any's echo of the name it was given, the hook's selector looked up in the patch's symbol table; and
+  `pel_brk_a`, break's parts of a message with names, each name compared by the hook; and `pel_hot_mix`, hot's
+  messages with names kept in one call and sent by a later one; and `pel_rob_mix` / `pel_chg_mix`, robin's and
+  changed's messages sent on whole; and `pel_del_mix` / `pel_unm_mix`, the names of a list delace deals and unmerge
+  cuts in groups, and `pel_lsp_sym`, listspread's names, a symbol each. A row of
+  EXT_LIB_TRACE_EXTRA (below) also has the
   argument `EXT_LIB_TRACE_EXTRA.<row>`, its `-extlib` row's trace judged with that post left out, and a comment saying
   why; a row of EXT_LIB_WASM32_TOL (below) has the argument `EXT_LIB_WASM32_TOL.<row>`, its `-extlib-wasm32` row's
   audio judged by pdlang's `tol` within those limits, with a comment and a `tol` deviations line saying why; a row of
@@ -50,7 +59,8 @@ What it writes:
   `process 512` blocks) in the suite's form (pdlang's tests/events.h): `<frame> float <name> <value>` or
   `<frame> bang <name>`, the frame 512 times the blocks before it.
 - tests/suite/deviations.tsv: a `refused` line for each row of a `_refused_` patch, a `trace-except` line for each
-  row of TRACE_EXCEPT (below) and a `trace-extra` line naming the `<row>-pdlang-extlib` row of each row of
+  row of TRACE_EXCEPT (below), a `trace-extra` line for each row of TRACE_EXTRA (below), naming its reference, and a
+  `trace-extra` line naming the `<row>-pdlang-extlib` row of each row of
   EXT_LIB_TRACE_EXTRA (a derived row judged below its row, which pdlang's validate step holds to its own line); every
   other check is exact. The patches of HELD_OUT have no row.
 
@@ -76,7 +86,9 @@ PD_ROWS = os.path.join("tests", "pd")
 SIGNAL_ROWS = os.path.join("tests", "signal")
 LIB_ROWS = os.path.join("tests", "lib")
 # the tests/pd rows that also build linked with the classes' library (the docstring)
-EXT_LIB_PD = ("pel_hp_", "pel_hq_")
+EXT_LIB_PD = ("pel_hp_", "pel_hq_", "pel_fb_split", "pel_fb_route", "pel_fac_a", "pel_lsp_a", "pel_s2a_sym",
+              "pel_brk_a", "pel_hot_mix", "pel_rob_mix", "pel_chg_mix", "pel_del_mix", "pel_unm_mix",
+              "pel_lsp_sym")
 DESCRIPTORS = "descriptors"
 # the oracle's creators of the prefixed boxes (prefix_source), linked into the golden of each row that has one
 PREFIX_C = os.path.join(SUITE, "prefix.c")
@@ -127,15 +139,6 @@ REFUSED = "_refused_"
 REFUSAL = "methods of C externals are not lowered yet"
 # REFUSED_OWN: a `_refused_` row refused for another reason: row -> (a part of pdlang's refusal text, why).
 REFUSED_OWN = {
-    "pel_v_refused_changed": (
-        "a message into a C external other than a bang, a float, a list of floats",
-        "a float into `changed`'s proxy inlet and its main one: each reaches an `anything` method (the proxy class's "
-        "only one, and `changed`'s), which pdlang does not lower"),
-    "pel_v_chg_refused_out1": (
-        "a connection from an outlet of a C external that sends neither a float, a bang nor a list of floats",
-        "a connection from `changed`'s right outlet, declared a bang outlet: it sends the message `changed` got when it "
-        "is the last one again, any message (`c:anything`), which pdlang does not lower; only bangs reach `changed` here, "
-        "which send from its left outlet alone"),
     "pel_v_refused_selector_main": (
         "a message into a C external other than a bang, a float, a list of floats",
         "a float into `selector`'s main inlet: its only method is `anything`, which pdlang does not lower (its proxy "
@@ -408,11 +411,6 @@ REFUSED_OWN = {
         "a `n` message into `wt2d~` calls a C function that reads two floats",
         "an `n 2 2` message into a `wt2d~`: its C function `wt2d_slices` reads two floats, the class registers `n` "
         "with one, so Pd calls it with one and the rows it sets are read from an argument Pd never passes"),
-    "pel_so_refused_sort_list": (
-        "a list of two or more floats into a C external that sends a list as long as the one it got",
-        "a list of three floats into a `sort`: it sends the sorted list and its indexes, each as long as the list it "
-        "got, and pdlang lowers a C external's list outlet of one length, here one float (the descriptor's "
-        "`c:list1`, measured from a float)"),
     "pel_cb_refused_in": (
         "a connection into inlet 0 of `closebang`, a C external with no inlet",
         "a `loadbang` wired into a `closebang`: the class has no inlet (CLASS_NOINLET), so Pd's `canvas_connect` "
@@ -469,6 +467,42 @@ REFUSED_OWN = {
         "an `fdn.rev~ -size 16 -exp`: ELSE's constructor reads the flag `-exp` without moving past it, so its loop "
         "over the creation atoms never ends, in Pd as in the externals runtime (the descriptor's `flags` line); the "
         "`exp` message sets the mode"),
+    "pel_s2a_refused_space": (
+        "a C external that makes a symbol at run time and sends it out of an outlet",
+        "`symbol foo\\ 1` into a `symbol2any`: it splits the name at its space and sends `foo 1`, a name its C makes, "
+        "which pdlang's symbol table does not hold (it sends on only a plain name it was given, its descriptor's "
+        "`(s)` shape)"),
+    "pel_s2a_refused_kw": (
+        "a C external that makes a symbol at run time and sends it out of an outlet",
+        "`symbol float` into a `symbol2any`: it sends `float` on as its selector, which Pd's `pd_typedmess` takes "
+        "as a float message (`float 0`), and pdlang builds only a plain name that is none of Pd's selectors"),
+    "pel_s2a_refused_num": (
+        "a C external that makes a symbol at run time and sends it out of an outlet",
+        "`symbol inf` into a `symbol2any`: `strtod` reads the name whole, so it sends the float `inf`, a message "
+        "its C makes from the name's text, and pdlang builds only a plain name `strtod` does not read"),
+    "pel_brk_refused_runsym": (
+        "into this object is not lowered by the run-time queue",
+        "a `symbol $1` message whose `$1` a `makefilename` gives at run time, into `break`: pdlang sends on only the "
+        "names a message gives as constants (the descriptor's `symatoms` and `echoparts` lines), and the queue refuses "
+        "a run-time symbol into the box first"),
+    "pel_rob_refused_runsym": (
+        "into this object is not lowered by the run-time queue",
+        "a `symbol $1` message whose `$1` a `makefilename` gives at run time, into `robin`: pdlang sends on only the "
+        "names a message gives as constants (the descriptor's `symatoms` and `echoparts` lines), and the queue refuses "
+        "a run-time symbol into the box first"),
+    "pel_del_refused_runsym": (
+        "into this object is not lowered by the run-time queue",
+        "a name a `makefilename` makes at run time, into `delace`: pdlang deals only the names a message gives as "
+        "constants (the descriptor's `symatoms` and `listsends` lines), and the queue refuses a run-time symbol into "
+        "the box first"),
+    "pel_brk_refused_parts": (
+        "for which an outlet would need more than 64 arms, is not lowered in libpd / pdlang mode",
+        "a message of ten names after its selector into `break`: pdlang builds one arm of the outlet per part the "
+        "message can be cut into, and refuses an outlet of more than 64 (here 66)"),
+    "pel_hot_refused_made": (
+        "a message into a C external that keeps it and sends it later, from a source whose messages are not all known",
+        "a `tone$1` message, a name made from the number it gets, into `hot`: pdlang builds one arm of the outlet per "
+        "message the box can get, and reads the numbers of a patch as run-time values, so it cannot list that name"),
 }
 # REFUSED_WHERE: rows of REFUSED_OWN refused for where a box stands, not for what it is sent: their names hold no
 # `_refused_`, and they are `_refused_` rows in every other respect.
@@ -486,24 +520,9 @@ def refused(row):
 # `inlets` / `outlets` lines, and Pd's box of that shape has others. Row -> (box, the atom and value named or None for
 # an argument-count row, what Pd's box has).
 LETS_REFUSED = {
-    "pel_y_xfade_refused_2": ("xfade~ 2", (0, 2), "five signal inlets and two outlets, a pair of inputs per channel"),
-    "pel_y_rotate_refused_3": ("rotate~ 3", (0, 3), "four inlets and three outlets"),
     "pel_y_spread_refused_3_2": ("spread~ 3 2", (0, 3), "four inlets, three inputs and the spread"),
     "pel_y_spread_refused_2_3": ("spread~ 2 3", (1, 3), "three outlets"),
-    "pel_y_select_refused_3_2": ("select~ 3 2", (0, 3), "three signal inlets to choose from"),
     "pel_y_mtx_refused_2": ("mtx~ 2", (0, 2), "two signal inlets"),
-    "pel_y_unmergesig_refused_3": ("unmerge~ 3", (0, 3), "four outlets"),
-    "pel_y_autofade_refused_ch2": ("autofade~ 10 2", (1, 2), "two channels, three inlets and two outlets"),
-    "pel_y_autofade2_refused_ch2": ("autofade2~ 10 10 2", (2, 2), "two channels, three inlets and two outlets"),
-    "pel_y_xgate2_refused_3": ("xgate2~ 3", (0, 3), "three outlets"),
-    "pel_y_xselect2_refused_3": ("xselect2~ 3", (0, 3), "five inlets, three inputs to choose from"),
-    "pel_xg_refused_n": ("xgate~ 2", (0, 2), "two signal outlets and the status outlet"),
-    "pel_xs_refused_n": ("xselect~ 2", (0, 2), "two signal inlets to choose from"),
-    "pel_y_pan_refused_3": ("pan~ 3", (0, 3), "three outlets"),
-    "pel_y_delace_refused_3": ("delace 3", (0, 3), "three outlets"),
-    "pel_y_shift_refused_2": ("shift 2", (0, 2), "two outlets"),
-    "pel_y_unmerge_refused_3": ("unmerge 3", (0, 3), "four outlets"),
-    "pel_y_selector_refused_3": ("selector 3", (0, 3), "four inlets, three inputs to choose from"),
     "pel_y_match_refused_2": ("match~ 1 2", None, "an outlet per value and one more"),
     "pel_y_chance_t_refused_2": ("chance~ 50 50", None, "an outlet per probability and no float inlet"),
     "pel_y_routeall_refused_2": ("routeall 1 2", None, "an outlet per value and one more"),
@@ -525,19 +544,65 @@ for _row, (_box, _at, _pd) in LETS_REFUSED.items():
             f"a `{_box}`: its creation argument {_at[0]} sets its lets (Pd's box has {_pd}), and pdlang builds only the "
             "lets of the descriptor's `inlets` / `outlets` lines (its `letvalues` line lists the ranges of values that "
             "give them)")
-# A value between two of a range's integers that Pd truncates out of it: the row pins the range the refusal names.
-REFUSED_OWN["pel_z_xfade_refused_2p5"] = (
-    "`xfade~ 2.5` has creation argument 0 of 2.5: the constructor of `xfade~` makes other lets for it than its "
-    "`inlets` / `outlets` lines (`in s s s out s`), and its descriptor's `letvalues` line (`arg0=<2`) lists only "
-    "values below 2 there",
-    "a `xfade~ 2.5`: Pd truncates its creation argument 0 to two channels (five signal inlets and two outlets), and "
-    "pdlang builds only the lets of the descriptor's `inlets` / `outlets` lines, which its `letvalues` line gives "
-    "values below 2 (`xfade~ 0` and `xfade~ 1.5` build)")
+# A signal class built at the values of its descriptor's `letshapes` rows (`select~ 7`, `xfade~ 2.5`): a value above
+# the grid's last integer, 8, is in no row.
+REFUSED_OWN["pel_ys_select_refused_9"] = (
+    "`select~ 9 9` has creation argument 0 of 9: the constructor of `select~` makes other lets for it than its "
+    "`inlets` / `outlets` lines (`in s s out s`), and its descriptor's `letvalues` line (`arg0=2..<3`) lists only "
+    "values from 2 to below 3 there",
+    "a `select~ 9 9`: its creation argument 0 sets its signal inlets (Pd's box has nine), and pdlang builds the lets "
+    "of the descriptor's `inlets` / `outlets` lines and of its `letshapes` rows, measured up to 8, the generator's "
+    "last value (`select~ 1`, `select~ 3` and `select~ 7` build)")
+# A control class built at the values of its descriptor's `letshapes` rows (`router 5`): a value above the grid's last
+# integer, 8, is in no row.
+REFUSED_OWN["pel_yl_router_refused_9"] = (
+    "`router 9` has creation argument 0 of 9: the constructor of `router` makes other lets for it than its `inlets` / "
+    "`outlets` lines (`in c c:float out c:list1 c:list1`), and its descriptor's `letvalues` line (`arg0=<3`) lists "
+    "only values below 3 there",
+    "a `router 9`: its creation argument 0 sets its outlets (Pd's box has nine), and pdlang builds the lets of the "
+    "descriptor's `inlets` / `outlets` lines and of its `letshapes` rows, measured up to 8, the generator's last value "
+    "(`router 3` and `router 5` build)")
+# A list into a class of the descriptor's `listsends` line builds (`pel_ll_unmerge_3`, `pel_ll_sort`): its rule gives
+# the lengths each outlet sends. Refused: a length set at run time, and a list into a class of no such line.
+REFUSED_OWN["pel_ll_unmerge_refused_rin"] = (
+    "a list of two or more floats into a C external whose outlets send lists of a length set by a message into "
+    "another of its inlets",
+    "a list of six floats into an `unmerge 2` whose group size inlet a counter feeds: the lengths its outlets send "
+    "are known only at run time, and pdlang builds an outlet's message of a length known when it compiles the call "
+    "(its creation group size builds: `pel_ll_unmerge_3_1`)")
+REFUSED_OWN["pel_ll_op_refused_rin"] = (
+    "a list of two or more floats into a C external whose outlets send lists of a length set by a message into "
+    "another of its inlets",
+    "a list of two floats into the right inlet of an `op + 10`: it becomes the right operand, whose length the lists "
+    "`op` sends take when they are shorter, so those lengths are known only at run time (its creation operand "
+    "builds: `pel_ll_op_3`)")
+REFUSED_OWN["pel_sl_refused_rin"] = (
+    "a list of two or more floats into a C external whose outlets send lists of a length set by a message into "
+    "another of its inlets",
+    "a list of three floats into a `slice 2` whose count inlet a float feeds: the count sets where the list is cut, "
+    "so the lengths its outlets send are known only at run time (its creation count builds: `pel_sl_pos`; a float "
+    "with the count fed builds: `pel_sl_rin_float`)")
+REFUSED_OWN["pel_ll_loop_refused_list"] = (
+    "a list of two or more floats into a C external that sends a list as long as the one it got",
+    "a list of two floats into a `loop`: it counts from the first to the second, so the number of messages it sends "
+    "is its values', which no rule of the descriptor's `listsends` line gives (the class has none), and pdlang lowers "
+    "its list outlet of one length, here one float (the descriptor's `c:list1`)")
 # TRACE_EXCEPT: row -> (the text of the Pd posts its trace check leaves out, why), for a row whose audio is exact but
 # whose trace holds posts pdlang does not make; judged `exact` and `trace-except`, with a deviations line.
 # HELD_OUT: row -> why, for a row that is not exact against its golden, left out of the family (named in its row
 # file) until pdlang gives Pd's behaviour.
 TRACE_EXCEPT = {}
+# TRACE_EXTRA: row -> (the regex of the post its trace check leaves out of pdlang's lines, why, the reference), for a
+# row whose audio is exact but whose trace holds a post of pdlang's own that Pd does not make (a documented
+# deviation); judged `exact` and `trace-extra`, with a deviations line.
+TRACE_EXTRA = {
+    "pel_ll_sort_drop": (
+        r"^pdlang: sort outlet 1 emitted a message of an undeclared shape, dropped$",
+        "`sort`'s bang sends its last list again, three floats out of each outlet, where the queue built the bang's "
+        "call with the outlets' arms of one float (the last list's length is not tracked across calls): the hook drops "
+        "both messages, the first with one post; the outlets feed closed spigots, so Pd prints nothing of them either",
+        "pdlang docs/DESIGN-compat.md (ext-outlet-shape)"),
+}
 HELD_OUT = {}
 # EXT_LIB_TRACE_EXTRA: row -> (the regex of the post its `-extlib` row's trace leaves out, why), for an EXT_LIB_PD row
 # whose library build drops a message its `-pdlang` row, allocating from libc, serves: pdlang's argument of that name.
@@ -675,11 +740,11 @@ def rows():
     twice = sorted({r for r in names if names.count(r) > 1})
     if twice:
         sys.exit(f"gen_suite: rows of one name in two folders: {', '.join(twice)}")
-    stale = sorted((set(HELD_OUT) | set(TRACE_EXCEPT) | set(EXT_LIB_TRACE_EXTRA) | set(EXT_LIB_WASM32_TOL)
-                    | set(HOST_HEAP)) - set(names))
+    stale = sorted((set(HELD_OUT) | set(TRACE_EXCEPT) | set(TRACE_EXTRA) | set(EXT_LIB_TRACE_EXTRA)
+                    | set(EXT_LIB_WASM32_TOL) | set(HOST_HEAP)) - set(names))
     if stale:
-        sys.exit(f"gen_suite: HELD_OUT / TRACE_EXCEPT / EXT_LIB_TRACE_EXTRA / EXT_LIB_WASM32_TOL / HOST_HEAP name no patch: "
-                 f"{', '.join(stale)}")
+        sys.exit(f"gen_suite: HELD_OUT / TRACE_EXCEPT / TRACE_EXTRA / EXT_LIB_TRACE_EXTRA / EXT_LIB_WASM32_TOL / HOST_HEAP "
+                 f"name no patch: {', '.join(stale)}")
     return sorted(r for r in found if r[0] not in HELD_OUT)
 
 
@@ -726,7 +791,8 @@ def generate():
         mk += [f"# Left out: {row} ({why})." for row, why in sorted(HELD_OUT.items())]
     mk += ["", f"ORACLE_INC.{FAMILY} := {' '.join(incs)}"]
     dev = [f"# The deviations of the {FAMILY} family (pdlang's tests/deviations.tsv has the format), written by "
-           "scripts/gen_suite.py: the `_refused_` rows, TRACE_EXCEPT's, EXT_LIB_TRACE_EXTRA's and EXT_LIB_WASM32_TOL's; "
+           "scripts/gen_suite.py: the `_refused_` rows, TRACE_EXCEPT's, TRACE_EXTRA's, EXT_LIB_TRACE_EXTRA's and "
+           "EXT_LIB_WASM32_TOL's; "
            "every other check "
            "is exact."]
     prefixed_all = set()
@@ -780,6 +846,11 @@ def generate():
                 mk.append(f"\ttrace-except $@ $^ {recipe_arg(row, post)}")
                 for mode in ("libpd", "pdlang"):
                     dev.append(f"{row}-{mode}\ttrace-except\t{why} (the same audio)\tscripts/gen_suite.py TRACE_EXCEPT")
+            elif row in TRACE_EXTRA:
+                post, why, ref = TRACE_EXTRA[row]
+                mk.append(f"\ttrace-extra $@ $^ {recipe_arg(row, post)}")
+                for mode in ("libpd", "pdlang"):
+                    dev.append(f"{row}-{mode}\ttrace-extra\t{why} (the same audio)\t{ref}")
             else:
                 mk.append("\ttrace $@ $^")
         links[os.path.join(PATCHES, row + ".pd")] = os.path.relpath(path, PATCHES)

@@ -67,9 +67,54 @@ the 19 classes' shapes whose channel count is one atom's value above 1 or one on
 docs/INVENTORY.md, "The tests"; the 18 classes whose inlets and outlets a creation value sets, the manifest's
 `letvalues` (`xfade~ 2`, `rotate~ 3`, `spread~ 3 2`, `select~ 3`, `autofade~ 10 2`; each descriptor's `letvalues`
 line lists the ranges of values that give its lets, `xfade~`'s `arg0=<2`, so `xfade~ 0` and `xfade~ 1.5` build
-and `xfade~ 2.5` is refused), and the 6 whose argument count
+with those lets), and the 6 whose argument count
 sets them, a `variadic table` (`chance~ 50 50`, `match~ 1 2`, `pack2 5`), build only at the shapes that give the
-descriptor's `inlets` / `outlets` lines' lets and stay refused by name at the others),
+descriptor's `inlets` / `outlets` lines' lets and stay refused by name at the others; but the 18 classes of one
+`letvalues` atom the manifest also lists under `letshapes` (the seven control classes `shift`, `robin`, `router`,
+`selector`, `listspread`, `delace` and `unmerge`, and the eleven signal classes `xfade~`, `rotate~`, `select~`,
+`unmerge~`, `xgate2~`, `xselect2~`, `pan~`, `autofade~`, `autofade2~`, `xgate~` and `xselect~`), whose descriptors'
+`letshapes` line has the lets, heap, inlet scalars, proxies and sends of each other value up to 8, build at those
+values too (`router 5`, `selector 6`: the `tests/pd/pel_yl_*` rows; `xfade~ 2`, `xfade~ 2.5`, `select~ 7`: the
+`tests/pd/pel_ys_*` rows, each a signal into its last inlet and its last outlet read) and stay refused by name
+above 8 (`router 9`, `select~ 9`); `mtx~` and `spread~`, of two atoms, stay refused outside their ranges; the 20
+classes the manifest lists under `listsends` (`unmerge`, `delace`, `sort`, `routeall`, `op`, `slice` and 14
+one-outlet classes such as `ceil`, `fold` and `quantizer`), whose descriptors' `listsends` line has the rule of what
+each outlet sends for a list of every length (`op`'s for a float too: `op + 10 20` given a float sends two;
+`slice`'s cut at its count), build a list of two or more floats (the `tests/pd/pel_ll_*` and `tests/pd/pel_sl_*`
+rows) unless the length is set at run time (`unmerge`'s group-size inlet, `op`'s right inlet or `slice`'s count
+inlet fed; a float into `slice` builds with it fed), which the other class that sends the list it got (`loop`) stays refused for by name;
+three classes that split a list, `delace`, `unmerge` and `listspread`, which the manifest lists under `symatoms` too,
+take one with names in it: each name leaves from the outlet the rule of `delace`'s or `unmerge`'s `listsends` line
+gives its atom, or from the next outlet of `listspread` as a symbol (the `tests/pd/pel_del_*` and `pel_unm_*` rows and
+`pel_lsp_sym`, `pel_lsp_bad`, `pel_lsp_one` and `pel_lsp_run`: a name first, in the middle, last and alone, a message
+of another selector into `unmerge`, the messages Pd or the class posts about, one to eight outlets, floats known only
+at run time beside the names; a name made at run time refused by name, and any name into `routeall`);
+the four classes the manifest lists under `outshapes` (`float2bits`, `factor`, `listspread`, `symbol2any`), whose descriptor's
+`outshapes` line has the messages each outlet sends (`float2bits`' under selectors of its own C: `list` of 32 bits,
+or `mantissa`, `exponent` and `sign` after a `split`; `factor`'s float or list of 1 to 24 prime factors, measured
+with the manifest's `outprobes` powers of two; a bang, a float or a symbol from each outlet of `listspread`, its
+`letshapes` rows each with their own), build with pdlang's queue matching each message's selector and length (the
+`tests/pd/pel_fb_*` rows: `split` printed and through a `route mantissa exponent sign`, `set` and a bang, a float
+into its right inlet; the `tests/pd/pel_fac_*` rows: 1, primes, 12, 2^16 and 2^24; the `tests/pd/pel_lsp_*` rows:
+`listspread 3`, `listspread` and `listspread 1`; `symbol2any`'s bang or the plain name it was given sent on as the
+selector, `(s)`, its `symbol` slot listed under `symatoms` too: the `tests/pd/pel_s2a_*` rows, `symbol foo` printed,
+through a `route foo bar` and a `t a a`, the empty symbol, and a name with a space, `float` and `inf` refused by name);
+`break`, which the manifest lists under `echoparts` and `symatoms`, whose descriptor's `echoparts` line says its outlet
+sends parts of the message it got (`-a 1 2 -b x 3 -c` into `break -`: `-a 1 2`, `-b x 3` and `-c`), builds with an arm
+of pdlang's queue for each part a message with names can be cut into (the `tests/pd/pel_brk_*` rows: names, floats, a
+bang and lists cut at `-`, at `--` and at `s`, a `$1` in the message, no creation symbol; a message of ten names after
+its selector and a symbol made at run time refused by name); `hot` and `limit`, which the manifest lists under `stored`,
+whose descriptor's `stored` line says when they send a message they kept (`hot` what each inlet got last, on any later
+message; `limit` the last that came while it was closed, from its clock), build with an arm of pdlang's queue for each
+message the box can get (the `tests/pd/pel_hot_*` rows: floats, names, `set`, a bang, a `metro`'s counter, four inlets,
+messages from `route`, `pack`, `list` and a send; a name made from a number refused by name; the `tests/pd/pel_lim_*`
+rows: floats, names, lists and a bang while it is closed, a `metro` faster than its time); `robin`, `router` and
+`changed`, whose descriptors' `echoparts` line says that they send the message they got whole (`* whole` from every
+outlet of a box of any size, `robin` and `router`; `1 whole`, `changed`'s outlet for a message like the one before),
+build with one arm of the queue per outlet, and a bang into `changed`, whose `stored bang` line says that it sends the
+last message either inlet got, with an arm for each the box can have kept, its creation atoms' among them (the
+`tests/pd/pel_rob_*`, `pel_rou_*` and `pel_chg_*` rows: floats, names, lists, a bang, `set`, six outlets, a message
+sent twice, the right inlet, fresh boxes, one `changed` after another; a symbol made at run time refused by name),
 `mixed` (one of those with no signal outlet, a clock or a message outlet sending what reaches the patch: `peak~`,
 `rms~`, `vu~`), `control` (no signal let: a call target of pdlang's run-time queue) for a class whose
 row of `tests/` is exact against vanilla Pd running the class's C, and `described` for the others: pdlang has the
@@ -329,10 +374,10 @@ refused naming it (`pel_pf_refused_osc`). Their rows are their own, not `scripts
 
 `xgate~` and `xselect~` send a status list from their perform routine, `<channel> 0` when a channel's fade-out ends;
 the generator measures its length from the perform routine (`c:list2`, pdlang's docs/DESIGN-externals.md 2.7). Their
-creation argument 0 is their channel count (`letvalues arg0=<2`): one channel builds, two or more are refused by name.
-Their rows are their own (`OWN_ROWS`): floats open and close the channel with a fade time from the box and from a
-`time` message, the status lists printed (`pel_xg_gate`, `pel_xs_sel`), and a box of two channels refused
-(`pel_xg_refused_n`, `pel_xs_refused_n`).
+creation argument 0 is their channel count (`letvalues arg0=<2`, and a `letshapes` row for each count up to 8).
+Their rows are their own (`OWN_ROWS`): floats open and close a channel with a fade time from the box and from a
+`time` message, the status lists printed, on one channel (`pel_xg_gate`, `pel_xs_sel`) and on two, the last
+channel's signal read (`pel_ys_xgate_2`, `pel_ys_xselect_2`).
 
 `ramp~` and `envgen~` have a clock beside a signal outlet and a message outlet: `ramp~`'s perform routine sets its clock
 with delay 0 at each wrap, clip or reset, and the clock bangs the message outlet; `envgen~`'s sets it when the last

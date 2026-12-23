@@ -46,14 +46,6 @@ ANYTHING_IN = ("a message into a C external other than a bang, a float, a list o
 ANYTHING_OUT = ("a connection from an outlet of a C external that sends neither a float, a bang nor a list of floats "
                 "is not lowered in libpd / pdlang mode")
 NO_ROW = {
-    "robin": ANYTHING_IN + " (its only methods are `anything` and `set`: a float reaches it as `anything`)",
-    "router": ANYTHING_IN + " (its only method is `anything`: a float reaches it as `anything`)",
-    "factor": ANYTHING_OUT + " (its only outlet sends `anything`)",
-    "float2bits": ANYTHING_OUT + " (its only outlet sends `anything`)",
-    "symbol2any": ANYTHING_OUT + " (its only outlet sends `anything`)",
-    "listspread": ANYTHING_OUT + " (its outlets send `anything`)",
-    "changed": ANYTHING_IN + " (its methods are `bang` and `anything`, its proxy inlet's only `anything`: a float "
-               "reaches either as `anything`; `tests/pd/pel_v_refused_changed`)",
     "selector": ANYTHING_IN + " (its main inlet's only method is `anything`; `tests/pd/pel_v_selector` drives its "
                 "proxy inlets)",
 }

@@ -1,0 +1,12 @@
+#N canvas 0 50 450 300 12;
+#X obj 30 30 osc~ 440;
+#X obj 30 70 dac~;
+#X obj 30 110 loadbang;
+#X msg 30 150 \; u list \; u 1.5 \; u 1 -2.25 \; u 1 2 3 \; u 0.5 1 1.5 2 \; u 1 2 3 4 5 \; u -1 -2 -3 -4 -5 -6 \; u list 4.75 \; u 9;
+#X obj 30 190 r u;
+#X obj 30 230 op * 10;
+#X obj 30 270 print o0;
+#X connect 0 0 1 0;
+#X connect 2 0 3 0;
+#X connect 4 0 5 0;
+#X connect 5 0 6 0;

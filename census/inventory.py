@@ -111,18 +111,19 @@ LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOP
 LEFT_OUT = {}
 # The box classes the probe run describes that pdlang does not build from that descriptor, with why (their outcome
 # `refused`; no manifest row).
-REFUSED_HERE = {}
+REFUSED_HERE = {"routetype": "its outlets, one per creation word, each send the messages of that word's type: no line of a "
+                             "descriptor says so, and the one the generator writes counts them alone"}
 # The classes whose rows are their own in scripts/gen_suite.py, not `scripts/gen_probes.py`'s: `pel_pf_*`, a gate or a
 # trigger through attack, sustain and release, whose status messages come from the perform routine; `pel_egn_*`,
 # envgen~'s envelopes, its status sent from a method, from the perform routine and from its clock; `pel_egs_*`, its
 # sustain point refused by name; `pel_rmp_*`, ramp~'s three modes, its clock's bang at each wrap, clip or reset;
 # `pel_xg_*` / `pel_xs_*`, xgate~'s and xselect~'s status list at the end of each fade, sent from the perform routine,
-# and their box of two channels refused by name.
+# and `pel_ys_xgate_2` / `pel_ys_xselect_2`, the same on a box of two channels (a `letshapes` row).
 OWN_ROWS = {"adsr~": "pel_pf_adsr_sig, pel_pf_adsr_ctl", "asr~": "pel_pf_asr", "susloop~": "pel_pf_susloop",
             "envgen~": "pel_egn_list, pel_egn_pf, pel_egn_retrig, pel_egn_sig, "
                        "pel_egs_flag, pel_egs_flagm, pel_egs_msg",
             "ramp~": "pel_rmp_clip, pel_rmp_loop, pel_rmp_reset, pel_rmp_sig",
-            "xgate~": "pel_xg_gate, pel_xg_refused_n", "xselect~": "pel_xs_sel, pel_xs_refused_n"}
+            "xgate~": "pel_xg_gate, pel_ys_xgate_2", "xselect~": "pel_xs_sel, pel_ys_xselect_2"}
 
 
 def no_row(gen_probes):
@@ -742,7 +743,45 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("a C external's outlet that stores into a cold inlet beside a nameless `s` named at load by "
                  "`makefilename`, lowered by pdlang's run-time queue (the state the outlet writes is any value to "
                  "the names' interval analysis), with 3 rows, 1 of them refused (an outlet that starts a `del`)",
-                 0.45))
+                 0.45),
+                ("the seven control classes of one `letvalues` entry listed under `letshapes` (pdlang's per-value "
+                 "lets: shift, robin, router, selector, listspread, delace and unmerge built at the values of their "
+                 "descriptors' rows), with 12 rows, 2 of them refused (a list into `unmerge 3`, `router 9`), and 4 "
+                 "refused rows built", 0.50),
+                ("the eleven signal classes of one `letvalues` entry listed under `letshapes` (pdlang's per-value "
+                 "lets for units: xfade~, rotate~, select~, unmerge~, xgate2~, xselect2~, pan~, autofade~, "
+                 "autofade2~, xgate~ and xselect~ built at the values of their descriptors' rows), with 16 rows, 1 of "
+                 "them refused (`select~ 9`), and 12 refused rows built", 0.50),
+                ("the 17 classes that send the list they got listed under `listsends` (pdlang's arms of a list call "
+                 "from the descriptor's rule: unmerge, delace, sort, routeall and 13 one-outlet classes), with 15 "
+                 "rows, 2 of them refused (a fed group size, `loop`), and 2 refused rows built", 0.30),
+                ("`quantizer` listed under `listsends` (its empty list sends the empty list) and pdlang's post of an "
+                 "outlet message no arm takes, with 2 rows (`quantizer`'s bang, `sort`'s bang after a list)", 0.65),
+                ("`op` listed under `listsends` (a float or a list sends max(L, k) atoms) and pdlang's heap of the "
+                 "buffer it grows, with 4 rows, 1 of them refused (its right inlet fed)", 0.45),
+                ("`slice` vendored and listed under `listsends` (pdlang's rule `split`: a list cut in two at a count, "
+                 "the generator's negative counts), with 5 rows, 1 of them refused (its count inlet fed)", 0.4),
+                ("`float2bits` listed under `outshapes` (pdlang's shape arms matching each message's selector, the "
+                 "runtime's atom hook `pdlang_ext_call_a`, the generator's measured shapes), with 4 rows", 1.75),
+                ("`factor` and `listspread` listed under `outshapes` (the manifest's `outprobes` floats measuring "
+                 "factor's lists of each length and a bang from each of listspread's outlets, a `letshapes` row's own "
+                 "`outshapes`, pdlang's shape arms of a box's row), with 6 rows", 0.65),
+                ("`symbol2any` listed under `outshapes` and `symatoms` (the generator's `(s)` selector, a slot "
+                 "admitted by its outlet's shapes, pdlang's given-selector arm and sorted symbol index, plain names "
+                 "echoed), with 7 rows, 3 of them refused (a space, `float`, `inf`)", 0.95),
+                ("`break` listed under `echoparts` and `symatoms` (pdlang's arm per part of a call's message, a bang "
+                 "and a list into an `anything` method, the generator's measured parts), with 8 rows, 2 of them "
+                 "refused (ten names after the selector, a run-time symbol)", 0.65),
+                ("`hot` described and `limit` given its messages with names, both listed under `stored` (the runtime's "
+                 "pointer methods, its proxies made before a box's object and its clocks' atom hook, pdlang's arm per "
+                 "message a box can keep, the generator's measured line), with 12 rows, 1 of them refused (a name made "
+                 "from a number)", 0.75),
+                ("`robin`, `router` and `changed` listed under `echoparts`, `changed` under `stored` too (whole "
+                 "messages, every outlet of a box of any size, what a bang sends of the messages either inlet kept), "
+                 "with 25 rows, 1 of them refused (a run-time symbol), and 2 refused rows built", 0.8),
+                ("`delace`, `unmerge` and `listspread` listed under `symatoms` (names in a list placed by the rule of "
+                 "the class's `listsends` line, the generator's probes of it, a heap rule over run-time atoms), with "
+                 "16 rows, 1 of them refused (a run-time symbol)", 1.5))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -898,20 +937,88 @@ LETVALUES_FORMS = (
      "values below 2 are 2), `spread~ <ins> <outs>` (`arg0=<3 arg1=<3`), `mtx~ <ins> <outs>` (`arg0=<2 arg1=<2`), "
      "`select~ <n>` (`arg0=2..<3`: n signal inlets, below 1 one), `unmerge~ <n>`, `xselect2~ <n>` (`arg0=<3`), "
      "`xgate2~ <n>`, `pan~ <n>` (`arg0=<=2`: the float itself counts the outlets, so 2.5 makes three), "
-     "`autofade~ <ms> <ch>` (`arg1=<2`), `autofade2~ <in> <out> <ch>` (`arg2=<2`), with a value outside the ranges",
+     "`autofade~ <ms> <ch>` (`arg1=<2`), `autofade2~ <in> <out> <ch>` (`arg2=<2`), `xgate~ <n>`, `xselect~ <n>` "
+     "(`arg0=<2`), with another value up to 8: the manifest lists the eleven of one atom under `letshapes`, and each "
+     "descriptor's `letshapes` line has the lets, heap and inlet scalars of each other value of the grid "
+     "(`xfade~ 2`: five signal inlets, the mix's scalar on inlet 4, two outlets)",
+     "exact, a signal into the last inlet and the last outlet read: `pel_ys_xfade_2`, `pel_ys_xfade_2p5`, "
+     "`pel_ys_rotate_3`, `pel_ys_select_1`, `pel_ys_select_3`, `pel_ys_select_7`, `pel_ys_lib_select_3` (also "
+     "linked with the classes' library), `pel_ys_unmergesig_3`, `pel_ys_xgate2_3`, `pel_ys_xselect2_3`, "
+     "`pel_ys_pan_3`, `pel_ys_autofade_2`, `pel_ys_autofade2_2`, `pel_ys_xgate_2`, `pel_ys_xselect_2`"),
+    ("`spread~ <ins> <outs>`, `mtx~ <ins> <outs>` with a value outside the ranges",
      "refused: Pd's box has other inlets and outlets than the descriptor's, which pdlang builds (the descriptor's "
-     "`letvalues` line; `pel_y_xfade_refused_2`, `pel_z_xfade_refused_2p5`, `pel_y_rotate_refused_3`, "
-     "`pel_y_spread_refused_3_2`, `pel_y_spread_refused_2_3`, `pel_y_mtx_refused_2`, `pel_y_select_refused_3_2`, "
-     "`pel_y_unmergesig_refused_3`, `pel_y_xgate2_refused_3`, `pel_y_xselect2_refused_3`, `pel_y_pan_refused_3`, "
-     "`pel_y_autofade_refused_ch2`, `pel_y_autofade2_refused_ch2`). The ranges were measured on a grid, the "
-     "integers -2 to 8, each +- 2^-8, and -100; a range ends at 8, past which nothing was measured"),
+     "`letvalues` line, of two atoms, has no `letshapes` rows: their joint heap is not measured; "
+     "`pel_y_spread_refused_3_2`, `pel_y_spread_refused_2_3`, `pel_y_mtx_refused_2`). The ranges were measured on a "
+     "grid, the integers -2 to 8, each +- 2^-8, and -100; a range ends at 8, past which nothing was measured"),
     ("`delace`, `shift`, `unmerge`, `selector` with no creation argument or one that gives the descriptor's lets "
      "(`delace 2`, `selector 2`)", "exact: `pel_c_delace`, `pel_c_shift`, `pel_c_unmerge`, `pel_v_selector`"),
-    ("`delace <n>`, `unmerge <n>`, `selector <n>` (`arg0=<3`), `shift <n>` (`arg0=<2`) with another value; "
-     "`router <n>` (`arg0=<3`), `robin <n>` (`arg0=<2`), `listspread <n>` (`arg0=<1,2..<3`: 1 makes one outlet), "
-     "classes pdlang only describes",
-     "refused (`letvalues`; `pel_y_delace_refused_3`, `pel_y_shift_refused_2`, `pel_y_unmerge_refused_3`, "
-     "`pel_y_selector_refused_3`)"),
+    ("`delace <n>`, `unmerge <n>`, `selector <n>` (`arg0=<3`), `shift <n>` (`arg0=<2`), `router <n>` (`arg0=<3`), "
+     "`robin <n>` (`arg0=<2`), `listspread <n>` (`arg0=<1,2..<3`: 1 makes one outlet) with another value up to 8: "
+     "the manifest lists the seven under `letshapes`, and each descriptor's `letshapes` line has the lets, heap, "
+     "proxies and sends of each other value of the grid (`router 5`: five outlets; `selector 6`: six proxy inlets, "
+     "the last the control one)",
+     "exact: `pel_yl_shift_2`, `pel_yl_delace_3` and `pel_yl_unmerge_3` (floats into them), `pel_yl_selector_3`, "
+     "`pel_yl_selector_6`, and `pel_yl_robin_3`, `pel_yl_router_3`, `pel_yl_router_5`, `pel_yl_listspread_1`, "
+     "`pel_yl_listspread_4` (the two `listspread` rows leave its outlets unconnected: the `pel_lsp_*` rows print them)"),
+    ("a float, a bang, a list or a message with names into `robin`, `router` or `changed`, whose data method is "
+     "`anything`: the manifest lists the three under `echoparts`, and each descriptor's `echoparts` line says which "
+     "outlets send the message whole (`*`, every one of a box of any size); a bang into `changed` sends the last "
+     "message either inlet got, its creation atoms before any (the manifest's `stored`)",
+     "exact: `pel_c_robin`, `pel_c_router`, `pel_c_changed`, `pel_rob_f`, `pel_rob_mix`, `pel_rob_set`, "
+     "`pel_rob_type` and `pel_rob_one` (the kind of each message, through a `route`), `pel_rob_six`, "
+     "`pel_rob_names` (12 names), `pel_rou_f`, `pel_rou_mix`, `pel_rou_off`, `pel_rou_one`, `pel_rou_six`, "
+     "`pel_chg_f`, `pel_chg_mix`, `pel_chg_twice` (one message sent twice), `pel_chg_rin` and `pel_chg_rkinds` (the "
+     "right inlet), `pel_chg_one`, `pel_chg_init` and `pel_chg_fresh` (the creation atoms), `pel_chg_chain` (one "
+     "after another), `pel_v_changed`, `pel_v_chg_out1`; a symbol made at run time is refused "
+     "(`pel_rob_refused_runsym`)"),
+    ("a list of two or more floats into `unmerge`, `delace`, `sort`, `routeall` with no creation argument or one, or "
+     "a one-outlet class that sends each float of the list it got changed (`ceil`, `floor`, `rint`, `trunc`, "
+     "`sign`, `tanh`, `hz2rad`, `rad2hz`, `rescale`, `cents2ratio`, `ratio2cents`, `fold`, `wrap2`, `quantizer`; "
+     "the empty list of `cents2ratio`, `ratio2cents`, `fold` and `wrap2` sends one float, `quantizer`'s the empty "
+     "list): the manifest lists the 18 under `listsends`, and each descriptor's `listsends` "
+     "line has the rule that gives what each outlet sends for a list of every length (`unmerge`'s groups, "
+     "`delace`'s deal, `sort`'s indexes then the sorted list, `routeall`'s one outlet)",
+     "exact: `pel_ll_unmerge_3`, `pel_ll_unmerge_2_0`, `pel_ll_unmerge_3_1`, `pel_ll_unmerge_4_3`, "
+     "`pel_ll_unmerge_bare`, `pel_ll_delace_2`, `pel_ll_delace_3`, `pel_ll_delace_4` (lists of 2 to 12 or 14 "
+     "floats), `pel_ll_ceil`, `pel_ll_rescale`, `pel_ll_fold` (its empty list too), `pel_ll_sort`, "
+     "`pel_ll_routeall` (its unmatched outlet), `pel_ll_quantizer_bang` (a bang and the empty list, each the "
+     "empty list on)"),
+    ("a list with names into `delace`, `unmerge` or `listspread`, `symbol <name>` into them (Pd's list of one name), and "
+     "a message of another selector into `unmerge`, which takes the selector as the list's first atom: the manifest "
+     "lists the three under `symatoms`; each name leaves from the outlet the rule of `delace`'s or `unmerge`'s "
+     "`listsends` line gives its atom, and `listspread` sends it as a symbol (its `outshapes` line)",
+     "exact: `pel_del_mix`, `pel_unm_mix` and `pel_lsp_sym` (a name first, in the middle and last; also linked with the "
+     "classes' library), `pel_del_one`, `pel_unm_one`, `pel_lsp_one` (one atom, the empty symbol), `pel_unm_any`, "
+     "`pel_unm_six`, `pel_del_post` (`foo` into `delace`: Pd's post) and `pel_lsp_bad` (a name first into "
+     "`listspread`: its own post), `pel_del_run`, `pel_unm_run` and `pel_lsp_run` (floats known only at run time "
+     "beside the names), `pel_del_chain` and `pel_unm_chain` (into `changed`, which tells a list of one name from the "
+     "name); a name made at run time is refused (`pel_del_refused_runsym`), and so is any name into `routeall`"),
+    ("a float or a list of floats into `op` whose right inlet is not fed: it sends max(L, k) atoms, k its right "
+     "operand's floats (`op + 10 20` given a float sends two): the manifest lists it under `listsends`, and its "
+     "descriptor's `listsends` line has that rule (`float=widest:0 list=widest:0`) and its `msgheap` line the "
+     "buffer it grows to the message it sends",
+     "exact: `pel_ll_op_2_float` (floats into `op + 10 20`), `pel_ll_op_1` and `pel_ll_op_3` (the empty list, a "
+     "float and lists of 1 to 6 floats into `op * 10` and `op - 10 20 30`)"),
+    ("a float or a list of floats into `slice`: it cuts the list in two at its count n (creation atom 0 or its "
+     "inlet 1's float, truncated), the atoms past n out of outlet 1 and then the first n out of outlet 0 (the last "
+     "-n atoms out of outlet 1 for a negative n), all of it out of one outlet when n is 0 or not below the list's "
+     "length, a float out of outlet 0 at n >= 0 and outlet 1 below: the manifest lists it under `listsends`, and "
+     "its descriptor's `listsends` line has that rule (`list=split:0:1`)",
+     "exact: `pel_sl_pos`, `pel_sl_neg` (the empty list, a float and lists of 1 to 6 floats into `slice 2` and "
+     "`slice -2`), `pel_sl_zero` (a float and a list into a bare `slice`), `pel_sl_rin_float` (floats with the "
+     "count inlet fed, the count's sign picking the outlet)"),
+    ("a bang into `sort` after a list of two or more floats: it sends that list again, whose length the queue "
+     "does not keep across calls",
+     "dropped with one post (`ext-outlet-shape`, pdlang's docs/DESIGN-compat.md): `pel_ll_sort_drop`, its trace "
+     "judged with the post left out (`trace-extra`) and its audio exact"),
+    ("a list of two or more floats into `unmerge` whose group-size inlet is fed, into `op` whose right inlet is "
+     "fed, into `slice` whose count inlet is fed, or into `loop`",
+     "refused: the lengths `unmerge`, `op` and `slice` then send are known only at run time "
+     "(`pel_ll_unmerge_refused_rin`, `pel_ll_op_refused_rin`, `pel_sl_refused_rin`); `loop` sends as many "
+     "messages as its values say, which no rule gives (`pel_ll_loop_refused_list`)"),
+    ("one of those seven, or of the eleven signal classes above, with a value above 8",
+     "refused: the grid ends at 8, past which nothing was measured (`pel_yl_router_refused_9`, "
+     "`pel_ys_select_refused_9`)"),
     ("`chance~`, `match~`, `chance`, `routeall`, `limit` with no or one creation argument, `pack2` with none or two",
      "exact: `pel_s_chance`, `pel_s_match`, `pel_c_chance`, `pel_c_routeall`, `pel_c_limit`, `pel_c_pack2`, "
      "`pel_v_pack2`"),

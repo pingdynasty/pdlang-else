@@ -1,3 +1,4 @@
+format             13
 class              floor
 setup              floor_setup
 library            else ea4610c  Source/Control/floor.c  sha256 1baee6873e6a4197594661668cf0118c37c45293606d14c1bb30fe35291702b4  licence WTFPL
@@ -14,3 +15,4 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 sends              list=0:1
+listsends          list=each:0
