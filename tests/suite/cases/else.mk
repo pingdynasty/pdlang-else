@@ -1016,6 +1016,30 @@ pel_l_vosim_gendyn-libpd pel_l_vosim_gendyn-pdlang: golden/libpd-c/pel_l_vosim_g
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_lim_f := descriptors
+ORACLE_C.pel_lim_f := limit_setup=src/control/limit.c
+pel_lim_f-libpd pel_lim_f-pdlang: golden/libpd-c/pel_lim_f.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lim_kinds := descriptors
+ORACLE_C.pel_lim_kinds := limit_setup=src/control/limit.c
+pel_lim_kinds-libpd pel_lim_kinds-pdlang: golden/libpd-c/pel_lim_kinds.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lim_mix := descriptors
+ORACLE_C.pel_lim_mix := limit_setup=src/control/limit.c
+pel_lim_mix-libpd pel_lim_mix-pdlang: golden/libpd-c/pel_lim_mix.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lim_run := descriptors
+ORACLE_C.pel_lim_run := limit_setup=src/control/limit.c
+pel_lim_run-libpd pel_lim_run-pdlang: golden/libpd-c/pel_lim_run.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_ll_ceil := descriptors
 ORACLE_C.pel_ll_ceil := ceil_setup=src/control/ceil.c
 pel_ll_ceil-libpd pel_ll_ceil-pdlang: golden/libpd-c/pel_ll_ceil.out
