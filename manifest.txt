@@ -46,7 +46,8 @@
 #                 (`allpass.rev~`'s `size <ms>`; docs/DESIGN-externals.md 2.3 in pdlang)
 #   msgheap-state `<class> <atoms> , <message> ...`: the instance those measurements make, its creation atoms (`-` for
 #                 none) and the messages it gets first (`limit 10 , bang`: a first message closes it for 10 ms, and
-#                 only a closed `limit` stores, and grows for, the next one)
+#                 only a closed `limit` stores, and grows for, the next one; `unmerge 8`: the box of the most outlets
+#                 pdlang builds, whose constructor's heap the copy of a message comes on top of)
 #   ctorflag      `<class> <flag> <value>;<value>...`: a creation flag the generator measures (repeatable, each flag of a
 #                 class once), making the instance with `<flag> <value>` alone at each value; the descriptor's `flags`
 #                 line holds what it found: `heap <rule>` when the flag's float sizes the heap (`rand.hist -size 1000`,
@@ -110,7 +111,9 @@
 #                 given back before the call returns, so pdlang calls it with a constant `symbol <name>`:
 #                 `symbol2any`, which sends a plain name on as its selector (its copy of the name, at most 256
 #                 bytes, its `heap_msg`); `<slot>=*` (format 18) is a name at every atom of the slot's messages, for a
-#                 class of an `outshapes` or `echoparts` line (`break`'s `anything=*`)
+#                 class of an `outshapes` or `echoparts` line (`break`'s `anything=*`), its `list` slot's too
+#                 (`listspread`), and for one whose `listsends` rule says where each atom of a list leaves (`delace`,
+#                 `unmerge`), a name among them (format 22)
 #   echoparts     a control class whose outlets send parts of the message a call got, each a run of its atoms led by
 #                 a name (repeatable): `break -` sends `-a 1 2`, `-b x 3` and `-c` for `-a 1 2 -b x 3 -c`. The
 #                 descriptor's `echoparts` line (format 19) has the outlets whose every probed message is such a part;
@@ -299,8 +302,12 @@ symatoms      symbol2any
 symatoms      break
 symatoms      robin
 symatoms      router
+symatoms      listspread
+symatoms      delace
+symatoms      unmerge
 outprobes     factor float 1;2;4;8;16;32;64;128;256;512;1024;2048;4096;8192;16384;32768;65536;131072;262144;524288;1048576;2097152;4194304;8388608;16777216
 outprobes     listspread float 1;2;3;4;5;6;7;8
+outprobes     listspread list 1 a;1 a b c d e f g h
 outprobes     break y 1 x 2 xa 3 b;x;1 x;x x
 outprobes     break list 1 2 x 3;x 3
 getbytes-header limit
@@ -312,6 +319,8 @@ msgheap       impseq~ set 1 0 1;1;-
 msgheap       limit list 40*1;48*1;64*1
 msgheap       limit anything 40*1;48*1;64*1
 msgheap-state limit 10 , bang
+msgheap       unmerge anything 1;1 2 3;8*1
+msgheap-state unmerge 8
 ctorflag      comb.rev~ -size 1000;2000;4000
 ctorflag      fbdelay~ -size 1000;2000;4000
 ctorflag      fbdelay2~ -size 1000;2000;4000
