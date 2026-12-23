@@ -781,7 +781,7 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "with 25 rows, 1 of them refused (a run-time symbol), and 2 refused rows built", 0.8),
                 ("`delace`, `unmerge` and `listspread` listed under `symatoms` (names in a list placed by the rule of "
                  "the class's `listsends` line, the generator's probes of it, a heap rule over run-time atoms), with "
-                 "16 rows, 1 of them refused (a run-time symbol)", 0.9))
+                 "16 rows, 1 of them refused (a run-time symbol)", 1.5))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
