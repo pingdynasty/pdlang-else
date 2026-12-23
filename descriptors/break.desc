@@ -1,3 +1,4 @@
+format             19
 class              break
 setup              break_setup
 library            else ea4610c  Source/Control/break.c  sha256 633ec5f8ba0a50f84b0dcd42dd10adb8527094f9c15b29a93ea1f70dd12c23d3  licence WTFPL
@@ -14,3 +15,5 @@ alloc_in_perform   no
 emits_from_perform no
 variadic           none
 sends              float=0:1 symbol=0:1 anything=0:1
+symatoms           symbol=0 anything=*
+echoparts          0

@@ -92,7 +92,12 @@ rows each with their own), build with pdlang's queue matching each message's sel
 into its right inlet; the `tests/pd/pel_fac_*` rows: 1, primes, 12, 2^16 and 2^24; the `tests/pd/pel_lsp_*` rows:
 `listspread 3`, `listspread` and `listspread 1`; `symbol2any`'s bang or the plain name it was given sent on as the
 selector, `(s)`, its `symbol` slot listed under `symatoms` too: the `tests/pd/pel_s2a_*` rows, `symbol foo` printed,
-through a `route foo bar` and a `t a a`, the empty symbol, and a name with a space, `float` and `inf` refused by name),
+through a `route foo bar` and a `t a a`, the empty symbol, and a name with a space, `float` and `inf` refused by name);
+`break`, which the manifest lists under `echoparts` and `symatoms`, whose descriptor's `echoparts` line says its outlet
+sends parts of the message it got (`-a 1 2 -b x 3 -c` into `break -`: `-a 1 2`, `-b x 3` and `-c`), builds with an arm
+of pdlang's queue for each part a message with names can be cut into (the `tests/pd/pel_brk_*` rows: names, floats, a
+bang and lists cut at `-`, at `--` and at `s`, a `$1` in the message, no creation symbol; a message of ten names after
+its selector and a symbol made at run time refused by name),
 `mixed` (one of those with no signal outlet, a clock or a message outlet sending what reaches the patch: `peak~`,
 `rms~`, `vu~`), `control` (no signal let: a call target of pdlang's run-time queue) for a class whose
 row of `tests/` is exact against vanilla Pd running the class's C, and `described` for the others: pdlang has the

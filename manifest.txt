@@ -109,11 +109,17 @@
 #                 the floats, bangs or `outshapes` shapes of its outlets and take no heap but the row's `heap_msg`,
 #                 given back before the call returns, so pdlang calls it with a constant `symbol <name>`:
 #                 `symbol2any`, which sends a plain name on as its selector (its copy of the name, at most 256
-#                 bytes, its `heap_msg`)
-#   outprobes     `<class> <selector> <vector>;<vector>...`: messages into the first inlet of an `outshapes` class
-#                 that the generator also sends when it records the shapes, for those no `sends` probe reaches
-#                 (repeatable, each selector of a class once; the vectors as `msgheap` writes them): `factor`'s
-#                 powers of two give each list length 1 to 24, `listspread`'s floats 1..8 a bang from each outlet
+#                 bytes, its `heap_msg`); `<slot>=*` (format 18) is a name at every atom of the slot's messages, for a
+#                 class of an `outshapes` or `echoparts` line (`break`'s `anything=*`)
+#   echoparts     a control class whose outlets send parts of the message a call got, each a run of its atoms led by
+#                 a name (repeatable): `break -` sends `-a 1 2`, `-b x 3` and `-c` for `-a 1 2 -b x 3 -c`. The
+#                 descriptor's `echoparts` line (format 19) has the outlets whose every probed message is such a part;
+#                 pdlang builds one arm per part of the call's message (docs/DESIGN-externals.md 2.13 in pdlang)
+#   outprobes     `<class> <selector> <vector>;<vector>...`: messages into the first inlet of an `outshapes` or
+#                 `echoparts` class that the generator also sends when it measures that line, for those no `sends`
+#                 probe reaches (repeatable, each selector of a class once; the vectors as `msgheap` writes them):
+#                 `factor`'s powers of two give each list length 1 to 24, `listspread`'s floats 1..8 a bang from each
+#                 outlet, `break`'s messages the cuts at its creation symbols `x` and `xy` and a list's empty first part
 #
 # A class row: the class name; its setup function; its source; the source's path upstream; its licence (the word the
 # descriptor records); the kind (`signal` a unit of pdlang's signal seam, `control` a call target of its run-time queue,
@@ -269,9 +275,13 @@ outshapes     float2bits
 outshapes     factor
 outshapes     listspread
 outshapes     symbol2any
+echoparts     break
 symatoms      symbol2any
+symatoms      break
 outprobes     factor float 1;2;4;8;16;32;64;128;256;512;1024;2048;4096;8192;16384;32768;65536;131072;262144;524288;1048576;2097152;4194304;8388608;16777216
 outprobes     listspread float 1;2;3;4;5;6;7;8
+outprobes     break y 1 x 2 xa 3 b;x;1 x;x x
+outprobes     break list 1 2 x 3;x 3
 getbytes-header limit
 msgheap       mov.avg~ size 200;400;1000
 msgheap       mov.rms~ size 2000;4000;8000
@@ -405,7 +415,7 @@ power~               | power_tilde_setup              | src/audio/power~.c      
 sequencer~           | sequencer_tilde_setup          | src/audio/sequencer~.c             | Source/Audio/sequencer~.c              | WTFPL | signal    | 0 | -
 smooth~              | smooth_tilde_setup             | src/audio/smooth~.c                | Source/Audio/smooth~.c                 | WTFPL | signal    | 0 | -
 bicoeff2             | bicoeff2_setup                 | src/control/bicoeff2.c             | Source/Control/bicoeff2.c              | WTFPL | control   | 0 | -
-break                | break_setup                    | src/control/break.c                | Source/Control/break.c                 | WTFPL | control   | 0 | -
+break                | break_setup                    | src/control/break.c                | Source/Control/break.c                 | WTFPL | control   | 0 | -;x;xy
 car2pol              | car2pol_setup                  | src/control/car2pol.c              | Source/Control/car2pol.c               | WTFPL | control   | 0 | -
 cartopol             | cartopol_setup                 | src/control/car2pol.c              | Source/Control/car2pol.c               | WTFPL | control   | 0 | -
 ceil                 | ceil_setup                     | src/control/ceil.c                 | Source/Control/ceil.c                  | WTFPL | control   | 0 | -
