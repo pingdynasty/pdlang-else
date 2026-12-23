@@ -111,7 +111,8 @@ LOWERED = {"knob": "lowered by pdlang: a GUI value box (pdlang docs/VANILLA-SCOP
 LEFT_OUT = {}
 # The box classes the probe run describes that pdlang does not build from that descriptor, with why (their outcome
 # `refused`; no manifest row).
-REFUSED_HERE = {}
+REFUSED_HERE = {"routetype": "its outlets, one per creation word, each send the messages of that word's type: no line of a "
+                             "descriptor says so, and the one the generator writes counts them alone"}
 # The classes whose rows are their own in scripts/gen_suite.py, not `scripts/gen_probes.py`'s: `pel_pf_*`, a gate or a
 # trigger through attack, sustain and release, whose status messages come from the perform routine; `pel_egn_*`,
 # envgen~'s envelopes, its status sent from a method, from the perform routine and from its clock; `pel_egs_*`, its
@@ -770,7 +771,11 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "echoed), with 7 rows, 3 of them refused (a space, `float`, `inf`)", 0.95),
                 ("`break` listed under `echoparts` and `symatoms` (pdlang's arm per part of a call's message, a bang "
                  "and a list into an `anything` method, the generator's measured parts), with 8 rows, 2 of them "
-                 "refused (ten names after the selector, a run-time symbol)", 0.65))
+                 "refused (ten names after the selector, a run-time symbol)", 0.65),
+                ("`hot` described and `limit` given its messages with names, both listed under `stored` (the runtime's "
+                 "pointer methods, its proxies made before a box's object and its clocks' atom hook, pdlang's arm per "
+                 "message a box can keep, the generator's measured line), with 12 rows, 1 of them refused (a name made "
+                 "from a number)", 0.75))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",

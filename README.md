@@ -97,7 +97,12 @@ through a `route foo bar` and a `t a a`, the empty symbol, and a name with a spa
 sends parts of the message it got (`-a 1 2 -b x 3 -c` into `break -`: `-a 1 2`, `-b x 3` and `-c`), builds with an arm
 of pdlang's queue for each part a message with names can be cut into (the `tests/pd/pel_brk_*` rows: names, floats, a
 bang and lists cut at `-`, at `--` and at `s`, a `$1` in the message, no creation symbol; a message of ten names after
-its selector and a symbol made at run time refused by name),
+its selector and a symbol made at run time refused by name); `hot` and `limit`, which the manifest lists under `stored`,
+whose descriptor's `stored` line says when they send a message they kept (`hot` what each inlet got last, on any later
+message; `limit` the last that came while it was closed, from its clock), build with an arm of pdlang's queue for each
+message the box can get (the `tests/pd/pel_hot_*` rows: floats, names, `set`, a bang, a `metro`'s counter, four inlets,
+messages from `route`, `pack`, `list` and a send; a name made from a number refused by name; the `tests/pd/pel_lim_*`
+rows: floats, names, lists and a bang while it is closed, a `metro` faster than its time),
 `mixed` (one of those with no signal outlet, a clock or a message outlet sending what reaches the patch: `peak~`,
 `rms~`, `vu~`), `control` (no signal let: a call target of pdlang's run-time queue) for a class whose
 row of `tests/` is exact against vanilla Pd running the class's C, and `described` for the others: pdlang has the

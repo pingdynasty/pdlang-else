@@ -115,6 +115,11 @@
 #                 a name (repeatable): `break -` sends `-a 1 2`, `-b x 3` and `-c` for `-a 1 2 -b x 3 -c`. The
 #                 descriptor's `echoparts` line (format 19) has the outlets whose every probed message is such a part;
 #                 pdlang builds one arm per part of the call's message (docs/DESIGN-externals.md 2.13 in pdlang)
+#   stored        a control class that keeps the last message an inlet got and sends it on a later call (`hot`) or from
+#                 its clock (repeatable). The descriptor's `stored` line (format 20) says when, which outlet sends
+#                 which inlet's message, and what a bang, `set` and an inlet that got nothing do; the generator writes
+#                 it, with the `symatoms` line, only when it predicts every message of its probes. pdlang builds an arm
+#                 per message the box can get (docs/DESIGN-externals.md 2.13 in pdlang)
 #   outprobes     `<class> <selector> <vector>;<vector>...`: messages into the first inlet of an `outshapes` or
 #                 `echoparts` class that the generator also sends when it measures that line, for those no `sends`
 #                 probe reaches (repeatable, each selector of a class once; the vectors as `msgheap` writes them):
@@ -233,6 +238,7 @@ letvalues     xgate~
 letvalues     xselect~
 letvalues     pan~
 letvalues     selector
+letvalues     hot
 letshapes     shift
 letshapes     robin
 letshapes     router
@@ -251,6 +257,7 @@ letshapes     autofade~
 letshapes     autofade2~
 letshapes     xgate~
 letshapes     xselect~
+letshapes     hot
 listsends     ceil
 listsends     cents2ratio
 listsends     delace
@@ -276,6 +283,8 @@ outshapes     factor
 outshapes     listspread
 outshapes     symbol2any
 echoparts     break
+stored        hot
+stored        limit
 symatoms      symbol2any
 symatoms      break
 outprobes     factor float 1;2;4;8;16;32;64;128;256;512;1024;2048;4096;8192;16384;32768;65536;131072;262144;524288;1048576;2097152;4194304;8388608;16777216
@@ -427,6 +436,7 @@ float2bits           | float2bits_setup               | src/control/float2bits.c
 floor                | floor_setup                    | src/control/floor.c                | Source/Control/floor.c                 | WTFPL | control   | 0 | -
 fold                 | fold_setup                     | src/control/fold.c                 | Source/Control/fold.c                  | WTFPL | control   | 0 | -
 gcd                  | gcd_setup                      | src/control/gcd.c                  | Source/Control/gcd.c                   | WTFPL | control   | 0 | -
+hot                  | hot_setup                      | src/control/hot.c                  | Source/Control/hot.c                   | WTFPL | control   | 0 | -
 hz2rad               | hz2rad_setup                   | src/control/hz2rad.c               | Source/Control/hz2rad.c                | WTFPL | control   | 0 | -
 loop                 | loop_setup                     | src/control/loop.c                 | Source/Control/loop.c                  | WTFPL | control   | 0 | -
 noteinfo             | noteinfo_setup                 | src/control/noteinfo.c             | Source/Control/noteinfo.c              | WTFPL | control   | 0 | -
