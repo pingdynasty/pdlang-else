@@ -681,6 +681,53 @@ EXT_PATH.pel_hf_refused_filt := descriptors
 pel_hf_refused_filt-libpd pel_hf_refused_filt-pdlang:
 	refused $@ $^ 'creation argument 0 (200000) sizes the heap of `allpass.filt~`, which its descriptor'\''s `heap_args` line measured from 0 to 100000'
 
+EXT_PATH.pel_hot_bang := descriptors
+ORACLE_C.pel_hot_bang := hot_setup=src/control/hot.c
+pel_hot_bang-libpd pel_hot_bang-pdlang: golden/libpd-c/pel_hot_bang.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hot_f := descriptors
+ORACLE_C.pel_hot_f := hot_setup=src/control/hot.c
+pel_hot_f-libpd pel_hot_f-pdlang: golden/libpd-c/pel_hot_f.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hot_kinds := descriptors
+ORACLE_C.pel_hot_kinds := hot_setup=src/control/hot.c
+pel_hot_kinds-libpd pel_hot_kinds-pdlang: golden/libpd-c/pel_hot_kinds.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hot_mix := descriptors
+ORACLE_C.pel_hot_mix := hot_setup=src/control/hot.c
+EXT_LIB.pel_hot_mix := 1
+pel_hot_mix-libpd pel_hot_mix-pdlang: golden/libpd-c/pel_hot_mix.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hot_refused_made := descriptors
+pel_hot_refused_made-libpd pel_hot_refused_made-pdlang:
+	refused $@ $^ 'a message into a C external that keeps it and sends it later, from a source whose messages are not all known'
+
+EXT_PATH.pel_hot_run := descriptors
+ORACLE_C.pel_hot_run := hot_setup=src/control/hot.c
+pel_hot_run-libpd pel_hot_run-pdlang: golden/libpd-c/pel_hot_run.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hot_set := descriptors
+ORACLE_C.pel_hot_set := hot_setup=src/control/hot.c
+pel_hot_set-libpd pel_hot_set-pdlang: golden/libpd-c/pel_hot_set.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_hot_src := descriptors
+ORACLE_C.pel_hot_src := hot_setup=src/control/hot.c
+pel_hot_src-libpd pel_hot_src-pdlang: golden/libpd-c/pel_hot_src.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_hp_apr_size := descriptors
 ORACLE_C.pel_hp_apr_size := setup_allpass0x2erev_tilde=src/audio/allpass.rev~.c
 EXT_LIB.pel_hp_apr_size := 1
