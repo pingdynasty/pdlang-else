@@ -539,6 +539,41 @@ pel_d_default_sig-libpd pel_d_default_sig-pdlang: golden/libpd-c/pel_d_default_s
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_del_chain := descriptors
+ORACLE_C.pel_del_chain := delace_setup=src/control/delace.c changed_setup=src/control/changed.c
+pel_del_chain-libpd pel_del_chain-pdlang: golden/libpd-c/pel_del_chain.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_del_mix := descriptors
+ORACLE_C.pel_del_mix := delace_setup=src/control/delace.c
+EXT_LIB.pel_del_mix := 1
+pel_del_mix-libpd pel_del_mix-pdlang: golden/libpd-c/pel_del_mix.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_del_one := descriptors
+ORACLE_C.pel_del_one := delace_setup=src/control/delace.c
+pel_del_one-libpd pel_del_one-pdlang: golden/libpd-c/pel_del_one.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_del_post := descriptors
+ORACLE_C.pel_del_post := delace_setup=src/control/delace.c
+pel_del_post-libpd pel_del_post-pdlang: golden/libpd-c/pel_del_post.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_del_refused_runsym := descriptors
+pel_del_refused_runsym-libpd pel_del_refused_runsym-pdlang:
+	refused $@ $^ 'into this object is not lowered by the run-time queue'
+
+EXT_PATH.pel_del_run := descriptors
+ORACLE_C.pel_del_run := delace_setup=src/control/delace.c
+pel_del_run-libpd pel_del_run-pdlang: golden/libpd-c/pel_del_run.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_e_dsymc := descriptors
 ORACLE_C.pel_e_dsymc := loadbanger_setup=src/control/loadbanger.c dollsym_setup=src/control/dollsym.c pel_prefix_setup=tests/suite/prefix.c
 pel_e_dsymc-libpd pel_e_dsymc-pdlang: golden/libpd-c/pel_e_dsymc.out
@@ -1304,9 +1339,34 @@ pel_lsp_a-libpd pel_lsp_a-pdlang: golden/libpd-c/pel_lsp_a.out
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_lsp_bad := descriptors
+ORACLE_C.pel_lsp_bad := listspread_setup=src/control/listspread.c
+pel_lsp_bad-libpd pel_lsp_bad-pdlang: golden/libpd-c/pel_lsp_bad.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_lsp_d := descriptors
 ORACLE_C.pel_lsp_d := listspread_setup=src/control/listspread.c
 pel_lsp_d-libpd pel_lsp_d-pdlang: golden/libpd-c/pel_lsp_d.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lsp_one := descriptors
+ORACLE_C.pel_lsp_one := listspread_setup=src/control/listspread.c
+pel_lsp_one-libpd pel_lsp_one-pdlang: golden/libpd-c/pel_lsp_one.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lsp_run := descriptors
+ORACLE_C.pel_lsp_run := listspread_setup=src/control/listspread.c
+pel_lsp_run-libpd pel_lsp_run-pdlang: golden/libpd-c/pel_lsp_run.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_lsp_sym := descriptors
+ORACLE_C.pel_lsp_sym := listspread_setup=src/control/listspread.c
+EXT_LIB.pel_lsp_sym := 1
+pel_lsp_sym-libpd pel_lsp_sym-pdlang: golden/libpd-c/pel_lsp_sym.out
 	exact $@ $^
 	trace $@ $^
 
@@ -3625,6 +3685,43 @@ EXT_PATH.pel_u_pluck_midi := descriptors
 ORACLE_C.pel_u_pluck_midi := pluck_tilde_setup=src/audio/pluck~.c
 ORACLE_SHARED.pel_u_pluck_midi := src/shared/random.c src/shared/magic.c
 pel_u_pluck_midi-libpd pel_u_pluck_midi-pdlang: golden/libpd-c/pel_u_pluck_midi.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_unm_any := descriptors
+ORACLE_C.pel_unm_any := unmerge_setup=src/control/unmerge.c
+pel_unm_any-libpd pel_unm_any-pdlang: golden/libpd-c/pel_unm_any.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_unm_chain := descriptors
+ORACLE_C.pel_unm_chain := unmerge_setup=src/control/unmerge.c changed_setup=src/control/changed.c
+pel_unm_chain-libpd pel_unm_chain-pdlang: golden/libpd-c/pel_unm_chain.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_unm_mix := descriptors
+ORACLE_C.pel_unm_mix := unmerge_setup=src/control/unmerge.c
+EXT_LIB.pel_unm_mix := 1
+pel_unm_mix-libpd pel_unm_mix-pdlang: golden/libpd-c/pel_unm_mix.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_unm_one := descriptors
+ORACLE_C.pel_unm_one := unmerge_setup=src/control/unmerge.c
+pel_unm_one-libpd pel_unm_one-pdlang: golden/libpd-c/pel_unm_one.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_unm_run := descriptors
+ORACLE_C.pel_unm_run := unmerge_setup=src/control/unmerge.c
+pel_unm_run-libpd pel_unm_run-pdlang: golden/libpd-c/pel_unm_run.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_unm_six := descriptors
+ORACLE_C.pel_unm_six := unmerge_setup=src/control/unmerge.c
+pel_unm_six-libpd pel_unm_six-pdlang: golden/libpd-c/pel_unm_six.out
 	exact $@ $^
 	trace $@ $^
 
