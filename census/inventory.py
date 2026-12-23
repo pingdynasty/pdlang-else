@@ -784,7 +784,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "16 rows, 1 of them refused (a run-time symbol)", 1.5),
                 ("`slice` listed under `symatoms` and `routeall` under `echoparts` and `symatoms` (a message with names "
                  "sent on whole beside its `listsends` line, a creation atom that is a name, Pd's post for a word with "
-                 "names after it), with 18 rows, 1 of them refused (a run-time symbol)", 0.5))
+                 "names after it), with 18 rows, 1 of them refused (a run-time symbol)", 0.5),
+                ("`chance~`, `match~`, `chance`, `routeall` and `pack2` listed under `tablelets` (the lets, heap, "
+                 "proxies and sends of each argument count), with 21 rows, and 5 refused rows moved to more arguments",
+                 0.8))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -1008,7 +1011,8 @@ LETVALUES_FORMS = (
      "exact: `pel_rta_mix` (`routeall foo`, `routeall 1` and a bare one; also linked with the library), `pel_rta_one` "
      "(one atom or none), `pel_rta_types` (`routeall list`, `symbol`, `bang` and `float`), `pel_rta_index` (the index "
      "inlet fed), `pel_rta_run` (floats known only at run time beside the names), `pel_rta_chain` (each outlet into a "
-     "`changed`, which tells `list 5` from the float); a name made at run time is refused (`pel_rta_refused_runsym`)"),
+     "`changed`, which tells `list 5` from the float); a name made at run time is refused (`pel_rta_refused_runsym`); "
+     "with two to five creation arguments too, the row below"),
     ("a float or a list of floats into `op` whose right inlet is not fed: it sends max(L, k) atoms, k its right "
      "operand's floats (`op + 10 20` given a float sends two): the manifest lists it under `listsends`, and its "
      "descriptor's `listsends` line has that rule (`float=widest:0 list=widest:0`) and its `msgheap` line the "
@@ -1038,11 +1042,22 @@ LETVALUES_FORMS = (
     ("`chance~`, `match~`, `chance`, `routeall`, `limit` with no or one creation argument, `pack2` with none or two",
      "exact: `pel_s_chance`, `pel_s_match`, `pel_c_chance`, `pel_c_routeall`, `pel_c_limit`, `pel_c_pack2`, "
      "`pel_v_pack2`"),
-    ("`chance~ <p> <p>...`, `match~ <v> <v>...`, `chance`, `routeall` with two or more creation arguments, `limit` "
-     "with two, `pack2` with one or three or more",
-     "refused: the number of arguments sets their lets (their descriptor's `variadic table`, from vectors of 0..3 "
-     "atoms: a row of other lets, or no row for four or more; `pel_y_chance_t_refused_2`, `pel_y_match_refused_2`, "
-     "`pel_y_chance_refused_2`, `pel_y_routeall_refused_2`, `pel_y_limit_refused_2`, `pel_y_pack2_refused_1`)"),
+    ("`chance~ <p> <p>...`, `match~ <v> <v>...`, `chance`, `routeall` with two to five creation arguments, `pack2` "
+     "with one or three to eight: the number of arguments sets their lets, the manifest lists the five under "
+     "`tablelets`, and each descriptor's `variadic table` has a row per number with its lets, heap, proxies and sends "
+     "(`routeall`'s take a float or a name at each argument)",
+     "exact: `p392t_rta_2`, `p392t_rta_3`, `p392t_rta_4`, `p392t_rta_5` (numbers and names), `p392t_rta_mix` (both in "
+     "one box, and `symbol`, `list` and `bang`; also linked with the library), `p392t_rta_index` (the index inlet "
+     "fed), `p392t_chance_2` to `p392t_chance_5`, `p392t_chance_t_2` to `p392t_chance_t_5` (`chance~`), "
+     "`p392t_match_2` to `p392t_match_5` (`p392t_match_3` also linked with the library), `p392t_pack2_1`, "
+     "`p392t_pack2_3`, `p392t_pack2_8`"),
+    ("those four with six or more creation arguments, `pack2` with nine or more",
+     "refused: the table has no row of so many (`pel_y_chance_t_refused_6`, `pel_y_match_refused_6`, "
+     "`pel_y_chance_refused_6`, `pel_y_routeall_refused_6`, `pel_y_pack2_refused_9`)"),
+    ("`limit` with two creation arguments",
+     "refused: the value of the second one, not the number of arguments, sets its outlets (`limit 100 1` has two, "
+     "`limit 100 0` one), and a table row is matched by the number and the kinds of the arguments "
+     "(`pel_y_limit_refused_2`)"),
     ("the channels of their output", "one: of these classes only `select~` calls `signal_setmultiout`, giving its "
      "outlet the channels of the selected input, which in pdlang's build is one signal of one channel; "
      "`xfade~`, `rotate~`, `spread~`, `mtx~`, `autofade~`, `autofade2~` and `chance~` never make a multichannel "

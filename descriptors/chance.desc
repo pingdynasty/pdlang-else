@@ -1,3 +1,4 @@
+format             24
 class              chance
 setup              chance_setup
 library            else ea4610c  Source/Control/chance.c  sha256 cd1ec885bb328f0bfa13f73ba0e4d7668b3b587d4c2aa31dce9b878b8b1574fb  licence WTFPL
@@ -12,5 +13,5 @@ heap_msg           0
 clocks             0
 alloc_in_perform   no
 emits_from_perform no
-variadic           table [-] in c c:float out c:bang c:bang ; [1] in c c:float out c:bang c:bang ; [1 2] in c out c:bang c:bang ; [1 2 3] in c out c:bang c:bang c:bang
+variadic           table [-] in c c:float out c:bang c:bang ; [1] in c c:float out c:bang c:bang ; [1 2] in c out c:bang c:bang heap 48 sends list=0:1,1:1 seed=none ; [1 2 3] in c out c:bang c:bang c:bang heap 80 sends list=0:1,1:1,2:1 seed=none ; [1 2 3 4] in c out c:bang c:bang c:bang c:bang heap 96 sends list=0:1,1:1,2:1,3:1 seed=none ; [1 2 3 4 5] in c out c:bang c:bang c:bang c:bang c:bang heap 128 sends list=0:1,1:1,2:1,3:1,4:1 seed=none
 sends              list=0:1,1:1 seed=none

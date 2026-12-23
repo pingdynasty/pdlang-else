@@ -4,6 +4,142 @@
 
 ORACLE_INC.else := src/shared
 
+EXT_PATH.p392t_chance_2 := descriptors
+ORACLE_C.p392t_chance_2 := chance_setup=src/control/chance.c
+ORACLE_SHARED.p392t_chance_2 := src/shared/random.c
+p392t_chance_2-libpd p392t_chance_2-pdlang: golden/libpd-c/p392t_chance_2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_chance_3 := descriptors
+ORACLE_C.p392t_chance_3 := chance_setup=src/control/chance.c
+ORACLE_SHARED.p392t_chance_3 := src/shared/random.c
+p392t_chance_3-libpd p392t_chance_3-pdlang: golden/libpd-c/p392t_chance_3.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_chance_4 := descriptors
+ORACLE_C.p392t_chance_4 := chance_setup=src/control/chance.c
+ORACLE_SHARED.p392t_chance_4 := src/shared/random.c
+p392t_chance_4-libpd p392t_chance_4-pdlang: golden/libpd-c/p392t_chance_4.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_chance_5 := descriptors
+ORACLE_C.p392t_chance_5 := chance_setup=src/control/chance.c
+ORACLE_SHARED.p392t_chance_5 := src/shared/random.c
+p392t_chance_5-libpd p392t_chance_5-pdlang: golden/libpd-c/p392t_chance_5.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_chance_t_2 := descriptors
+ORACLE_C.p392t_chance_t_2 := chance_tilde_setup=src/audio/chance~.c
+ORACLE_SHARED.p392t_chance_t_2 := src/shared/random.c
+p392t_chance_t_2-libpd p392t_chance_t_2-pdlang: golden/libpd-c/p392t_chance_t_2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_chance_t_3 := descriptors
+ORACLE_C.p392t_chance_t_3 := chance_tilde_setup=src/audio/chance~.c
+ORACLE_SHARED.p392t_chance_t_3 := src/shared/random.c
+p392t_chance_t_3-libpd p392t_chance_t_3-pdlang: golden/libpd-c/p392t_chance_t_3.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_chance_t_4 := descriptors
+ORACLE_C.p392t_chance_t_4 := chance_tilde_setup=src/audio/chance~.c
+ORACLE_SHARED.p392t_chance_t_4 := src/shared/random.c
+p392t_chance_t_4-libpd p392t_chance_t_4-pdlang: golden/libpd-c/p392t_chance_t_4.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_chance_t_5 := descriptors
+ORACLE_C.p392t_chance_t_5 := chance_tilde_setup=src/audio/chance~.c
+ORACLE_SHARED.p392t_chance_t_5 := src/shared/random.c
+p392t_chance_t_5-libpd p392t_chance_t_5-pdlang: golden/libpd-c/p392t_chance_t_5.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_match_2 := descriptors
+ORACLE_C.p392t_match_2 := match_tilde_setup=src/audio/match~.c
+p392t_match_2-libpd p392t_match_2-pdlang: golden/libpd-c/p392t_match_2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_match_3 := descriptors
+ORACLE_C.p392t_match_3 := match_tilde_setup=src/audio/match~.c
+EXT_LIB.p392t_match_3 := 1
+p392t_match_3-libpd p392t_match_3-pdlang: golden/libpd-c/p392t_match_3.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_match_4 := descriptors
+ORACLE_C.p392t_match_4 := match_tilde_setup=src/audio/match~.c
+p392t_match_4-libpd p392t_match_4-pdlang: golden/libpd-c/p392t_match_4.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_match_5 := descriptors
+ORACLE_C.p392t_match_5 := match_tilde_setup=src/audio/match~.c
+p392t_match_5-libpd p392t_match_5-pdlang: golden/libpd-c/p392t_match_5.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_pack2_1 := descriptors
+ORACLE_C.p392t_pack2_1 := pack2_setup=src/control/pack2.c
+p392t_pack2_1-libpd p392t_pack2_1-pdlang: golden/libpd-c/p392t_pack2_1.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_pack2_3 := descriptors
+ORACLE_C.p392t_pack2_3 := pack2_setup=src/control/pack2.c
+p392t_pack2_3-libpd p392t_pack2_3-pdlang: golden/libpd-c/p392t_pack2_3.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_pack2_8 := descriptors
+ORACLE_C.p392t_pack2_8 := pack2_setup=src/control/pack2.c
+p392t_pack2_8-libpd p392t_pack2_8-pdlang: golden/libpd-c/p392t_pack2_8.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_rta_2 := descriptors
+ORACLE_C.p392t_rta_2 := routeall_setup=src/control/routeall.c
+p392t_rta_2-libpd p392t_rta_2-pdlang: golden/libpd-c/p392t_rta_2.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_rta_3 := descriptors
+ORACLE_C.p392t_rta_3 := routeall_setup=src/control/routeall.c
+p392t_rta_3-libpd p392t_rta_3-pdlang: golden/libpd-c/p392t_rta_3.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_rta_4 := descriptors
+ORACLE_C.p392t_rta_4 := routeall_setup=src/control/routeall.c
+p392t_rta_4-libpd p392t_rta_4-pdlang: golden/libpd-c/p392t_rta_4.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_rta_5 := descriptors
+ORACLE_C.p392t_rta_5 := routeall_setup=src/control/routeall.c
+p392t_rta_5-libpd p392t_rta_5-pdlang: golden/libpd-c/p392t_rta_5.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_rta_index := descriptors
+ORACLE_C.p392t_rta_index := routeall_setup=src/control/routeall.c
+p392t_rta_index-libpd p392t_rta_index-pdlang: golden/libpd-c/p392t_rta_index.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.p392t_rta_mix := descriptors
+ORACLE_C.p392t_rta_mix := routeall_setup=src/control/routeall.c
+EXT_LIB.p392t_rta_mix := 1
+p392t_rta_mix-libpd p392t_rta_mix-pdlang: golden/libpd-c/p392t_rta_mix.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_a_args_bare := descriptors
 ORACLE_C.pel_a_args_bare := args_setup=src/control/args.c
 pel_a_args_bare-libpd pel_a_args_bare-pdlang: golden/libpd-c/pel_a_args_bare.out
@@ -4172,33 +4308,33 @@ pel_xs_sel-libpd pel_xs_sel-pdlang: golden/libpd-c/pel_xs_sel.out
 	exact $@ $^
 	trace $@ $^
 
-EXT_PATH.pel_y_chance_refused_2 := descriptors
-pel_y_chance_refused_2-libpd pel_y_chance_refused_2-pdlang:
-	refused $@ $^ 'creation arguments (2) give `chance 50 50` the lets'
+EXT_PATH.pel_y_chance_refused_6 := descriptors
+pel_y_chance_refused_6-libpd pel_y_chance_refused_6-pdlang:
+	refused $@ $^ 'creation arguments (6) are not covered by the descriptor of `chance`'
 
-EXT_PATH.pel_y_chance_t_refused_2 := descriptors
-pel_y_chance_t_refused_2-libpd pel_y_chance_t_refused_2-pdlang:
-	refused $@ $^ 'creation arguments (2) give `chance~ 50 50` the lets'
+EXT_PATH.pel_y_chance_t_refused_6 := descriptors
+pel_y_chance_t_refused_6-libpd pel_y_chance_t_refused_6-pdlang:
+	refused $@ $^ 'creation arguments (6) are not covered by the descriptor of `chance~`'
 
 EXT_PATH.pel_y_limit_refused_2 := descriptors
 pel_y_limit_refused_2-libpd pel_y_limit_refused_2-pdlang:
 	refused $@ $^ 'creation arguments (2) give `limit 100 1` the lets'
 
-EXT_PATH.pel_y_match_refused_2 := descriptors
-pel_y_match_refused_2-libpd pel_y_match_refused_2-pdlang:
-	refused $@ $^ 'creation arguments (2) give `match~ 1 2` the lets'
+EXT_PATH.pel_y_match_refused_6 := descriptors
+pel_y_match_refused_6-libpd pel_y_match_refused_6-pdlang:
+	refused $@ $^ 'creation arguments (6) are not covered by the descriptor of `match~`'
 
 EXT_PATH.pel_y_mtx_refused_2 := descriptors
 pel_y_mtx_refused_2-libpd pel_y_mtx_refused_2-pdlang:
 	refused $@ $^ '`mtx~ 2` has creation argument 0 of 2: the constructor of `mtx~` makes other lets for it'
 
-EXT_PATH.pel_y_pack2_refused_1 := descriptors
-pel_y_pack2_refused_1-libpd pel_y_pack2_refused_1-pdlang:
-	refused $@ $^ 'creation arguments (1) give `pack2 5` the lets'
+EXT_PATH.pel_y_pack2_refused_9 := descriptors
+pel_y_pack2_refused_9-libpd pel_y_pack2_refused_9-pdlang:
+	refused $@ $^ 'creation arguments (9) are not covered by the descriptor of `pack2`'
 
-EXT_PATH.pel_y_routeall_refused_2 := descriptors
-pel_y_routeall_refused_2-libpd pel_y_routeall_refused_2-pdlang:
-	refused $@ $^ 'creation arguments (2) give `routeall 1 2` the lets'
+EXT_PATH.pel_y_routeall_refused_6 := descriptors
+pel_y_routeall_refused_6-libpd pel_y_routeall_refused_6-pdlang:
+	refused $@ $^ 'creation arguments (6) are not covered by the descriptor of `routeall`'
 
 EXT_PATH.pel_y_spread_refused_2_3 := descriptors
 pel_y_spread_refused_2_3-libpd pel_y_spread_refused_2_3-pdlang:

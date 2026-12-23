@@ -67,9 +67,12 @@ the 19 classes' shapes whose channel count is one atom's value above 1 or one on
 docs/INVENTORY.md, "The tests"; the 18 classes whose inlets and outlets a creation value sets, the manifest's
 `letvalues` (`xfade~ 2`, `rotate~ 3`, `spread~ 3 2`, `select~ 3`, `autofade~ 10 2`; each descriptor's `letvalues`
 line lists the ranges of values that give its lets, `xfade~`'s `arg0=<2`, so `xfade~ 0` and `xfade~ 1.5` build
-with those lets), and the 6 whose argument count
-sets them, a `variadic table` (`chance~ 50 50`, `match~ 1 2`, `pack2 5`), build only at the shapes that give the
-descriptor's `inlets` / `outlets` lines' lets and stay refused by name at the others; but the 18 classes of one
+with those lets), and `limit`, whose second argument's value sets its outlets, build only at the shapes that give the
+descriptor's `inlets` / `outlets` lines' lets and stay refused by name at the others; the 5 whose argument count sets
+their lets, which the manifest lists under `tablelets` (`chance~ 50 50`, `match~ 1 2`, `chance 1 2 3`, `routeall a b`,
+`pack2 5`), build with the lets, heap, proxies and sends of the row of as many arguments in their descriptor's
+`variadic table`, up to five arguments (`pack2`: eight), and are refused by name past them (the `tests/pd/p392t_*`
+rows); and the 18 classes of one
 `letvalues` atom the manifest also lists under `letshapes` (the seven control classes `shift`, `robin`, `router`,
 `selector`, `listspread`, `delace` and `unmerge`, and the eleven signal classes `xfade~`, `rotate~`, `select~`,
 `unmerge~`, `xgate2~`, `xselect2~`, `pan~`, `autofade~`, `autofade2~`, `xgate~` and `xselect~`), whose descriptors'
@@ -95,7 +98,7 @@ and `ceil`: `pel_del_word`, `pel_lsp_word`, `pel_sl_post`, `pel_ceil_word`);
 `routeall`, which the manifest lists under `echoparts` and `symatoms` too, sends any message on whole from the outlet
 its C picks (the `tests/pd/pel_rta_*` rows: a float and a name as the creation atom, `list`, `symbol`, `bang` and
 `float` as one, the index inlet fed, names at every atom, one atom, a bang, each into a `changed`; a name made at run
-time refused by name; two or more creation atoms refused, as above);
+time refused by name; the `tests/pd/p392t_rta_*` rows: two to five creation atoms);
 the four classes the manifest lists under `outshapes` (`float2bits`, `factor`, `listspread`, `symbol2any`), whose descriptor's
 `outshapes` line has the messages each outlet sends (`float2bits`' under selectors of its own C: `list` of 32 bits,
 or `mantissa`, `exponent` and `sign` after a `split`; `factor`'s float or list of 1 to 24 prime factors, measured
