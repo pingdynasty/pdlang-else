@@ -114,12 +114,18 @@
 #   echoparts     a control class whose outlets send parts of the message a call got, each a run of its atoms led by
 #                 a name (repeatable): `break -` sends `-a 1 2`, `-b x 3` and `-c` for `-a 1 2 -b x 3 -c`. The
 #                 descriptor's `echoparts` line (format 19) has the outlets whose every probed message is such a part;
-#                 pdlang builds one arm per part of the call's message (docs/DESIGN-externals.md 2.13 in pdlang)
+#                 pdlang builds one arm per part of the call's message (docs/DESIGN-externals.md 2.13 in pdlang).
+#                 `whole` after them (format 21): each message is the call's message whole, one arm; `*` for the
+#                 outlets: every outlet of every box, for a class whose outlets its creation atoms count (`robin`,
+#                 `router`)
 #   stored        a control class that keeps the last message an inlet got and sends it on a later call (`hot`) or from
 #                 its clock (repeatable). The descriptor's `stored` line (format 20) says when, which outlet sends
 #                 which inlet's message, and what a bang, `set` and an inlet that got nothing do; the generator writes
 #                 it, with the `symatoms` line, only when it predicts every message of its probes. pdlang builds an arm
-#                 per message the box can get (docs/DESIGN-externals.md 2.13 in pdlang)
+#                 per message the box can get (docs/DESIGN-externals.md 2.13 in pdlang). `stored bang` (format 21): a
+#                 bang sends the last message any inlet got, any other message into the first inlet is sent itself or
+#                 not at all, and one into another inlet is only kept (`changed`, whose `echoparts` line has the outlet
+#                 for a message like the one before)
 #   outprobes     `<class> <selector> <vector>;<vector>...`: messages into the first inlet of an `outshapes` or
 #                 `echoparts` class that the generator also sends when it measures that line, for those no `sends`
 #                 probe reaches (repeatable, each selector of a class once; the vectors as `msgheap` writes them):
@@ -283,10 +289,16 @@ outshapes     factor
 outshapes     listspread
 outshapes     symbol2any
 echoparts     break
+echoparts     robin
+echoparts     router
+echoparts     changed
 stored        hot
 stored        limit
+stored        changed
 symatoms      symbol2any
 symatoms      break
+symatoms      robin
+symatoms      router
 outprobes     factor float 1;2;4;8;16;32;64;128;256;512;1024;2048;4096;8192;16384;32768;65536;131072;262144;524288;1048576;2097152;4194304;8388608;16777216
 outprobes     listspread float 1;2;3;4;5;6;7;8
 outprobes     break y 1 x 2 xa 3 b;x;1 x;x x
@@ -449,9 +461,9 @@ rad2hz               | rad2hz_setup                   | src/control/rad2hz.c    
 ratio2cents          | ratio2cents_setup              | src/control/ratio2cents.c          | Source/Control/ratio2cents.c           | WTFPL | control   | 0 | -
 rescale              | rescale_setup                  | src/control/rescale.c              | Source/Control/rescale.c               | WTFPL | control   | 0 | -
 rint                 | rint_setup                     | src/control/rint.c                 | Source/Control/rint.c                  | WTFPL | control   | 0 | -
-robin                | robin_setup                    | src/control/robin.c                | Source/Control/robin.c                 | WTFPL | described | 0 | -
+robin                | robin_setup                    | src/control/robin.c                | Source/Control/robin.c                 | WTFPL | control   | 0 | -
 routeall             | routeall_setup                 | src/control/routeall.c             | Source/Control/routeall.c              | WTFPL | control   | 0 | -;1;1 2;1 2 3
-router               | router_setup                   | src/control/router.c               | Source/Control/router.c                | WTFPL | described | 0 | -
+router               | router_setup                   | src/control/router.c               | Source/Control/router.c                | WTFPL | control   | 0 | -
 separate             | separate_setup                 | src/control/separate.c             | Source/Control/separate.c              | WTFPL | control   | 0 | -
 shift                | shift_setup                    | src/control/shift.c                | Source/Control/shift.c                 | WTFPL | control   | 0 | -
 sign                 | sign_setup                     | src/control/sign.c                 | Source/Control/sign.c                  | WTFPL | control   | 0 | -
@@ -581,7 +593,7 @@ imp~                 | imp_tilde_setup                | src/aliases/imp~.c      
 lb                   | lb_setup                       | src/aliases/lb.c                   | Source/Extra/Aliases/lb.c              | WTFPL | control   | 0 | -;2;-init;-init 2
 loadbanger           | loadbanger_setup               | src/control/loadbanger.c           | Source/Control/loadbanger.c            | WTFPL | control   | 0 | -;2;-init;-fin 2
 initmess             | initmess_setup                 | src/control/initmess.c             | Source/Control/initmess.c              | WTFPL | control   | 1040 | -;5;1 2;1 2 3;-2.5 foo
-changed              | changed_setup                  | src/control/changed.c              | Source/Control/changed.c               | WTFPL | described | 0 | -
+changed              | changed_setup                  | src/control/changed.c              | Source/Control/changed.c               | WTFPL | control   | 0 | -;5;foo;foo 1;1 2;1 a 2
 op                   | op_setup                       | src/control/op.c                   | Source/Control/op.c                    | WTFPL | control   | 0 | -;5
 pack2                | pack2_setup                    | src/control/pack2.c                | Source/Control/pack2.c                 | WTFPL | control   | 0 | -;1 2;1;1 2 3
 selector             | selector_setup                 | src/control/selector.c             | Source/Control/selector.c              | WTFPL | control   | 0 | -

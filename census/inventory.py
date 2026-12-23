@@ -775,7 +775,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                 ("`hot` described and `limit` given its messages with names, both listed under `stored` (the runtime's "
                  "pointer methods, its proxies made before a box's object and its clocks' atom hook, pdlang's arm per "
                  "message a box can keep, the generator's measured line), with 12 rows, 1 of them refused (a name made "
-                 "from a number)", 0.75))
+                 "from a number)", 0.75),
+                ("`robin`, `router` and `changed` listed under `echoparts`, `changed` under `stored` too (whole "
+                 "messages, every outlet of a box of any size, what a bang sends of the messages either inlet kept), "
+                 "with 25 rows, 1 of them refused (a run-time symbol), and 2 refused rows built", 0.8))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -953,9 +956,18 @@ LETVALUES_FORMS = (
      "the last the control one)",
      "exact: `pel_yl_shift_2`, `pel_yl_delace_3` and `pel_yl_unmerge_3` (floats into them), `pel_yl_selector_3`, "
      "`pel_yl_selector_6`, and `pel_yl_robin_3`, `pel_yl_router_3`, `pel_yl_router_5`, `pel_yl_listspread_1`, "
-     "`pel_yl_listspread_4`, which print nothing of the class: `robin`'s and `router`'s only data method is "
-     "`anything` (their rows send `robin` a `set`, `router` its right inlet's float), which pdlang does not lower, "
-     "and the two `listspread` rows leave its outlets unconnected (the `pel_lsp_*` rows print them)"),
+     "`pel_yl_listspread_4` (the two `listspread` rows leave its outlets unconnected: the `pel_lsp_*` rows print them)"),
+    ("a float, a bang, a list or a message with names into `robin`, `router` or `changed`, whose data method is "
+     "`anything`: the manifest lists the three under `echoparts`, and each descriptor's `echoparts` line says which "
+     "outlets send the message whole (`*`, every one of a box of any size); a bang into `changed` sends the last "
+     "message either inlet got, its creation atoms before any (the manifest's `stored`)",
+     "exact: `pel_c_robin`, `pel_c_router`, `pel_c_changed`, `pel_rob_f`, `pel_rob_mix`, `pel_rob_set`, "
+     "`pel_rob_type` and `pel_rob_one` (the kind of each message, through a `route`), `pel_rob_six`, "
+     "`pel_rob_names` (12 names), `pel_rou_f`, `pel_rou_mix`, `pel_rou_off`, `pel_rou_one`, `pel_rou_six`, "
+     "`pel_chg_f`, `pel_chg_mix`, `pel_chg_twice` (one message sent twice), `pel_chg_rin` and `pel_chg_rkinds` (the "
+     "right inlet), `pel_chg_one`, `pel_chg_init` and `pel_chg_fresh` (the creation atoms), `pel_chg_chain` (one "
+     "after another), `pel_v_changed`, `pel_v_chg_out1`; a symbol made at run time is refused "
+     "(`pel_rob_refused_runsym`)"),
     ("a list of two or more floats into `unmerge`, `delace`, `sort`, `routeall` with no creation argument or one, or "
      "a one-outlet class that sends each float of the list it got changed (`ceil`, `floor`, `rint`, `trunc`, "
      "`sign`, `tanh`, `hz2rad`, `rad2hz`, `rescale`, `cents2ratio`, `ratio2cents`, `fold`, `wrap2`, `quantizer`; "

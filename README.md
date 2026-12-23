@@ -102,7 +102,13 @@ whose descriptor's `stored` line says when they send a message they kept (`hot` 
 message; `limit` the last that came while it was closed, from its clock), build with an arm of pdlang's queue for each
 message the box can get (the `tests/pd/pel_hot_*` rows: floats, names, `set`, a bang, a `metro`'s counter, four inlets,
 messages from `route`, `pack`, `list` and a send; a name made from a number refused by name; the `tests/pd/pel_lim_*`
-rows: floats, names, lists and a bang while it is closed, a `metro` faster than its time),
+rows: floats, names, lists and a bang while it is closed, a `metro` faster than its time); `robin`, `router` and
+`changed`, whose descriptors' `echoparts` line says that they send the message they got whole (`* whole` from every
+outlet of a box of any size, `robin` and `router`; `1 whole`, `changed`'s outlet for a message like the one before),
+build with one arm of the queue per outlet, and a bang into `changed`, whose `stored bang` line says that it sends the
+last message either inlet got, with an arm for each the box can have kept, its creation atoms' among them (the
+`tests/pd/pel_rob_*`, `pel_rou_*` and `pel_chg_*` rows: floats, names, lists, a bang, `set`, six outlets, a message
+sent twice, the right inlet, fresh boxes, one `changed` after another; a symbol made at run time refused by name),
 `mixed` (one of those with no signal outlet, a clock or a message outlet sending what reaches the patch: `peak~`,
 `rms~`, `vu~`), `control` (no signal let: a call target of pdlang's run-time queue) for a class whose
 row of `tests/` is exact against vanilla Pd running the class's C, and `described` for the others: pdlang has the

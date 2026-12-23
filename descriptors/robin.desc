@@ -1,4 +1,4 @@
-format             12
+format             21
 class              robin
 setup              robin_setup
 library            else ea4610c  Source/Control/robin.c  sha256 32b8972e894dbce88598e74f244ff0c19a3d8859f679d42c07415f6f5e87f611  licence WTFPL
@@ -17,3 +17,5 @@ variadic           none
 sends              anything=0:1 set=none
 letvalues          arg0=<2
 letshapes          arg0=2..<3 in c out c:list1 c:list1 heap 16 sends anything=0:1,1:1 set=none ; arg0=3..<4 in c out c:list1 c:list1 c:list1 heap 32 sends anything=0:1,1:1,2:1 set=none ; arg0=4..<5 in c out c:list1 c:list1 c:list1 c:list1 heap 32 sends anything=0:1,1:1,2:1,3:1 set=none ; arg0=5..<6 in c out c:list1 c:list1 c:list1 c:list1 c:list1 heap 48 sends anything=0:1,1:1,2:1,3:1,4:1 set=none ; arg0=6..<7 in c out c:list1 c:list1 c:list1 c:list1 c:list1 c:list1 heap 48 sends anything=0:1,1:1,4:1,5:1 set=none ; arg0=7..<8 in c out c:list1 c:list1 c:list1 c:list1 c:list1 c:list1 c:list1 heap 64 sends anything=0:1,2:1,3:1,4:1,5:1,6:1 set=none ; arg0=8 in c out c:list1 c:list1 c:list1 c:list1 c:list1 c:list1 c:list1 c:list1 heap 64 sends anything=0:1,1:1,2:1,3:1,4:1,5:1,6:1,7:1 set=none
+symatoms           anything=*
+echoparts          * whole

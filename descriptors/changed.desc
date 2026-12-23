@@ -1,3 +1,4 @@
+format             21
 class              changed
 setup              changed_setup
 library            else ea4610c  Source/Control/changed.c  sha256 4f70306e988c30b9c01afa43d1312f498efc982b6543aa05bdd513c125e6d10d  licence WTFPL
@@ -15,3 +16,6 @@ emits_from_perform no
 variadic           none
 proxy_inlets       1=changed\x20proxy:anything
 sends              bang=0:1 anything=0:1,1:1 1:anything=none
+symatoms           anything=*
+echoparts          1 whole
+stored             bang 0=0,0=1 args

@@ -3,8 +3,8 @@
 #X obj 30 70 dac~;
 #X obj 30 110 loadbang;
 #X obj 30 150 t b b;
-#X msg 30 190 set 2;
-#X msg 110 190 set 5;
+#X msg 30 190 set 2 \, 7 \, foo 1;
+#X msg 110 190 set 5 \, 1 2;
 #X obj 30 230 robin 3;
 #X obj 30 270 print out0;
 #X obj 130 270 print out2;
