@@ -781,7 +781,10 @@ WORKER_HOURS = (("the library's first part", 0.45), ("the tests", 0.4), ("pdlang
                  "with 25 rows, 1 of them refused (a run-time symbol), and 2 refused rows built", 0.8),
                 ("`delace`, `unmerge` and `listspread` listed under `symatoms` (names in a list placed by the rule of "
                  "the class's `listsends` line, the generator's probes of it, a heap rule over run-time atoms), with "
-                 "16 rows, 1 of them refused (a run-time symbol)", 1.5))
+                 "16 rows, 1 of them refused (a run-time symbol)", 1.5),
+                ("`slice` listed under `symatoms` and `routeall` under `echoparts` and `symatoms` (a message with names "
+                 "sent on whole beside its `listsends` line, a creation atom that is a name, Pd's post for a word with "
+                 "names after it), with 18 rows, 1 of them refused (a run-time symbol)", 0.5))
 # The forms of lb / loadbanger (docs/INVENTORY.md, "The tests"): (form, its rows or why pdlang refuses it).
 LB_FORMS = (
     ("`[lb]`, `[lb N]`, `[loadbanger N]` (N truncated, clipped to 1..64)",
@@ -983,16 +986,29 @@ LETVALUES_FORMS = (
      "floats), `pel_ll_ceil`, `pel_ll_rescale`, `pel_ll_fold` (its empty list too), `pel_ll_sort`, "
      "`pel_ll_routeall` (its unmatched outlet), `pel_ll_quantizer_bang` (a bang and the empty list, each the "
      "empty list on)"),
-    ("a list with names into `delace`, `unmerge` or `listspread`, `symbol <name>` into them (Pd's list of one name), and "
-     "a message of another selector into `unmerge`, which takes the selector as the list's first atom: the manifest "
-     "lists the three under `symatoms`; each name leaves from the outlet the rule of `delace`'s or `unmerge`'s "
-     "`listsends` line gives its atom, and `listspread` sends it as a symbol (its `outshapes` line)",
+    ("a list with names into `delace`, `unmerge`, `slice` or `listspread`, `symbol <name>` into them (Pd's list of one "
+     "name), and a message of another selector into `unmerge`, which takes the selector as the list's first atom: the "
+     "manifest lists the four under `symatoms`; each name leaves from the outlet the rule of `delace`'s, `unmerge`'s or "
+     "`slice`'s `listsends` line gives its atom, and `listspread` sends it as a symbol (its `outshapes` line)",
      "exact: `pel_del_mix`, `pel_unm_mix` and `pel_lsp_sym` (a name first, in the middle and last; also linked with the "
      "classes' library), `pel_del_one`, `pel_unm_one`, `pel_lsp_one` (one atom, the empty symbol), `pel_unm_any`, "
      "`pel_unm_six`, `pel_del_post` (`foo` into `delace`: Pd's post) and `pel_lsp_bad` (a name first into "
      "`listspread`: its own post), `pel_del_run`, `pel_unm_run` and `pel_lsp_run` (floats known only at run time "
      "beside the names), `pel_del_chain` and `pel_unm_chain` (into `changed`, which tells a list of one name from the "
-     "name); a name made at run time is refused (`pel_del_refused_runsym`), and so is any name into `routeall`"),
+     "name), `pel_sl_mix` (also linked with the library), `pel_sl_names_neg` and `pel_sl_names_zero` (`slice 2`, "
+     "`slice -2`, a bare `slice`), `pel_sl_one`, `pel_sl_run`, `pel_sl_chain` and `pel_sl_rin_sym` (one name with the "
+     "count inlet fed); a name made at run time is refused (`pel_del_refused_runsym`)"),
+    ("a word a class has no method for, with names after it (`foo 1 a`): nothing is called, and Pd posts "
+     "`<class>: no method for 'foo'`, as for floats after it",
+     "exact: `pel_del_word`, `pel_lsp_word`, `pel_sl_post`, `pel_ceil_word`"),
+    ("a message with names, a bang, a float or a symbol into `routeall` with no creation argument or one, a float or a "
+     "name: it sends the message on whole, from the outlet its C picks by the atom its index inlet names; the manifest "
+     "lists it under `echoparts` and `symatoms`, and its descriptor's `echoparts` line says that both outlets send the "
+     "message whole",
+     "exact: `pel_rta_mix` (`routeall foo`, `routeall 1` and a bare one; also linked with the library), `pel_rta_one` "
+     "(one atom or none), `pel_rta_types` (`routeall list`, `symbol`, `bang` and `float`), `pel_rta_index` (the index "
+     "inlet fed), `pel_rta_run` (floats known only at run time beside the names), `pel_rta_chain` (each outlet into a "
+     "`changed`, which tells `list 5` from the float); a name made at run time is refused (`pel_rta_refused_runsym`)"),
     ("a float or a list of floats into `op` whose right inlet is not fed: it sends max(L, k) atoms, k its right "
      "operand's floats (`op + 10 20` given a float sends two): the manifest lists it under `listsends`, and its "
      "descriptor's `listsends` line has that rule (`float=widest:0 list=widest:0`) and its `msgheap` line the "

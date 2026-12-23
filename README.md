@@ -83,12 +83,19 @@ each outlet sends for a list of every length (`op`'s for a float too: `op + 10 2
 `slice`'s cut at its count), build a list of two or more floats (the `tests/pd/pel_ll_*` and `tests/pd/pel_sl_*`
 rows) unless the length is set at run time (`unmerge`'s group-size inlet, `op`'s right inlet or `slice`'s count
 inlet fed; a float into `slice` builds with it fed), which the other class that sends the list it got (`loop`) stays refused for by name;
-three classes that split a list, `delace`, `unmerge` and `listspread`, which the manifest lists under `symatoms` too,
-take one with names in it: each name leaves from the outlet the rule of `delace`'s or `unmerge`'s `listsends` line
-gives its atom, or from the next outlet of `listspread` as a symbol (the `tests/pd/pel_del_*` and `pel_unm_*` rows and
-`pel_lsp_sym`, `pel_lsp_bad`, `pel_lsp_one` and `pel_lsp_run`: a name first, in the middle, last and alone, a message
-of another selector into `unmerge`, the messages Pd or the class posts about, one to eight outlets, floats known only
-at run time beside the names; a name made at run time refused by name, and any name into `routeall`);
+four classes that split a list, `delace`, `unmerge`, `slice` and `listspread`, which the manifest lists under `symatoms`
+too, take one with names in it: each name leaves from the outlet the rule of `delace`'s, `unmerge`'s or `slice`'s
+`listsends` line gives its atom, or from the next outlet of `listspread` as a symbol (the `tests/pd/pel_del_*` and
+`pel_unm_*` rows, `pel_sl_mix`, `pel_sl_names_neg`, `pel_sl_names_zero`, `pel_sl_one`, `pel_sl_post`, `pel_sl_run`,
+`pel_sl_chain` and `pel_sl_rin_sym`, and `pel_lsp_sym`, `pel_lsp_bad`, `pel_lsp_one` and `pel_lsp_run`: a name first,
+in the middle, last and alone, a message of another selector into `unmerge`, the messages Pd or the class posts about,
+one to eight outlets, floats known only at run time beside the names; a name made at run time refused by name);
+a word a class has no method for is Pd's post with names after it too (`foo 1 a` into `delace`, `listspread`, `slice`
+and `ceil`: `pel_del_word`, `pel_lsp_word`, `pel_sl_post`, `pel_ceil_word`);
+`routeall`, which the manifest lists under `echoparts` and `symatoms` too, sends any message on whole from the outlet
+its C picks (the `tests/pd/pel_rta_*` rows: a float and a name as the creation atom, `list`, `symbol`, `bang` and
+`float` as one, the index inlet fed, names at every atom, one atom, a bang, each into a `changed`; a name made at run
+time refused by name; two or more creation atoms refused, as above);
 the four classes the manifest lists under `outshapes` (`float2bits`, `factor`, `listspread`, `symbol2any`), whose descriptor's
 `outshapes` line has the messages each outlet sends (`float2bits`' under selectors of its own C: `list` of 32 bits,
 or `mantissa`, `exponent` and `sign` after a `split`; `factor`'s float or list of 1 to 24 prime factors, measured
