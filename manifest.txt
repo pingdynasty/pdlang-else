@@ -112,15 +112,16 @@
 #                 `symbol2any`, which sends a plain name on as its selector (its copy of the name, at most 256
 #                 bytes, its `heap_msg`); `<slot>=*` (format 18) is a name at every atom of the slot's messages, for a
 #                 class of an `outshapes` or `echoparts` line (`break`'s `anything=*`), its `list` slot's too
-#                 (`listspread`), and for one whose `listsends` rule says where each atom of a list leaves (`delace`,
-#                 `unmerge`), a name among them (format 22)
+#                 (`listspread`, `routeall`), and for one whose `listsends` rule says where each atom of a list leaves
+#                 (`delace`, `unmerge`, `slice`), a name among them (format 22)
 #   echoparts     a control class whose outlets send parts of the message a call got, each a run of its atoms led by
 #                 a name (repeatable): `break -` sends `-a 1 2`, `-b x 3` and `-c` for `-a 1 2 -b x 3 -c`. The
 #                 descriptor's `echoparts` line (format 19) has the outlets whose every probed message is such a part;
 #                 pdlang builds one arm per part of the call's message (docs/DESIGN-externals.md 2.13 in pdlang).
 #                 `whole` after them (format 21): each message is the call's message whole, one arm; `*` for the
 #                 outlets: every outlet of every box, for a class whose outlets its creation atoms count (`robin`,
-#                 `router`)
+#                 `router`). Beside a `list` entry of the `listsends` line (format 23, `routeall`) the line is every
+#                 outlet, `whole`, and that entry is for a list of two or more floats alone
 #   stored        a control class that keeps the last message an inlet got and sends it on a later call (`hot`) or from
 #                 its clock (repeatable). The descriptor's `stored` line (format 20) says when, which outlet sends
 #                 which inlet's message, and what a bang, `set` and an inlet that got nothing do; the generator writes
@@ -295,6 +296,7 @@ echoparts     break
 echoparts     robin
 echoparts     router
 echoparts     changed
+echoparts     routeall
 stored        hot
 stored        limit
 stored        changed
@@ -306,6 +308,7 @@ symatoms      listspread
 symatoms      delace
 symatoms      unmerge
 symatoms      slice
+symatoms      routeall
 outprobes     factor float 1;2;4;8;16;32;64;128;256;512;1024;2048;4096;8192;16384;32768;65536;131072;262144;524288;1048576;2097152;4194304;8388608;16777216
 outprobes     listspread float 1;2;3;4;5;6;7;8
 outprobes     listspread list 1 a;1 a b c d e f g h
@@ -472,7 +475,7 @@ ratio2cents          | ratio2cents_setup              | src/control/ratio2cents.
 rescale              | rescale_setup                  | src/control/rescale.c              | Source/Control/rescale.c               | WTFPL | control   | 0 | -
 rint                 | rint_setup                     | src/control/rint.c                 | Source/Control/rint.c                  | WTFPL | control   | 0 | -
 robin                | robin_setup                    | src/control/robin.c                | Source/Control/robin.c                 | WTFPL | control   | 0 | -
-routeall             | routeall_setup                 | src/control/routeall.c             | Source/Control/routeall.c              | WTFPL | control   | 0 | -;1;1 2;1 2 3
+routeall             | routeall_setup                 | src/control/routeall.c             | Source/Control/routeall.c              | WTFPL | control   | 0 | -;1;1 2;1 2 3;x
 router               | router_setup                   | src/control/router.c               | Source/Control/router.c                | WTFPL | control   | 0 | -
 separate             | separate_setup                 | src/control/separate.c             | Source/Control/separate.c              | WTFPL | control   | 0 | -
 shift                | shift_setup                    | src/control/shift.c                | Source/Control/shift.c                 | WTFPL | control   | 0 | -
