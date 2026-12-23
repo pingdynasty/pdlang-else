@@ -49,6 +49,51 @@ pel_b_moog_white-libpd pel_b_moog_white-pdlang: golden/libpd-c/pel_b_moog_white.
 	exact $@ $^
 	trace $@ $^
 
+EXT_PATH.pel_brk_a := descriptors
+ORACLE_C.pel_brk_a := break_setup=src/control/break.c
+EXT_LIB.pel_brk_a := 1
+pel_brk_a-libpd pel_brk_a-pdlang: golden/libpd-c/pel_brk_a.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_brk_dollar := descriptors
+ORACLE_C.pel_brk_dollar := break_setup=src/control/break.c
+pel_brk_dollar-libpd pel_brk_dollar-pdlang: golden/libpd-c/pel_brk_dollar.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_brk_first := descriptors
+ORACLE_C.pel_brk_first := break_setup=src/control/break.c
+pel_brk_first-libpd pel_brk_first-pdlang: golden/libpd-c/pel_brk_first.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_brk_kw := descriptors
+ORACLE_C.pel_brk_kw := break_setup=src/control/break.c
+pel_brk_kw-libpd pel_brk_kw-pdlang: golden/libpd-c/pel_brk_kw.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_brk_none := descriptors
+ORACLE_C.pel_brk_none := break_setup=src/control/break.c
+pel_brk_none-libpd pel_brk_none-pdlang: golden/libpd-c/pel_brk_none.out
+	exact $@ $^
+	trace $@ $^
+
+EXT_PATH.pel_brk_refused_parts := descriptors
+pel_brk_refused_parts-libpd pel_brk_refused_parts-pdlang:
+	refused $@ $^ 'for which an outlet would need more than 64 arms, is not lowered in libpd / pdlang mode'
+
+EXT_PATH.pel_brk_refused_runsym := descriptors
+pel_brk_refused_runsym-libpd pel_brk_refused_runsym-pdlang:
+	refused $@ $^ 'into this object is not lowered by the run-time queue'
+
+EXT_PATH.pel_brk_slot := descriptors
+ORACLE_C.pel_brk_slot := break_setup=src/control/break.c
+pel_brk_slot-libpd pel_brk_slot-pdlang: golden/libpd-c/pel_brk_slot.out
+	exact $@ $^
+	trace $@ $^
+
 EXT_PATH.pel_c_bicoeff2 := descriptors
 ORACLE_C.pel_c_bicoeff2 := bicoeff2_setup=src/control/bicoeff2.c
 pel_c_bicoeff2-libpd pel_c_bicoeff2-pdlang: golden/libpd-c/pel_c_bicoeff2.out
