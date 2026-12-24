@@ -1,3 +1,4 @@
+format             24
 class              chance~
 setup              chance_tilde_setup
 library            else ea4610c  Source/Audio/chance~.c  sha256 924483ec52746ed93b09e7e37066c46913192f81f2f2b0d7788900936f8a5d78  licence WTFPL
@@ -12,4 +13,4 @@ heap_msg           0
 clocks             0
 alloc_in_perform   no
 emits_from_perform no
-variadic           table [-] in s c:float out s s ; [1] in s c:float out s s ; [1 2] in s out s s ; [1 2 3] in s out s s s
+variadic           table [-] in s c:float out s s ; [1] in s c:float out s s ; [1 2] in s out s s heap 32880 ; [1 2 3] in s out s s s heap 32896 ; [1 2 3 4] in s out s s s s heap 32896 ; [1 2 3 4 5] in s out s s s s s heap 32928
