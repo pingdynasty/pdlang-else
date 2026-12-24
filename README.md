@@ -166,7 +166,7 @@ another ELSE box is an unknown class.
 ## Make targets
 
 Run them inside pdlang's CI image (`ci/container.sh run ...` from a pdlang checkout, which mounts that checkout and its
-scratch), with `PDLANG` the pdlang checkout whose tools they use (the descriptor generator `harness/ext_descgen.py`, the
+scratch), with `PDLANG` the pdlang checkout whose tools they use (the descriptor generator `tests/tools/ext_descgen.py`, the
 runtime and `m_pd.h`, `externals/build.sh`) and `O` a directory they may write. They write nothing else, so this repository
 may be mounted read-only:
 
@@ -204,7 +204,7 @@ one line per class whose lets at a shape pdlang does not refuse are not those it
 named as such, then a summary line (docs/INVENTORY.md, "The tests", has its result):
 
 ```sh
-ci/container.sh run python3 -I harness/ext_descgen.py --survey --manifest "$SCRATCH_DIR/else/manifest.txt" \
+ci/container.sh run python3 -I tests/tools/ext_descgen.py --survey --manifest "$SCRATCH_DIR/else/manifest.txt" \
   --desc-dir "$SCRATCH_DIR/else/descriptors"
 ```
 

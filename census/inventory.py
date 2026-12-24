@@ -1165,7 +1165,7 @@ def tests_section():
         w("| %s | %s |" % (form, cell(what)))
     w("")
     w("A probe of every described class with the runtime, at 0 to 5 float creation atoms and at each value 1 to 4, 0,")
-    w("-1, 0.5, 1.5 and 2.5 of its first five (pdlang's `harness/ext_descgen.py --survey --manifest manifest.txt")
+    w("-1, 0.5, 1.5 and 2.5 of its first five (pdlang's `tests/tools/ext_descgen.py --survey --manifest manifest.txt")
     w("--desc-dir descriptors`), found no other shape whose lets pdlang neither builds nor refuses; one class's")
     w("constructor, `rand.hist`'s, crashes at a negative weight from its third atom on, whatever its lets.")
     w("")

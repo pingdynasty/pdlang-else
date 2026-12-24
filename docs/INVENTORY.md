@@ -324,7 +324,7 @@ shape by name (pdlang docs/DESIGN-externals.md 2.3):
 | the channels of their output | one: of these classes only `select~` calls `signal_setmultiout`, giving its outlet the channels of the selected input, which in pdlang's build is one signal of one channel; `xfade~`, `rotate~`, `spread~`, `mtx~`, `autofade~`, `autofade2~` and `chance~` never make a multichannel outlet (their sources hold no `signal_setmultiout`, `s_nchans` or `CLASS_MULTICHANNEL`) |
 
 A probe of every described class with the runtime, at 0 to 5 float creation atoms and at each value 1 to 4, 0,
--1, 0.5, 1.5 and 2.5 of its first five (pdlang's `harness/ext_descgen.py --survey --manifest manifest.txt
+-1, 0.5, 1.5 and 2.5 of its first five (pdlang's `tests/tools/ext_descgen.py --survey --manifest manifest.txt
 --desc-dir descriptors`), found no other shape whose lets pdlang neither builds nor refuses; one class's
 constructor, `rand.hist`'s, crashes at a negative weight from its third atom on, whatever its lets.
 
